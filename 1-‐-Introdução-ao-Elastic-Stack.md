@@ -35,4 +35,34 @@ O Elasticsearch é utilizado em diversos setores, como:
 * **Varejo:** Personalização de experiências, análise de comportamento do consumidor, otimização de campanhas de marketing
 * **Saúde:** Análise de dados médicos, pesquisa clínica, monitoramento de pacientes
 
+**Evolução:**
+ 
+| Versão | Ano | Principais Melhorias |
+|--------|-----|----------------------|
+| 1.x    | 2014 | Introduziu várias funcionalidades e melhorias importantes. |
+| 2.x    | 2015 | Focou em melhorar o desempenho, estabilidade e segurança. |
+| 5.x    | 2016 | Trouxe novas funcionalidades e melhorias. |
+| 6.x    | 2017 | Continuou aprimorando o desempenho e a segurança. |
+| 7.x    | 2019 | Introduziu várias novas funcionalidades e melhorias. |
+| 8.x    | 2022 | Continuou a evolução com novas funcionalidades e melhorias. |
+| 8.12.2 | 2024 | Última versão lançada. |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
