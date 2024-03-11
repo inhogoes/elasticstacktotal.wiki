@@ -324,7 +324,7 @@ vi config/jvm.options.d/lab.options
 
 ```bash
 cd /opt/elastic/elastic-instancia1
-./bin/elasticsearch
+./bin/elasticsearch -p pid -d
 ```
 Observação: Fique atendo as mensagens na tela do console pois será exibido os informações de tokens e senha do usuário Elastic
 
