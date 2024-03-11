@@ -354,7 +354,7 @@ cd kibana
 #### **Configurando o Kibana**
 
 ```bash
-vi /opt/kibana/config/kibana.yml
+vi /opt/elastic/kibana/config/kibana.yml
 
 server.host: "0.0.0.0"
 ```
