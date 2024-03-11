@@ -357,6 +357,14 @@ cd kibana
 vi /opt/elastic/kibana/config/kibana.yml
 
 server.host: "0.0.0.0"
+
+# Configurando o nível de log e sua saida
+logging.root.level: info
+logging.appenders.default:
+  type: file
+  fileName: logs/kibana.log
+  layout:
+    type: json
 ```
 
 #### **Gerando o token para configuração do Kibana**
@@ -386,6 +394,21 @@ A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o 
 ![](https://github.com/tornis/elastic-observability/blob/main/kibana_token2.png)
 
 Observação: Algumas instalações podem solicitar um novo token pós fornecimento do token. Esse token de 6 caracteres está localizado no console quando vc iniciou o Kibana  
+
+#### **Iniciando o Kibana em background**
+
+```bash
+su - elastic
+cd /opt/elastic/kibana
+./bin/kibana &
+```
+
+#### **Parando o Kibana**
+```bash
+su - elastic
+cd /opt/elastic/kibana
+kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 5)
+```
 
 #### **Instalando a Instância 2 do Elastisearch**
 Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
