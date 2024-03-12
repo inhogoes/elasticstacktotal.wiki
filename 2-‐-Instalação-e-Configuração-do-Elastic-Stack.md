@@ -347,3 +347,55 @@ curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 ```
 Deverá ser exibido 3 linhas contendo as informações das 3 instancias configuradas 
 
+### 2.4 - Ferramentas de Linha de Comando do Elasticsearch
+
+O Elasticsearch oferece várias ferramentas de linha de comando que auxiliam na gestão, manutenção e interação com o cluster. Aqui estão alguns dos principais scripts de linha de comando e suas respectivas funções:
+
+_Observação: Todos os scripts citados estão dentro de do diretório padrão do Elasticsearch em $ES_PATH/bin_ 
+
+#### 1. `elasticsearch`
+
+- **Descrição**: Este é o comando principal para iniciar uma instância do Elasticsearch. Quando executado sem parâmetros, ele inicia o servidor Elasticsearch com a configuração padrão.
+- **Função**: Iniciar o servidor Elasticsearch.
+
+#### 2. `elasticsearch-keystore`
+
+- **Descrição**: Ferramenta utilizada para gerenciar o keystore do Elasticsearch, um arquivo seguro onde são armazenadas configurações sensíveis, como senhas.
+- **Função**: Adicionar, listar ou remover entradas no keystore.
+
+#### 3. `elasticsearch-node`
+
+- **Descrição**: Utilitário para gerenciar aspectos específicos de nós do Elasticsearch. Pode ser usado para tarefas como mudar a alocação de shards ou realizar operações de recuperação em nível de nó.
+- **Função**: Gerenciar operações em nível de nó no cluster Elasticsearch.
+
+#### 4. `elasticsearch-plugin`
+
+- **Descrição**: Comando usado para gerenciar plugins do Elasticsearch. Permite instalar, remover e listar plugins.
+- **Função**: Instalar, remover e listar plugins no Elasticsearch.
+
+#### 5. `elasticsearch-setup-passwords`
+
+- **Descrição**: Script utilizado para configurar senhas para usuários internos do Elasticsearch após a ativação do X-Pack security.
+- **Função**: Configurar senhas de usuários internos de forma interativa ou automática.
+
+#### 6. `elasticsearch-shard`
+
+- **Descrição**: Ferramenta de linha de comando para ajudar na recuperação de shards. Pode ser usada para reparar shards corrompidos ou para remover a alocação de um shard específico.
+- **Função**: Auxiliar na recuperação e reparo de shards.
+
+#### 7. `elasticsearch-sql-cli`
+
+- **Descrição**: Interface de linha de comando que permite a execução de consultas SQL no Elasticsearch, facilitando a interação com os dados de forma mais familiar para quem está acostumado com SQL.
+- **Função**: Executar consultas SQL no Elasticsearch.
+
+#### 8. `elasticsearch-certutil`
+
+- **Descrição**: Ferramenta para facilitar a criação e gestão de certificados SSL/TLS para o Elasticsearch, ajudando na configuração de comunicação segura entre os nós do cluster.
+- **Função**: Gerar e gerenciar certificados SSL/TLS para o cluster.
+
+#### 9. `elasticsearch-migrate`
+
+- **Descrição**: Utilitário para ajudar na migração de configurações entre diferentes versões do Elasticsearch, garantindo a compatibilidade e facilitando upgrades.
+- **Função**: Auxiliar na migração de configurações do Elasticsearch.
+
+Essas ferramentas de linha de comando são essenciais para a administração e operação eficaz de clusters Elasticsearch, proporcionando uma variedade de funcionalidades para gerenciamento, segurança, manutenção e interação com os dados. 
