@@ -7,8 +7,6 @@ O Elasticsearch é um motor de busca e análise distribuído, baseado em Lucene,
 - **Distribuído por Natureza:** Projetado para operar em um ambiente distribuído, oferece alta disponibilidade e capacidade de escalonar horizontalmente, ajustando-se à crescente quantidade de dados e tráfego.
 - **Schema-Free:** Utiliza um formato JSON para os dados, permitindo flexibilidade na indexação de diferentes tipos de dados sem a necessidade de um esquema pré-definido.
 
-#### Função do Elasticsearch na Solução Elastic Observability
-No contexto da Elastic Observability, o Elasticsearch desempenha um papel vital no armazenamento e análise de dados de observabilidade (logs, métricas e traces). A capacidade de indexar e pesquisar rapidamente grandes volumes de dados é fundamental para uma observabilidade eficaz, permitindo que as equipes detectem e diagnostiquem problemas de forma rápida e precisa.
 
 ### 2.2. Arquitetura do Elasticsearch
 
@@ -69,11 +67,7 @@ Explicações sobre a tabela:
 
 ### 2.3. Instalação e Configuração do Elasticsearch
 
-#### Instalação do Elasticsearch em Modo Single-node com Segurança e TLS
-
-**Premissa:**
-
-Este guia demonstra a instalação e configuração básica do Elasticsearch em modo "single-node" para o Elastic Observability. A configuração de um cluster Elasticsearch não será abordada neste momento.
+#### Instalação do Elasticsearch com Segurança e TLS
 
 **Sistema Operacional:**
 
@@ -81,199 +75,15 @@ Este guia demonstra a instalação e configuração básica do Elasticsearch em 
 
 **Requisitos:**
 
-* Java 11 ou superior instalado
 * Espaço livre em disco de acordo com o tamanho da heap size e volume de dados a serem armazenados
 
-#### **Passo a Passo:**
-
-** Download e Instalação do Elasticsearch:**
-
-```bash
-
-cd /tmp
-
-# Baixar o pacote DEB do Elasticsearch
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-amd64.deb
-
-# Instalar o Elasticsearch
-sudo dpkg -i elasticsearch-8.12.1-amd64.deb
-```
-
-Após a instalação o seguinte resultado é exibido: 
-```bash
---------------------------- Security autoconfiguration information ------------------------------
-
-Authentication and authorization are enabled.
-TLS for the transport and HTTP layers is enabled and configured.
-
-The generated password for the elastic built-in superuser is : G9nWw7MUdcRpPTUM_so+
-
-If this node should join an existing cluster, you can reconfigure this with
-'/usr/share/elasticsearch/bin/elasticsearch-reconfigure-node --enrollment-token <token-here>'
-after creating an enrollment token on your existing cluster.
-
-You can complete the following actions at any time:
-
-Reset the password of the elastic built-in superuser with
-'/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
-
-Generate an enrollment token for Kibana instances with
- '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana'.
-
-Generate an enrollment token for Elasticsearch nodes with
-'/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
-
--------------------------------------------------------------------------------------------------
-### NOT starting on installation, please execute the following statements to configure elasticsearch service to start automatically using systemd
- sudo systemctl daemon-reload
- sudo systemctl enable elasticsearch.service
-### You can start elasticsearch service by executing
- sudo systemctl start elasticsearch.service
-```
-Observe as seguintes linhas:
-```bash
-The generated password for the elastic built-in superuser is : G9nWw7MUdcRpPTUM_so+
-
-'/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
-``` 
-Iremos ajustar a senha do usuário **elastic** para uma senha mais simples ok? Para isso vamos executar o comando sugerido para a troca de senha e modo interativo: 
-
-```bash
-# Defina a senha para 123456
-/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic -i
-
-## Habilitar e Iniciar o serviço Elasticsearch
-sudo systemctl daemon-reload
-sudo systemctl enable elasticsearch.service
-sudo systemctl start elasticsearch.service
-
-# Verificar status do serviço
-sudo systemctl status elasticsearch
-```
-
-#### **Configuração do Elasticsearch:**
-
-**Configuração da Heap Size:**
-
-Abra o arquivo de configuração do Elasticsearch:
-
-```bash
-sudo vi /etc/elasticsearch/jvm.options
-```
-Adicione a seguinte linha na seção `jvm.options`:
-
-```
--Xms1g
--Xmx1g
-```
-
-**Configuração do Elasticsearch (`elasticsearch.yml`):**
-
-   - **Configuração para SSL/TLS no Transporte e HTTP:**
-     Abra o arquivo `/etc/elasticsearch/elasticsearch.yml` e adicione as seguintes configurações:
-
-     ```yaml
-     
-     cluster.name: cluster-observability
-     node.name: node-1
-     network.host: 0.0.0.0
-     http.port: 9200
-     discovery.type: single-node
-     # ATENÇÃO: comente a seguinte linha
-     #cluster.initial_master_nodes: ["srv"]
-     ``` 
-
-**Reinicie o Elasticsearch:**
-   Após configurar os certificados e editar o `elasticsearch.yml`, reinicie o serviço do Elasticsearch para aplicar as mudanças.
-   ```bash
-   sudo systemctl restart elasticsearch
-   ```
-
-**Verificação:**
-   Verifique se o Elasticsearch está configurado corretamente com SSL/TLS executando:
-   ```bash
-   curl -X GET "https://localhost:9200" -u "usuario:senha" -k
-   ```
-   Substitua `"usuário:senha"` pelas credenciais apropriadas.
-
-### 2.4. Instalação e Configuração do Kibana
-
-Claro, vamos reescrever o passo a passo para instalar o Kibana em um sistema Ubuntu, desta vez considerando o download do pacote `.deb` para instalação. Este método é útil se você precisar de uma versão específica do Kibana ou se preferir fazer a instalação manualmente ao invés de usar o repositório.
-
-
-#### **Baixe o Pacote .deb do Kibana:**
-Primeiro, você precisa baixar o pacote `.deb` do Kibana do site oficial do Elasticsearch. Certifique-se de escolher a versão compatível com sua versão do Elasticsearch.
-```bash
-wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-amd64.deb
-```
-#### **Instale o Kibana:**
-Após o download, instale o Kibana usando o pacote `.deb` baixado.
-```bash
-sudo dpkg -i kibana-8.12.1-amd64.deb
-```
-#### **Gere um Token de Inscrição no Elasticsearch:**
-Gere um token de inscrição para conectar o Kibana ao Elasticsearch.
-```bash
-sudo /usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana
-```
-Anote o token gerado.
-
-#### **Configure o token no Kibana**
-
-```bash
-sudo /usr/share/kibana/bin/kibana-setup --enrollment-token <token_gerado>
-```
-#### **Configure os encryptionKey no Kibana:**
-
-Execute o seguinte comando: 
-```bash
-sudo /usr/share/kibana/bin/kibana-encryption-keys generate -q >> /etc/kibana/kibana.yml 
-```
-#### **Gerando certificados para o Kibana** 
-```bash
-# Gerando certificado auto-assinado:
-sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --self-signed --pem 
-
-# Informe o caminho para salvar os certificados:
-Please enter the desired output file [certificate-bundle.zip]: /etc/kibana/certs.zip
-
-#Instale o unzip:
-sudo apt install unzip
-
-#Descompacte o certificados em /etc/kibana:
-sudo unzip /etc/kibana/certs.zip -d /etc/kibana/
-``` 
-Observe que os arquivos estão no diretório: `/etc/kibana/instance`
-
-#### **Configure arquivo kibana.yml conforme modelo abaixo:** 
-
-```yaml
-server.port: 5601
-server.host: "0.0.0.0"
-server.ssl.enabled: true
-server.ssl.certificate: /etc/kibana/instance/instance.crt
-server.ssl.key: /etc/kibana/instance/instance.key
-```
-Salve e saia do arquivo
-
-#### **Inicie o Kibana e Inscreva-o no Cluster Elasticsearch:**
-Inicie o serviço do Kibana
-```bash
-sudo systemctl start kibana
-```
-
-#### **Verifique a Conexão:**
-Após a inicialização, verifique se o Kibana está corretamente conectado ao Elasticsearch.
-```
-http://<seu_ip_aqui>:5601
-```
-
-### 2.5. Instalando e configurando um cluster Elasticsearch
 As versões 8 do elasticsearch oferece a configuração de segurança de forma automática, ou seja, basta apenas descompactar o elasticsearch e iniciá-lo que ele irá realizar as seguintes configurações automáticas:
+
 * Certificados e chaves para TLS são gerados para as camadas de transport e HTTP.
 * As configurações de TLS são gravadas no arquivo elasticsearch.yml.
 * Uma senha é gerada para o usuário elastic.
 * Um token é gerado para o Kibana.
+
 Vamos então iniciar nossa instância elasticsearch usando esse método:
 
 #### **Ajustando o sistema operacional**
@@ -326,7 +136,33 @@ vi config/jvm.options.d/lab.options
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch -p pid -d
 ```
-Observação: Fique atendo as mensagens na tela do console pois será exibido os informações de tokens e senha do usuário Elastic
+
+Após a instalação o seguinte resultado é exibido: 
+
+```bash
+--------------------------- Security autoconfiguration information ------------------------------
+
+Authentication and authorization are enabled.
+TLS for the transport and HTTP layers is enabled and configured.
+
+The generated password for the elastic built-in superuser is : G9nWw7MUdcRpPTUM_so+
+
+If this node should join an existing cluster, you can reconfigure this with
+'/usr/share/elasticsearch/bin/elasticsearch-reconfigure-node --enrollment-token <token-here>'
+after creating an enrollment token on your existing cluster.
+
+You can complete the following actions at any time:
+
+Reset the password of the elastic built-in superuser with
+'/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
+
+Generate an enrollment token for Kibana instances with
+ '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana'.
+
+Generate an enrollment token for Elasticsearch nodes with
+'/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
+
+-------------------------------------------------------------------------------------------------
 
 #### **Alterando a senha do usuário Elastic**
 
