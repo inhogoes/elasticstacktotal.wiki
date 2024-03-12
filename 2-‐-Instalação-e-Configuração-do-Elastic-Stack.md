@@ -467,6 +467,7 @@ Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as
 
   ```shell
   cd /opt/elastic/kibana
+  kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 5)
   ./bin/kibana &
   ```
 
