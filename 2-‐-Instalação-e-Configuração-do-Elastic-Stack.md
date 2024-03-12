@@ -405,6 +405,78 @@ _Observação: Todos os scripts citados estão dentro de do diretório padrão d
 
 Essas ferramentas de linha de comando são essenciais para a administração e operação eficaz de clusters Elasticsearch, proporcionando uma variedade de funcionalidades para gerenciamento, segurança, manutenção e interação com os dados. 
 
+### 2.5 - Configurando Certificados no Kibana
+
+Para configurar o Kibana com certificados autoassinados, você precisa gerar os certificados usando as ferramentas fornecidas pelo Elasticsearch e, em seguida, configurar o Kibana para usá-los. Abaixo está um guia passo a passo sobre como realizar esse processo.
+
+**Pré-Requisitos
+Como root instalar o Unzip
+
+   ```shell
+   su - root 
+   apt install unzip
+   ```
+
+
+#### Passo 1: Gerar Certificados Autoassinados
+
+O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
+
+1. Abra o terminal no servidor onde o Elasticsearch está instalado.
+2. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
+
+   ```shell
+   cd /opt/elastic/elastic-instancia1
+   ./bin/elasticsearch-certutil ca --days 365 --pem --out /opt/elastic/kibana/config/ca.zip
+   cd /opt/elastic/kibana/config
+   unzip ca.zip
+   ```
+   Esse comando cria um arquivo (`ca.zip`) no diretório `config/kibana/`.
+
+#### Passo 2: Gerar certificado do Kibana
+
+  ```shell
+   cd /opt/elastic/elastic-instancia1
+   ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
+   cd /opt/elastic/kibana/config
+   unzip kibana.zip
+   ```
+   Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
+
+
+Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
+
+1. Abra o arquivo `config/kibana.yml` no editor de sua preferência.
+2. Adicione ou atualize as seguintes configurações para apontar para os certificados que você acabou de criar:
+
+   ```yaml
+   server.ssl.enabled: true
+   server.ssl.certificate: /opt/elastic/kibana/config/kibana/kibana.crt
+   server.ssl.key: /opt/elastic/kibana/config/kibana/kibana.key
+   ```
+
+3. Salve e feche o arquivo `kibana.yml`.
+
+#### Passo 3: Reiniciar o Kibana
+
+Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as alterações.
+
+- Se você estiver usando um sistema baseado em systemd, pode usar o seguinte comando:
+
+  ```shell
+  cd /opt/elastic/kibana
+  ./bin/kibana &
+  ```
+
+- Se você iniciou o Kibana manualmente, basta parar o processo atual e iniciá-lo novamente.
+
+#### Passo 4: Verificar a Configuração
+
+Após reiniciar o Kibana, acesse-o usando um navegador web e verifique se a conexão está segura, observando o ícone de cadeado na barra de endereço do navegador. Como os certificados são autoassinados, o navegador pode alertar sobre a segurança do certificado, mas você pode prosseguir para acessar o Kibana.
+
+Esses passos garantem que a comunicação entre os usuários e o Kibana seja criptografada, aumentando a segurança do seu ambiente Elastic Stack.
+
+
 ### 2.5 - API _CAT - Visualizando o Monitoramento e Saúde do Cluster
 
 A API _CAT do Elasticsearch é uma API concisa voltada para a monitorização e obtenção de informações sobre o estado do cluster Elasticsearch de maneira legível para humanos. Ela fornece uma visão geral rápida do desempenho, saúde e estatísticas do cluster, facilitando a identificação de problemas e o monitoramento do estado geral do sistema.
