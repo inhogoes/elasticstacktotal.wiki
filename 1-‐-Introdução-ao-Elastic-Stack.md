@@ -111,7 +111,7 @@ Elastic Cloud on Kubernetes é uma solução orquestrada que simplifica a implan
 
 Essas são as principais ferramentas e soluções oferecidas pelo Elastic Stack, cada uma desempenhando um papel crucial na coleta, processamento, análise e visualização de dados em larga escala.
 
-### Licenças da Elastic e Subscrições
+## 1.3 - Licenças da Elastic e Subscrições
 
 A Elastic NV, empresa por trás do Elastic Stack, historicamente utilizou a licença Apache 2.0 para muitos de seus produtos, incluindo Elasticsearch e Kibana. Isso permitiu que a comunidade e as empresas usassem, modificassem e distribuíssem seu código de forma bastante livre.
 
