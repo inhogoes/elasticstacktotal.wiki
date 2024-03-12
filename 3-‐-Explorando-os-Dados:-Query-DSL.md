@@ -86,7 +86,7 @@ As agregações são uma poderosa funcionalidade do Elasticsearch que permite pr
 
 A Query DSL do Elasticsearch é um recurso extremamente versátil e poderoso, permitindo aos usuários realizar consultas detalhadas e análises profundas dos seus dados, ajustando-se às mais diversas necessidades de busca e análise de informações.
 
-### 3.2 - Laboratório Passo a Passo: Inserindo Documentos de Cadastro de Clientes no Elasticsearch
+### 3.2 - Laboratório: Inserindo Documentos de Cadastro de Clientes no Elasticsearch
 
 Neste laboratório, você aprenderá a inserir documentos em um índice do Elasticsearch representando um cadastro de clientes. Cada documento conterá informações como `nome_completo`, `sexo`, `codigo` e `endereço`.
 
@@ -121,13 +121,28 @@ PUT /cadastro_clientes
 Após definir o índice, insira os documentos representando cada cliente. Abaixo está o exemplo de como inserir um documento. Repita o processo para inserir um total de 10 documentos.
 
 ```json
-PUT /cadastro_clientes/_doc/1
-{
-  "nome_completo": "João da Silva",
-  "sexo": "masculino",
-  "codigo": 1,
-  "endereço": "Rua Exemplo, 123, Cidade, Estado"
-}
+POST /_bulk
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "1" } }
+{ "nome_completo" : "João da Silva", "sexo" : "masculino", "codigo" : 1, "endereço" : "Rua Exemplo, 123, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "2" } }
+{ "nome_completo" : "Maria Oliveira", "sexo" : "feminino", "codigo" : 2, "endereço" : "Avenida Exemplo, 456, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "3" } }
+{ "nome_completo" : "Roberto Carlos", "sexo" : "masculino", "codigo" : 3, "endereço" : "Travessa Exemplo, 789, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "4" } }
+{ "nome_completo" : "Ana Maria", "sexo" : "feminino", "codigo" : 4, "endereço" : "Rua Segunda, 101, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "5" } }
+{ "nome_completo" : "Paulo Souza", "sexo" : "masculino", "codigo" : 5, "endereço" : "Avenida Principal, 202, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "6" } }
+{ "nome_completo" : "Clara Luz", "sexo" : "feminino", "codigo" : 6, "endereço" : "Rua Terceira, 303, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "7" } }
+{ "nome_completo" : "Pedro Marques", "sexo" : "masculino", "codigo" : 7, "endereço" : "Avenida Quarta, 404, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "8" } }
+{ "nome_completo" : "Sandra Gomes", "sexo" : "feminino", "codigo" : 8, "endereço" : "Rua Quinta, 505, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "9" } }
+{ "nome_completo" : "Ricardo Almeida", "sexo" : "masculino", "codigo" : 9, "endereço" : "Avenida Sexta, 606, Cidade, Estado" }
+{ "index" : { "_index" : "cadastro_clientes", "_id" : "10" } }
+{ "nome_completo" : "Tereza Costa", "sexo" : "feminino", "codigo" : 10, "endereço" : "Rua Sétima, 707, Cidade, Estado" }
+
 ```
 
 Altere os valores de `nome_completo`, `sexo`, `codigo`, e `endereço` para refletir as informações de cada cliente. O número após `_doc/` representa o ID do documento, que deve ser único para cada cliente (neste caso, de 1 a 10).
@@ -146,10 +161,3 @@ GET /cadastro_clientes/_search
 ```
 
 Esta consulta retorna todos os documentos no índice `cadastro_clientes`. Certifique-se de que todos os 10 documentos estão presentes e corretos.
-
-#### Passo 4: Práticas Adicionais
-
-- Experimente realizar consultas diferentes para buscar clientes específicos usando o `match` ou `term`.
-- Utilize agregações para contar quantos clientes são masculinos e quantos são femininos.
-
-Este laboratório básico fornece uma introdução prática ao armazenamento e consulta de dados no Elasticsearch, focando em um exemplo simples de cadastro de clientes.
