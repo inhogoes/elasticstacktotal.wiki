@@ -426,6 +426,8 @@ O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para ger
 2. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 
    ```shell
+   su - elastic 
+   bash
    cd /opt/elastic/elastic-instancia1
    ./bin/elasticsearch-certutil ca --days 365 --pem --out /opt/elastic/kibana/config/ca.zip
    cd /opt/elastic/kibana/config
