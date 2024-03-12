@@ -477,7 +477,7 @@ Após reiniciar o Kibana, acesse-o usando um navegador web e verifique se a cone
 Esses passos garantem que a comunicação entre os usuários e o Kibana seja criptografada, aumentando a segurança do seu ambiente Elastic Stack.
 
 
-### 2.5 - API _CAT - Visualizando o Monitoramento e Saúde do Cluster
+### 2.6 - API _CAT - Visualizando o Monitoramento e Saúde do Cluster
 
 A API _CAT do Elasticsearch é uma API concisa voltada para a monitorização e obtenção de informações sobre o estado do cluster Elasticsearch de maneira legível para humanos. Ela fornece uma visão geral rápida do desempenho, saúde e estatísticas do cluster, facilitando a identificação de problemas e o monitoramento do estado geral do sistema.
 
