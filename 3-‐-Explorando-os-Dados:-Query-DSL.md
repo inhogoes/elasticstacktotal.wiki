@@ -773,7 +773,7 @@ GET /saldo/_search
 
 **Pipeline Aggregations (Diferença de Saldo entre os Sexos):**
 
-Vamos criar uma agregação que primeiro agrupa por sexo, calcula a média do saldo e depois utiliza uma pipeline aggregation para calcular a diferença entre as médias.
+Vamos criar uma agregação que primeiro agrupa por sexo, calcula a média do saldo e depois utiliza uma pipeline aggregation para calcular a média total das médias do bucket sexo.
 
 ```json
 GET /saldo/_search
@@ -789,18 +789,14 @@ GET /saldo/_search
           "avg": {
             "field": "saldo"
           }
-        },
-        "diferenca_saldo": {
-          "bucket_script": {
-            "buckets_path": {
-              "saldo_masculino": "saldo_por_sexo['masculino']>media_saldo",
-              "saldo_feminino": "saldo_por_sexo['feminino']>media_saldo"
-            },
-            "script": "params.saldo_masculino - params.saldo_feminino"
-          }
         }
       }
-    }
+    },
+    "media_saldo_buckets": {
+          "avg_bucket": {
+            "buckets_path": "saldo_por_sexo>media_saldo"
+          }
+      }
   }
 }
 ```
