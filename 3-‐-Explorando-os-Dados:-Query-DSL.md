@@ -332,12 +332,13 @@ Diminui a relevância dos resultados que correspondem a uma condição indesejad
 
 ```json
 GET /cadastro_clientes/_search
+GET /cadastro_clientes/_search
 {
   "query": {
     "boosting": {
       "positive": {
         "match": {
-          "nome_completo": "João"
+          "endereço": "Exemplo"
         }
       },
       "negative": {
@@ -345,7 +346,7 @@ GET /cadastro_clientes/_search
           "sexo": "feminino"
         }
       },
-      "negative_boost": 0.5
+      "negative_boost": 0.1
     }
   }
 }
