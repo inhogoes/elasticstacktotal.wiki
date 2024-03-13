@@ -527,3 +527,104 @@ GET /cadastro_clientes/_search
 ```
 
 Cada um desses tipos de consultas oferece uma maneira única e poderosa de interagir com seus dados no Elasticsearch, permitindo desde buscas simples até análises complexas e detalhadas.
+
+### 3.6 - Utilizando Filters na Query DSL no Elasticsearch
+
+Os filtros (`filters`) no Elasticsearch são utilizados para refinar os resultados da busca com base em critérios específicos, sem levar em conta a relevância ou pontuação do documento (`scoring`). Eles são uma ferramenta poderosa para melhorar a performance das buscas, pois os resultados dos filtros são cacheáveis, o que acelera consultas subsequentes com os mesmos critérios.
+
+#### Vantagem em Relação à Performance
+
+A principal vantagem dos filtros em relação às queries tradicionais é o desempenho. Quando um filtro é aplicado, o Elasticsearch pode utilizar caches de bitsets, que são maneiras eficientes de armazenar resultados de consultas em memória. Isso significa que, se o mesmo filtro for usado novamente, o Elasticsearch pode recuperar rapidamente o resultado do cache, em vez de recalculá-lo. Além disso, os filtros não calculam pontuações, reduzindo a carga computacional.
+
+#### Exemplos de Uso de Filters
+
+**1. Term Filter**
+
+Utilizado para encontrar documentos que contêm exatamente o termo especificado em um campo.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "bool": {
+      "filter": {
+        "term": {
+          "sexo": "masculino"
+        }
+      }
+    }
+  }
+}
+```
+
+**2. Range Filter**
+
+Permite encontrar documentos cujos valores estão dentro de um determinado intervalo.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "bool": {
+      "filter": {
+        "range": {
+          "codigo": {
+            "gte": 5,
+            "lte": 10
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**3. Exists Filter**
+
+Busca por documentos em que um determinado campo está presente.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "bool": {
+      "filter": {
+        "exists": {
+          "field": "endereço"
+        }
+      }
+    }
+  }
+}
+```
+
+**4. Bool Filter**
+
+Combina vários filtros usando lógica booleana.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "sexo": "feminino"
+          }
+        },
+        {
+          "range": {
+            "codigo": {
+              "gte": 5
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Usar filtros é essencial quando você está interessado apenas em determinar se um documento corresponde ou não aos critérios, sem se importar com a relevância ou ordenação por relevância. Ao aproveitar o cacheamento e evitar cálculos desnecessários de relevância, os filtros oferecem uma maneira rápida e eficiente de realizar buscas no Elasticsearch, especialmente em grandes volumes de dados.
+
