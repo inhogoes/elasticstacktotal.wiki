@@ -332,7 +332,6 @@ Diminui a relevância dos resultados que correspondem a uma condição indesejad
 
 ```json
 GET /cadastro_clientes/_search
-GET /cadastro_clientes/_search
 {
   "query": {
     "boosting": {
