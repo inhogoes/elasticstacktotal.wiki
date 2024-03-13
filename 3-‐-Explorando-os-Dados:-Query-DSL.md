@@ -260,7 +260,7 @@ A operação `update_by_query` permite atualizar múltiplos documentos com base 
   POST /cadastro_clientes/_update_by_query
   {
     "script": {
-      "source": "ctx._source.endereço = 'Endereço Atualizado'",
+      "source": "ctx._source['endereço'] = 'Endereço Atualizado'",
       "lang": "painless"
     },
     "query": {
