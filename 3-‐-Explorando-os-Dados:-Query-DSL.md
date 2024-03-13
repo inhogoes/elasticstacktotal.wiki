@@ -528,7 +528,7 @@ GET /cadastro_clientes/_search
 
 Cada um desses tipos de consultas oferece uma maneira única e poderosa de interagir com seus dados no Elasticsearch, permitindo desde buscas simples até análises complexas e detalhadas.
 
-### 3.6 - Utilizando Filters na Query DSL no Elasticsearch
+### 3.5 - Utilizando Filters na Query DSL no Elasticsearch
 
 Os filtros (`filters`) no Elasticsearch são utilizados para refinar os resultados da busca com base em critérios específicos, sem levar em conta a relevância ou pontuação do documento (`scoring`). Eles são uma ferramenta poderosa para melhorar a performance das buscas, pois os resultados dos filtros são cacheáveis, o que acelera consultas subsequentes com os mesmos critérios.
 
@@ -628,3 +628,48 @@ GET /cadastro_clientes/_search
 
 Usar filtros é essencial quando você está interessado apenas em determinar se um documento corresponde ou não aos critérios, sem se importar com a relevância ou ordenação por relevância. Ao aproveitar o cacheamento e evitar cálculos desnecessários de relevância, os filtros oferecem uma maneira rápida e eficiente de realizar buscas no Elasticsearch, especialmente em grandes volumes de dados.
 
+### 3.6 - Uso de Agregações no Elasticsearch
+
+As agregações no Elasticsearch permitem que você sumarize, calcule e analise seus dados de maneiras complexas, possibilitando a extração de insights e padrões valiosos. As agregações podem ser categorizadas em diversos tipos, como métricas, bucket, e pipeline, cada uma com sua própria funcionalidade e caso de uso.
+
+#### Capacidades e Possibilidades
+
+- **Metric Aggregations**: Calculam valores de métricas como média, soma, min, max, entre outros, a partir dos dados.
+- **Bucket Aggregations**: Agrupam documentos em "buckets" com base em um campo ou critério, semelhante a uma cláusula "GROUP BY" em SQL.
+- **Pipeline Aggregations**: Permitem combinar outras agregações para realizar cálculos e análises mais complexas e a consolidação dos cálculos do Bucket Aggregations.
+
+As agregações podem ser usadas para:
+
+- Calcular médias, somas ou estatísticas em campos específicos.
+- Contar o número de ocorrências de termos ou categorias.
+- Encontrar o valor máximo ou mínimo em um conjunto de dados.
+- Criar histogramas ou distribuições de dados.
+- E muito mais, dependendo da criatividade e necessidade do uso.
+
+#### Exemplo de Agregação: Terms Aggregation
+
+Suponha que queremos contar o número de clientes para cada valor único de `sexo` no índice `cadastro_clientes`. Usaremos uma `terms aggregation` para isso.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "size": 0, 
+  "aggs": {
+    "count_by_sexo": {
+      "terms": {
+        "field": "sexo"
+      }
+    }
+  }
+}
+```
+
+Explicação:
+
+- `"size": 0`: Não retorna os documentos em si, apenas o resultado da agregação.
+- `"aggs"`: Define as agregações a serem realizadas.
+- `"count_by_sexo"`: Nome da agregação.
+- `"terms"`: Tipo da agregação, que nesse caso é uma agregação de termos.
+- `"field": "sexo"`: Define o campo pelo qual os documentos serão agrupados.
+
+O resultado dessa agregação mostrará quantos clientes existem para cada valor único do campo `sexo`. É uma maneira poderosa de resumir e entender melhor a distribuição dos seus dados.
