@@ -161,3 +161,139 @@ GET /cadastro_clientes/_search
 ```
 
 Esta consulta retorna todos os documentos no índice `cadastro_clientes`. Certifique-se de que todos os 10 documentos estão presentes e corretos.
+
+### 3.3 Operações CRUD no Elasticsearch Usando APIs
+
+As operações CRUD (Create, Read, Update, Delete) são fundamentais para a interação com os dados armazenados no Elasticsearch. Vou demonstrar como realizar cada uma dessas operações usando o índice `cadastro_clientes` como exemplo.
+
+#### 1. Create (Criação)
+
+Para criar (ou indexar) um documento, você pode usar a API `PUT` ou `POST`. Se você especificar um ID, deve usar `PUT`; caso contrário, use `POST` e o Elasticsearch gerará um ID automaticamente.
+
+- **Inserindo um documento com um ID específico:**
+
+  ```json
+  PUT /cadastro_clientes/_doc/11
+  {
+    "nome_completo": "Carlos Teixeira",
+    "sexo": "masculino",
+    "codigo": 11,
+    "endereço": "Rua Oito, 808, Cidade, Estado"
+  }
+  ```
+
+- **Inserindo um documento sem especificar um ID (o Elasticsearch gera um ID automaticamente):**
+
+  ```json
+  POST /cadastro_clientes/_doc
+  {
+    "nome_completo": "Lucia Andrade",
+    "sexo": "feminino",
+    "codigo": 12,
+    "endereço": "Avenida Nove, 909, Cidade, Estado"
+  }
+  ```
+
+#### 2. Read (Leitura)
+
+Para ler ou buscar documentos, você pode usar a API `GET`. Para buscar um documento pelo ID, basta especificar o índice e o ID do documento.
+
+- **Buscando um documento por ID:**
+
+  ```json
+  GET /cadastro_clientes/_doc/1
+  ```
+
+Para realizar buscas mais complexas, você pode usar a API `search` com a Query DSL.
+
+- **Buscando documentos com uma query:**
+
+  ```json
+  GET /cadastro_clientes/_search
+  {
+    "query": {
+      "match": {
+        "sexo": "feminino"
+      }
+    }
+  }
+  ```
+
+#### 3. Update (Atualização)
+
+Para atualizar um documento, use a API `POST` com o endpoint `_update` e o ID do documento. Você pode usar a seção `doc` para especificar as alterações.
+
+- **Atualizando um documento:**
+
+  ```json
+  POST /cadastro_clientes/_update/1
+  {
+    "doc": {
+      "endereço": "Nova Rua, 123, Nova Cidade, Estado"
+    }
+  }
+  ```
+
+#### 4. Delete (Deleção)
+
+Para deletar um documento, use a API `DELETE` com o índice e o ID do documento.
+
+- **Deletando um documento:**
+
+  ```json
+  DELETE /cadastro_clientes/_doc/1
+  ```
+
+#### Operações Avançadas de Atualização e Deleção no Elasticsearch
+
+Além das operações básicas de CRUD, o Elasticsearch oferece métodos poderosos para atualizar e deletar documentos em massa, baseados em critérios específicos, utilizando `update_by_query` e `delete_by_query`.
+
+#### Update by Query (Atualização por Consulta)
+
+A operação `update_by_query` permite atualizar múltiplos documentos com base em uma consulta. Essa abordagem é útil quando você precisa atualizar todos os documentos que correspondem a determinados critérios.
+
+- **Exemplo de atualização por consulta:**
+
+  Digamos que você queira atualizar o campo `endereço` para "Endereço Atualizado" para todos os clientes do sexo feminino.
+
+  ```json
+  POST /cadastro_clientes/_update_by_query
+  {
+    "script": {
+      "source": "ctx._source.endereço = 'Endereço Atualizado'",
+      "lang": "painless"
+    },
+    "query": {
+      "match": {
+        "sexo": "feminino"
+      }
+    }
+  }
+  ```
+
+Neste exemplo, todos os documentos que têm o campo `sexo` com o valor "feminino" terão seu campo `endereço` atualizado para "Endereço Atualizado".
+
+#### Delete by Query (Deleção por Consulta)
+
+A operação `delete_by_query` permite deletar documentos com base em uma consulta. É uma forma eficaz de remover múltiplos registros que atendem a certos critérios sem a necessidade de deletá-los individualmente.
+
+- **Exemplo de deleção por consulta:**
+
+  Suponha que você queira deletar todos os clientes com o código menor que 5.
+
+  ```json
+  POST /cadastro_clientes/_delete_by_query
+  {
+    "query": {
+      "range": {
+        "codigo": {
+          "lt": 5
+        }
+      }
+    }
+  }
+  ```
+
+Esse comando deletará todos os documentos no índice `cadastro_clientes` cujo campo `codigo` seja menor que 5.
+
+Essas operações avançadas oferecem uma maneira poderosa e flexível de atualizar ou remover grandes conjuntos de documentos no Elasticsearch, tornando o gerenciamento de dados mais eficiente em cenários complexos.
