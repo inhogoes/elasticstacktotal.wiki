@@ -297,3 +297,233 @@ A operação `delete_by_query` permite deletar documentos com base em uma consul
 Esse comando deletará todos os documentos no índice `cadastro_clientes` cujo campo `codigo` seja menor que 5.
 
 Essas operações avançadas oferecem uma maneira poderosa e flexível de atualizar ou remover grandes conjuntos de documentos no Elasticsearch, tornando o gerenciamento de dados mais eficiente em cenários complexos.
+
+### 3.4 - Possibilidades de Busca Usando a Query DSL no Elasticsearch
+
+A Query DSL do Elasticsearch permite realizar buscas complexas e precisas através de uma variedade de consultas. Vamos explorar algumas dessas possibilidades:
+
+#### 1. Boolean Query
+
+Combina várias consultas usando operadores booleanos (must, should, must_not, filter).
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        { "match": { "nome_completo": "João" } },
+        { "match": { "endereço": "Rua Exemplo" } }
+      ],
+      "should": [
+        { "term": { "sexo": "masculino" } }
+      ],
+      "must_not": [
+        { "range": { "codigo": { "lt": 5 } } }
+      ]
+    }
+  }
+}
+```
+
+#### 2. Boosting Query
+
+Diminui a relevância dos resultados que correspondem a uma condição indesejada.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "boosting": {
+      "positive": {
+        "match": {
+          "nome_completo": "João"
+        }
+      },
+      "negative": {
+        "term": {
+          "sexo": "feminino"
+        }
+      },
+      "negative_boost": 0.5
+    }
+  }
+}
+```
+
+#### 3. Intervals Query
+
+Permite refinar consultas de texto com regras específicas sobre os intervalos em que os termos ocorrem.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "intervals": {
+      "nome_completo": {
+        "all_of": {
+          "intervals": [
+            {
+              "match": {
+                "query": "João",
+                "max_gaps": 0,
+                "ordered": true
+              }
+            },
+            {
+              "match": {
+                "query": "Silva",
+                "max_gaps": 2,
+                "ordered": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+#### 4. Match Query
+
+Busca por documentos que correspondam ao texto fornecido, com análise de texto.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "match": {
+      "nome_completo": "João da Silva"
+    }
+  }
+}
+```
+
+#### 5. Match Phrase Query
+
+Busca por documentos que contenham uma sequência específica de palavras.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "match_phrase": {
+      "nome_completo": "João da Silva"
+    }
+  }
+}
+```
+
+#### 6. Query String
+
+Permite consultas complexas, incluindo operadores lógicos e curingas, em uma sintaxe de string.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "query_string": {
+      "query": "(João AND Silva) OR (Maria AND Oliveira)"
+    }
+  }
+}
+```
+
+#### 7. Simple Query String
+
+Versão mais simples e robusta da `query_string`, evitando alguns erros comuns de sintaxe.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "simple_query_string": {
+      "query": "João +Silva -Carlos"
+    }
+  }
+}
+```
+
+#### 8. Term e Terms Query
+
+Busca por documentos que contêm um valor exato em um campo (não analisado).
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "term": {
+      "sexo": "masculino"
+    }
+  }
+}
+```
+
+Para múltiplos termos:
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "terms": {
+      "codigo": [1, 2, 3]
+    }
+  }
+}
+```
+
+#### 9. Exists Query
+
+Encontra documentos onde um campo especificado existe.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "exists": {
+      "field": "endereço"
+    }
+  }
+}
+```
+
+#### 10. Fuzzy Query
+
+Usada para encontrar termos que são parecidos com o termo de pesquisa, baseando-se na distância de Levenshtein.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "fuzzy": {
+      "nome_completo": {
+        "value": "Jõao",
+       
+
+ "fuzziness": 2
+      }
+    }
+  }
+}
+```
+
+#### 11. Range Query
+
+Permite encontrar documentos cujos valores estão dentro de um intervalo especificado.
+
+```json
+GET /cadastro_clientes/_search
+{
+  "query": {
+    "range": {
+      "codigo": {
+        "gte": 5,
+        "lte": 10
+      }
+    }
+  }
+}
+```
+
+Cada um desses tipos de consultas oferece uma maneira única e poderosa de interagir com seus dados no Elasticsearch, permitindo desde buscas simples até análises complexas e detalhadas.
