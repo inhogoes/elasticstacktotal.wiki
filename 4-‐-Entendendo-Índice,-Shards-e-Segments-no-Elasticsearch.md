@@ -178,7 +178,7 @@ PUT /_cluster/settings
 }
 ```
 
-Essas configurações direcionam o cluster para alocar shards somente em nós no `datacenter1` e evitar `datacenter2`.
+Essas configurações direcionam o cluster para evitar a alocação para `node3`.
 
 Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
 
