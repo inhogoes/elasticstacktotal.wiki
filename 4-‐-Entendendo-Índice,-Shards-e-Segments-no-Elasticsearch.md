@@ -183,7 +183,6 @@ Este laboratório detalha a configuração de um cluster Elasticsearch com três
    Edite o arquivo `elasticsearch.yml` na `elastic-instancia1`:
 
    ```yaml
-   node.name: elastic-instancia1
    node.roles: [master, data_content, ingest, data_hot]
    ```
 
@@ -204,7 +203,6 @@ Este laboratório detalha a configuração de um cluster Elasticsearch com três
    Atualize o `elasticsearch.yml` na `elastic-instancia2`:
 
    ```yaml
-   node.name: elastic-instancia2
    node.roles: [master, data_content, ingest, data_warm]
    ```
 
@@ -225,7 +223,6 @@ Este laboratório detalha a configuração de um cluster Elasticsearch com três
    Modifique o `elasticsearch.yml` na `elastic-instancia3`:
 
    ```yaml
-   node.name: elastic-instancia3
    node.roles: [master, data_content, ingest, data_cold]
    ```
 
