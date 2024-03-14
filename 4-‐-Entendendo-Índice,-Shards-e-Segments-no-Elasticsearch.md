@@ -280,6 +280,13 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
      }
    }
    ```
+  
+   Para verificar onde esta os shards desse índice execute o comando: 
+   
+   ```json
+   GET _cat/shards/hot_index
+   ```
+
 
    Isso modificará a preferência de alocação do índice para a camada warm.
 
@@ -294,6 +301,12 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
        "index.routing.allocation.include._tier_preference": "data_cold"
      }
    }
+   ```
+
+   Para verificar onde esta os shards desse índice execute o comando: 
+   
+   ```json
+   GET _cat/shards/hot_index
    ```
 
    Agora, o índice será realocado para o nó configurado como cold.
