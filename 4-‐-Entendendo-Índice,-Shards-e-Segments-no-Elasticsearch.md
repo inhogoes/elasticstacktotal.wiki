@@ -46,9 +46,9 @@ A alocação e o roteamento de shards são aspectos cruciais para a eficiência 
 
 O Elasticsearch oferece vários níveis de alocação de shards, permitindo um controle refinado sobre onde e como os dados são armazenados:
 
-1. **Alocação Baseada em Nódulo**: Você pode controlar a alocação em nível de nódulo, especificando em quais nós os shards podem ser alocados, usando atributos como `_name`, `_ip`, `_host` ou atributos personalizados definidos pelo usuário.
+1. **Alocação Baseada em filtro**: Você pode controlar a alocação em nível de nódulo, especificando em quais nós os shards podem ser alocados, usando atributos como `_name`, `_ip`, `_host` ou atributos personalizados definidos pelo usuário.
 
-2. **Alocação Baseada em Atributos**: Permite definir regras de alocação com base em atributos personalizados atribuídos aos nós, como tipo de hardware, localização geográfica ou qualquer outra característica relevante.
+2. **Alocação Baseada em Atributos - Awareness**: Permite definir regras de alocação com base em atributos personalizados atribuídos aos nós, como tipo de hardware, localização geográfica ou qualquer outra característica relevante.
 
 3. **Alocação Baseada em Disco**: O Elasticsearch monitora o espaço em disco disponível em cada nó e pode realocar shards para equilibrar o uso do disco em todo o cluster, bem como evitar alocação em nós com pouco espaço disponível.
 
@@ -77,3 +77,96 @@ Esta arquitetura é uma estratégia de gerenciamento de dados que permite otimiz
 - **Gerenciamento de Dados**: Facilita a implementação de políticas de gerenciamento do ciclo de vida dos dados (ILM - Index Lifecycle Management).
 
 Utilizar essa arquitetura permite que organizações grandes e pequenas gerenciem seus dados de maneira eficaz, equilibrando custo e acesso em um ambiente altamente escalável e performático.
+
+
+### 4.3 - Laboratório 1: Configurações de Alocação de Shards no Elasticsearch
+
+Este laboratório abordará como ajustar configurações de alocação de shards em vários níveis no Elasticsearch, incluindo a configuração de consciência de alocação de shards no arquivo `elasticsearch.yml`.
+
+#### 1. Configurações de Alocação de Shards em Nível de Cluster
+
+**Desativar a alocação de shards:**
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": "none"
+  }
+}
+```
+
+Esse comando impede a alocação de novos shards, útil durante a manutenção.
+
+#### 2. Configurações de Alocação de Shards Baseadas em Disco
+
+**Ajustar limites de espaço em disco para alocação de shards:**
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.disk.watermark.low": "85%",
+    "cluster.routing.allocation.disk.watermark.high": "90%",
+    "cluster.routing.allocation.disk.watermark.flood_stage": "95%"
+  }
+}
+```
+
+Essas configurações ajudam a evitar problemas de espaço em disco ao alocar shards.
+
+#### 3. Consciência de Alocação de Shards e Forçar Consciência
+
+**Configurar a consciência de alocação no `elasticsearch.yml`:**
+
+Para configurar a consciência de alocação, primeiro, você precisa adicionar atributos relevantes aos seus arquivos de configuração nos nós. Por exemplo, para usar o atributo `datacenter`, adicione o seguinte no `elasticsearch.yml` de cada nó:
+
+```yaml
+node.attr.datacenter: datacenter1
+```
+
+Ajuste o valor (`datacenter1`, `datacenter2`, etc.) conforme apropriado para cada nó.
+
+**Aplicar configurações de consciência de alocação via API:**
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.awareness.attributes": "datacenter"
+  }
+}
+```
+
+Isso instrui o Elasticsearch a considerar o atributo `datacenter` na alocação de shards.
+
+**Forçar a consciência de alocação:**
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.awareness.force.datacenter.values": "datacenter1,datacenter2"
+  }
+}
+```
+
+Isso garante que os shards sejam equilibrados entre os datacenters especificados.
+
+#### 4. Filtragem de Alocação de Shards em Nível de Cluster
+
+**Exemplo de filtragem de alocação:**
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.include.datacenter": "datacenter1",
+    "cluster.routing.allocation.exclude.datacenter": "datacenter2"
+  }
+}
+```
+
+Essas configurações direcionam o cluster para alocar shards somente em nós no `datacenter1` e evitar `datacenter2`.
+
+Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
