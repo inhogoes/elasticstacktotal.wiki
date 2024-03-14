@@ -173,8 +173,7 @@ PUT /_cluster/settings
 PUT /_cluster/settings
 {
   "persistent": {
-    "cluster.routing.allocation.include.datacenter": "datacenter1",
-    "cluster.routing.allocation.exclude.datacenter": "datacenter2"
+    "cluster.routing.allocation.exclude._host": "node3"
   }
 }
 ```
