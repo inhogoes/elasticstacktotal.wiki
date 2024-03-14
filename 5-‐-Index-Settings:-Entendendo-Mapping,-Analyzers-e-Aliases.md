@@ -219,3 +219,95 @@ POST /_aliases
 ```
 
 Este alias `clientes_adultos` só expõe documentos de clientes com 18 anos ou mais.
+
+### 5.4 - Laboratório 1: Criando um Índice com Mapeamento Específico no Elasticsearch
+
+Neste laboratório, vamos criar um índice no Elasticsearch chamado `clientes` com um mapeamento específico para os campos `codigo`, `nome`, `sexo`, `estado_civil`, `data_nascimento` e `caracteristicas`. Além disso, configuraremos um mapeamento dinâmico para campos com o prefixo `logradouro` para serem tratados como `keyword`.
+
+#### Etapa 1: Criar o Índice com Mapeamento
+
+1. **Definir o Índice e o Mapeamento:**
+
+```json
+PUT /clientes
+{
+  "mappings": {
+    "dynamic_templates": [
+      {
+        "logradouros_as_keywords": {
+          "match_mapping_type": "string",
+          "match_pattern": "regex",
+          "match": "^logradouro.*",
+          "mapping": {
+            "type": "keyword"
+          }
+        }
+      }
+    ],
+    "properties": {
+      "codigo": {
+        "type": "integer"
+      },
+      "nome": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "sexo": {
+        "type": "keyword"
+      },
+      "estado_civil": {
+        "type": "keyword"
+      },
+      "data_nascimento": {
+        "type": "date"
+      },
+      "caracteristicas": {
+        "type": "text"
+      }
+    }
+  }
+}
+```
+
+Explicação:
+
+- `codigo`: Campo do tipo `integer`.
+- `nome`: Campo do tipo `text` com um subcampo `keyword` para permitir buscas exatas e baseadas em texto.
+- `sexo` e `estado_civil`: Campos do tipo `keyword` para buscas exatas.
+- `data_nascimento`: Campo do tipo `date` para armazenar datas.
+- `caracteristicas`: Campo do tipo `text` para armazenar texto livre.
+- `dynamic_templates`: Template dinâmico que aplica o tipo `keyword` a qualquer campo que comece com `logradouro`.
+
+#### Etapa 2: Indexando Documentos de Exemplo
+
+Agora, vamos indexar um documento de exemplo para ver o mapeamento em ação.
+
+```json
+POST /clientes/_doc/1
+{
+  "codigo": 123,
+  "nome": "João Silva",
+  "sexo": "masculino",
+  "estado_civil": "casado",
+  "data_nascimento": "1980-05-15",
+  "caracteristicas": "Amigável, extrovertido, atencioso",
+  "logradouro_principal": "Rua das Flores",
+  "logradouro_secundario": "Avenida das Árvores"
+}
+```
+
+Neste exemplo, os campos `logradouro_principal` e `logradouro_secundario` são tratados como `keyword` devido ao nosso mapeamento dinâmico.
+
+#### Etapa 3: Validando o Mapeamento
+
+Você pode verificar o mapeamento efetivo usando a seguinte chamada API:
+
+```json
+GET /clientes/_mapping
+```
+
+Essa chamada retornará o mapeamento atual do índice `clientes`, permitindo que você confirme se todos os campos estão configurados conforme desejado.
