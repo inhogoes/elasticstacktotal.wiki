@@ -37,3 +37,42 @@ Com o tempo, para otimizar a leitura e economizar espaço, o Elasticsearch mescl
 Esse diagrama ilustra o processo de indexação, mostrando como os documentos são adicionados aos buffers de memória, escritos em segmentos e eventualmente mesclados.
 
 Entender esses conceitos é fundamental para otimizar o Elasticsearch para diferentes cargas de trabalho, garantindo que a arquitetura escolhida esteja alinhada com os requisitos de desempenho, escalabilidade e disponibilidade do sistema.
+
+### 4.2 - Alocação e Roteamento de Shards no Elasticsearch
+
+A alocação e o roteamento de shards são aspectos cruciais para a eficiência e escalabilidade do Elasticsearch. Eles determinam como os shards são distribuídos pelos nós do cluster e como os dados são acessados durante as operações de busca e indexação.
+
+#### Níveis de Alocação
+
+O Elasticsearch oferece vários níveis de alocação de shards, permitindo um controle refinado sobre onde e como os dados são armazenados:
+
+1. **Alocação Baseada em Nódulo**: Você pode controlar a alocação em nível de nódulo, especificando em quais nós os shards podem ser alocados, usando atributos como `_name`, `_ip`, `_host` ou atributos personalizados definidos pelo usuário.
+
+2. **Alocação Baseada em Atributos**: Permite definir regras de alocação com base em atributos personalizados atribuídos aos nós, como tipo de hardware, localização geográfica ou qualquer outra característica relevante.
+
+3. **Alocação Baseada em Disco**: O Elasticsearch monitora o espaço em disco disponível em cada nó e pode realocar shards para equilibrar o uso do disco em todo o cluster, bem como evitar alocação em nós com pouco espaço disponível.
+
+#### Arquitetura Hot, Warm, Cold e Frozen
+
+Esta arquitetura é uma estratégia de gerenciamento de dados que permite otimizar o custo e o desempenho no Elasticsearch, categorizando os dados e os nós em diferentes "temperaturas" com base na frequência de acesso e na necessidade de velocidade de recuperação:
+
+- **Hot Nodes**: Nós "quentes" são configurados com hardware de alto desempenho (como SSDs) e são usados para indexação e armazenamento de dados que são acessados frequentemente ou que estão sendo ativamente atualizados.
+
+- **Warm Nodes**: Nós "mornos" têm configurações de hardware menos potentes e são usados para dados que são acessados menos frequentemente, mas que ainda precisam estar prontamente disponíveis.
+
+- **Cold Nodes**: Nós "frios" armazenam dados que são raramente acessados, podendo ter discos de menor custo e menos recursos. A recuperação desses dados pode ser mais lenta.
+
+- **Frozen Nodes**: Introduzidos na versão 7.10 com o conceito de "searchable snapshots", os nós "congelados" permitem armazenar dados em sistemas de armazenamento de objetos baratos, como o Amazon S3. Os dados aqui são muito raramente acessados e as buscas são significativamente mais lentas.
+
+![Hot-Warm-Cold Architecture](https://www.elastic.co/guide/en/elasticsearch/reference/current/images/ilm-hot-warm-cold-frozen-architecture.png)
+
+*Fonte: Elastic.co - ILM: Manage the index lifecycle*
+
+#### Benefícios da Arquitetura
+
+- **Otimização de Custos**: Ao mover dados antigos ou raramente acessados para hardware mais barato, você reduz os custos operacionais.
+- **Desempenho Aprimorado**: Alocar dados ativos em hardware de alto desempenho melhora a velocidade de indexação e busca.
+- **Escalabilidade**: Facilita o escalonamento do cluster, pois você pode adicionar nós específicos para cada tipo de carga de trabalho.
+- **Gerenciamento de Dados**: Facilita a implementação de políticas de gerenciamento do ciclo de vida dos dados (ILM - Index Lifecycle Management).
+
+Utilizar essa arquitetura permite que organizações grandes e pequenas gerenciem seus dados de maneira eficaz, equilibrando custo e acesso em um ambiente altamente escalável e performático.
