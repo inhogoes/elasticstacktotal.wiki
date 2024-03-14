@@ -64,9 +64,10 @@ Esta arquitetura é uma estratégia de gerenciamento de dados que permite otimiz
 
 - **Frozen Nodes**: Introduzidos na versão 7.10 com o conceito de "searchable snapshots", os nós "congelados" permitem armazenar dados em sistemas de armazenamento de objetos baratos, como o Amazon S3. Os dados aqui são muito raramente acessados e as buscas são significativamente mais lentas.
 
-![Hot-Warm-Cold Architecture](https://www.elastic.co/guide/en/elasticsearch/reference/current/images/ilm-hot-warm-cold-frozen-architecture.png)
 
-*Fonte: Elastic.co - ILM: Manage the index lifecycle*
+![Hot-Warm-Cold Architecture](https://lh3.googleusercontent.com/pm7x4Seh65ogp117YbxthNnhpKuroCdFETcovv1ezilHVFdn6Gpl-AB_h7HiLsfYaRzm5FQ8Z6uWWIHX7LXMpiU2Aa-s_QdPD4TMxTa6sL9jacPfB0jXdksSI-FKTfBFA_ncuDAC)
+
+*Fonte: Opster - ILM: Manage the index lifecycle*
 
 #### Benefícios da Arquitetura
 
