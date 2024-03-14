@@ -170,3 +170,126 @@ PUT /_cluster/settings
 Essas configurações direcionam o cluster para alocar shards somente em nós no `datacenter1` e evitar `datacenter2`.
 
 Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
+
+
+### 4.4 - Laboratório 2: Configuração da Arquitetura Hot-Warm-Cold no Elasticsearch
+
+Este laboratório detalha a configuração de um cluster Elasticsearch com três nós, denominados `elastic-instancia1`, `elastic-instancia2` e `elastic-instancia3`, respectivamente configurados para as camadas hot, warm e cold. Também são apresentadas as instruções para iniciar e parar cada instância usando comandos específicos.
+
+#### Configuração dos Nós
+
+1. **Configurando `elastic-instancia1` como Hot**:
+
+   Edite o arquivo `elasticsearch.yml` na `elastic-instancia1`:
+
+   ```yaml
+   node.name: elastic-instancia1
+   node.roles: [master, data_content, ingest, data_hot]
+   ```
+
+   **Parar a instância**:
+
+   ```bash
+   pkill -F pid
+   ```
+
+   **Iniciar a instância**:
+
+   ```bash
+   ./bin/elasticsearch -p pid -d
+   ```
+
+2. **Configurando `elastic-instancia2` como Warm**:
+
+   Atualize o `elasticsearch.yml` na `elastic-instancia2`:
+
+   ```yaml
+   node.name: elastic-instancia2
+   node.roles: [master, data_content, ingest, data_warm]
+   ```
+
+   **Parar a instância**:
+
+   ```bash
+   pkill -F pid
+   ```
+
+   **Iniciar a instância**:
+
+   ```bash
+   ./bin/elasticsearch -p pid -d
+   ```
+
+3. **Configurando `elastic-instancia3` como Cold**:
+
+   Modifique o `elasticsearch.yml` na `elastic-instancia3`:
+
+   ```yaml
+   node.name: elastic-instancia3
+   node.roles: [master, data_content, ingest, data_cold]
+   ```
+
+   **Parar a instância**:
+
+   ```bash
+   pkill -F pid
+   ```
+
+   **Iniciar a instância**:
+
+   ```bash
+   ./bin/elasticsearch -p pid -d
+   ```
+
+Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do Elasticsearch para aplicar as mudanças.
+
+#### Criação de Índices e Alocação Dinâmica
+
+4. **Criação de um Índice no Nó Hot**:
+
+   Para criar um índice e alocá-lo diretamente no nó hot, utilize:
+
+   ```json
+   PUT /hot_index
+   {
+     "settings": {
+       "index.routing.allocation.include._tier_preference": "data_hot"
+     }
+   }
+   ```
+
+   O índice será criado e alocado no nó configurado para a camada hot.
+
+5. **Transição de Índice para Warm**:
+
+   Para simular a transição de um índice do hot para warm:
+
+   ```json
+   PUT /hot_index/_settings
+   {
+     "settings": {
+       "index.routing.allocation.include._tier_preference": "data_warm"
+     }
+   }
+   ```
+
+   Isso modificará a preferência de alocação do índice para a camada warm.
+
+6. **Transição de Índice para Cold**:
+
+   De forma semelhante, para mover um índice para a camada cold:
+
+   ```json
+   PUT /hot_index/_settings
+   {
+     "settings": {
+       "index.routing.allocation.include._tier_preference": "data_cold"
+     }
+   }
+   ```
+
+   Agora, o índice será realocado para o nó configurado como cold.
+
+#### Considerações Finais
+
+A utilização do parâmetro `node.role` facilita a configuração de cada nó para um papel específico dentro da arquitetura hot-warm-cold, permitindo uma gestão de dados mais eficaz e otimizada no cluster Elasticsearch.
