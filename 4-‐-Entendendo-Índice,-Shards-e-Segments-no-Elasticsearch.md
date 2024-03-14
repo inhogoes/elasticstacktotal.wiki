@@ -157,6 +157,18 @@ Isso garante que os shards sejam equilibrados entre os datacenters especificados
 
 **Exemplo de filtragem de alocação:**
 
+Obs: Desfazer as configurações de awareness antes de executar essa atividade
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.awareness.force.datacenter.values": null,
+    "cluster.routing.allocation.awareness.attributes": null
+  }
+}
+```
+
 ```json
 PUT /_cluster/settings
 {
