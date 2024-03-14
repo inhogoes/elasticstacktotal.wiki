@@ -311,3 +311,80 @@ GET /clientes/_mapping
 ```
 
 Essa chamada retornará o mapeamento atual do índice `clientes`, permitindo que você confirme se todos os campos estão configurados conforme desejado.
+
+#### Etapa 4: Acrescentando Parâmetro Dynamic no Mapeamento
+
+O parâmetro `dynamic` no mapeamento do Elasticsearch controla como os campos não especificados no mapeamento são tratados quando novos documentos são indexados. Ele pode ter três valores: `true`, `false` e `strict`.
+
+1. **Dynamic: true**
+
+   Este é o valor padrão. Quando `dynamic` está configurado como `true`, o Elasticsearch detecta automaticamente os tipos de campo dos campos não mapeados e os adiciona ao mapeamento.
+
+   **Exemplo:**
+
+   Se indexarmos um novo documento com um campo não definido no mapeamento, como `novo_campo`, o Elasticsearch adicionará automaticamente `novo_campo` ao mapeamento com um tipo inferido.
+
+2. **Dynamic: false**
+
+   Quando configurado como `false`, o Elasticsearch não adicionará novos campos ao mapeamento. Os campos não mapeados serão aceitos e indexados, mas não serão pesquisáveis.
+
+   **Exemplo de Mapeamento com Dynamic False:**
+
+   ```json
+   PUT /clientes
+   {
+     "mappings": {
+       "dynamic": "false",
+       "properties": {
+         "codigo": { "type": "integer" }
+         // outros campos mapeados
+       }
+     }
+   }
+   ```
+
+   Se indexarmos um documento com um campo `novo_campo`, esse campo será armazenado, mas não será adicionado ao mapeamento.
+
+3. **Dynamic: strict**
+
+   Se `dynamic` for configurado como `strict`, o Elasticsearch rejeitará documentos que contêm campos não mapeados, retornando um erro.
+
+   **Exemplo de Mapeamento com Dynamic Strict:**
+
+   ```json
+   PUT /clientes
+   {
+     "mappings": {
+       "dynamic": "strict",
+       "properties": {
+         "codigo": { "type": "integer" }
+         // outros campos mapeados
+       }
+     }
+   }
+   ```
+
+   Nesse caso, se tentarmos indexar um documento com um campo que não esteja no mapeamento, receberemos um erro.
+
+#### Exemplo de Aplicação
+
+Vamos adicionar o parâmetro `dynamic` ao nosso índice `clientes`:
+
+```json
+PUT /clientes
+{
+  "mappings": {
+    "dynamic": "strict", // ou "true" ou "false"
+    "properties": {
+      "codigo": { "type": "integer" },
+      "nome": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      // outros campos mapeados
+    }
+  }
+}
+```
+
+Ao definir `dynamic` como `strict`, o Elasticsearch garantirá que somente os campos definidos no mapeamento possam ser indexados, oferecendo um controle estrito sobre a estrutura dos dados no índice.
