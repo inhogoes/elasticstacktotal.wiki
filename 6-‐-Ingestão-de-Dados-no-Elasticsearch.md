@@ -93,6 +93,16 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
      ```bash
      sudo filebeat modules enable system
      ```
+   - Habilite a coleta do módulo conforme exemplo aaixo: 
+     ```yaml
+     vi /etc/filebeat/modules.d/system.yml
+     - module: system
+     # Syslog
+       syslog:
+         enabled: true
+       auth:
+         enabled: true
+     ```
 
    - Baixe um arquivo de log do Tomcat para teste:
 
