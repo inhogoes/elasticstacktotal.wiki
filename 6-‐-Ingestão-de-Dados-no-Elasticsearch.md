@@ -175,6 +175,7 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
 
      ```bash
      sudo metricbeat test config
+     sudo metricbeat test modules
      sudo metricbeat test output
      ```
 
