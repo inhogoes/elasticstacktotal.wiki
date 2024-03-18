@@ -4,7 +4,7 @@ A ingestão de dados é um aspecto crucial do uso do Elasticsearch, permitindo q
 
 #### Ingest Pipelines
 
-![Ingest Pipeline](https://cdn.vidyard.com/thumbnails/owVvu8_KQD1sOy2Z-D2KLw/b3192101fc5b4e186425f3.jpg)
+<img src="https://cdn.vidyard.com/thumbnails/owVvu8_KQD1sOy2Z-D2KLw/b3192101fc5b4e186425f3.jpg" alt="drawing" width="800"/>
 
 O Ingest Pipeline é um recurso do Elasticsearch que permite definir uma série de processadores que transformam, enriquecem ou manipulam dados antes de serem indexados. Esses pipelines são executados no momento da indexação, diretamente no nó do Elasticsearch, proporcionando uma maneira conveniente e eficiente de pré-processar os dados.
 
@@ -13,7 +13,7 @@ O Ingest Pipeline é um recurso do Elasticsearch que permite definir uma série 
 
 #### Beats
 
-![Beats ](https://www.elastic.co/guide/en/beats/libbeat/current/images/beats-platform.png)
+<img src="https://www.elastic.co/guide/en/beats/libbeat/current/images/beats-platform.png" alt="drawing" width="600"/>
 
 Beats são agentes leves de envio de dados que são instalados nas máquinas para coletar dados e enviá-los diretamente para o Elasticsearch ou para o Logstash para processamento adicional. Existem vários Beats para diferentes propósitos, como Filebeat para logs, Metricbeat para métricas, Packetbeat para tráfego de rede, etc.
 
@@ -22,7 +22,7 @@ Beats são agentes leves de envio de dados que são instalados nas máquinas par
 
 #### Elastic Agent
 
-![Elastic Agent ](https://miro.medium.com/v2/resize:fit:2000/1*jlpgBjXK8Yr3pu44J6u2eQ.png)
+<img src="https://miro.medium.com/v2/resize:fit:2000/1*jlpgBjXK8Yr3pu44J6u2eQ.png" alt="drawing" width="600"/>
 
 O Elastic Agent é uma ferramenta mais recente e unificada para observabilidade e segurança, podendo gerenciar vários Beats e integrar-se com o Fleet para gerenciamento centralizado. O Elastic Agent simplifica a coleta, transformação e envio de dados para o cluster do Elasticsearch.
 
@@ -31,7 +31,7 @@ O Elastic Agent é uma ferramenta mais recente e unificada para observabilidade 
 
 #### Logstash
 
-![Logstash e Seus Pipelines](https://www.elastic.co/guide/en/logstash/current/static/images/basic_logstash_pipeline.png)
+<img src="https://www.elastic.co/guide/en/logstash/current/static/images/basic_logstash_pipeline.png" alt="drawing" width="600"/>
 
 Logstash é uma ferramenta robusta de ingestão de dados que pode coletar, transformar e enviar dados para o Elasticsearch. Diferentemente dos Beats, o Logstash oferece uma ampla variedade de plugins de entrada, filtros e saídas, permitindo processamentos mais complexos e transformações de dados.
 
@@ -46,9 +46,9 @@ Logstash é uma ferramenta robusta de ingestão de dados que pode coletar, trans
 
 Possíveis arquiteturas: 
 
-![Beats Only](https://www.elastic.co/guide/en/logstash/current/static/images/deploy1.png)
+<img src="https://www.elastic.co/guide/en/logstash/current/static/images/deploy1.png" alt="drawing" width="600"/>
 
-![Hibrida ](https://www.golinuxcloud.com/wp-content/uploads/2020/01/ELK_Stack_component.jpg)
+<img src="https://www.golinuxcloud.com/wp-content/uploads/2020/01/ELK_Stack_component.jpg" alt="drawing" width="600"/>
 
 ### 6.2 - Laboratório 1 - Instalando e Configurando o Filebeat e Metricbeat
 
@@ -206,7 +206,7 @@ Durante a instalação o Elastic Agent irá perguntar se ele será um serviço d
 
 Após instalação o Elastic Agent irá estabelecer a conexão com o Elasticsearch e validar as configurações. A tela abaixo deverá ser apresentada confirmado que o Elatic Agent e o Fleet Server está configurado e funcional: 
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/6.png" alt="drawing" width="800"/>
+<img src="https://github.com/tornis/elasticstacktotal/blob/images/6.png" alt="drawing" width="600"/>
 
 Após feito a confirmação podemos voltar a tela do Fleet no qual podemos constatar que o Elastic Agent está ativo e configurado com a policy Fleet Server. 
 
