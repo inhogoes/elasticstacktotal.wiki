@@ -116,11 +116,11 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
 
      ```yaml
      filebeat.inputs:
-     - type: log
+     - type: filestream
        paths:
          - /tmp/tomcat.log
-       multiline.pattern: '^\['
-       multiline.negate: true
+       multiline.pattern: '^[[:space:]]+(at|\.{3})[[:space:]]+\b|^Caused by:'
+       multiline.negate: false
        multiline.match: after
      
      output.elasticsearch:
