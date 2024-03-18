@@ -122,6 +122,10 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
        multiline.pattern: '^[[:space:]]+(at|\.{3})[[:space:]]+\b|^Caused by:'
        multiline.negate: false
        multiline.match: after
+
+     setup.kibana:
+       host: "https://localhost:5601"
+       ssl.verification_mode: "none"
      
      output.elasticsearch:
        hosts: ["localhost:9200","localhost:9201","localhost:9202"]
