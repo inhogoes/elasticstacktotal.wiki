@@ -50,3 +50,127 @@ Possíveis arquiteturas:
 
 ![Hibrida ](https://www.golinuxcloud.com/wp-content/uploads/2020/01/ELK_Stack_component.jpg)
 
+### 6.2 - Laboratório 1 - Instalando e Configurando o Filebeat e Metricbeat
+
+Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebeat e o Metricbeat no Linux Ubuntu, incluindo a configuração para a coleta de logs do sistema e logs do Tomcat, além de métricas do sistema. Também cobriremos o uso do Keystore para proteger informações sensíveis como senhas.
+
+#### Instalação dos Beats
+
+1. **Instale o Filebeat:**
+
+   ```bash
+   curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.12.1-amd64.deb
+   sudo dpkg -i filebeat-8.12.1-amd64.deb
+   ```
+
+2. **Instale o Metricbeat:**
+
+   ```bash
+   curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.12.1-amd64.deb
+   sudo dpkg -i metricbeat-8.12.1-amd64.deb
+   ```
+
+#### Configuração dos Beats
+
+1. **Crie e configure o Keystore para o Filebeat:**
+
+   ```bash
+   sudo filebeat keystore create
+   sudo filebeat keystore add ES_PASSWORD
+   ```
+
+2. **Crie e configure o Keystore para o Metricbeat:**
+
+   ```bash
+   sudo metricbeat keystore create
+   sudo metricbeat keystore add ES_PASSWORD
+   ```
+
+3. **Configure o Filebeat para coletar logs do sistema e logs do Tomcat:**
+
+   - Habilite o módulo system:
+
+     ```bash
+     sudo filebeat modules enable system
+     ```
+
+   - Baixe um arquivo de log do Tomcat para teste:
+
+     ```bash
+     wget https://raw.githubusercontent.com/tornis/esstackenterprise/master/cap04-ingestao/tomcat.log
+     ```
+
+   - Configure o Filebeat para ler o log do Tomcat com suporte a multiline:
+
+     Edite `/etc/filebeat/filebeat.yml`:
+
+     ```yaml
+     filebeat.inputs:
+     - type: log
+       paths:
+         - /path/to/tomcat.log
+       multiline.pattern: '^\['
+       multiline.negate: true
+       multiline.match: after
+     
+     output.elasticsearch:
+       hosts: ["localhost:9200"]
+       password: "${ES_PASSWORD}"
+     ```
+
+4. **Configure o Metricbeat para coletar métricas do sistema:**
+
+   - Habilite o módulo system:
+
+     ```bash
+     sudo metricbeat modules enable system
+     ```
+
+   - Atualize a configuração em `/etc/metricbeat/metricbeat.yml`:
+
+     ```yaml
+     output.elasticsearch:
+       hosts: ["localhost:9200"]
+       password: "${ES_PASSWORD}"
+     ```
+
+#### Testando e Executando
+
+1. **Teste as configurações e a conectividade:**
+
+   - Filebeat:
+
+     ```bash
+     sudo filebeat test config
+     sudo filebeat test output
+     ```
+
+   - Metricbeat:
+
+     ```bash
+     sudo metricbeat test config
+     sudo metricbeat test output
+     ```
+
+2. **Execute o setup inicial para carregar dashboards Kibana, index templates e ingest pipelines:**
+
+   - Filebeat:
+
+     ```bash
+     sudo filebeat setup
+     ```
+
+   - Metricbeat:
+
+     ```bash
+     sudo metricbeat setup
+     ```
+
+3. **Inicie os serviços:**
+
+   ```bash
+   sudo systemctl start filebeat
+   sudo systemctl start metricbeat
+   ```
+
+Após completar esses passos, você terá o Filebeat configurado para coletar logs do sistema e do Tomcat, utilizando o recurso de multiline para logs do Tomcat, e o Metricbeat configurado para coletar métricas do sistema. Ambos os serviços estão seguramente configurados para comunicar com o Elasticsearch, usando senhas armazenadas no Keystore.
