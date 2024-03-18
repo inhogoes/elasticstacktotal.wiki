@@ -118,7 +118,7 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
      filebeat.inputs:
      - type: log
        paths:
-         - /path/to/tomcat.log
+         - /tmp/tomcat.log
        multiline.pattern: '^\['
        multiline.negate: true
        multiline.match: after
