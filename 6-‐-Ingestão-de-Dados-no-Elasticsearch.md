@@ -124,8 +124,12 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
        multiline.match: after
      
      output.elasticsearch:
-       hosts: ["localhost:9200"]
+       hosts: ["localhost:9200","localhost:9201","localhost:9202"]
+       preset: balanced
+       protocol: "https"
+       username: "elastic"
        password: "${ES_PASSWORD}"
+       ssl.verification_mode: "none"
      ```
 
 4. **Configure o Metricbeat para coletar métricas do sistema:**
