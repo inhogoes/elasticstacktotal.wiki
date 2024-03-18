@@ -147,9 +147,17 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
    - Atualize a configuração em `/etc/metricbeat/metricbeat.yml`:
 
      ```yaml
+     setup.kibana:
+       host: "https://localhost:5601"
+       ssl.verification_mode: "none"
+
      output.elasticsearch:
-       hosts: ["localhost:9200"]
+       hosts: ["localhost:9200","localhost:9201","localhost:9202"]
+       preset: balanced
+       protocol: "https"
+       username: "elastic"
        password: "${ES_PASSWORD}"
+       ssl.verification_mode: "none"
      ```
 
 #### Testando e Executando
