@@ -287,6 +287,7 @@ Neste tópico, vamos explorar como indexar dados de um banco de dados SQLite no 
    sudo -u elastic wget -P /opt/elastic https://artifacts.elastic.co/downloads/logstash/logstash-8.12.1-linux-x86_64.tar.gz
    cd /opt/elastic
    sudo -u elastic tar -xzf logstash-8.12.1-linux-x86_64.tar.gz
+   cd logstash-8.12.1 
    ```
 
 #### Configuração do Logstash
@@ -295,7 +296,11 @@ Após preparar o ambiente, vamos configurar o pipeline do Logstash para indexar 
 
 1. **Criação do Arquivo de Configuração:**
 
-   Crie o arquivo `conf/database.conf` no diretório do Logstash com o seguinte conteúdo:
+   Crie o arquivo `config/database.conf` no diretório do Logstash com o seguinte conteúdo:
+
+   ```bash
+   sudo -u elastic vi config/database.conf
+   ```
 
    ```conf
    input {
@@ -357,9 +362,13 @@ Para ajustar o Logstash para carregar a configuração específica do arquivo `d
 
    No diretório de instalação do Logstash, edite ou crie o arquivo `pipelines.yml`. Especifique o caminho do arquivo de configuração `database.conf`:
 
+   ```bash
+   sudo -u elastic vi config/pipelines.yml
+   ```
+
    ```yaml
    - pipeline.id: chinook_pipeline
-     path.config: "/opt/elastic/logstash-8.12.1/conf/database.conf"
+     path.config: "/opt/elastic/logstash-8.12.1/config/database.conf"
    ```
 
    Aqui, `pipeline.id` é um identificador único para o pipeline, e `path.config` aponta para o arquivo de configuração que acabamos de criar.
