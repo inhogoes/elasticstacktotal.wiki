@@ -240,3 +240,142 @@ Após feito a confirmação podemos voltar a tela do Fleet no qual podemos const
 <img src="https://github.com/tornis/elasticstacktotal/blob/images/7.png" alt="drawing" width="800"/>
 
 
+### 6.4 - Logstash - Indexando Banco de Dados
+
+Neste tópico, vamos explorar como indexar dados de um banco de dados SQLite no Elasticsearch usando o Logstash. Vamos seguir um passo a passo para preparar o ambiente, configurar o Logstash e finalmente indexar os dados.
+
+#### Preparação do Ambiente
+
+1. **Instalação do SQLite:**
+
+   Como root, instale o SQLite no Ubuntu:
+
+   ```bash
+   sudo apt-get update
+   sudo apt-get install sqlite3
+   ```
+
+2. **Criação da Pasta Datasets:**
+
+   Mude para o usuário `elastic` e crie a pasta `datasets` em `/opt/elastic`:
+
+   ```bash
+   sudo -u elastic mkdir -p /opt/elastic/datasets
+   ```
+
+3. **Download do Banco de Dados de Exemplo:**
+
+   Baixe o banco de dados SQLite de exemplo para a pasta `/opt/elastic/datasets`:
+
+   ```bash
+   sudo -u elastic wget -P /opt/elastic/datasets https://raw.githubusercontent.com/tornis/esstackenterprise/master/datasets/chinook.db
+   ```
+
+4. **Download do Driver JDBC do SQLite:**
+
+   Baixe o driver JDBC do SQLite para a pasta `/opt/elastic/datasets`:
+
+   ```bash
+   sudo -u elastic wget -P /opt/elastic/datasets https://github.com/tornis/esstackenterprise/raw/master/datasets/sqlite-jdbc-3.7.2.jar
+   ```
+
+5. **Download e Descompactação do Logstash:**
+
+   Baixe e descompacte o Logstash:
+
+   ```bash
+   sudo -u elastic wget -P /opt/elastic https://artifacts.elastic.co/downloads/logstash/logstash-8.12.1-linux-x86_64.tar.gz
+   cd /opt/elastic
+   sudo -u elastic tar -xzf logstash-8.12.1-linux-x86_64.tar.gz
+   ```
+
+#### Configuração do Logstash
+
+Após preparar o ambiente, vamos configurar o pipeline do Logstash para indexar os dados no Elasticsearch.
+
+1. **Criação do Arquivo de Configuração:**
+
+   Crie o arquivo `conf/database.conf` no diretório do Logstash com o seguinte conteúdo:
+
+   ```conf
+   input {
+           jdbc {
+                   jdbc_driver_library => "/opt/elastic/datasets/sqlite-jdbc-3.7.2.jar"
+                   jdbc_driver_class => "org.sqlite.JDBC"
+                   jdbc_connection_string => "jdbc:sqlite:/opt/elastic/datasets/chinook.db"
+                   jdbc_user => ""
+                   schedule => "* * * * *"
+                   tracking_column => "invoicedate"
+                   tracking_column_type => "timestamp"
+                   use_column_value => true
+                   statement => "SELECT * from Customer c JOIN Invoice i on i.CustomerId = c.CustomerId WHERE i.InvoiceDate > :sql_last_value ORDER BY i.InvoiceDate ASC limit 5"
+           }
+   }
+
+   filter {
+           date {
+                   match => [ "invoicedate", "yyyy-MM-dd HH:mm:ss" ]
+           }
+   }
+
+   output {
+           elasticsearch {
+                   hosts => ["https://localhost:9200","localhost:9201","https://localhost:9202"]
+                   ssl_enabled => true
+                   ssl_verification_mode => "none"
+                   index => "chinook-%{+YYYY.MM.dd}"
+                   user => "elastic"
+                   password => "123456"
+           }
+   }
+   ```
+
+   **Explicação:**
+
+   - **input/jdbc**: Define a configuração para coletar dados do banco SQLite usando JDBC.
+     - `jdbc_driver_library`: Caminho para o driver JDBC do SQLite.
+     - `jdbc_driver_class`: Classe do driver JDBC.
+     - `jdbc_connection_string`: String de conexão com o banco de dados.
+     - `jdbc_user`: Nome do usuário para conexão (vazio para SQLite).
+     - `schedule`: Cronograma para executar a consulta.
+     - `tracking_column`: Coluna usada para rastrear as últimas alterações.
+     - `statement`: Consulta SQL para coletar dados.
+   
+   - **filter/date**: Configura o filtro para analisar o campo de data.
+
+   - **output/elasticsearch**: Define como os dados serão enviados para o Elasticsearch.
+     - `hosts`: Endereços dos nós do Elasticsearch.
+     - `ssl_enabled` e `ssl_verification_mode`: Configurações para o uso de SSL.
+     - `index`: Padrão de nomeação do índice no Elasticsearch.
+     - `user` e `password`: Credenciais para o Elasticsearch.
+
+Para ajustar o Logstash para carregar a configuração específica do arquivo `database.conf`, precisamos editar o arquivo `pipelines.yml`, que gerencia múltiplos pipelines dentro do Logstash. Veja como proceder:
+
+#### Ajuste do Arquivo `pipelines.yml`
+
+1. **Editar o Arquivo `pipelines.yml`:**
+
+   No diretório de instalação do Logstash, edite ou crie o arquivo `pipelines.yml`. Especifique o caminho do arquivo de configuração `database.conf`:
+
+   ```yaml
+   - pipeline.id: chinook_pipeline
+     path.config: "/opt/elastic/logstash-8.12.1/conf/database.conf"
+   ```
+
+   Aqui, `pipeline.id` é um identificador único para o pipeline, e `path.config` aponta para o arquivo de configuração que acabamos de criar.
+
+#### Iniciando o Logstash
+
+Após configurar o arquivo `pipelines.yml`, podemos iniciar o Logstash para processar os dados conforme definido.
+
+1. **Iniciar o Logstash:**
+
+   Navegue até o diretório do Logstash e execute o seguinte comando para iniciar o processo de ingestão:
+
+   ```bash
+   sudo -u elastic /opt/elastic/logstash-8.12.1/bin/logstash
+   ```
+
+   Esse comando inicia o Logstash e carrega a configuração especificada, iniciando a coleta de dados do banco de dados SQLite e indexando-os no Elasticsearch.
+
+Ao executar esses passos, o Logstash irá periodicamente consultar o banco de dados SQLite conforme definido na consulta SQL em `database.conf`, e indexar os resultados no Elasticsearch. Você pode verificar o sucesso da operação observando os logs do Logstash e também verificando se os dados aparecem no índice especificado no Elasticsearch.
