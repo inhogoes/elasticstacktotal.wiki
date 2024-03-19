@@ -363,6 +363,7 @@ Para ajustar o Logstash para carregar a configuração específica do arquivo `d
    No diretório de instalação do Logstash, edite ou crie o arquivo `pipelines.yml`. Especifique o caminho do arquivo de configuração `database.conf`:
 
    ```bash
+   cd /opt/elastic/logstash-8.12.1
    sudo -u elastic vi config/pipelines.yml
    ```
 
