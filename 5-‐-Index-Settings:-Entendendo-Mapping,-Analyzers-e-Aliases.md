@@ -388,3 +388,123 @@ PUT /clientes
 ```
 
 Ao definir `dynamic` como `strict`, o Elasticsearch garantirá que somente os campos definidos no mapeamento possam ser indexados, oferecendo um controle estrito sobre a estrutura dos dados no índice.
+
+### 5.5 - Laboratório 2 - Customizando Analysis e Analyzers
+
+Neste laboratório, vamos aprender a customizar um analyzer no Elasticsearch usando o tokenizer `edge_ngram`. Vamos aplicar isso no contexto de um índice chamado `fornecedor`, focando na tokenização do campo `nome_fornecedor` para aprimorar as buscas.
+
+#### Passo 1: Criando o Índice com Analyzer Customizado
+
+1. **Defina o índice `fornecedor` com o analyzer customizado:**
+
+   ```json
+   PUT /fornecedor
+   {
+     "settings": {
+       "analysis": {
+         "analyzer": {
+           "my_analyzer_ngram_3": {
+             "tokenizer": "split_3_ngram"
+           }
+         },
+         "tokenizer": {
+           "split_3_ngram": {
+             "type": "edge_ngram",
+             "min_gram": 3,
+             "max_gram": 15,
+             "token_chars": [
+               "letter",
+               "digit"
+             ]
+           }
+         }
+       }
+     },
+     "mappings": {
+       "properties": {
+         "codigo": { "type": "integer" },
+         "nome_fornecedor": { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+         "nome_fornecedor_engram": {
+           "type": "text",
+           "analyzer": "my_analyzer_ngram_3",
+           "search_analyzer": "my_analyzer_ngram_3",
+           "fields": { "keyword": { "type": "keyword" } }
+         },
+         "cnpj": { "type": "keyword" },
+         "endereco": { "type": "keyword" },
+         "bairro": { "type": "keyword" },
+         "cidade": { "type": "keyword" },
+         "uf": { "type": "keyword" }
+       }
+     }
+   }
+   ```
+
+   Aqui, criamos um tokenizer `edge_ngram` chamado `split_3_ngram`, que gera tokens com um comprimento de 3 a 15 caracteres. Este tokenizer é usado no analyzer `my_analyzer_ngram_3`, que é aplicado ao campo `nome_fornecedor_engram`.
+
+#### Passo 2: Testando o Tokenizer
+
+Para entender como o texto será tokenizado, você pode usar o seguinte comando:
+
+```json
+POST fornecedor/_analyze
+{
+  "tokenizer": "my_analyzer_ngram_3",
+  "text": "GOLLINHASAEREAS"
+}
+```
+
+Esse comando irá demonstrar como o texto "GOLLINHASAEREAS" será dividido em tokens pelo tokenizer customizado `my_analyzer_ngram_3`.
+
+#### Passo 3: Inserindo Documentos para Teste
+
+1. **Insira o primeiro documento:**
+
+   ```json
+   POST /fornecedor/_doc/1
+   {
+     "codigo": 124,
+     "nome_fornecedor": "GOL Linhas Aereas",
+     "cnpj": "12222334000102",
+     "endereco": "Rua tal e etc",
+     "bairro": "Fulano",
+     "cidade": "Caxias",
+     "uf": "RJ"
+   }
+   ```
+
+2. **Insira o segundo documento:**
+
+   ```json
+   POST /fornecedor/_doc/2
+   {
+     "codigo": 124,
+     "nome_fornecedor": "TAM Linhas Aereas",
+     "cnpj": "12222334000102",
+     "endereco": "Rua tal e etc",
+     "bairro": "Fulano",
+     "cidade": "Caxias",
+     "uf": "RJ"
+   }
+   ```
+
+#### Passo 4: Realizando uma Busca
+
+Agora, vamos realizar uma busca para verificar a eficácia do nosso analyzer:
+
+```json
+GET fornecedor/_search
+{
+  "query": {
+    "match": {
+      "nome_fornecedor_engram": "TAMLINHASAEREAS"
+    }
+  }
+}
+```
+
+Nessa busca, estamos procurando por "TAMLINHASAEREAS" no campo `nome_fornecedor_engram`. Graças ao nosso analyzer customizado, mesmo que não haja uma correspondência exata, a busca será capaz de encontrar "TAM Linhas Aereas" graças à tokenização feita pelo `edge_ngram`.
+
+#### Conclusão
+
+Neste laboratório, você aprendeu a criar um analyzer customizado usando `edge_ngram` no Elasticsearch, aplicá-lo a um campo específico e testar sua funcionalidade. Além disso, você viu como inserir dados e realizar uma busca efetiva utilizando o analyzer customizado para melhorar a relevância dos resultados.
