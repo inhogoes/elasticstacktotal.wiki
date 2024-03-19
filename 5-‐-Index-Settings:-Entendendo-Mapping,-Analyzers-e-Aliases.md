@@ -508,3 +508,152 @@ Nessa busca, estamos procurando por "TAMLINHASAEREAS" no campo `nome_fornecedor_
 #### Conclusão
 
 Neste laboratório, você aprendeu a criar um analyzer customizado usando `edge_ngram` no Elasticsearch, aplicá-lo a um campo específico e testar sua funcionalidade. Além disso, você viu como inserir dados e realizar uma busca efetiva utilizando o analyzer customizado para melhorar a relevância dos resultados.
+
+### 5.6 - Laboratório 3 - Criando Aliases de Índices
+
+Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos índices no Elasticsearch usando aliases. Primeiramente, criaremos dois índices, `fornecedor_matriz` e `fornecedor_filial`, e depois configuraremos aliases para unificá-los e criar uma visão filtrada.
+
+#### Passo 1: Criação dos Índices
+
+1. **Crie o índice `fornecedor_matriz`:**
+
+   ```json
+   PUT /fornecedor_matriz
+   {
+     "mappings": {
+       "properties": {
+         "codigo": { "type": "integer" },
+         "nome_fornecedor": {
+           "type": "text",
+           "fields": { "keyword": { "type": "keyword" } }
+         },
+         "cnpj": { "type": "keyword" },
+         "endereco": { "type": "keyword" },
+         "bairro": { "type": "keyword" },
+         "cidade": { "type": "keyword" },
+         "uf": { "type": "keyword" }
+       }
+     }
+   }
+   ```
+
+2. **Crie o índice `fornecedor_filial`:**
+
+   ```json
+   PUT /fornecedor_filial
+   {
+     "mappings": {
+       "properties": {
+         "codigo": { "type": "integer" },
+         "nome_fornecedor": {
+           "type": "text",
+           "fields": { "keyword": { "type": "keyword" } }
+         },
+         "cnpj": { "type": "keyword" },
+         "endereco": { "type": "keyword" },
+         "bairro": { "type": "keyword" },
+         "cidade": { "type": "keyword" },
+         "uf": { "type": "keyword" }
+       }
+     }
+   }
+   ```
+
+#### Passo 2: Inserindo Documentos nos Índices
+
+1. **Insira um documento no `fornecedor_matriz`:**
+
+   ```json
+   POST /fornecedor_matriz/_doc/1
+   {
+     "codigo": 124,
+     "nome_fornecedor": "TAM Linhas Aereas",
+     "cnpj": "12222334000102",
+     "endereco": "Rua tal e etc",
+     "bairro": "Fulano",
+     "cidade": "Caxias",
+     "uf": "RJ"
+   }
+   ```
+
+2. **Insira um documento no `fornecedor_filial`:**
+
+   ```json
+   POST /fornecedor_filial/_doc/1
+   {
+     "codigo": 124,
+     "nome_fornecedor": "GOL Linhas Aereas",
+     "cnpj": "12222334000102",
+     "endereco": "Rua tal e etc",
+     "bairro": "Fulano",
+     "cidade": "Santos",
+     "uf": "SP"
+   }
+   ```
+
+#### Passo 3: Criando o Alias "corporacao"
+
+1. **Configure o alias `corporacao` para unificar os dois índices:**
+
+   ```json
+   POST _aliases
+   {
+     "actions": [
+       {
+         "add": {
+           "index": "fornecedor_matriz",
+           "alias": "corporacao"
+         }
+       },
+       {
+         "add": {
+           "index": "fornecedor_filial",
+           "alias": "corporacao"
+         }
+       }
+     ]
+   }
+   ```
+
+2. **Teste a busca pelo alias `corporacao`:**
+
+   ```json
+   GET corporacao/_search
+   ```
+
+   Essa busca retornará resultados de ambos os índices, `fornecedor_matriz` e `fornecedor_filial`.
+
+#### Passo 4: Criando um Alias Filtrado "fornecedores_sp"
+
+1. **Crie um alias `fornecedores_sp` com um filtro para a UF "SP":**
+
+   ```json
+   POST _aliases
+   {
+     "actions": [
+       {
+         "add": {
+           "index": "fornecedor_*",
+           "alias": "fornecedores_sp",
+           "filter": {
+             "term": {
+               "uf": "SP"
+             }
+           }
+         }
+       }
+     ]
+   }
+   ```
+
+2. **Realize uma consulta pelo alias `fornecedores_sp`:**
+
+   ```json
+   GET fornecedores_sp/_search
+   ```
+
+   A consulta retornará apenas os documentos do estado de São Paulo.
+
+#### Conclusão
+
+Você aprendeu a criar e configurar aliases para unificar o acesso a múltiplos índices no Elasticsearch, além
