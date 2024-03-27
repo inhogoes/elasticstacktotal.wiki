@@ -133,13 +133,13 @@ POST /_bulk
 { "index" : { "_index" : "cadastro_clientes", "_id" : "5" } }
 { "nome_completo" : "Paulo Souza", "sexo" : "masculino", "codigo" : 5, "endereço" : "Avenida Principal, 202, Cidade, Estado" }
 { "index" : { "_index" : "cadastro_clientes", "_id" : "6" } }
-{ "nome_completo" : "Clara Luz", "sexo" : "feminino", "codigo" : 6, "endereço" : "Rua Terceira, 303, Cidade, Estado" }
+{ "nome_completo" : "Clara Costa", "sexo" : "feminino", "codigo" : 6, "endereço" : "Rua Terceira, 303, Cidade, Estado" }
 { "index" : { "_index" : "cadastro_clientes", "_id" : "7" } }
-{ "nome_completo" : "Pedro Marques", "sexo" : "masculino", "codigo" : 7, "endereço" : "Avenida Quarta, 404, Cidade, Estado" }
+{ "nome_completo" : "Pedro Marques", "sexo" : "masculino", "codigo" : 7, "endereço" : "Sexta Avenida, 606, Cidade, Estado" }
 { "index" : { "_index" : "cadastro_clientes", "_id" : "8" } }
 { "nome_completo" : "Sandra Gomes", "sexo" : "feminino", "codigo" : 8, "endereço" : "Rua Quinta, 505, Cidade, Estado" }
 { "index" : { "_index" : "cadastro_clientes", "_id" : "9" } }
-{ "nome_completo" : "Ricardo Almeida", "sexo" : "masculino", "codigo" : 9, "endereço" : "Avenida Sexta, 606, Cidade, Estado" }
+{ "nome_completo" : "Ricardo Almeida", "sexo" : "masculino", "codigo" : 9, "endereço" : "Avenida Sexta Feira, 606, Cidade, Estado" }
 { "index" : { "_index" : "cadastro_clientes", "_id" : "10" } }
 { "nome_completo" : "Tereza Costa", "sexo" : "feminino", "codigo" : 10, "endereço" : "Rua Sétima, 707, Cidade, Estado" }
 
@@ -312,11 +312,11 @@ GET /cadastro_clientes/_search
   "query": {
     "bool": {
       "must": [
-        { "match": { "nome_completo": "João" } },
-        { "match": { "endereço": "Rua Exemplo" } }
+        { "match": { "nome_completo": "Costa" } },
+        { "match": { "endereço": "Atualizado" } }
       ],
       "should": [
-        { "term": { "sexo": "masculino" } }
+        { "term": { "sexo": "feminino" } }
       ],
       "must_not": [
         { "range": { "codigo": { "lt": 5 } } }
@@ -337,15 +337,17 @@ GET /cadastro_clientes/_search
     "boosting": {
       "positive": {
         "match": {
-          "endereço": "Exemplo"
+          "sexo": "masculino"
         }
       },
       "negative": {
-        "term": {
-          "sexo": "feminino"
+        "range": {
+          "codigo": {
+            "lte": 7
+          }
         }
       },
-      "negative_boost": 0.1
+      "negative_boost": 0.2
     }
   }
 }
@@ -360,19 +362,12 @@ GET /cadastro_clientes/_search
 {
   "query": {
     "intervals": {
-      "nome_completo": {
+      "endereço": {
         "all_of": {
           "intervals": [
             {
               "match": {
-                "query": "João",
-                "max_gaps": 0,
-                "ordered": true
-              }
-            },
-            {
-              "match": {
-                "query": "Silva",
+                "query": "Avenida Cidade",
                 "max_gaps": 2,
                 "ordered": true
               }
@@ -394,7 +389,7 @@ GET /cadastro_clientes/_search
 {
   "query": {
     "match": {
-      "nome_completo": "João da Silva"
+      "nome_completo": "Sandra Gomes"
     }
   }
 }
@@ -409,7 +404,7 @@ GET /cadastro_clientes/_search
 {
   "query": {
     "match_phrase": {
-      "nome_completo": "João da Silva"
+      "endereço": "Avenida Sexta"
     }
   }
 }
@@ -424,7 +419,7 @@ GET /cadastro_clientes/_search
 {
   "query": {
     "query_string": {
-      "query": "(João AND Silva) OR (Maria AND Oliveira)"
+      "query": "(Avenida AND Sexta) OR (Carlos AND Rua)"
     }
   }
 }
@@ -439,7 +434,7 @@ GET /cadastro_clientes/_search
 {
   "query": {
     "simple_query_string": {
-      "query": "João +Silva -Carlos"
+      "query": "Carlos Costa -Avenida"
     }
   }
 }
@@ -467,7 +462,7 @@ GET /cadastro_clientes/_search
 {
   "query": {
     "terms": {
-      "codigo": [1, 2, 3]
+      "codigo": [4, 7, 8]
     }
   }
 }
@@ -498,10 +493,7 @@ GET /cadastro_clientes/_search
   "query": {
     "fuzzy": {
       "nome_completo": {
-        "value": "Jõao",
-       
-
- "fuzziness": 2
+        "value": "Tiexeira"
       }
     }
   }
