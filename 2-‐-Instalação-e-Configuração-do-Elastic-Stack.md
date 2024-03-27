@@ -243,7 +243,7 @@ cd /opt/elastic/kibana
 ```bash
 su - elastic
 cd /opt/elastic/kibana
-kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 5)
+kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
 ```
 
 #### **Instalando a Instância 2 do Elastisearch**
@@ -290,7 +290,7 @@ Salve o arquivo e vamos iniciar a nossa instância 2.
 
 ```bash
 cd /opt/elastic/elastic-instancia2
-./bin/elasticsearch --enrollment-token <coloque o token aqui>
+./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
 
 #### **Instalando a Instância 3 do Elastisearch**
@@ -304,8 +304,9 @@ cd /opt/elastic/elastic-instancia1
 Salve o Token
 
 ```bash
+cd /opt/elastic
 tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
-$ mv elasticsearch-8.12.1 elastic-instancia3
+mv elasticsearch-8.12.1 elastic-instancia3
 ```
 
 #### **Configurando a Instância 3 do Elastisearch**
@@ -336,7 +337,7 @@ Salve o arquivo e vamos iniciar a nossa instância 3.
 
 ```bash
 cd /opt/elastic/elastic-instancia3
-./bin/elasticsearch --enrollment-token <coloque o token aqui>
+./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
 
 #### **Verificando se todos os nodes estão ativos e funcionas**
