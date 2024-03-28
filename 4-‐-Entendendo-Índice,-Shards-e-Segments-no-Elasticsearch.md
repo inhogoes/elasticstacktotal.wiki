@@ -98,6 +98,17 @@ PUT /_cluster/settings
 
 Esse comando impede a alocação de novos shards, útil durante a manutenção.
 
+**Reativar a alocação de shards:**
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": "all"
+  }
+}
+```
+
 #### 2. Configurações de Alocação de Shards Baseadas em Disco
 
 **Ajustar limites de espaço em disco para alocação de shards:**
@@ -113,7 +124,15 @@ PUT /_cluster/settings
 }
 ```
 
-Essas configurações ajudam a evitar problemas de espaço em disco ao alocar shards.
+Essas configurações ajudam a evitar problemas de espaço em disco ao alocar shards:
+
+`cluster.routing.allocation.disk.watermark.low`: O cluster interrompe a alocação de shards nos nós que atingirem essa marca de uso de disco.
+
+`cluster.routing.allocation.disk.watermark.high`: O cluster realoca shards de nós que atingirem essa marca para nós que estejam com menos uso de disco.
+
+`cluster.routing.allocation.disk.watermark.flood_stage`: O cluster interrompe a indexação de dados (limite de indexação e recepção de dados).
+
+É comum alterar essas configurações quando essas porcentagens refletem em mudanças significativas no uso do disco.
 
 #### 3. Consciência de Alocação de Shards e Forçar Consciência
 
@@ -127,6 +146,14 @@ node.attr.datacenter: datacenter1
 
 Ajuste o valor (`datacenter1`, `datacenter2`, etc.) conforme apropriado para cada nó.
 
+**Verificar os atributos aplicados:**
+
+```json
+GET _cat/nodeattrs
+```
+
+Espera-se observar os atributos de datacenter aplicados para os 3 nós.
+
 **Aplicar configurações de consciência de alocação via API:**
 
 ```json
@@ -138,7 +165,7 @@ PUT /_cluster/settings
 }
 ```
 
-Isso instrui o Elasticsearch a considerar o atributo `datacenter` na alocação de shards.
+Isso instrui o Elasticsearch a considerar o atributo `datacenter` na alocação de shards. O Elasticsearch irá equilibrar até onde for possível a alocação de shards entre os dois datacenters. Quando não for mais possível garantir a redundância, ele aloca os shards restantes em um dos dois datacenters (mesmo sem redundância).
 
 **Forçar a consciência de alocação:**
 
@@ -151,7 +178,7 @@ PUT /_cluster/settings
 }
 ```
 
-Isso garante que os shards sejam equilibrados entre os datacenters especificados.
+Isso garante que os shards sejam equilibrados entre os datacenters especificados. Caso não seja possível equilibrar, o Elastic opta por deixar o shard réplica não alocado em nenhum nó (unassigned).
 
 #### 4. Filtragem de Alocação de Shards em Nível de Cluster
 
@@ -173,12 +200,31 @@ PUT /_cluster/settings
 PUT /_cluster/settings
 {
   "persistent": {
-    "cluster.routing.allocation.exclude._host": "node3"
+    "cluster.routing.allocation.exclude._host": "node3",
+    "cluster.routing.allocation.exclude._name": "node3",
+    "cluster.routing.allocation.exclude.datacenter": "datacenter2"
   }
 }
 ```
 
-Essas configurações direcionam o cluster para evitar a alocação para `node3`.
+Essas configurações direcionam o cluster para evitar a alocação para o `node3`, como pode ser verificado através do comando abaixo:
+
+```json
+GET _cat/allocation?v
+```
+
+Obs.: Desfazer as configurações na sequência:
+
+```json
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.exclude._host": null,
+    "cluster.routing.allocation.exclude._name": null,
+    "cluster.routing.allocation.exclude.datacenter": null
+  }
+}
+```
 
 Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
 
@@ -281,7 +327,7 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
    }
    ```
   
-   Para verificar onde esta os shards desse índice execute o comando: 
+   Para verificar onde estão os shards desse índice execute o comando: 
    
    ```json
    GET _cat/shards/hot_index
@@ -303,13 +349,84 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
    }
    ```
 
-   Para verificar onde esta os shards desse índice execute o comando: 
+   Para verificar onde estão os shards desse índice execute o comando: 
    
    ```json
    GET _cat/shards/hot_index
    ```
 
    Agora, o índice será realocado para o nó configurado como cold.
+
+Ao final do laboratório, comentar o parâmetro `node.roles` no arquivo `elasticsearch.yml` das 3 instâncias do cluster, e reiniciá-las.
+
+1. **Edite o arquivo `elasticsearch.yml` na `elastic-instancia1`:**
+  
+   ```bash
+   cd /opt/elastic/elastic-instancia1
+   vi config/elasticsearch.yml
+   ```
+
+   ```yaml
+   #node.roles: [master, data_content, ingest, data_hot]
+   ```
+
+   **Parar a instância**:
+
+   ```bash
+   pkill -F pid
+   ```
+
+   **Iniciar a instância**:
+
+   ```bash
+   ./bin/elasticsearch -p pid -d
+   ```
+
+2. **Edite o arquivo `elasticsearch.yml` na `elastic-instancia2`:**
+  
+   ```bash
+   cd /opt/elastic/elastic-instancia2
+   vi config/elasticsearch.yml
+   ```
+
+   ```yaml
+   #node.roles: [master, data_content, ingest, data_warm]
+   ```
+
+   **Parar a instância**:
+
+   ```bash
+   pkill -F pid
+   ```
+
+   **Iniciar a instância**:
+
+   ```bash
+   ./bin/elasticsearch -p pid -d
+   ```
+
+3. **Edite o arquivo `elasticsearch.yml` na `elastic-instancia3`:**
+  
+   ```bash
+   cd /opt/elastic/elastic-instancia3
+   vi config/elasticsearch.yml
+   ```
+
+   ```yaml
+   #node.roles: [master, data_content, ingest, data_cold]
+   ```
+
+   **Parar a instância**:
+
+   ```bash
+   pkill -F pid
+   ```
+
+   **Iniciar a instância**:
+
+   ```bash
+   ./bin/elasticsearch -p pid -d
+   ```
 
 #### Considerações Finais
 
