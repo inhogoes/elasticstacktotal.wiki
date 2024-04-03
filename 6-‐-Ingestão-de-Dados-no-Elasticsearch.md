@@ -409,3 +409,45 @@ Da mesma forma, o Dev Tools também permite testar pipelines usando a API de sim
  - Processor: Set > Field: idade > Value: 40 > Override: Sim > Add Processor;
  - Processor: Dissect > Field: classificacao > Pattern: %{fornecedor_status} %{fornecedor_negativado} %{fornecedor_ativo_receita} > Add Processor;
  - Processor: HTML strip > Field: descricao_fornecedor > Add Processor;
+
+### Utilizando o pipeline para ingestão
+
+- **Pelo Dev Tools**:
+
+```POST fornecedor/_doc/3?pipeline=meu_pipeline
+{
+    "codigo": 124,
+    "nome_fornecedor": "GOL Linhas Aereas",
+    "cnpj": "12222334000102",
+    "endereco": "Rua tal e etc",
+    "bairro": "Fulano",
+    "cidade": "Caxias",
+    "uf": "RJ",
+    "classificacao": "sim não ativo",
+    "descricao_fornecedor": "<br>teste de remoçao html</br>"
+    
+}
+   ```
+
+```PUT fornecedor_teste
+{
+  "settings": {
+    "default_pipeline": "meu_pipeline"
+  }
+}
+   ```
+
+```POST fornecedor_teste/_doc/1
+{
+    "codigo": 124,
+    "nome_fornecedor": "GOL Linhas Aereas",
+    "cnpj": "12222334000102",
+    "endereco": "Rua tal e etc",
+    "bairro": "Fulano",
+    "cidade": "Caxias",
+    "uf": "RJ",
+    "classificacao": "sim não ativo",
+    "descricao_fornecedor": "<br>teste de remoçao html</br>"
+    
+}
+   ```
