@@ -414,7 +414,7 @@ Da mesma forma, o Dev Tools também permite testar pipelines usando a API de sim
 
 - **Pelo Dev Tools**:
 
-```
+```json
 POST fornecedor/_doc/3?pipeline=meu_pipeline
 {
     "codigo": 124,
@@ -430,7 +430,7 @@ POST fornecedor/_doc/3?pipeline=meu_pipeline
 }
    ```
 
-```
+```json
 PUT fornecedor_teste
 {
   "settings": {
@@ -439,7 +439,7 @@ PUT fornecedor_teste
 }
    ```
 
-```
+```json
 POST fornecedor_teste/_doc/1
 {
     "codigo": 124,
