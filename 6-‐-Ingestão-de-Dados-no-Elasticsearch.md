@@ -405,14 +405,39 @@ No Kibana, abra o menu principal e clique em Stack Management > Ingest Pipelines
 Antes de usar um pipeline em produção, é recomendado que você teste ele utilizando documentos de amostra. Ao criar ou editar um pipeline no Kibana, clique em "Add documents". Na aba Documents, forneça documentos de amostra e clique em "Run the pipeline".
 Da mesma forma, o Dev Tools também permite testar pipelines usando a API de simulação de pipeline. Você pode especificar um pipeline configurado no caminho da solicitação.
 
-- **Exemplos de Processors**:
- - Processor: Set > Field: idade > Value: 40 > Override: Sim > Add Processor;
- - Processor: Dissect > Field: classificacao > Pattern: %{fornecedor_status} %{fornecedor_negativado} %{fornecedor_ativo_receita} > Add Processor;
- - Processor: HTML strip > Field: descricao_fornecedor > Add Processor;
+### 6.6 - Laboratório 3 - Criando um Ingest Pipeline
 
+
+```json
+PUT _ingest/pipeline/meu_pipeline
+{
+  "meu_pipeline": {
+    "processors": [
+      {
+        "set": {
+          "field": "idade",
+          "value": "40"
+        }
+      },
+      {
+        "dissect": {
+          "field": "classificacao",
+          "pattern": "%{fornecedor_status} %{fornecedor_negativado} %{fornecedor_ativo_receita}"
+        }
+      },
+      {
+        "html_strip": {
+          "field": "descricao_fornecedor"
+        }
+      }
+    ]
+  }
+}
+
+   ```
 ### Utilizando o pipeline para ingestão
 
-- **Pelo Dev Tools**:
+- **Para cada documento**:
 
 ```json
 POST fornecedor/_doc/3?pipeline=meu_pipeline
@@ -429,6 +454,7 @@ POST fornecedor/_doc/3?pipeline=meu_pipeline
     
 }
    ```
+- **Para o índice**:
 
 ```json
 PUT fornecedor_teste
