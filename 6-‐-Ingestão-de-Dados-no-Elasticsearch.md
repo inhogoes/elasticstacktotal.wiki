@@ -390,7 +390,7 @@ Após configurar o arquivo `pipelines.yml`, podemos iniciar o Logstash para proc
 
 Ao executar esses passos, o Logstash irá periodicamente consultar o banco de dados SQLite conforme definido na consulta SQL em `database.conf`, e indexar os resultados no Elasticsearch. Você pode verificar o sucesso da operação observando os logs do Logstash e também verificando se os dados aparecem no índice especificado no Elasticsearch.
 
-#### 6.5 Utilizando o Ingest Pipelines
+#### 6.5 - Utilizando o Ingest Pipelines
 
 Nesta seção, exploraremos uma outra abordagem de ingestão e tratamento de dados: os Ingest Pipelines. Uma distinção importante dos Ingest Pipelines em relação ao Logstash e aos Beats é que eles não buscam ativamente os dados para tratamento; em vez disso, os Ingest Pipelines recebem e processam as informações diretamente.
 
@@ -402,3 +402,10 @@ No Kibana, abra o menu principal e clique em Stack Management > Ingest Pipelines
 
 ![image](https://github.com/tornis/elasticstacktotal/assets/92164533/fdf63d6a-febd-4d3f-9c7c-490f4556c2f1)
 
+Antes de usar um pipeline em produção, é recomendado que você teste ele utilizando documentos de amostra. Ao criar ou editar um pipeline no Kibana, clique em "Add documents". Na aba Documents, forneça documentos de amostra e clique em "Run the pipeline".
+Da mesma forma, o Dev Tools também permite testar pipelines usando a API de simulação de pipeline. Você pode especificar um pipeline configurado no caminho da solicitação.
+
+- **Exemplos de Processors**:
+ - Processor: Set > Field: idade > Value: 40 > Override: Sim > Add Processor;
+ - Processor: Dissect > Field: classificacao > Pattern: %{fornecedor_status} %{fornecedor_negativado} %{fornecedor_ativo_receita} > Add Processor;
+ - Processor: HTML strip > Field: descricao_fornecedor > Add Processor;
