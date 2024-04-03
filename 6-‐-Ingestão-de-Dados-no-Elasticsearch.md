@@ -414,7 +414,8 @@ Da mesma forma, o Dev Tools também permite testar pipelines usando a API de sim
 
 - **Pelo Dev Tools**:
 
-```POST fornecedor/_doc/3?pipeline=meu_pipeline
+```
+POST fornecedor/_doc/3?pipeline=meu_pipeline
 {
     "codigo": 124,
     "nome_fornecedor": "GOL Linhas Aereas",
@@ -429,7 +430,8 @@ Da mesma forma, o Dev Tools também permite testar pipelines usando a API de sim
 }
    ```
 
-```PUT fornecedor_teste
+```
+PUT fornecedor_teste
 {
   "settings": {
     "default_pipeline": "meu_pipeline"
@@ -437,7 +439,8 @@ Da mesma forma, o Dev Tools também permite testar pipelines usando a API de sim
 }
    ```
 
-```POST fornecedor_teste/_doc/1
+```
+POST fornecedor_teste/_doc/1
 {
     "codigo": 124,
     "nome_fornecedor": "GOL Linhas Aereas",
