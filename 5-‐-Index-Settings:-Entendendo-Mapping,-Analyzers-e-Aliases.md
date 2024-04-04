@@ -65,6 +65,17 @@ PUT /clientes
 
 Este template trata todos os novos campos de string como `keyword`.
 
+```json
+POST clientes/_doc/1
+{
+  "frase": "Boa tarde a todos"  
+}
+
+GET clientes/_mapping
+```
+
+Analisando o mapeamento do campo criado, observa-se que o dynamic template reconheceu o novo campo como string e o indexou como keyword.
+
 **Field Data Types:**
 
 Os tipos de dados de campo incluem `text`, `keyword`, `date`, `integer`, `float`, `boolean` e muitos outros.
@@ -174,6 +185,27 @@ PUT /meu_index
 ```
 
 Este normalizer pode ser usado para garantir que todos os dados no campo `meu_campo_keyword` sejam armazenados em letras minúsculas.
+
+```json
+POST meu_index/_doc/
+{
+  "meu_campo_keyword": "BOA TARDE"
+}
+```
+
+```json
+GET meu_index/_search
+{
+  "size": 0, 
+  "aggs": {
+    "my_aggs": {
+      "terms": {
+        "field": "meu_campo_keyword"
+      }
+    }
+  }
+}
+```
 
 ### 5.3 - Alias
 
@@ -335,15 +367,29 @@ O parâmetro `dynamic` no mapeamento do Elasticsearch controla como os campos n�
    {
      "mappings": {
        "dynamic": "false",
+       "dynamic_templates": [
+         {
+           "logradouros_as_keywords": {
+             "match_mapping_type": "string",
+             "match_pattern": "regex",
+             "match": "^logradouro.*",
+             "mapping": {
+               "type": "keyword"
+             }
+           }
+         }
+       ],
        "properties": {
-         "codigo": { "type": "integer" }
+         "codigo": {
+           "type": "integer"
+         }
          // outros campos mapeados
        }
      }
    }
    ```
 
-   Se indexarmos um documento com um campo `novo_campo`, esse campo será armazenado, mas não será adicionado ao mapeamento.
+   Se indexarmos um documento com um campo que não esteja no mapeamento, esse campo será armazenado, mas não será adicionado ao mapeamento.
 
 3. **Dynamic: strict**
 
@@ -356,8 +402,22 @@ O parâmetro `dynamic` no mapeamento do Elasticsearch controla como os campos n�
    {
      "mappings": {
        "dynamic": "strict",
+       "dynamic_templates": [
+         {
+           "logradouros_as_keywords": {
+             "match_mapping_type": "string",
+             "match_pattern": "regex",
+             "match": "^logradouro.*",
+             "mapping": {
+             "type": "keyword"
+             }
+           }
+         }
+       ],
        "properties": {
-         "codigo": { "type": "integer" }
+         "codigo": {
+           "type": "integer"
+         }
          // outros campos mapeados
        }
      }
@@ -365,27 +425,6 @@ O parâmetro `dynamic` no mapeamento do Elasticsearch controla como os campos n�
    ```
 
    Nesse caso, se tentarmos indexar um documento com um campo que não esteja no mapeamento, receberemos um erro.
-
-#### Exemplo de Aplicação
-
-Vamos adicionar o parâmetro `dynamic` ao nosso índice `clientes`:
-
-```json
-PUT /clientes
-{
-  "mappings": {
-    "dynamic": "strict", // ou "true" ou "false"
-    "properties": {
-      "codigo": { "type": "integer" },
-      "nome": {
-        "type": "text",
-        "fields": { "keyword": { "type": "keyword" } }
-      },
-      // outros campos mapeados
-    }
-  }
-}
-```
 
 Ao definir `dynamic` como `strict`, o Elasticsearch garantirá que somente os campos definidos no mapeamento possam ser indexados, oferecendo um controle estrito sobre a estrutura dos dados no índice.
 
@@ -449,7 +488,7 @@ Para entender como o texto será tokenizado, você pode usar o seguinte comando:
 ```json
 POST fornecedor/_analyze
 {
-  "tokenizer": "my_analyzer_ngram_3",
+  "tokenizer": "split_3_ngram",
   "text": "GOLLINHASAEREAS"
 }
 ```
@@ -465,6 +504,7 @@ Esse comando irá demonstrar como o texto "GOLLINHASAEREAS" será dividido em to
    {
      "codigo": 124,
      "nome_fornecedor": "GOL Linhas Aereas",
+     "nome_fornecedor_engram": "GOL Linhas Aereas",
      "cnpj": "12222334000102",
      "endereco": "Rua tal e etc",
      "bairro": "Fulano",
@@ -476,10 +516,11 @@ Esse comando irá demonstrar como o texto "GOLLINHASAEREAS" será dividido em to
 2. **Insira o segundo documento:**
 
    ```json
-   POST /fornecedor/_doc/2
+   POST /fornecedor/_doc/1
    {
      "codigo": 124,
      "nome_fornecedor": "TAM Linhas Aereas",
+     "nome_fornecedor_engram": "TAM Linhas Aereas",
      "cnpj": "12222334000102",
      "endereco": "Rua tal e etc",
      "bairro": "Fulano",
@@ -656,4 +697,4 @@ Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos í
 
 #### Conclusão
 
-Você aprendeu a criar e configurar aliases para unificar o acesso a múltiplos índices no Elasticsearch, além
+Você aprendeu a criar e configurar aliases para unificar o acesso a múltiplos índices no Elasticsearch, além de poder restringir o acesso a informações especificas de determinados índices. Com o alias, também é possível aplicar o versionamento de um índice sem que o seu nome original seja alterado. 
