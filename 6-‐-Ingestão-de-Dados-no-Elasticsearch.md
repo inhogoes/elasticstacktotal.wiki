@@ -246,7 +246,7 @@ Neste tópico, vamos explorar como indexar dados de um banco de dados SQLite no 
 
 #### Preparação do Ambiente
 
-1. **Instalação do SQLite:**
+1. **Instalação do Logstash e SQLite:**
 
    Como root, instale o SQLite no Ubuntu:
 
@@ -254,6 +254,16 @@ Neste tópico, vamos explorar como indexar dados de um banco de dados SQLite no 
    sudo apt-get update
    sudo apt-get install sqlite3
    ```
+   Como usuário elastic no Ubuntu: 
+   ```bash
+   su - elastic
+   bash
+   cd /opt/elastic
+   wget https://artifacts.elastic.co/downloads/logstash/logstash-8.15.1-linux-x86_64.tar.gz 
+   tar zxfv logstash-8.15.1-linux-x86_64.tar.gz 
+   cd logstash-8.15.1
+   ```
+
 
 2. **Criação da Pasta Datasets:**
 
