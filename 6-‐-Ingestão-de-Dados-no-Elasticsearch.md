@@ -421,7 +421,6 @@ Da mesma forma, o Dev Tools também permite testar pipelines usando a API de sim
 ```json
 PUT _ingest/pipeline/meu_pipeline
 {
-  "meu_pipeline": {
     "processors": [
       {
         "set": {
@@ -441,7 +440,6 @@ PUT _ingest/pipeline/meu_pipeline
         }
       }
     ]
-  }
 }
 
    ```
