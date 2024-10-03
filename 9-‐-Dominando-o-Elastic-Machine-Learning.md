@@ -1,7 +1,7 @@
 ### Introdução
 O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticsearch que permite analisar e detectar padrões em grandes volumes de dados de maneira automatizada. Ele utiliza modelos estatísticos e técnicas de machine learning para oferecer funcionalidades como **Anomaly Detection**, **Data Frame Analytics** e a **importação de modelos de NLP** (Natural Language Processing). 
 
-#### 8.1 Funcionalidades do Elastic Machine Learning
+#### 9.1 Funcionalidades do Elastic Machine Learning
 As principais funcionalidades do Elastic Machine Learning incluem:
 
 - **Detecção de Anomalias (Anomaly Detection)**: Ferramenta poderosa para monitorar e identificar padrões incomuns ou inesperados em seus dados, essencial para alertar sobre possíveis problemas em tempo real.
@@ -29,23 +29,23 @@ O **Data Frame Analytics** é a solução do Elastic Machine Learning para anál
 #### 8.1.3 Importação de Modelos para NLP
 A capacidade de **importar modelos pré-treinados de NLP** para o Elasticsearch é uma funcionalidade avançada oferecida através do **Eland**. Isso permite trabalhar com tarefas como análise de sentimentos, classificação de textos, geração de embeddings, entre outras. Modelos populares como **BERT**, **DistilBERT** e **Sentence Transformers** podem ser integrados diretamente ao Elasticsearch para melhorar a busca semântica e a compreensão de linguagem natural nos seus dados.
 
-### 8.2 Passo a Passo para Importar o Modelo "sentence-transformers/msmarco-MiniLM-L-12-v3" Usando o Eland
+### 9.2 Passo a Passo para Importar o Modelo "sentence-transformers/msmarco-MiniLM-L-12-v3" Usando o Eland
 
-#### 8.2.1 Atualizar o sistema
+#### 9.2.1 Atualizar o sistema
 Certifique-se de que o sistema esteja atualizado antes de instalar qualquer dependência:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-#### 8.2.2 Instalar as dependências necessárias
+#### 9.2.2 Instalar as dependências necessárias
 Instale o Python3, `pip`, e o `virtualenv` para configurar o ambiente virtual.
 
 ```bash
 sudo apt install python3 python3-pip python3-venv -y
 ```
 
-#### 8.2.3 Criar a estrutura de diretórios
+#### 9.2.3 Criar a estrutura de diretórios
 Crie a pasta `/opt/elastic/ml` e configure o ambiente virtual dentro dessa pasta:
 
 ```bash
@@ -53,7 +53,7 @@ sudo mkdir -p /opt/elastic/ml
 sudo chown $USER:$USER /opt/elastic/ml
 ```
 
-#### 8.2.4 Criar e ativar o virtualenv
+#### 9.2.4 Criar e ativar o virtualenv
 Dentro da pasta `/opt/elastic/ml`, crie o ambiente virtual `venv`.
 
 ```bash
@@ -74,7 +74,7 @@ Com o ambiente virtual ativado, instale a biblioteca `eland` com a dependência 
 pip install "eland[torch]" transformers
 ```
 
-#### 8.2.6 Importar o modelo do Hugging Face para o Elasticsearch com autenticação
+#### 9.2.6 Importar o modelo do Hugging Face para o Elasticsearch com autenticação
 Utilize o comando `eland_import_hub_model` para importar o modelo de embeddings `sentence-transformers/msmarco-MiniLM-L-12-v3` com autenticação e ignorando a checagem de certificado:
 
 ```bash
@@ -89,7 +89,7 @@ eland_import_hub_model \
   --password 123456
 ```
 
-#### 8.2.7 Sincronizar o modelo importado no Elasticsearch com autenticação
+#### 9.2.7 Sincronizar o modelo importado no Elasticsearch com autenticação
 Verifique se o modelo foi corretamente sincronizado no Elasticsearch:
 
 ```bash
@@ -99,7 +99,7 @@ curl -X GET "https://localhost:9200/_ml/trained_models" \
 
 Esse comando listará os modelos treinados disponíveis no Elasticsearch, e o modelo `msmarco-MiniLM-L-12-v3` deverá estar na lista.
 
-#### 8.2.8 Testar o modelo importado para realizar embeddings com autenticação
+#### 9.2.8 Testar o modelo importado para realizar embeddings com autenticação
 Para testar a geração de embeddings de um texto, use o seguinte comando:
 
 ```bash
@@ -117,7 +117,7 @@ curl -X POST "https://localhost:9200/msmarco_embeddings/_infer" \
 
 Se o modelo estiver funcionando corretamente, você verá uma resposta contendo os embeddings gerados.
 
-#### 8.2.9 Desativar o ambiente virtual
+#### 9.2.9 Desativar o ambiente virtual
 Para encerrar a sessão, desative o ambiente virtual com o comando:
 
 ```bash
