@@ -1,0 +1,127 @@
+### Introdução
+O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticsearch que permite analisar e detectar padrões em grandes volumes de dados de maneira automatizada. Ele utiliza modelos estatísticos e técnicas de machine learning para oferecer funcionalidades como **Anomaly Detection**, **Data Frame Analytics** e a **importação de modelos de NLP** (Natural Language Processing). 
+
+#### 8.1 Funcionalidades do Elastic Machine Learning
+As principais funcionalidades do Elastic Machine Learning incluem:
+
+- **Detecção de Anomalias (Anomaly Detection)**: Ferramenta poderosa para monitorar e identificar padrões incomuns ou inesperados em seus dados, essencial para alertar sobre possíveis problemas em tempo real.
+  
+- **Data Frame Analytics**: Permite criar modelos de machine learning em dados tabulares, como regressão, classificação, e agrupamento de dados, ajudando a extrair insights mais profundos e fazer previsões.
+
+- **Importação de Modelos NLP**: Com o uso da biblioteca **Eland**, é possível importar modelos pré-treinados, como os da Hugging Face, para análise de texto diretamente no Elasticsearch, facilitando tarefas como geração de embeddings, classificação de textos e muito mais.
+
+#### 8.1.1 Anomaly Detection
+A **Detecção de Anomalias** no Elastic Machine Learning é projetada para detectar automaticamente comportamentos incomuns ou fora do padrão dentro de grandes volumes de dados. Isso é extremamente útil para casos de monitoramento de segurança, detecção de fraudes, ou problemas operacionais em tempo real. A detecção de anomalias funciona treinando um modelo que aprende o comportamento normal dos seus dados e, posteriormente, identifica quando ocorre uma divergência significativa.
+
+Principais características:
+- **Unsupervised learning (Aprendizado não supervisionado)**: Não precisa de dados rotulados para treinar o modelo.
+- **Real-time Anomaly Detection**: Processamento contínuo de fluxos de dados.
+- **Multi-metric support**: Pode analisar múltiplas métricas simultaneamente, o que aumenta a precisão da detecção.
+
+#### 8.1.2 Data Frame Analytics
+O **Data Frame Analytics** é a solução do Elastic Machine Learning para análise de dados estruturados, permitindo a criação de modelos supervisionados como regressão e classificação, além de modelos não supervisionados, como agrupamento (clustering). Ele possibilita realizar análises em dados tabulares, identificar padrões e gerar previsões. Algumas das principais capacidades incluem:
+
+- **Regressão**: Criação de modelos para prever valores contínuos, como o preço de um imóvel.
+- **Classificação**: Previsão de categorias ou rótulos, como spam ou não-spam.
+- **Outlier Detection**: Identificação de pontos fora do padrão em grandes conjuntos de dados.
+- **Clustering**: Agrupamento de dados com base em características semelhantes.
+
+#### 8.1.3 Importação de Modelos para NLP
+A capacidade de **importar modelos pré-treinados de NLP** para o Elasticsearch é uma funcionalidade avançada oferecida através do **Eland**. Isso permite trabalhar com tarefas como análise de sentimentos, classificação de textos, geração de embeddings, entre outras. Modelos populares como **BERT**, **DistilBERT** e **Sentence Transformers** podem ser integrados diretamente ao Elasticsearch para melhorar a busca semântica e a compreensão de linguagem natural nos seus dados.
+
+### 8.2 Passo a Passo para Importar o Modelo "sentence-transformers/msmarco-MiniLM-L-12-v3" Usando o Eland
+
+#### 8.2.1 Atualizar o sistema
+Certifique-se de que o sistema esteja atualizado antes de instalar qualquer dependência:
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+#### 8.2.2 Instalar as dependências necessárias
+Instale o Python3, `pip`, e o `virtualenv` para configurar o ambiente virtual.
+
+```bash
+sudo apt install python3 python3-pip python3-venv -y
+```
+
+#### 8.2.3 Criar a estrutura de diretórios
+Crie a pasta `/opt/elastic/ml` e configure o ambiente virtual dentro dessa pasta:
+
+```bash
+sudo mkdir -p /opt/elastic/ml
+sudo chown $USER:$USER /opt/elastic/ml
+```
+
+#### 8.2.4 Criar e ativar o virtualenv
+Dentro da pasta `/opt/elastic/ml`, crie o ambiente virtual `venv`.
+
+```bash
+cd /opt/elastic/ml
+python3 -m venv venv
+```
+
+Ative o ambiente virtual:
+
+```bash
+source venv/bin/activate
+```
+
+#### 8.2.5 Instalar a biblioteca Eland com a dependência `torch`
+Com o ambiente virtual ativado, instale a biblioteca `eland` com a dependência `torch` e a biblioteca `transformers`:
+
+```bash
+pip install "eland[torch]" transformers
+```
+
+#### 8.2.6 Importar o modelo do Hugging Face para o Elasticsearch com autenticação
+Utilize o comando `eland_import_hub_model` para importar o modelo de embeddings `sentence-transformers/msmarco-MiniLM-L-12-v3` com autenticação e ignorando a checagem de certificado:
+
+```bash
+eland_import_hub_model \
+  --url https://localhost:9200 \
+  --hub-model-id sentence-transformers/msmarco-MiniLM-L-12-v3 \
+  --task text_embedding \
+  --index-name msmarco_embeddings \
+  --ca-cert '' \
+  --use-authentication \
+  --user elastic \
+  --password 123456
+```
+
+#### 8.2.7 Sincronizar o modelo importado no Elasticsearch com autenticação
+Verifique se o modelo foi corretamente sincronizado no Elasticsearch:
+
+```bash
+curl -X GET "https://localhost:9200/_ml/trained_models" \
+  -u elastic:123456 --insecure
+```
+
+Esse comando listará os modelos treinados disponíveis no Elasticsearch, e o modelo `msmarco-MiniLM-L-12-v3` deverá estar na lista.
+
+#### 8.2.8 Testar o modelo importado para realizar embeddings com autenticação
+Para testar a geração de embeddings de um texto, use o seguinte comando:
+
+```bash
+curl -X POST "https://localhost:9200/msmarco_embeddings/_infer" \
+  -u elastic:123456 --insecure \
+  -H 'Content-Type: application/json' \
+  -d '{
+        "docs": [
+          {
+            "text_field": "ElasticSearch is a distributed search engine built on Apache Lucene."
+          }
+        ]
+      }'
+```
+
+Se o modelo estiver funcionando corretamente, você verá uma resposta contendo os embeddings gerados.
+
+#### 8.2.9 Desativar o ambiente virtual
+Para encerrar a sessão, desative o ambiente virtual com o comando:
+
+```bash
+deactivate
+``` 
+
+Esse procedimento completo configura o ambiente, importa o modelo de NLP, e testa sua funcionalidade para gerar embeddings no Elasticsearch.
