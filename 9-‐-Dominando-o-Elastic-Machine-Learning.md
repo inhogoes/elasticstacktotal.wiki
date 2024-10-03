@@ -10,7 +10,7 @@ As principais funcionalidades do Elastic Machine Learning incluem:
 
 - **Importação de Modelos NLP**: Com o uso da biblioteca **Eland**, é possível importar modelos pré-treinados, como os da Hugging Face, para análise de texto diretamente no Elasticsearch, facilitando tarefas como geração de embeddings, classificação de textos e muito mais.
 
-#### 8.1.1 Anomaly Detection
+#### 9.1.1 Anomaly Detection
 A **Detecção de Anomalias** no Elastic Machine Learning é projetada para detectar automaticamente comportamentos incomuns ou fora do padrão dentro de grandes volumes de dados. Isso é extremamente útil para casos de monitoramento de segurança, detecção de fraudes, ou problemas operacionais em tempo real. A detecção de anomalias funciona treinando um modelo que aprende o comportamento normal dos seus dados e, posteriormente, identifica quando ocorre uma divergência significativa.
 
 Principais características:
@@ -18,7 +18,7 @@ Principais características:
 - **Real-time Anomaly Detection**: Processamento contínuo de fluxos de dados.
 - **Multi-metric support**: Pode analisar múltiplas métricas simultaneamente, o que aumenta a precisão da detecção.
 
-#### 8.1.2 Data Frame Analytics
+#### 9.1.2 Data Frame Analytics
 O **Data Frame Analytics** é a solução do Elastic Machine Learning para análise de dados estruturados, permitindo a criação de modelos supervisionados como regressão e classificação, além de modelos não supervisionados, como agrupamento (clustering). Ele possibilita realizar análises em dados tabulares, identificar padrões e gerar previsões. Algumas das principais capacidades incluem:
 
 - **Regressão**: Criação de modelos para prever valores contínuos, como o preço de um imóvel.
@@ -26,7 +26,7 @@ O **Data Frame Analytics** é a solução do Elastic Machine Learning para anál
 - **Outlier Detection**: Identificação de pontos fora do padrão em grandes conjuntos de dados.
 - **Clustering**: Agrupamento de dados com base em características semelhantes.
 
-#### 8.1.3 Importação de Modelos para NLP
+#### 9.1.3 Importação de Modelos para NLP
 A capacidade de **importar modelos pré-treinados de NLP** para o Elasticsearch é uma funcionalidade avançada oferecida através do **Eland**. Isso permite trabalhar com tarefas como análise de sentimentos, classificação de textos, geração de embeddings, entre outras. Modelos populares como **BERT**, **DistilBERT** e **Sentence Transformers** podem ser integrados diretamente ao Elasticsearch para melhorar a busca semântica e a compreensão de linguagem natural nos seus dados.
 
 ### 9.2 Passo a Passo para Importar o Modelo "sentence-transformers/msmarco-MiniLM-L-12-v3" Usando o Eland
