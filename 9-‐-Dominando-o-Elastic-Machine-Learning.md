@@ -67,7 +67,7 @@ Ative o ambiente virtual:
 source venv/bin/activate
 ```
 
-#### 8.2.5 Instalar a biblioteca Eland com a dependência `torch`
+#### 9.2.5 Instalar a biblioteca Eland com a dependência `torch`
 Com o ambiente virtual ativado, instale a biblioteca `eland` com a dependência `torch` e a biblioteca `transformers`:
 
 ```bash
