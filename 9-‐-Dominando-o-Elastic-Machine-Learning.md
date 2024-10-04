@@ -71,7 +71,7 @@ source venv/bin/activate
 Com o ambiente virtual ativado, instale a biblioteca `eland` com a dependência `torch` e a biblioteca `transformers`:
 
 ```bash
-pip install "eland[torch]" transformers
+pip install "eland[pytorch]" transformers
 ```
 
 #### 9.2.6 Importar o modelo do Hugging Face para o Elasticsearch com autenticação
