@@ -81,12 +81,11 @@ Utilize o comando `eland_import_hub_model` para importar o modelo de embeddings 
 eland_import_hub_model \
   --url https://localhost:9200 \
   --hub-model-id sentence-transformers/msmarco-MiniLM-L-12-v3 \
-  --task text_embedding \
-  --index-name msmarco_embeddings \
-  --ca-cert '' \
-  --use-authentication \
-  --user elastic \
-  --password 123456
+  --task-type text_embedding \
+  -u elastic \
+  -p 123456 \
+  --insecure \
+  --start 
 ```
 
 #### 9.2.7 Sincronizar o modelo importado no Elasticsearch com autenticação
@@ -94,7 +93,7 @@ Verifique se o modelo foi corretamente sincronizado no Elasticsearch:
 
 ```bash
 curl -X GET "https://localhost:9200/_ml/trained_models" \
-  -u elastic:123456 --insecure
+  -u elastic:123456 -k
 ```
 
 Esse comando listará os modelos treinados disponíveis no Elasticsearch, e o modelo `msmarco-MiniLM-L-12-v3` deverá estar na lista.
