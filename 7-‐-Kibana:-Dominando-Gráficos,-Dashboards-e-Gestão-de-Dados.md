@@ -82,13 +82,14 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
 
 6. **Iniciar a importação**:
    - Clique em **Importar** para começar a importação dos dados. O Kibana criará um índice no Elasticsearch e carregará os dados nele.
+   - Se tudo correr bem, você verá a seguinte tela de sucesso:
+![image](https://github.com/user-attachments/assets/2ebbb1d4-6f51-4584-a7cf-6499581f2a8e)
 
 7. **Verificar o índice**:
-   - Após a importação, vá até o **Discover** no Kibana e selecione o índice **brazil_conflicts** para verificar se todos os dados foram importados corretamente.
+   - Após a importação, vá até o **Managemento>Index Management** no Kibana e verifique se o índice **brasil-eventos** foi criado.
    - Você pode navegar pelos dados para confirmar que as colunas e registros estão corretamente mapeados.
+![image](https://github.com/user-attachments/assets/85daea6d-65b8-4efb-9b17-34da3e1c0feb)
 
 #### 7.5.3 Próximos Passos
 
-Agora que o dataset foi importado com sucesso para o Elasticsearch, você está pronto para utilizar o Kibana Lens para criar gráficos e visualizações interativas com os dados. No próximo laboratório, vamos explorar como construir diferentes tipos de gráficos utilizando o **Lens**, analisando os conflitos no Brasil ao longo do tempo.
-
-Essa configuração inicial é fundamental para que possamos explorar as capacidades do Kibana e do Lens para análise de dados de forma visual e interativa.
+Agora que o dataset foi importado com sucesso para o Elasticsearch, você está pronto para configurar o Data View para permitir a criação de Dashboards e Gráficos no Lens. No próximo laboratório, vamos explorar como configurar um **Data View** para permitir a análise dos conflitos no Brasil ao longo do tempo.
