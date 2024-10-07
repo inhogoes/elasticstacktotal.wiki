@@ -41,3 +41,53 @@ Os **Dashboards** no Kibana são uma das suas funcionalidades mais poderosas, pe
 - **Agregação de visualizações**: Você pode combinar gráficos criados com Lens, Maps e outros elementos em um único painel.
 - **Interatividade**: Dashboards no Kibana são interativos, permitindo que os usuários apliquem filtros dinâmicos e explorem os dados em diferentes perspectivas.
 - **Compartilhamento**: Os dashboards podem ser facilmente compartilhados com outros usuários ou exportados, facilitando a colaboração e a análise de dados em equipe.
+
+### 7.5 Laboratório 1: Criando Gráficos no Lens
+
+Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
+
+#### 7.5.1 Download do dataset
+
+Primeiro, precisamos baixar o dataset que será usado para criar os gráficos. Siga os passos abaixo:
+
+1. Acesse o link para download do dataset:
+   - **Dataset:** [Conflitos no Brasil](https://github.com/tornis/datasets/raw/refs/heads/master/brazil_conflict.zip).
+
+2. Baixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
+
+#### 7.5.2 Importar o dataset no Kibana usando o Data Visualizer
+
+O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a importação de arquivos CSV para análise. Vamos utilizá-la para importar o dataset que baixamos. Siga os passos abaixo:
+
+1. **Acesse o Kibana**:
+   - No painel do Kibana, acesse o menu lateral esquerdo e clique em **Machine Learning**.
+![image](https://github.com/user-attachments/assets/f51f7197-0cdd-476c-859c-d8fd6317dc5a)
+
+2. **Abrir o Data Visualizer**:
+   - Dentro da seção de **Machine Learning**, clique em **File** em Data Visualizer.
+![image](https://github.com/user-attachments/assets/d85e945f-755a-4158-9aef-ceda16a1951e)
+   - Selecione a opção **Importar dados de um arquivo**.
+![image](https://github.com/user-attachments/assets/5469871f-3dda-488d-9965-105c80e96dd1)
+   - Clique no botão **** e selecione o arquivo **Brazil Political Violence and Protests Dataset.csv** que foi extraído do arquivo zip.
+
+3. **Visualizar os dados**:
+   - Após o upload, o Data Visualizer irá analisar o CSV e mostrar uma prévia dos dados. Verifique se os dados foram carregados corretamente. Você verá as colunas do CSV como `ACTOR1`, `ACTOR2`, `COUNTRY`, `EVENT_DATE`,`FATALITIES`, etc.
+   - O Kibana detecta automaticamente os tipos de dados para cada coluna, como datas, números e strings.
+![image](https://github.com/user-attachments/assets/745fd8b7-0c5f-4102-bda7-98c67875a03c)
+
+4. **Configurar o índice**:
+   - Escolha o nome do índice no campo **Index name**. Por exemplo, insira **brazil_conflicts** como o nome do índice.
+   - Verifique as configurações automáticas de mapeamento que o Kibana sugeriu. Se necessário, ajuste-as, mas, na maioria dos casos, as sugestões do Kibana são suficientes.
+
+6. **Iniciar a importação**:
+   - Clique em **Importar** para começar a importação dos dados. O Kibana criará um índice no Elasticsearch e carregará os dados nele.
+
+7. **Verificar o índice**:
+   - Após a importação, vá até o **Discover** no Kibana e selecione o índice **brazil_conflicts** para verificar se todos os dados foram importados corretamente.
+   - Você pode navegar pelos dados para confirmar que as colunas e registros estão corretamente mapeados.
+
+#### 7.5.3 Próximos Passos
+
+Agora que o dataset foi importado com sucesso para o Elasticsearch, você está pronto para utilizar o Kibana Lens para criar gráficos e visualizações interativas com os dados. No próximo laboratório, vamos explorar como construir diferentes tipos de gráficos utilizando o **Lens**, analisando os conflitos no Brasil ao longo do tempo.
+
+Essa configuração inicial é fundamental para que possamos explorar as capacidades do Kibana e do Lens para análise de dados de forma visual e interativa.
