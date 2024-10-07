@@ -77,8 +77,8 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
 
 4. **Configurar o índice**:
    - Selecione a aba **Advanced** e escolha o nome do índice no campo **Index name**. Por exemplo, insira **brasil-eventos** como o nome do índice.
-   - Verifique as configurações automáticas de mapeamento que o Kibana sugeriu. Vamos ajustar o mapeamento e Ingest Pipeline conforme a figura abaixo substituindo o nome "location" para geo_location e altere o type dos campos ACTOR1 e ACTOR2 no mapeamento para "Keyword" conforme figura.
-![image](https://github.com/user-attachments/assets/5bec4944-0339-45ab-a1ea-b99d142c3060)
+   - Verifique as configurações automáticas de mapeamento que o Kibana sugeriu. Vamos ajustar o mapeamento e Ingest Pipeline conforme a figura abaixo substituindo o nome "location" para geo_location e altere o type dos campos ACTOR1 e ACTOR2 no mapeamento para "Keyword", também acrescente o DATA_EVENTO no mapeamento e acrescente no Pipeline de ingestão o processor date para converter o campo EVENT_DATE para data como o Target DATA_EVENTO conforme exmplo da figura abaixo.
+![image](https://github.com/user-attachments/assets/79418a1d-841f-4e87-81cd-618f578d7ff2)
 
 6. **Iniciar a importação**:
    - Clique em **Importar** para começar a importação dos dados. O Kibana criará um índice no Elasticsearch e carregará os dados nele.
