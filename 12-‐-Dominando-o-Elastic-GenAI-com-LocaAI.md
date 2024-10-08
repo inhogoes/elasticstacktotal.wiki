@@ -26,7 +26,7 @@ O **LocalAI** é uma ferramenta leve que facilita o uso de modelos de inteligên
 
    Se o comando retornar a versão do LocalAI, a instalação foi bem-sucedida.
 
-### Como usar o LocalAI para baixar o modelo LLaMA3 7B
+### Como usar o LocalAI para baixar o modelo LLaMA3 8B
 
 12.4. **Crie um diretório para os modelos**  
    Crie um diretório para armazenar os modelos que serão baixados:
