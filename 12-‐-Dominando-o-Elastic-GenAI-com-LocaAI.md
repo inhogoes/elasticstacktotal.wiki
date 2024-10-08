@@ -34,16 +34,16 @@ O **LocalAI** é uma ferramenta leve que facilita o uso de modelos de inteligên
    mkdir -p ~/localai-models
    ```
 
-12.5. **Baixe o modelo LLaMA3 7B**  
-   Para baixar o modelo **LLaMA3 7B**, execute o comando abaixo:
+12.5. **Baixe o modelo LLaMA3 8B**  
+   Para baixar o modelo **LLaMA3 8B**, execute o comando abaixo:
    ```bash
-   local-ai --download meta-llama-3.1-70b-instruct --output ~/localai-models/llama3-7b
+   local-ai models install --models-path=/root/localai-models meta-llama-3.1-8b-instruct
    ```
 
 12.6. **Configure o LocalAI para usar o modelo**  
    Após o download, configure o LocalAI para usar o modelo baixado, informando o caminho do modelo:
    ```bash
-   local-ai --model-path ~/localai-models/llama3-7b
+   local-ai run --models-path=/root/localai-models/ meta-llama-3.1-8b-instruct
    ```
 
    Com isso, o LocalAI estará configurado e pronto para usar o modelo **LLaMA3 7B** para suas tarefas de IA local.
