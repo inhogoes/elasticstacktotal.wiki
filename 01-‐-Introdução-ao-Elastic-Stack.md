@@ -147,7 +147,7 @@ Aqui está uma tabela resumindo os tipos de licença oferecidos pela Elastic atu
 
 Essa estrutura de licenciamento permite que a Elastic atenda a uma ampla gama de usuários, desde indivíduos e pequenas empresas que podem se beneficiar da versão Basic gratuita até grandes organizações que necessitam de recursos avançados e suporte abrangente disponíveis nas versões Gold, Platinum ou Enterprise.
 
-## 1.4 - TERMOS E DEFINIÇÕES
+## 1.4 - Termos e definições
 
 **Análise de Dados:**\
 Processo de inspeção, limpeza e modelagem de dados para descobrir informações úteis, apoiar decisões e identificar padrões.
