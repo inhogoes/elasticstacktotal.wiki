@@ -149,55 +149,55 @@ Essa estrutura de licenciamento permite que a Elastic atenda a uma ampla gama de
 
 ## 1.4 - TERMOS E DEFINIÇÕES
 
-Análise de Dados
+**Análise de Dados:**
 Processo de inspeção, limpeza e modelagem de dados para descobrir informações úteis, apoiar decisões e identificar padrões.
 
-Indexação de Dados
+**Indexação de Dados:**
 Método de organizar dados para facilitar o acesso e a busca eficiente em grandes volumes de informações.
 
-Java
+**Java:**
 Linguagem de programação de alto nível, orientada a objetos, amplamente utilizada no desenvolvimento de aplicações web, móveis e corporativas.
 
-Biblioteca Apache Lucene
+**Biblioteca Apache Lucene:**
 Biblioteca de código aberto em Java para a indexação e busca de textos, proporcionando suporte a pesquisas em documentos e sistemas de informação.
 
-Open Source
+**Open Source:**
 Software cujo código-fonte é disponibilizado publicamente, permitindo que usuários o modifiquem e distribuam.
 
-Motor de Busca
+**Motor de Busca:**
 Sistema que permite a pesquisa e recuperação de informações armazenadas em um banco de dados ou na internet, utilizando algoritmos para ordenar resultados.
 
-Logstash
+**Logstash:**
 Ferramenta de processamento de dados em tempo real que coleta, transforma e envia logs e eventos para um armazenamento de dados, como Elasticsearch.
 
-Kibana
+**Kibana:**
 Interface de visualização de dados que permite explorar e interagir com dados armazenados no Elasticsearch, oferecendo dashboards e gráficos.
 
-Gestão de Logs
+**Gestão de Logs:**
 Prática de coletar, armazenar, analisar e monitorar logs de sistemas e aplicações para identificar problemas e melhorar a performance.
 
-Elastic BV (Business Value)
+**Elastic BV (Business Value):**
 Valor agregado que uma organização obtém ao usar soluções da Elastic, como melhorias na eficiência e na capacidade de resposta.
 
-Mecanismo de Busca
+**Mecanismo de Busca:**
 Conjunto de algoritmos e processos que permite a busca e a recuperação de informações em um sistema de dados.
 
-Escalabilidade
+**Escalabilidade:**
 Capacidade de um sistema ou rede de aumentar sua capacidade e performance ao adicionar recursos, como hardware ou software.
 
-Dashboards
+**Dashboards:**
 Interfaces visuais que exibem dados e métricas em tempo real, permitindo monitoramento e análise rápida de informações.
 
-Beats
+**Beats:**
 Coletores de dados leves desenvolvidos pela Elastic, que enviam dados para o Logstash ou Elasticsearch.
 
-Elastic Observability
+**Elastic Observability:**
 Conjunto de ferramentas e práticas da Elastic para monitorar e visualizar a performance de aplicações e sistemas em tempo real.
 
-Elastic Cloud Enterprise (ECE)
+**Elastic Cloud Enterprise(ECE):**
 Plataforma que permite gerenciar múltiplas instâncias do Elastic Stack em ambientes de nuvem, facilitando a operação em larga escala.
 
-Elastic Cloud on Kubernetes (ECK)
+**Elastic Cloud on Kubernetes(ECK):**
 Solução que permite implantar e gerenciar o Elastic Stack em ambientes Kubernetes, aproveitando a orquestração de contêineres.
 
 
