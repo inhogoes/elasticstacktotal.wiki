@@ -37,7 +37,7 @@ O Elasticsearch é utilizado em diversos setores, como:
 
 **Evolução:**
 
-![image](https://github.com/user-attachments/assets/8e979567-9238-4c0e-a670-d08eb1fa2cbd)
+![image](https://github.com/user-attachments/assets/5ff5e6b1-cee9-47e8-8758-751d41a26cda)
 
 ### Fundadores do Elasticsearch, Logstash e Kibana
 
