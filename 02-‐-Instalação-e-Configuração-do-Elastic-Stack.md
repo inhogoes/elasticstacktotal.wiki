@@ -64,6 +64,8 @@ Explicações sobre a tabela:
 
 ### 2.3. Instalação e Configuração do Elasticsearch
 
+### 2.3.1 Preparando o ambiente
+
 #### Instalação do Elasticsearch com Segurança e TLS
 
 **Sistema Operacional:**
