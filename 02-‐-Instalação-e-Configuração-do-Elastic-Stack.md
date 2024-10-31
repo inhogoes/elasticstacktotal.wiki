@@ -12,7 +12,8 @@ O Elasticsearch é um motor de busca e análise distribuído, baseado em Lucene,
 
 A arquitetura do Elasticsearch é projetada para ser altamente escalável e resiliente. Vamos explorar os principais componentes que compõem um cluster do Elasticsearch, incluindo shards, réplicas e tipos de nodes.
 
-![Cluster Elasticsearch e seus componentes](https://www.baeldung.com/wp-content/uploads/2023/04/elasticsearch_shards_setup1.png)
+![image](https://github.com/user-attachments/assets/5740b030-39db-4526-a615-339175a4629e)
+
 
 #### **2.2.1. Cluster**
 - **Definição:** Um cluster é uma coleção de um ou mais nodes (servidores) que juntos armazenam seus dados e fornecem recursos de indexação e pesquisa.
