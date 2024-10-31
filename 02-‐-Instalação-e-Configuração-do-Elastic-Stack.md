@@ -49,12 +49,8 @@ A arquitetura do Elasticsearch é projetada para ser altamente escalável e resi
 
 #### **Analogia de um Índice Elasticsearch e Banco de Dados Relacional**
 
-| **Banco de Dados Relacional** | **Elasticsearch** |
-|:-----------------------------:|:-----------------:|
-| Banco de Dados               | Índice           |
-| Tabela                       | Tipo             |
-| Linha                        | Documento        |
-| Coluna                       | Campo            |
+![image](https://github.com/user-attachments/assets/3a8ff6cb-bcd7-4a86-bd85-427500dc26a0)
+
 
 Explicações sobre a tabela:
 
