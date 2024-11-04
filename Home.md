@@ -69,6 +69,8 @@ Exemplo:
 
 A fim de proporcionar uma visão simplificada da arquitetura de acesso ao ambiente Linux, segue uma visão da arquitetura básica
 
+## Cenário de ambiente Linux:
+
 ![image](https://github.com/user-attachments/assets/ecabaf2f-46b5-4388-bb04-3195569cb6d8)
 
 Nota:
