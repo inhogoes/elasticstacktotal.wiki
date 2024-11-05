@@ -4,11 +4,12 @@ Um sistema ou programa de computador atende aos critérios de utilização distr
 
 **Funcionalidade Chave:**
 - **Pesquisa e Análise de Dados:** \
-O Elasticsearch permite realizar buscas complexas e oferece recursos analíticos poderosos em tempo real, essenciais para interpretar grandes volumes de dados.
+O Elasticsearch permite realizar buscas complexas em diversas fontes de dados e oferece recursos analíticos poderosos em tempo real, essenciais para a integração de grandes volumes de dados.
+
 - **Distribuído por Natureza:** \
-Projetado para operar em um ambiente distribuído, oferece alta disponibilidade e capacidade de escalonar horizontalmente, ajustando-se à crescente quantidade de dados e tráfego.
+Projetado para operar em um ambiente distribuído, o Elasticsearch oferece alta disponibilidade e capacidade de escalonamento horizontal. Esse escalonamento pode ser compreendido a partir da sua estrutura distribuída, que promove o aumento da eficiência do sistema operacional ao ajustar-se à crescente quantidade de dados e tráfego, sempre entregando o melhor resultado.
 - **Schema-Free:** \
-Utiliza um formato JSON para os dados, permitindo flexibilidade na indexação de diferentes tipos de dados sem a necessidade de um esquema pré-definido.
+Utiliza o formato JSON (JavaScript Object Notation), um formato aberto para transferência de dados, o que permite flexibilidade na indexação de diferentes tipos de dados sem a necessidade de um esquema pré-definido. A indexação, que será abordada mais adiante, visa promover o gerenciamento dos dados independentemente de sua origem, aumentando significativamente a produtividade.
 
 
 ### 2.2. Arquitetura do Elasticsearch
