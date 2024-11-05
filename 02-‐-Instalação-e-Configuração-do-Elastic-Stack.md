@@ -70,6 +70,8 @@ Explicações sobre a tabela:
 
 O objetivo do ambiente de configuração é rodar o Elasticsearch, ou "levantar uma aplicação", o que se refere ao processo de iniciar a aplicação para que ela esteja em funcionamento. Iremos colocar três instâncias no ar, simulando três nós. Embora estejamos utilizando apenas uma máquina, devemos entender o conceito como se estivéssemos trabalhando em máquinas diferentes. Não se preocupe, essa definição será consolidada aos poucos.
 
+![image](https://github.com/user-attachments/assets/d4c35311-80d8-44e8-bf92-c6a963dc573c)
+
 
 Vamos então iniciar nossa instância elasticsearch usando esse método:
 
