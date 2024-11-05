@@ -168,13 +168,15 @@ Dentro do ambiente elastic o cluster.name é utilizado como referência para que
 
 A memória Heap é uma área da memória onde os programas alocam espaço para armazenar dados dinâmicos, ou seja, dados que podem mudar de tamanho durante a execução. Ao contrário da memória Stack, que é usada para armazenar variáveis locais e segue uma estrutura de Last In, First Out (LIFO), a Heap permite uma alocação e desalocação de memória de forma mais flexível.
 
-```bash
-cd /opt/elastic/elastic-instancia1
-vi config/jvm.options.d/lab.options
+| Passo      | Sintaxe do comando       | Resultado esperado       |
+|----------------|----------------|----------------|
+| 01    | cd /opt/elastic/elastic-instancia1    | Acessando o diretório elastic-instancia1    |
+| 02    | vi config/jvm.options.d/lab.options    | Criação do arquivo lab.options    |
+
 
 -Xms1g
 -Xmx1g
-```
+
 
 #### **Iniciando a instancia Elasticsearch**
 
