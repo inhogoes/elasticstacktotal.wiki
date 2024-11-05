@@ -146,13 +146,13 @@ Caso você tenha interesse você pode pesquisar nos seguintes sites:
 https://www.linuxforce.com.br/comandos-linux/comandos-linux-comando-vi/ \
 https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 
-| Coluna 1       | Coluna 2       | Coluna 3       |
+| Passo     | Coluna 2       | Coluna 3       |
 |----------------|----------------|----------------|
-| Linha 1, C1    | Linha 1, C2    | Linha 1, C3    |
-| Linha 2, C1    | Linha 2, C2    | Linha 2, C3    |
-| Linha 3, C1    | Linha 3, C2    | Linha 3, C3    |
-| Linha 4, C1    | Linha 4, C2    | Linha 4, C3    |
-| Linha 5, C1    | Linha 5, C2    | Linha 5, C3    |
+| 01    | Linha 1, C2    | Linha 1, C3    |
+| 02    | Linha 2, C2    | Linha 2, C3    |
+| 03    | Linha 3, C2    | Linha 3, C3    |
+| 04    | Linha 4, C2    | Linha 4, C3    |
+| 05    | Linha 5, C2    | Linha 5, C3    |
 
 
 
