@@ -86,12 +86,17 @@ Momento Linux:
 
 ![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
 
+O momento Linux foi criado para que você se familiarize com os conceitos relacionados ao Elasticsearch e ao ambiente em que ele será instalado. Esse exercício serve para que você acostume-se com o contexto de execução de comandos no terminal, ou seja, na nossa área de trabalho
 
-O momento Linux foi criado para que você se familiarize com os conceitos relacionados ao Elasticsearch e ao ambiente em que ele será instalado. Esse exercício serve para que você se acostume com o contexto de execução de comandos no terminal, ou seja, na nossa área de trabalho
+Comando:  
+# cat/etc/passwd
+Lista de todos os usuários do sistema operacional
 
-
-
-
+Comando: 
+# usear add -d /opt/elastic -m elastic
+criação do usuário elastic e diretório dentro da pasta: /opt/elastic. 
+Comando: 
+ # ls /opt/elastic -lf você verá que a pasta elastic já está disponível com os dados já disponíveis
 
 
 ```bash
