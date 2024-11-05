@@ -152,10 +152,13 @@ https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 | 02    | /opt/elastic/elastic-instancia1  |Acessando o diretório conforme linha de comando, o arquivo de edição será o elasticsearch.yml    |
 | 03    | Vi config/elasticsearch.yml    | Editando o arquivo elasticsearch.yml   |
 
-Detalhamento da alteração
+##Detalhamento da alteração
 
 cluster.name: cluster-sobrenome
 node.name: node1
+
+![image](https://github.com/user-attachments/assets/cc7648b0-cd22-427c-ae99-d60adaa5bbe6)
+
 
 Atenção: Poderá ser utilizado no cluster.name qualquer nome, ficando a cargo do desenvolvedor a sua defininição. Nesse exemplo você poderá utilizar o seu sobrenome com referência
 
