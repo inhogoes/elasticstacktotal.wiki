@@ -119,7 +119,16 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 
 A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
 
-
+| Passo       | Sintaxe do comando       | Resultado esperado      |
+|----------------|----------------|----------------|
+| 01   | Linha 1, C2    | Linha 1, C3    |
+| 02    | Linha 2, C2    | Linha 2, C3    |
+| 03    | Linha 3, C2    | Linha 3, C3    |
+| 04   | Linha 4, C2    | Linha 4, C3    |
+| 05    | Linha 5, C2    | Linha 5, C3    |
+| 06   | Linha 6, C2    | Linha 6, C3    |
+| 07    | Linha 7, C2    | Linha 7, C3    |
+| 08    | Linha 7, C2    | Linha 7, C3    |
 ```bash
 su - elastic
 cd /opt/elastic
