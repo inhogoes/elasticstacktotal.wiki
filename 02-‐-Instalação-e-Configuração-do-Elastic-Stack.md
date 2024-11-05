@@ -14,7 +14,7 @@ Utiliza o formato JSON (JavaScript Object Notation), um formato aberto para tran
 
 ### 2.2. Arquitetura do Elasticsearch
 
-A arquitetura do Elasticsearch é projetada para ser altamente escalável e resiliente. Vamos explorar os principais componentes que compõem um cluster do Elasticsearch, incluindo shards, réplicas e tipos de nodes.
+A arquitetura do Elasticsearch é projetada para ser altamente escalável e resiliente. Vale lembrar que escalabilidade está diretamente relacionada à capacidade do sistema de lidar com o crescimento rápido de volume de dados. Vamos explorar os principais componentes que compõem um cluster do Elasticsearch, incluindo shards, réplicas e tipos de nodes.
 
 ![image](https://github.com/user-attachments/assets/5740b030-39db-4526-a615-339175a4629e)
 
