@@ -18,6 +18,7 @@ A arquitetura do Elasticsearch é projetada para ser altamente escalável e resi
 
 ![image](https://github.com/user-attachments/assets/5740b030-39db-4526-a615-339175a4629e)
 
+Quando nos referimos a cluster ou ao processo de clusterização, estamos nos referindo à disponibilização de recursos de infraestrutura, independentemente de estarem disponíveis de forma física ou virtualizada. Para facilitar a compreensão, sempre que mencionarmos cluster, estaremos nos referindo a servidores.
 
 #### **2.2.1. Cluster**
 - **Definição:** Um cluster é uma coleção de um ou mais nodes (servidores) que juntos armazenam seus dados e fornecem recursos de indexação e pesquisa.
