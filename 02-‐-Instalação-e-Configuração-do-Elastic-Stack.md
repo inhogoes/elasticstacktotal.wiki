@@ -123,7 +123,7 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 |----------------|----------------|----------------|
 | 01   | su – elastic    | Mudando para o usuário elastic   |
 | 02    | pwd     | Mostra o diretório corrente.    |
-| 03    | [Linha 3, C2 ](https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz)   | Download da versão de trabalho do elasticsearch    |
+| 03    |https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz   | Download da versão de trabalho do elasticsearch    |
 | 04   | tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.    | Descompactando o arquivo binário do elasticsearch    |
 | 05    | mv elasticsearch-8.12.1 elastic-instancia1    |Renomeando o diretório elasticsearch-8.12.1 para elastic-instancia1  |
 | 06   | mkdir elastic-instancia1/config/certs    | Criando dentro do diretório elastic-instancia1/config/certs    |
