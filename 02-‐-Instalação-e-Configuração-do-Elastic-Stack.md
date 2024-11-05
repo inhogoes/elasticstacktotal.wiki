@@ -160,7 +160,7 @@ node.name: node1
 ![image](https://github.com/user-attachments/assets/cc7648b0-cd22-427c-ae99-d60adaa5bbe6)
 
 
-Atenção:
+Atenção: \
 Poderá ser utilizado no cluster.name qualquer nome, ficando a cargo do desenvolvedor a sua defininição. Nesse exemplo você poderá utilizar o seu sobrenome com referência.
 Dentro do ambiente elastic o cluster.name é utilizado como referência para que todos os nós se conheçam. Fazendo com que o nó faça parte deste cluster. Desta forma todos os nós deverão ter o mesmo nome. 
 
