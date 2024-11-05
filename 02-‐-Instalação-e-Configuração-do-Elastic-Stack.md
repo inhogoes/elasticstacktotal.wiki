@@ -136,6 +136,16 @@ Após a execução do passo 07 nós teremos a seguinte estrutura:
 
 #### **Configurando o Elasticsearch em modo automático**
 
+Neste ponto nos vamos editar o arquivo elasticsearch.yml (ou YAML) são arquivos de texto em formatos de serialização de dados. Esses dados são organizados podendo ser editados sempre que necessário. No caso do Elasticsearch arquivos com extensão yml são utilizado para configuração da nossa aplicação. 
+
+![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
+
+Estaremos utilizando o editor de texto ( vi  ) para realização das nossas alterações. 
+Caso você tenha interesse você pode pesquisar nos seguintes sites:
+
+https://www.linuxforce.com.br/comandos-linux/comandos-linux-comando-vi/
+https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
+
 ```bash
 su - elastic
 cd /opt/elastic/elastic-instancia1
