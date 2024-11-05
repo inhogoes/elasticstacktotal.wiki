@@ -88,6 +88,8 @@ Momento Linux:
 
 O momento Linux foi criado para que você se familiarize com os conceitos relacionados ao Elasticsearch e ao ambiente em que ele será instalado. Esse exercício serve para que você acostume-se com o contexto de execução de comandos no terminal, ou seja, na nossa área de trabalho
 
+Exemplo: 
+
 Comando:  
 ## cat/etc/passwd
 Lista de todos os usuários do sistema operacional
@@ -111,18 +113,12 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 | 06    | sysctl -p    | Aplicando as configurações que foram realizadas.    |
 | 07    | swapoff -a   | Desligando a swap.   |
 
-```bash
-sudo -i
-useradd -d /opt/elastic -m elastic
-chown elastic.elastic /opt/elastic -R
-echo "elastic - nofile 65536" >> /etc/security/limits.conf
-echo "vm.swappiness = 1" >> /etc/sysctl.conf
-echo "vm.max_map_count = 262144" >> /etc/sysctl.conf
-swapoff -a
-sysctl -p
-``` 
+
 
 #### **Baixando o binário da instalação do Elasticsearch**
+
+A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
+
 
 ```bash
 su - elastic
