@@ -100,6 +100,16 @@ Comando:
 ## ls /opt/elastic -lf 
 Você verá que a pasta elastic já está disponível com os dados já disponíveis
 
+# Ajustando o Sistema Operacional
+| Passo   | Sintaxe do comando                                         | Resultado esperado |
+|   01    |sudo                                                        | Criação do diretório <elastic>
+                                                                         e usuário elastic dentro da pasta /opt/elastic| 
+|   02    |chown elastic.elastic /opt/elastic -R                       |                    |
+|   03    |echo "elastic - nofile 65536" >> /etc/security/limits.conf  |                    |
+|   04    |echo "vm.swappiness = 1" >> /etc/sysctl.conf                |                    |
+|   05    |echo "vm.max_map_count = 262144" >> /etc/sysctl.conf        |                    |
+|   06    |sysctl -p                                                   |                    |
+|   07    |swapoff -a                                                  |                    |
 
 ```bash
 sudo -i
