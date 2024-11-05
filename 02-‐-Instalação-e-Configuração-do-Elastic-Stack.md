@@ -148,9 +148,9 @@ https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 
 | Passo     | Coluna 2       | Coluna 3       |
 |----------------|----------------|----------------|
-| 01    | Linha 1, C2    | Linha 1, C3    |
-| 02    | Linha 2, C2    | Linha 2, C3    |
-| 03    | Linha 3, C2    | Linha 3, C3    |
+| 01    | su – elastic    | Acessado usuário elastic.    |
+| 02    | /opt/elastic/elastic-instancia1  |Acessando o diretório conforme linha de comando, o arquivo de edição será o elasticsearch.yml    |
+| 03    | Vi config/elasticsearch.yml    | Editando o arquivo elasticsearch.yml   |
 | 04    | Linha 4, C2    | Linha 4, C3    |
 | 05    | Linha 5, C2    | Linha 5, C3    |
 
