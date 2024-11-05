@@ -103,13 +103,13 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 # Ajustando o Sistema Operacional
 | Passo        | Sintaxe do comando       | Resultado esperado    |
 |----------------|----------------|----------------|
-| Linha 1, C1    | Linha 1, C2    | Linha 1, C3    |
-| Linha 2, C1    | Linha 2, C2    | Linha 2, C3    |
-| Linha 3, C1    | Linha 3, C2    | Linha 3, C3    |
-| Linha 4, C1    | Linha 4, C2    | Linha 4, C3    |
-| Linha 5, C1    | Linha 5, C2    | Linha 5, C3    |
-| Linha 6, C1    | Linha 6, C2    | Linha 6, C3    |
-| Linha 7, C1    | Linha 7, C2    | Linha 7, C3    |
+| 01    |sudo    | Linha 1, C3    |
+| 02    | chown elastic.elastic /opt/elastic -R  | Linha 2, C3    |
+| 03    | echo "elastic - nofile 65536" >> /etc/security/limits.conf    | Linha 3, C3    |
+| 04    | echo "vm.swappiness = 1" >> /etc/sysctl.conf   | Linha 4, C3    |
+| 05    | echo "vm.max_map_count = 262144" >> /etc/sysctl.conf   | Linha 5, C3    |
+| 06    | sysctl -p    | Linha 6, C3    |
+| 07    | swapoff -a   | Linha 7, C3    |
 
 ```bash
 sudo -i
