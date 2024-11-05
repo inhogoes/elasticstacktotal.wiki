@@ -68,24 +68,8 @@ Explicações sobre a tabela:
 
 ### 2.3. Instalação e Configuração do Elasticsearch
 
-### 2.3.1 Preparando o ambiente
+O objetivo do ambiente de configuração é rodar o Elasticsearch, ou "levantar uma aplicação", o que se refere ao processo de iniciar a aplicação para que ela esteja em funcionamento. Iremos colocar três instâncias no ar, simulando três nós. Embora estejamos utilizando apenas uma máquina, devemos entender o conceito como se estivéssemos trabalhando em máquinas diferentes. Não se preocupe, essa definição será consolidada aos poucos.
 
-#### Instalação do Elasticsearch com Segurança e TLS
-
-**Sistema Operacional:**
-
-* Linux (Ubuntu 20.04 LTS utilizado como exemplo)
-
-**Requisitos:**
-
-* Espaço livre em disco de acordo com o tamanho da heap size e volume de dados a serem armazenados
-
-As versões 8 do elasticsearch oferece a configuração de segurança de forma automática, ou seja, basta apenas descompactar o elasticsearch e iniciá-lo que ele irá realizar as seguintes configurações automáticas:
-
-* Certificados e chaves para TLS são gerados para as camadas de transport e HTTP.
-* As configurações de TLS são gravadas no arquivo elasticsearch.yml.
-* Uma senha é gerada para o usuário elastic.
-* Um token é gerado para o Kibana.
 
 Vamos então iniciar nossa instância elasticsearch usando esse método:
 
