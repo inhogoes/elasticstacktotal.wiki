@@ -173,11 +173,14 @@ A memória Heap é uma área da memória onde os programas alocam espaço para a
 | 01    | cd /opt/elastic/elastic-instancia1    | Acessando o diretório elastic-instancia1    |
 | 02    | vi config/jvm.options.d/lab.options    | Criação do arquivo lab.options    |
 
+O arquivo lab.options terá no seu conteúdo 2(duas) linhas, conforme detalhamento da alteração.
+
+Detalhamento da alteração: 
+-Xms1g
+-Xmx1g
+
 Nota: 
 A JVM que foi criada para esta instância será de 1g. O tamanho deverá ser igual para os dois parâmetros. 
-
-Detalhamento da alteração
-![image](https://github.com/user-attachments/assets/a71918b2-d33b-4d88-80d3-b54882bcf4b2)
 
 
 #### **Iniciando a instancia Elasticsearch**
