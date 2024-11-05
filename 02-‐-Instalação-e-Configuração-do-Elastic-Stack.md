@@ -84,8 +84,6 @@ Ao acessar seu ambiente Linux, você estará no terminal de trabalho. Note que e
 
 Momento Linux:
 
-![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
-
 O momento Linux foi criado para que você se familiarize com os conceitos relacionados ao Elasticsearch e ao ambiente em que ele será instalado. Esse exercício serve para que você acostume-se com o contexto de execução de comandos no terminal, ou seja, na nossa área de trabalho
 
 Exemplo: 
@@ -101,6 +99,8 @@ criação do usuário elastic e diretório dentro da pasta: /opt/elastic.
 Comando: 
 ## ls /opt/elastic -lf 
 Você verá que a pasta elastic já está disponível com os dados já disponíveis
+
+![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
 
 # Ajustando o Sistema Operacional
 | Passo          | Sintaxe do comando       | Resultado esperado    |
