@@ -146,6 +146,16 @@ Caso você tenha interesse você pode pesquisar nos seguintes sites:
 https://www.linuxforce.com.br/comandos-linux/comandos-linux-comando-vi/ \
 https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 
+| Passos     | Sintaxe do comando                 | Resultado esperado  |
+|--------- --|------------------------------------|---------------------|
+| 01         | su – elastic                       | Acessado usuário elastic.    |
+| 02         | /opt/elastic/elastic-instancia1    | Acessando o diretório conforme linha de comando, o arquivo de edição será o elasticsearch.yml    |
+| 03         |Vi config/elasticsearch.yml    | Editando o arquivo elasticsearch.yml    |
+| Linha 4, C1    | Linha 4, C2    | Linha 4, C3    |
+| Linha 5, C1    | Linha 5, C2    | Linha 5, C3    |
+| Linha 6, C1    | Linha 6, C2    | Linha 6, C3    |
+| Linha 7, C1    | Linha 7, C2    | Linha 7, C3    |
+
 ```bash
 su - elastic
 cd /opt/elastic/elastic-instancia1
