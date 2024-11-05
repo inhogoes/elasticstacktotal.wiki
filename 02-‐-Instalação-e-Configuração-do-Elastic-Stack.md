@@ -76,9 +76,24 @@ Durante a configuração do nosso cluster, uma etapa em especial merece atençã
 
 A heap deve ser alocada considerando sempre metade (½) da memória disponível. Após configurarmos o ambiente, também iniciaremos o Kibana para validar a comunicação entre o Elasticsearch e o Kibana.
 
-Vamos então iniciar nossa instância elasticsearch usando esse método:
+Vamos então iniciar a configuração da nossa instancia. 
 
 #### **Ajustando o sistema operacional**
+
+Ao acessar seu ambiente Linux, você estará no terminal de trabalho. Note que estamos logados como o usuário root, com todos os privilégios necessários para manipulação do Sistema Operacional. 
+
+Momento Linux:
+
+![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
+
+
+O momento Linux foi criado para que você se familiarize com os conceitos relacionados ao Elasticsearch e ao ambiente em que ele será instalado. Esse exercício serve para que você se acostume com o contexto de execução de comandos no terminal, ou seja, na nossa área de trabalho
+
+
+
+
+
+
 ```bash
 sudo -i
 useradd -d /opt/elastic -m elastic
