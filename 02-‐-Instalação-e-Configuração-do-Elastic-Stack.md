@@ -97,7 +97,8 @@ Comando:
 criação do usuário elastic e diretório dentro da pasta: /opt/elastic. 
 
 Comando: 
-## ls /opt/elastic -lf você verá que a pasta elastic já está disponível com os dados já disponíveis
+## ls /opt/elastic -lf 
+Você verá que a pasta elastic já está disponível com os dados já disponíveis
 
 
 ```bash
