@@ -129,14 +129,10 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 06   | mkdir elastic-instancia1/config/certs    | Criando dentro do diretório elastic-instancia1/config/certs    |
 | 07    | mv elasticsearch-8.12.1 elastic-instancia1   | O comando mv nesse contexto tem o objetivo de renomear o diretório elasticsearch-8.12.1 para elastic-instancia1.     |
 | 08    | mkdir elastic-instancia1/config/certs   | Criação do diretório certs   |
-```bash
-su - elastic
-cd /opt/elastic
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
-tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz 
-mv elasticsearch-8.12.1 elastic-instancia1 
-mkdir elastic-instancia1/config/certs
-```
+
+Após a execução do passo 07 nós teremos a seguinte estrutura: 
+![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
+
 
 #### **Configurando o Elasticsearch em modo automático**
 
