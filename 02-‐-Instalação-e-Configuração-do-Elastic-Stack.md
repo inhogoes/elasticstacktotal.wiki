@@ -127,8 +127,8 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 04   | tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.    | Descompactando o arquivo binário do elasticsearch    |
 | 05    | mv elasticsearch-8.12.1 elastic-instancia1    |Renomeando o diretório elasticsearch-8.12.1 para elastic-instancia1  |
 | 06   | mkdir elastic-instancia1/config/certs    | Criando dentro do diretório elastic-instancia1/config/certs    |
-| 07    | mv elasticsearch-8.12.1 elastic-instancia1   | Linha 7, C3    |
-| 08    | Linha 7, C2    | Linha 7, C3    |
+| 07    | mv elasticsearch-8.12.1 elastic-instancia1   | O comando mv nesse contexto tem o objetivo de renomear o diretório elasticsearch-8.12.1 para elastic-instancia1.     |
+| 08    | mkdir elastic-instancia1/config/certs   | Criação do diretório certs   |
 ```bash
 su - elastic
 cd /opt/elastic
