@@ -143,7 +143,7 @@ Neste ponto nos vamos editar o arquivo elasticsearch.yml (ou YAML) são arquivos
 Estaremos utilizando o editor de texto ( vi  ) para realização das nossas alterações. 
 Caso você tenha interesse você pode pesquisar nos seguintes sites:
 
-https://www.linuxforce.com.br/comandos-linux/comandos-linux-comando-vi/
+https://www.linuxforce.com.br/comandos-linux/comandos-linux-comando-vi/ \
 https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 
 ```bash
