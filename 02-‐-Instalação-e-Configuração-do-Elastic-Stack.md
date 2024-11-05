@@ -72,6 +72,9 @@ O objetivo do ambiente de configuração é rodar o Elasticsearch, ou "levantar 
 
 ![image](https://github.com/user-attachments/assets/d4c35311-80d8-44e8-bf92-c6a963dc573c)
 
+Durante a configuração do nosso cluster, uma etapa em especial merece atenção: a configuração da heap de memória. A heap é a área de memória que será utilizada para alocação dinâmica durante a execução do Elasticsearch. Nesta fase, configuraremos 1 GB para a heap.
+
+A heap deve ser alocada considerando sempre metade (½) da memória disponível. Após configurarmos o ambiente, também iniciaremos o Kibana para validar a comunicação entre o Elasticsearch e o Kibana.
 
 Vamos então iniciar nossa instância elasticsearch usando esse método:
 
