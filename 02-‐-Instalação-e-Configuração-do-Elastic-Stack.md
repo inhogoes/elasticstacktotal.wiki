@@ -154,7 +154,7 @@ https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 
 ## **Detalhamento da alteração**
 
-cluster.name: cluster-sobrenome
+cluster.name: cluster-sobrenome \
 node.name: node1
 
 ![image](https://github.com/user-attachments/assets/cc7648b0-cd22-427c-ae99-d60adaa5bbe6)
