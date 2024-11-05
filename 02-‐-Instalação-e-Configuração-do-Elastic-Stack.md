@@ -103,7 +103,7 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 # Ajustando o Sistema Operacional
 | Passo          | Sintaxe do comando       | Resultado esperado    |
 |----------------|--------------------------|-----------------------|
-| 01    |sudo    | Linha 1, C3              | Criação do diretório <elastic> e usuário elastic dentro da pasta /opt/elastic
+| 01             |useradd -d /opt/elastic -m elastic   | Criação do diretório <elastic> e usuário elastic dentro da pasta /opt/elastic              | 
 | 02    | chown elastic.elastic /opt/elastic -R  | Mudar o permissionamento da pasta no sentido de quem é do e quem é o grupo dono da pasta.     |
 | 03    | echo "elastic - nofile 65536" >> /etc/security/limits.conf    | Setando o limits do kernel para o máximo possível. Este recurso é utilizado pelo elastic.   |
 | 04    | echo "vm.swappiness = 1" >> /etc/sysctl.conf   | Desabilitando o swappiness da máquina. No nó de elastic não habilitamos swap    |
