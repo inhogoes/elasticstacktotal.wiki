@@ -276,7 +276,8 @@ Generate an enrollment token for Kibana instances with
 Generate an enrollment token for Elasticsearch nodes with
 '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
 
-![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
+![image](https://github.com/user-attachments/assets/9b08595c-7a56-485f-9a61-bb86c889c9b6)
+
 
 #### **Alterando a senha do usuário Elastic**
 
