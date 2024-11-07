@@ -197,13 +197,13 @@ Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos 
 
 | Passo | Sintaxe do comando | Resultado esperado |
 |----------|----------|----------|
-| 01  | Diretório: cd /opt/elastic/elastic-instancia1   | acesse o diretório da instancia1 |
-| 02 | ./bin/elasticsearch -p pid -d | Inicialização do Elasticsearch liberando o terminal  |
+| 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
+| 02 | './bin/elasticsearch -p pid -d' | Inicialização do Elasticsearch liberando o terminal  |
 
 Nota: 
 
-./bin : Diretório do binário elasticsearch
--p : Processo recebido do Kernel do linux
+./bin : Diretório do binário elasticsearch \
+-p : Processo recebido do Kernel do linux \
 pid: Arquivo gerado onde será gravado o número do processo
 
 ```bash
