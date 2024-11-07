@@ -193,12 +193,18 @@ Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos 
 - Conexões e Segurança.
 
 
-![image](https://github.com/user-attachments/assets/7ae6b7ab-3ecf-4bd1-9a64-37bbb2c03770)
+![image](https://github.com/user-attachments/assets/fc8d624b-5e8a-403e-9e6e-dca7e5d518b5)
 
- 
+| Passo | Sintaxe do comando | Resultado esperado |
+|----------|----------|----------|
+| 01  | Diretório: cd /opt/elastic/elastic-instancia1   | acesse o diretório da instancia1 |
+| 02 | ./bin/elasticsearch -p pid -d | Inicialização do Elasticsearch liberando o terminal  |
 
+Nota: 
 
-
+./bin : Diretório do binário elasticsearch
+-p : Processo recebido do Kernel do linux
+pid: Arquivo gerado onde será gravado o número do processo
 
 ```bash
 cd /opt/elastic/elastic-instancia1
