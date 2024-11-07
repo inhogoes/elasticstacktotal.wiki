@@ -237,9 +237,9 @@ Visão Geral
 | Passo      | Coluna 2   | Coluna 3   | Coluna 4   |
 |------------|------------|------------|------------|
 | 01         | # Enable security features    | xpack.security.enabled: true     | Habilitou a segurnça   |
-| 02         | Valor 4    | Valor 5    | Valor 6    |
-| 03         | Valor 7    | Valor 8    | Valor 9    |
-| 04         | Valor 10   | Valor 11   | Valor 12   |
+| 02         | # Capacity hability Token     | xpack.security.enrollment.enabled: true    | Habilitou a capacidade de Gerar Token |
+| 03         | # Enable encryption for HTTP API cliente connectins, such as kibana, Logstash, and Agentes <br>| xpack.security.http.ssl:<br> enabled: true<br> keystore.path: certs/http.p12<br>| Habilitou o ssl para certificado p12   |
+| 04         | # Enable encryption and mutual authentication between cluster nodes |xpack.security.transport.ssl <br> enabled:true <br> verificatin mode: certification <br> keystore.path: certs/transport.p12 <br> truststore.path: certes/trasnsport.12 | Habilitou a comunicação com os nós com certificado p12   |
 | 05         | Valor 13   | Valor 14   | Valor 15   |
 | 06         | Valor 16   | Valor 17   | Valor 18   |
 | 07         | Valor 19   | Valor 20   | Valor 21   |
