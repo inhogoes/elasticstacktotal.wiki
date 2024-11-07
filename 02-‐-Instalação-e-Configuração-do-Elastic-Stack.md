@@ -216,12 +216,11 @@ Verificando qual o valor do pid indicando o número da porta que está sendo uti
 
 $ ps aux | grep node \ 
 Resultado esperado: \
-Verificando qual o valor do pid, indicando o número da porta que está sendo utilizda  
+Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada  
 
 $ ps aux | grep instancia \
 Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada
 Nota: mesmo efeito do comando $ ss –lntp
-
 
 ```bash
 cd /opt/elastic/elastic-instancia1
