@@ -192,7 +192,6 @@ Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos 
 - Configuração das rotinas de monitoramento e manutenção;
 - Conexões e Segurança.
 
-
 ![image](https://github.com/user-attachments/assets/fc8d624b-5e8a-403e-9e6e-dca7e5d518b5)
 
 | Passo | Sintaxe do comando | Resultado esperado |
@@ -276,12 +275,27 @@ Generate an enrollment token for Kibana instances with
 Generate an enrollment token for Elasticsearch nodes with
 '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
 
-![image](https://github.com/user-attachments/assets/9b08595c-7a56-485f-9a61-bb86c889c9b6)
-
+```
+![image](https://github.com/user-attachments/assets/fc8d624b-5e8a-403e-9e6e-dca7e5d518b5)
 
 #### **Alterando a senha do usuário Elastic**
 
-```bash
+Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do Autoconfiguration Information, uma vez que a autenticação e autorização foram habilitadas no momento da inicialização. Ou seja, o TLS, assim como as camadas de transporte e HTTP, foram devidamente habilitados e configurados. São elas:
+
+|  Passo    | Descrição   | Sintaxe do comando: Elasticsearch para binário ( bin )   |
+|------|------------|------------|
+|   01   | Geração de senha para o superusuário integrado para o elastic    | Ex: G9nWw7MUdcRpPTUM_so+ <br> Nota: senha gerada automaticamente no <br> momento da instalação   |
+|      |            |            |
+|   02   | Reconfiguração do node em caso do mesmo já estar <br> vinculado ao cluster | ./bin/elasticsearch-reconfigure-node -- enroolment-token <token-here> <br>   Nota: Senha gerada automaticamente no momento da inicialização do Elastic    |
+|        |            |            |
+|   03   | Redefinição da senha de Superusuário interno    | ./bin/elasticsearch-reset-password -u elastic |
+|        |            |            |
+|   04   | Geração do token para instância do kibana    | ./bin/elasticsearch-create-enrollment-token -s kibana |
+|        |            |            |
+|  05    | Geração do token para os nó do Elasticsearch | ./bin/elasticsearch-create-enrollment-token -s node  |
+|        |            |            |
+
+
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-reset-password -i -u elastic
 
@@ -289,7 +303,7 @@ This tool will reset the password of the [elastic] user.
 You will be prompted to enter the password.
 Please confirm that you would like to continue [y/N]y
 informe a senha 123456
-```
+
 
 #### **Instalando o Kibana**
 
