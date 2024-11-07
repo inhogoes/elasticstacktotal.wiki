@@ -220,14 +220,18 @@ Verificando qual o valor do pid, indicando o número da porta que está sendo ut
 
 $ ps aux | grep instancia 
 Resultado esperado: \
-Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada
+Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada \
 Nota: mesmo efeito do comando $ ss –lntp
+
+Resultado esperado:
+
+![image](https://github.com/user-attachments/assets/3836eec0-ccf5-41f0-9bb5-e8b99d89daeb)
 
 ```bash
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch -p pid -d
 ```
-
+Assim que o Elasticsearch é inicializado, entra em ação o Security Autoconfiguration Information. Essa funcionalidade tem como objetivo configurar automaticamente as definições de segurança essenciais para proteger o cluster, especialmente em ambientes de produção. Foi introduzida para simplificar o processo de segurança, reduzindo a necessidade de configuração manual e contribuindo diretamente para a proteção dos dados.
 
 Após a instalação o seguinte resultado é exibido: 
 
