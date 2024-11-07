@@ -292,18 +292,62 @@ Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do 
 |        |            |            |
 |   04   | Geração do token para instância do kibana    | ./bin/elasticsearch-create-enrollment-token -s kibana |
 |        |            |            |
-|  05    | Geração do token para os nó do Elasticsearch | ./bin/elasticsearch-create-enrollment-token -s node  |
+|   05   | Geração do token para os nó do Elasticsearch | ./bin/elasticsearch-create-enrollment-token -s node  |
 |        |            |            |
 
 
+Alterando senha do Elasticsearch
+
+Conforme já mencionamos, nossa primeira interação após a inicialização do Elasticsearch será a alteração da senha do Elastic. No exemplo abaixo estaremos executando o Passo 03
+
+
 cd /opt/elastic/elastic-instancia1
-./bin/elasticsearch-reset-password -i -u elastic
+./bin/elasticsearch-reset-password -u elastic -i 
 
 This tool will reset the password of the [elastic] user.
 You will be prompted to enter the password.
 Please confirm that you would like to continue [y/N]y
-informe a senha 123456
+informe a senha: 123456
 
+Resultado esperado: 
+
+![image](https://github.com/user-attachments/assets/86d7beef-9993-441c-834f-e0dc7955c92a) 
+
+Conforme você irá perceber o elasticsearch emitiu mensagem “user sucessfully reset” indicando que a senha foi devidamente alterada. 
+O que já é um indicativo de que a instância está no ar e rodando normalmente. 
+Mas podemos verificar se o elasticsearch subiu e/ou está rodando na porta padrão que é a porta 9200. Também podemos realizar um teste de comunicação com a porta. 
+
+``` bash
+Sintaxe do comando: \
+$ ss - lntp
+
+```
+
+![image](https://github.com/user-attachments/assets/8e99a5c3-ab27-4cff-9dc8-c88af1ee7281)
+
+Também podemos verificar informações do node, na linha de comando digite: 
+curl –u elastic –X GET https://localhost:9200/ –k
+
+Resultado esperado: 
+{
+  "name" : "node1", \
+  "cluster_name" : "cluster-sobrenome", \
+  "cluster_uuid" : "fayXPygARz-xgu0FQRJMUg", \
+  "version" : { \
+    "number" : "8.12.1", \
+    "build_flavor" : "default", \
+    "build_type" : "tar", \
+    "build_hash" : "6185ba65d27469afabc9bc951cded6c17c21e3f3", \
+    "build_date" : "2024-02-01T13:07:13.727175297Z", \
+    "build_snapshot" : false, \
+    "lucene_version" : "9.9.2", \
+    "minimum_wire_compatibility_version" : "7.17.0", \
+    "minimum_index_compatibility_version" : "7.0.0" \
+  }, \
+  "tagline" : "You Know, for Search" \
+} 
+
+### Paranbéns ! Nossa primeira instância está no ar.
 
 #### **Instalando o Kibana**
 
