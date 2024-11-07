@@ -206,11 +206,20 @@ Nota:
 -p : Processo recebido do Kernel do linux \
 pid: Arquivo gerado onde será gravado o número do processo
 
-Nosso terminal será liberado
+Após a execução do comando, o terminal será liberado para novas entradas. Podemos então verificar se o Elasticsearch conseguiu realizar todas as configurações corretamente.
+
+| Passo        | Sintaxe do comando | Resultado esperado|
+|----------------|----------------|----------------|
+| 01      | `ss -lntp`      | Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada  |
+| 02      | `ps aux | grep node`      | Verificando se a instância está no ar      |
+| 03      | `ps aux | grep instancia`      | Verificando qual o valor do pid, indicando o número da porta que está sendo utilizda     |
+
+
 ```bash
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch -p pid -d
 ```
+
 
 Após a instalação o seguinte resultado é exibido: 
 
