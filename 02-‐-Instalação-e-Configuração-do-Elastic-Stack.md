@@ -249,6 +249,10 @@ Veja como ficou o arquivo: elasticsearch.yml
 
 ![image](https://github.com/user-attachments/assets/56f99dc7-33f2-44b2-8bb5-33494ac77989)
 
+Ao inicializar o Elasticsearch, a configuração automática de segurança (Security Auto Configuration) é realizada automaticamente. Como estamos configurando o Elasticsearch a partir do seu binário, as informações de configuração estarão disponíveis no arquivo elasticsearch.yml. As configurações de segurança são aplicadas automaticamente assim que o Elasticsearch é inicializado.
+
+Para os pacotes .deb e .rpm, as informações de segurança estarão disponíveis sempre que o padrão de instalação e configuração desses pacotes for utilizado e serão apresentados na tela. Uma solução razoável para que você não perca dos dados do Security autoconfiguration information é salvar as informações em um arquivo txt, para que que você possa recuperá-lo sempre que necessário
+
 ```bash
 --------------------------- Security autoconfiguration information ------------------------------
 
@@ -272,7 +276,7 @@ Generate an enrollment token for Kibana instances with
 Generate an enrollment token for Elasticsearch nodes with
 '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
 
--------------------------------------------------------------------------------------------------
+![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
 
 #### **Alterando a senha do usuário Elastic**
 
