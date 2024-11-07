@@ -240,7 +240,7 @@ Visão Geral
 | 02         | # Capacity hability Token     | xpack.security.enrollment.enabled: true    | Habilitou a capacidade de Gerar Token |
 | 03         | # Enable encryption for HTTP API cliente connectins, such as kibana, Logstash, and Agentes <br>| xpack.security.http.ssl:<br> enabled: true<br> keystore.path: certs/http.p12<br>| Habilitou o ssl para certificado p12   |
 | 04         | # Enable encryption and mutual authentication between cluster nodes |xpack.security.transport.ssl <br> enabled:true <br> verificatin mode: certification <br> keystore.path: certs/transport.p12 <br> truststore.path: certes/trasnsport.12 | Habilitou a comunicação com os nós com certificado p12   |
-| 05         | Valor 13   | Valor 14   | Valor 15   |
+| 05         | # Create a new cluster with the current node only <br> # Additional nodes can still join the cluster later <br>  |cluster.initial master nodes: ["node1"]   | Inicializou com `initial`no cluster para node1   |
 | 06         | Valor 16   | Valor 17   | Valor 18   |
 | 07         | Valor 19   | Valor 20   | Valor 21   |
 
