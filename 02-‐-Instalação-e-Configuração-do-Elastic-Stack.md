@@ -244,12 +244,10 @@ Visão Geral
 | 06         | # Allow HTTP API connections from anywhere <br> # Connections are encryted and require user authentication  | <br> http.host: 0.0.0.0    | Definição do http.host  |
 | 07         | # Allow other nodes to joing the cluster from anywhere <br> # Connections are encrypted and mutually authenticated <br># transport.host: 0.0.0.0   | # Não se aplica #  | Especificando camada de transporte.  |
 
+Begin Secutity Auto Configuration \
+Veja como ficou o arquivo: elasticsearch.yml
 
- 
-
-
-
-Detalhamento das configurações: 
+![image](https://github.com/user-attachments/assets/56f99dc7-33f2-44b2-8bb5-33494ac77989)
 
 ```bash
 --------------------------- Security autoconfiguration information ------------------------------
