@@ -218,7 +218,8 @@ $ ps aux | grep node \
 Resultado esperado: \
 Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada  
 
-$ ps aux | grep instancia \
+$ ps aux | grep instancia 
+Resultado esperado: \
 Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada
 Nota: mesmo efeito do comando $ ss –lntp
 
