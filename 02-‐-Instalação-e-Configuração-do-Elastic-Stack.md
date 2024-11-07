@@ -185,6 +185,14 @@ A JVM que foi criada para esta instância será de 1g. O tamanho deverá ser igu
 
 #### **Iniciando a instancia Elasticsearch**
 
+
+![image](https://github.com/user-attachments/assets/7ae6b7ab-3ecf-4bd1-9a64-37bbb2c03770)
+
+
+
+
+
+
 ```bash
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch -p pid -d
