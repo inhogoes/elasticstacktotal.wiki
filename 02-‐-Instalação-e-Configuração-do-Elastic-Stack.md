@@ -184,11 +184,18 @@ A JVM que foi criada para esta instância será de 1g. O tamanho deverá ser igu
 
 
 #### **Iniciando a instancia Elasticsearch**
+Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos inicializando a aplicação, para que as configurações essenciais contribuam para o seu bom funcionamento como ferramenta de análise. A inicialização é necessária para que sejam configurados componentes e recursos fundamentais, tais como: 
+
+- Configuração do cluster;
+- Indexação e alocação dos Shards;
+- Recuperação de dados; 
+- Configuração das rotinas de monitoramento e manutenção;
+- Conexões e Segurança.
 
 
 ![image](https://github.com/user-attachments/assets/7ae6b7ab-3ecf-4bd1-9a64-37bbb2c03770)
 
-
+ 
 
 
 
