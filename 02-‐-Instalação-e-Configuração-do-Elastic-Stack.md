@@ -206,6 +206,7 @@ Nota:
 -p : Processo recebido do Kernel do linux \
 pid: Arquivo gerado onde será gravado o número do processo
 
+Nosso terminal será liberado
 ```bash
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch -p pid -d
