@@ -349,75 +349,6 @@ Resultado esperado:
 
 ### Paranbéns ! Nossa primeira instância está no ar.
 
-#### **Instalando o Kibana**
-
-```bash
-su - elastic 
-cd /opt/elastic/
-wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz 
-tar zxfv kibana-8.12.1-linux-x86_64.tar.gz
-mv kibana-8.12.1 kibana
-cd kibana 
-```
-
-#### **Configurando o Kibana**
-
-```bash
-vi /opt/elastic/kibana/config/kibana.yml
-
-server.host: "0.0.0.0"
-
-# Configurando o nível de log e sua saida
-logging.root.level: info
-logging.appenders.default:
-  type: file
-  fileName: logs/kibana.log
-  layout:
-    type: json
-```
-
-#### **Gerando o token para configuração do Kibana**
-Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
-
-```bash
-su - elastic
-cd /opt/elastic/elastic-instancia1
-./bin/elasticsearch-create-enrollment-token -s kibana
-```
-Guarde o token gerado pois iremos utiliza-lo em breve! 
-
-#### **Iniciando o Kibana**
-
-```bash
-su - elastic
-cd /opt/elastic/kibana
-./bin/kibana
-```
-Observação: No console o Kibana exibirá uma url. Abra seu navegador e acessa a url informada conforme exemplo abaixo: 
-![](https://github.com/tornis/elastic-observability/blob/main/kibana_token.png)
-
-#### **Inserindo token no Kibana**
-
-A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o ingresso do kibana conforme exemplo e depois clique no botão "Configure Elastic". Agora o Kibana solicita um token de validação para que a configuração possa iniciar. Esse token está na tela de start do Kibana
-
-![](https://github.com/tornis/elastic-observability/blob/main/kibana_token2.png)
-
-Observação: Algumas instalações podem solicitar um novo token pós fornecimento do token. Esse token de 6 caracteres está localizado no console quando vc iniciou o Kibana  
-
-#### **Iniciando o Kibana em background**
-
-```bash
-su - elastic
-cd /opt/elastic/kibana
-./bin/kibana &
-```
-
-#### **Parando o Kibana**
-```bash
-su - elastic
-cd /opt/elastic/kibana
-kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
-```
 
 #### **Instalando a Instância 2 do Elastisearch**
 Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
@@ -533,7 +464,6 @@ Como root instalar o Unzip
    apt install unzip
    ```
 
-
 #### Passo 1: Gerar Certificados Autoassinados
 
 O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
@@ -561,8 +491,76 @@ O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para ger
    ```
    Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
 
-
 Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
+
+#### **Instalando o Kibana**
+
+```bash
+su - elastic 
+cd /opt/elastic/
+wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz 
+tar zxfv kibana-8.12.1-linux-x86_64.tar.gz
+mv kibana-8.12.1 kibana
+cd kibana 
+```
+
+#### **Configurando o Kibana**
+
+```bash
+vi /opt/elastic/kibana/config/kibana.yml
+
+server.host: "0.0.0.0"
+
+# Configurando o nível de log e sua saida
+logging.root.level: info
+logging.appenders.default:
+  type: file
+  fileName: logs/kibana.log
+  layout:
+    type: json
+```
+#### **Gerando o token para configuração do Kibana**
+Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
+
+```bash
+su - elastic
+cd /opt/elastic/elastic-instancia1
+./bin/elasticsearch-create-enrollment-token -s kibana
+```
+Guarde o token gerado pois iremos utiliza-lo em breve! 
+
+#### **Iniciando o Kibana**
+
+```bash
+su - elastic
+cd /opt/elastic/kibana
+./bin/kibana
+```
+Observação: No console o Kibana exibirá uma url. Abra seu navegador e acessa a url informada conforme exemplo abaixo: 
+![](https://github.com/tornis/elastic-observability/blob/main/kibana_token.png)
+
+#### **Inserindo token no Kibana**
+
+A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o ingresso do kibana conforme exemplo e depois clique no botão "Configure Elastic". Agora o Kibana solicita um token de validação para que a configuração possa iniciar. Esse token está na tela de start do Kibana
+
+![](https://github.com/tornis/elastic-observability/blob/main/kibana_token2.png)
+
+Observação: Algumas instalações podem solicitar um novo token pós fornecimento do token. Esse token de 6 caracteres está localizado no console quando vc iniciou o Kibana  
+
+#### **Iniciando o Kibana em background**
+
+```bash
+su - elastic
+cd /opt/elastic/kibana
+./bin/kibana &
+```
+
+#### **Parando o Kibana**
+```bash
+su - elastic
+cd /opt/elastic/kibana
+kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
+```
 
 1. Abra o arquivo `config/kibana.yml` no editor de sua preferência.
 2. Adicione ou atualize as seguintes configurações para apontar para os certificados que você acabou de criar:
