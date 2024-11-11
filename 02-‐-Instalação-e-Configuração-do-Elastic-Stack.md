@@ -452,46 +452,6 @@ curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 ```
 Deverá ser exibido 3 linhas contendo as informações das 3 instancias configuradas 
 
-### 2.4 - Configurando Certificados no Kibana
-
-Para configurar o Kibana com certificados autoassinados, você precisa gerar os certificados usando as ferramentas fornecidas pelo Elasticsearch e, em seguida, configurar o Kibana para usá-los. Abaixo está um guia passo a passo sobre como realizar esse processo.
-
-**Pré-Requisitos
-Como root instalar o Unzip
-
-   ```shell
-   su - root 
-   apt install unzip
-   ```
-
-#### Passo 1: Gerar Certificados Autoassinados
-
-O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
-
-1. Abra o terminal no servidor onde o Elasticsearch está instalado.
-2. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
-
-   ```shell
-   su - elastic 
-   bash
-   cd /opt/elastic/elastic-instancia1
-   ./bin/elasticsearch-certutil ca --days 365 --pem --out /opt/elastic/kibana/config/ca.zip
-   cd /opt/elastic/kibana/config
-   unzip ca.zip
-   ```
-   Esse comando cria um arquivo (`ca.zip`) no diretório `config/kibana/`.
-
-#### Passo 2: Gerar certificado do Kibana
-
-  ```shell
-   cd /opt/elastic/elastic-instancia1
-   ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
-   cd /opt/elastic/kibana/config
-   unzip kibana.zip
-   ```
-   Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
-
-Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
 
 #### **Instalando o Kibana**
 
@@ -598,6 +558,49 @@ Esses passos garantem que a comunicação entre os usuários e o Kibana seja cri
 O Elasticsearch oferece várias ferramentas de linha de comando que auxiliam na gestão, manutenção e interação com o cluster. Aqui estão alguns dos principais scripts de linha de comando e suas respectivas funções:
 
 _Observação: Todos os scripts citados estão dentro de do diretório padrão do Elasticsearch em $ES_PATH/bin_ 
+
+### 2.4 - Configurando Certificados no Kibana
+
+Para configurar o Kibana com certificados autoassinados, você precisa gerar os certificados usando as ferramentas fornecidas pelo Elasticsearch e, em seguida, configurar o Kibana para usá-los. Abaixo está um guia passo a passo sobre como realizar esse processo.
+
+**Pré-Requisitos
+Como root instalar o Unzip
+
+   ```shell
+   su - root 
+   apt install unzip
+   ```
+
+#### Passo 1: Gerar Certificados Autoassinados
+
+O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
+
+1. Abra o terminal no servidor onde o Elasticsearch está instalado.
+2. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
+
+   ```shell
+   su - elastic 
+   bash
+   cd /opt/elastic/elastic-instancia1
+   ./bin/elasticsearch-certutil ca --days 365 --pem --out /opt/elastic/kibana/config/ca.zip
+   cd /opt/elastic/kibana/config
+   unzip ca.zip
+   ```
+   Esse comando cria um arquivo (`ca.zip`) no diretório `config/kibana/`.
+
+#### Passo 2: Gerar certificado do Kibana
+
+  ```shell
+   cd /opt/elastic/elastic-instancia1
+   ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
+   cd /opt/elastic/kibana/config
+   unzip kibana.zip
+   ```
+   Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
+
+Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
+
+
 
 #### 1. `elasticsearch`
 
