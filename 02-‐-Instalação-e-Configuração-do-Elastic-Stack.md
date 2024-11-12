@@ -388,10 +388,14 @@ Resultado Experado: Token
 |---------------------------------------------------------------|
 |  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcu <br> MTMyOjkyMDAiXSwiZmdyIjoiMTRjMTBkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFk <br> OTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleSI6IklrMFlIcE1CeGhzRjA2dE91eWhzOmxwd2dCVDZYVHltQV9pX1VhZTZ5SFEifQ==             |
 
+Importante: Guarde este token para ser utilizado na Instância 2. O token terá validade de 30 minutos, após este período será necessário gerar um outro token. 
 
+Momento Linux !
 
+![image](https://github.com/user-attachments/assets/6a61dbcb-a224-491d-8482-7f6202bffed1)
 
-Salve o Token
+parei aqui
+
 
 ```bash
 cd /opt/elastic
