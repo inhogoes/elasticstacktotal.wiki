@@ -349,10 +349,30 @@ Resultado esperado:
 
 ### Paranbéns ! Nossa primeira instância está no ar.
 
+Momento Linux !
+
+![image](https://github.com/user-attachments/assets/934948e1-691f-4897-a44e-f21037351eaa)
+
+Talvez você sem lembre que nós fizemos o download do arquivo binário do Elasticsearch elasticsearch-8.12.1-linux-x86_64.tar.gz. Conforme estrutura abaixo: 
+
+![image](https://github.com/user-attachments/assets/a51398f9-6c55-49af-a27d-db2685f11e41)
+
+Note que a instancia1 foi criada a partir do arquivo binário após ter sido descompactado, o mesmo foi renomeado com o propósito de identificar a instância de trabalho. 
+Caso você tenha excluído o arquivo e/ou ainda não tenha executado o download você pode utilizar o seguinte comando: 
+
+https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
 
 
 #### **Instalando a Instância 2 do Elastisearch**
 
+A primeira atividade de configuração do nosso laboratório será a configuração da Instância 2, utilizando os mesmos critérios de configuração da instância, com uma única diferença. O processo será exatamente o mesmo considerando as questões de empacotamento, e pequenas particularidades. Também vamos gerar um novo token para que a instância 2 possa ingressar no cluster. 
+
+Para que o token possa ser gerado o pré-requisito é que a Instância 1 esteja no ar, ou seja, a instância 1 utilizada para a geração do token. 
+
+Você pode verificar através do comando: 
+# ss -lntp
+
+![image](https://github.com/user-attachments/assets/9ede163d-ac13-4c92-8bbb-bb16ab1fb6b4)
 
 
 Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
