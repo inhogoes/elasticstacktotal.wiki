@@ -394,8 +394,6 @@ Momento Linux !
 
 ![image](https://github.com/user-attachments/assets/6a61dbcb-a224-491d-8482-7f6202bffed1)
 
-parei aqui
-
 
 ```bash
 cd /opt/elastic
