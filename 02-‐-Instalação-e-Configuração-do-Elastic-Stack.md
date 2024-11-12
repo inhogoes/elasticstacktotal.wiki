@@ -382,6 +382,15 @@ su - elastic
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-create-enrollment-token -s node
 ```
+Resultado Experado: Token 
+
+| Token gerado pela Instância 1 para a Instância 2              |
+|---------------------------------------------------------------|
+|  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcu <br> MTMyOjkyMDAiXSwiZmdyIjoiMTRjMTBkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFk <br> OTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleSI6IklrMFlIcE1CeGhzRjA2dE91eWhzOmxwd2dCVDZYVHltQV9pX1VhZTZ5SFEifQ==             |
+
+
+
+
 Salve o Token
 
 ```bash
