@@ -448,9 +448,7 @@ vi config/jvm.options.d/lab.options
 -Xms1g
 -Xmx1g
 ```
-
 Conforme já estudamos este parâmetro tem o objetivo de limitar o tamanho da instância. 
-Salve o arquivo e vamos iniciar a nossa instância 2.
 
 Salve o arquivo e vamos iniciar a nossa instância 2.
 
@@ -471,6 +469,11 @@ su - elastic
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-create-enrollment-token -s node
 ```
+Resultado esperado: 
+| Token gerado pela Instância 1 para a Instância 2              |
+|---------------------------------------------------------------|
+|  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMT <br> BkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleS <br> I6IkprMUpIcE1CeGhzRjA2dE9jU2pYOmJVRnpzRk5MU2FtSFVFM0FFc1o1UHcifQ==             |
+
 Salve o Token
 
 ```bash
@@ -480,6 +483,7 @@ mv elasticsearch-8.12.1 elastic-instancia3
 ```
 
 #### **Configurando a Instância 3 do Elastisearch**
+
 Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 3. Para isso siga o modelo abaixo:
 
 ```bash
@@ -491,9 +495,17 @@ node.name: node3
 http.port: 9203
 transport.port: 9303
 ```
+![image](https://github.com/user-attachments/assets/5932b394-f4e3-435f-99c8-8371a032f875)
+
+Alterando as portas: 
+
+![image](https://github.com/user-attachments/assets/e8f77fd1-44f4-4f7c-903a-49df2206a548)
+
 
 #### **Configurando Heap da Instância 3 do Elastisearch**
+
 Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
+
 ```bash
 cd /opt/elastic/elastic-instancia3
 vi config/jvm.options.d/lab.options
@@ -511,7 +523,11 @@ cd /opt/elastic/elastic-instancia3
 ```
 
 #### **Verificando se todos os nodes estão ativos e funcionas**
+
 Em qualquer instancia execute o comando abaixo:
+
+![image](https://github.com/user-attachments/assets/f09ac329-6951-4236-9096-570cf509b1f3)
+
 
 ```bash
 curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic 
