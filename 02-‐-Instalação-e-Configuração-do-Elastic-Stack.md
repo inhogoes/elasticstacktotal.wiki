@@ -350,7 +350,11 @@ Resultado esperado:
 ### Paranbéns ! Nossa primeira instância está no ar.
 
 
+
 #### **Instalando a Instância 2 do Elastisearch**
+
+
+
 Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
 
 ```bash
