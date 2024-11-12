@@ -403,8 +403,24 @@ tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
 mv elasticsearch-8.12.1 elastic-instancia2
 ```
 
-#### **Configurando a Instância 2 do Elastisearch**
+Resultado esperado: 
+
+![image](https://github.com/user-attachments/assets/04aba73d-c7e4-432a-b223-4aa2d56f88d1)
+
 Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 2. Para isso siga o modelo abaixo:
+
+#### **Configurando a Instância 2 do Elastisearch**
+
+Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 2. Para isso siga o modelo abaixo:
+
+Acessando o diretório elastic-instancia2
+
+cd /opt/elastic/elastic-instancia2
+vi config/elasticsearch.yml
+
+O nome do cluster deve ser o mesmo nome que foi utilizado para a instancia1 
+
+![image](https://github.com/user-attachments/assets/1fcfbd2a-a7b3-407f-bb6f-b713da7cf4a3)
 
 ```bash
 cd /opt/elastic/elastic-instancia2
@@ -415,8 +431,15 @@ node.name: node2
 http.port: 9201
 transport.port: 9301
 ```
+Outro ajuste que deverá ser feito é a troca de portas
+
+![image](https://github.com/user-attachments/assets/372f6fc3-bcfc-45da-934c-09aca613ccfe)
+
+Como estaremos utilizando o mesmo IP, as portas necessitam ser alteradas evitando conflitos no momento da execução.
+Como você deve ter percebido também foi incluído o parâmetro de transport na porta 9301. 
 
 #### **Configurando Heap da Instância 2 do Elastisearch**
+
 Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
 ```bash
 cd /opt/elastic/elastic-instancia2
@@ -425,16 +448,22 @@ vi config/jvm.options.d/lab.options
 -Xms1g
 -Xmx1g
 ```
+
+Conforme já estudamos este parâmetro tem o objetivo de limitar o tamanho da instância. 
+Salve o arquivo e vamos iniciar a nossa instância 2.
+
 Salve o arquivo e vamos iniciar a nossa instância 2.
 
 #### **Iniciando a Instância 2 do Elastisearch**
+
+Para iniciar a instancia2 será necessário utilizar o token gerado a partir da instância 1.  Não esqueça, você deve estar dentro da instancia 2 para inicialização do segundo < nó > 
 
 ```bash
 cd /opt/elastic/elastic-instancia2
 ./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
-
 #### **Instalando a Instância 3 do Elastisearch**
+
 Vamos gerar um novo token para que a instância 3 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
 
 ```bash
