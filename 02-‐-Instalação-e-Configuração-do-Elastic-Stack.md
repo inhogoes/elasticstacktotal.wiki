@@ -468,7 +468,7 @@ cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-create-enrollment-token -s node
 ```
 Resultado esperado: 
-| Token gerado pela Instância 1 para a Instância 2              |
+| Token gerado pela Instância 1 para a Instância 3              |
 |---------------------------------------------------------------|
 |  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMT <br> BkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleS <br> I6IkprMUpIcE1CeGhzRjA2dE9jU2pYOmJVRnpzRk5MU2FtSFVFM0FFc1o1UHcifQ==             |
 
