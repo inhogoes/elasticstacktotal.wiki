@@ -690,6 +690,8 @@ Observação: Algumas instalações podem solicitar um novo token pós fornecime
 
 #### **Iniciando o Kibana em background**
 
+Inicializar o Elasticsearch em background significa iniciar o serviço do Elasticsearch como um processo que continua a ser executado no sistema, mesmo que você saia do terminal ou do ambiente onde ele foi iniciado. Isso é útil quando você deseja que o Elasticsearch funcione continuamente como um serviço, sem depender de sua interação direta para inicialização do serviço.
+
 ```bash
 su - elastic
 cd /opt/elastic/kibana
