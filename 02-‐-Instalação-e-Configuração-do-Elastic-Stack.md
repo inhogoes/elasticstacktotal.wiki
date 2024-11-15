@@ -562,6 +562,9 @@ Resultado esperado: Número do PID do processo java para Instância 3
 
 
 
+
+
+
 #### **Instalando o Kibana**
 
 ```bash
@@ -572,6 +575,7 @@ tar zxfv kibana-8.12.1-linux-x86_64.tar.gz
 mv kibana-8.12.1 kibana
 cd kibana 
 ```
+
 
 #### **Configurando o Kibana**
 
