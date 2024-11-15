@@ -544,14 +544,14 @@ Com o usuário elastic digite o comando abaixo:
 
 Objetivo: Verificar se existem processos java que estão rodando 
 
-
----bash
+```bash
 $ ps aux | grep java
----
 
-Resultado esperado: Número do PID do processo java. 
+```
+Resultado esperado: Número do PID do processo java para a Instância 1
 
-![image](https://github.com/user-attachments/assets/b34d5347-30a0-432e-a37d-1ed2ceb16919)
+![image](https://github.com/user-attachments/assets/5f822cb5-26b4-4b3f-89dc-9c178bd66d37)
+
 
 
 
