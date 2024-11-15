@@ -624,7 +624,7 @@ logging.appenders.default:
 
 
 #### **Gerando o token para configuração do Kibana**
-Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
+Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo, não esqueça o kibana é uma aplicação client por isso a necessidade da geração do token.
 
 Nossa configuração será realizada com base no token ! Muito parecido do que nós fazemos com a configuração do nó. O token vai informar para o kibana onde está o master, ou seja, o principal. 
 
@@ -634,11 +634,16 @@ Nossa configuração será realizada com base no token ! Muito parecido do que n
 | 02    |  cd /opt/elastic/elastic-instancia1  | Acessando o diretório da instância 1  |
 | 03    |  ./bin/elasticsearch-create-enrollment-token -s kibana  | Gerando o token do kibana a partir da instância 1|
 
+Momento Linux !
+
+![image](https://github.com/user-attachments/assets/e2744ef9-3a60-4d99-8917-f5c90604b5ed)
+
+Você percebeu a única diferença na geração do token ? A diferença é que não estamos gerando o token para o << node >> mas sim para o kibana. 
+
 Resultado esperado: 
 | Token gerado pela Instância 1 para o kibana              |
 |---------------------------------------------------------------------------------------|
-|  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMT <br> BkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleS <br> I6IkprMUpIcE1CeGhzRjA2dE9jU2pYOmJVRnpzRk5MU2FtSFVFM0FFc1o1UHcifQ==    
-
+|eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMTBkM2 <br> JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtle <br> SI6IktFMUdNWk1CeGhzRjA2dE8tQ2hvOmxuc25BZi11UTNpTXFtS0FCV19ob1EifQ==
 
 ```bash
 su - elastic
@@ -647,6 +652,8 @@ cd /opt/elastic/elastic-instancia1
 
 ```
 Guarde o token gerado pois iremos utiliza-lo em breve! 
+
+Agora você deve voltar para o diretório do kibana.
 
 #### **Iniciando o Kibana**
 
