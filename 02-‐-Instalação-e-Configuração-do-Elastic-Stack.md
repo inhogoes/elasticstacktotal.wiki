@@ -560,10 +560,17 @@ Resultado esperado: Número do PID do processo java para Instância 3
 
 ![image](https://github.com/user-attachments/assets/4859bae7-5262-4f03-a2a1-f0cedb6f01c4)
 
+Momento linux: 
+![image](https://github.com/user-attachments/assets/7b23f3cb-eddd-4245-a73b-c4932b20369a)
 
 
-
-
+| Passo       | Sintaxe do comando       | Resultado esperado |
+|-------------|--------------------------|--------------------|
+| 01   |      |                          |
+| 02   |      |                          |
+| 03   |      |                          |
+| 04   |      |                          |
+| 05   |      |                          |
 
 #### **Instalando o Kibana**
 
