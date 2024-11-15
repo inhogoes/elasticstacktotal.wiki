@@ -552,6 +552,13 @@ Resultado esperado: Número do PID do processo java para a Instância 1
 
 ![image](https://github.com/user-attachments/assets/5f822cb5-26b4-4b3f-89dc-9c178bd66d37)
 
+Resultado esperado: Número do PID do processo java para Instância 2
+
+![image](https://github.com/user-attachments/assets/d17d095f-bfe0-4feb-892c-6663a7a7ab93)
+
+Resultado esperado: Número do PID do processo java para Instância 3
+
+![image](https://github.com/user-attachments/assets/4859bae7-5262-4f03-a2a1-f0cedb6f01c4)
 
 
 
