@@ -472,6 +472,8 @@ Resultado esperado:
 |---------------------------------------------------------------|
 |  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMT <br> BkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleS <br> I6IkprMUpIcE1CeGhzRjA2dE9jU2pYOmJVRnpzRk5MU2FtSFVFM0FFc1o1UHcifQ==             |
 
+Nota: Este token tem validade de 30 minutos
+
 Salve o Token
 
 ```bash
@@ -644,6 +646,8 @@ Resultado esperado:
 | Token gerado pela Instância 1 para o kibana              |
 |---------------------------------------------------------------------------------------|
 |eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMTBkM2 <br> JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtle <br> SI6IktFMUdNWk1CeGhzRjA2dE8tQ2hvOmxuc25BZi11UTNpTXFtS0FCV19ob1EifQ==
+
+Nota: Este token tem validade de 30 minutos
 
 ```bash
 su - elastic
