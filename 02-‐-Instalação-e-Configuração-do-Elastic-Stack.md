@@ -561,16 +561,25 @@ Resultado esperado: Número do PID do processo java para Instância 3
 ![image](https://github.com/user-attachments/assets/4859bae7-5262-4f03-a2a1-f0cedb6f01c4)
 
 Momento linux: 
+
 ![image](https://github.com/user-attachments/assets/7b23f3cb-eddd-4245-a73b-c4932b20369a)
 
+Agora que estamos familiarizados com as atividades de instalação e configuração via linha de comando, vamos dar início a instalação do kibana. nosso diretório de trabalho será o diretório:
+/opt/elastic
 
-| Passo       | Sintaxe do comando       | Resultado esperado |
-|-------------|--------------------------|--------------------|
-| 01   |      |                          |
-| 02   |      |                          |
-| 03   |      |                          |
-| 04   |      |                          |
-| 05   |      |                          |
+![image](https://github.com/user-attachments/assets/579b7be8-6a15-4381-83ae-bd5110023332)
+ 
+
+
+| Passo | Sintaxe do comando       | Resultado esperado |
+|------ |--------------------------|--------------------|
+| 01    |  su - elastic     | Acessando o usuário elastic |
+| 02    |  cd /opt/elastic  | Acessando o diretório opt/elastic  |
+| 03    |  wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz  | Download do kibana via linha de comando |
+| 04    |  tar zxfv kibana-8.12.1-linux-x86_64.tar.gz |descompactando kibana no diretório opt  |
+| 05    |  mv kibana-8.12.1-linux-x86_64.tar.gz   | Renomeando o arquivo do kibana |
+| 06    |  cd kibana   | Acessando o diretório do kibana |
+
 
 #### **Instalando o Kibana**
 
@@ -583,6 +592,9 @@ mv kibana-8.12.1 kibana
 cd kibana 
 ```
 
+Já foi a referência para a extensão dos arquivos que estamos trabalhando, assim como no elastic o Kibana também trabalha com extensão "yml". 
+O arquivo kibana.yml estará disponível dentro do config.
+
 
 #### **Configurando o Kibana**
 
@@ -590,6 +602,13 @@ cd kibana
 vi /opt/elastic/kibana/config/kibana.yml
 
 server.host: "0.0.0.0"
+
+Resultado esperado: 
+Resultado esperado: 
+![image](https://github.com/user-attachments/assets/af842a0d-5219-44f1-8983-381107d08a2c)
+
+- Uma outra alteração que será realizada é na estrutura de System: Loggin: Estaremos alterando o nível de log de debug para info 
+- E o diretório onde serão registrados os logs da aplicação 
 
 # Configurando o nível de log e sua saida
 logging.root.level: info
@@ -599,13 +618,33 @@ logging.appenders.default:
   layout:
     type: json
 ```
+![image](https://github.com/user-attachments/assets/d138ad6b-19d9-4668-b178-bf9f99e469cc)
+
+
+
+
 #### **Gerando o token para configuração do Kibana**
 Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
+
+Nossa configuração será realizada com base no token ! Muito parecido do que nós fazemos com a configuração do nó. O token vai informar para o kibana onde está o master, ou seja, o principal. 
+
+| Passo | Sintaxe do comando       | Resultado esperado |
+|------ |--------------------------|--------------------|
+| 01    |  su - elastic     | Acessando o usuário elastic |
+| 02    |  cd /opt/elastic/elastic-instancia1  | Acessando o diretório da instância 1  |
+| 03    |  ./bin/elasticsearch-create-enrollment-token -s kibana  | Gerando o token do kibana a partir da instância 1|
+
+Resultado esperado: 
+| Token gerado pela Instância 1 para o kibana              |
+|---------------------------------------------------------------------------------------|
+|  eyJ2ZXIiOiI4LjEyLjEiLCJhZHIiOlsiMTk0LjE2My4xNDcuMTMyOjkyMDAiXSwiZmdyIjoiMTRjMT <br> BkM2JiZDMwMDE5MDEzMWU4Y2U0N2U1M2IzZThiZDExNTg4ZWE0ZmFkOTRiNjBkY2ViMjg0ODE0MmFiNyIsImtleS <br> I6IkprMUpIcE1CeGhzRjA2dE9jU2pYOmJVRnpzRk5MU2FtSFVFM0FFc1o1UHcifQ==    
+
 
 ```bash
 su - elastic
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-create-enrollment-token -s kibana
+
 ```
 Guarde o token gerado pois iremos utiliza-lo em breve! 
 
