@@ -533,6 +533,28 @@ curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 Deverá ser exibido 3 linhas contendo as informações das 3 instancias configuradas 
 
 
+Momento Linux !
+![image](https://github.com/user-attachments/assets/d2f15bd0-f116-4c93-ab2d-6b1313b4d871)
+
+Antes de darmos continuidade ao nosso laboratório. É necessário que tenhamos em mente que estamos trabalhando com uma rotina, que produz uma quantidade de informações consideráveis, neste contexto é importante que comecemos a nos familiarizar com os logs de sistema, pois eles nos ajudam a identificar cenários que, ora nos ajudam na solução de problemas, ora na continuidade da execução de atividades específicas. 
+
+Considerando nossa última atividade que que era levantar nossas três instâncias, vamos dar uma aprimorada na nossa visão como analista de dados.
+
+Com o usuário elastic digite o comando abaixo: 
+
+Objetivo: Verificar se existem processos java que estão rodando 
+
+
+---bash
+$ ps aux | grep java
+---
+
+Resultado esperado: Número do PID do processo java. 
+
+![image](https://github.com/user-attachments/assets/b34d5347-30a0-432e-a37d-1ed2ceb16919)
+
+
+
 #### **Instalando o Kibana**
 
 ```bash
