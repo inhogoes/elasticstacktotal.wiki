@@ -657,13 +657,24 @@ Agora você deve voltar para o diretório do kibana.
 
 #### **Iniciando o Kibana**
 
+
+
+
 ```bash
 su - elastic
 cd /opt/elastic/kibana
 ./bin/kibana
 ```
+
+Se tudo der certo ! Uffa.. Tenho certeza que dará certo.  Seguiu todos os passos ... Então vai dar certo. O kibana vai emitir a seguinte mensagem: 
+
+![image](https://github.com/user-attachments/assets/91afeaf3-10dd-4d66-87b0-d50d682a7b86)
+
+
+
 Observação: No console o Kibana exibirá uma url. Abra seu navegador e acessa a url informada conforme exemplo abaixo: 
 ![](https://github.com/tornis/elastic-observability/blob/main/kibana_token.png)
+
 
 #### **Inserindo token no Kibana**
 
