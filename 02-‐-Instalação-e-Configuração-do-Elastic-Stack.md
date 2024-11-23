@@ -329,6 +329,7 @@ Também podemos verificar informações do node, na linha de comando digite:
 curl –u elastic –X GET https://localhost:9200/ –k
 
 Resultado esperado: 
+
 {
   "name" : "node1", \
   "cluster_name" : "cluster-sobrenome", \
