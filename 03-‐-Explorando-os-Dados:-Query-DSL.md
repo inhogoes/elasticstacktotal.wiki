@@ -73,11 +73,37 @@ Vamos verificar se existe algum processo relacionado com o kibana. Da mesma form
 $ ps aux | grep kibana
 
 ```
-
 ![image](https://github.com/user-attachments/assets/9119c187-c1ce-497d-9f71-1037b9452d9e)
 
 
 Subindo as 3 instâncias ao mesmo tempo.
+
+``` bash
+$ cd elastic-instancia1/; ./bin/elasticsearch -p pid -d; 
+cd ../elastic-instancia2/; ./bin/elasticsearch -p pid -d; cd ../elastic-instancia3/; ./bin/elasticsearch -p pid -d;
+```
+
+``` bash
+$ ss -lntp
+
+```
+Resultado esperado: 
+
+![image](https://github.com/user-attachments/assets/cf63c1ab-19cb-4e74-ae6c-434ef0e117b9)
+
+
+No laboratório 2 aprendemos como verificar se os nodes estão no ar: 
+
+``` bash
+$ curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
+```
+
+
+![image](https://github.com/user-attachments/assets/2962942d-6506-414b-a94b-7426307a40f3)
+
+
+
+Podemos inclusive acrescentar o kibana para que fosse inicializado junto com as 3 ( três) instâncias, por uma questão didática vamos levantar o kibana separadamente.
 
 
 
