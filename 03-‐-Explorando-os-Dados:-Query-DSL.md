@@ -7,10 +7,7 @@ Uma boa prática que estaremos desenvolvendo, sempre que iniciarmos um laborató
 Verificando se a instância 1 está no ar: 
 
 ``` bash
-Sintaxe do comando: \
-
 $ ss - lntp
-
 ```
 Caso você não tenha derrubado as instância ao finalizar um laboratório, você poderá verificar o seguinte resultado. 
 
@@ -18,6 +15,30 @@ Caso você não tenha derrubado as instância ao finalizar um laboratório, voc�
 
 Importante: Os valores dos pid's que são apresentados foram utilizados apenas como referência.
 
+Vamos imaginar o seguinte cenário. 
+
+Ao executar o comando abaixo identificamos que as instância não estão no ar. Como você irá perceber não conseguimos identificar os respectivos pid's das respectivas instâncias: 
+
+``` bash
+$ ss - lntp
+```
+![image](https://github.com/user-attachments/assets/e5341d7f-87ed-47df-a480-59231e562bd9)
+
+Nesse contexto termos que levantar as instâncias, podendo ser uma a uma ou podemos levantar as três instâncias de uma vez: 
+
+Levantando as instâncias de forma individual: 
+
+Instância 1
+
+``` bash
+$ `cd /opt/elastic/elastic-instancia1`
+$ ./bin/elasticsearch -p pid -d
+```
+
+| Passo | Sintaxe do comando | Resultado esperado |
+|----------|----------|----------|
+| 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
+| 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
 
 
