@@ -28,7 +28,7 @@ Nesse contexto termos que levantar as instâncias, podendo ser uma a uma ou pode
 
 Levantando as instâncias de forma individual: 
 
-Instância 1
+Subindo a Instância 1:
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia1`
@@ -39,6 +39,32 @@ $ ./bin/elasticsearch -p pid -d
 |----------|----------|----------|
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
+
+Subindo a Instância 2
+
+``` bash
+$ `cd /opt/elastic/elastic-instancia2`
+$ ./bin/elasticsearch -p pid -d
+```
+
+| Passo | Sintaxe do comando | Resultado esperado |
+|----------|----------|----------|
+| 01  | Diretório: `cd /opt/elastic/elastic-instancia2`   | acesse o diretório da instancia1 |
+| 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
+
+Subindo a Instância 3
+
+``` bash
+$ `cd /opt/elastic/elastic-instancia3`
+$ ./bin/elasticsearch -p pid -d
+```
+
+| Passo | Sintaxe do comando | Resultado esperado |
+|----------|----------|----------|
+| 01  | Diretório: `cd /opt/elastic/elastic-instancia3`   | acesse o diretório da instancia1 |
+| 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
+
+
 
 
 
