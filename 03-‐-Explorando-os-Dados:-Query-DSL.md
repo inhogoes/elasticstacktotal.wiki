@@ -1,3 +1,26 @@
+Momento Linux !
+
+![image](https://github.com/user-attachments/assets/8855c984-11e3-4494-8b79-bc59e6420bcd)
+
+Uma boa prática que estaremos desenvolvendo, sempre que iniciarmos um laboratório, será verificar como está nosso ambiente. Não esqueça ! Devemos executar nossas atividades sempre  com o usuário < elastic >. 
+
+Verificando se a instância 1 está no ar: 
+
+``` bash
+Sintaxe do comando: \
+
+$ ss - lntp
+
+```
+Caso você não tenha derrubado as instância ao finalizar um laboratório, você poderá verificar o seguinte resultado. 
+
+![image](https://github.com/user-attachments/assets/8324e23e-9db9-4247-82ae-c40d40724709)
+
+Importante: Os valores dos pid's que são apresentados foram utilizados apenas como referência.
+
+
+
+
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
 
 A Query DSL (Domain-Specific Language) do Elasticsearch é uma poderosa linguagem de consulta baseada em JSON que permite aos usuários realizar pesquisas complexas, filtrar dados e executar agregações para extrair insights significativos de seus dados armazenados no Elasticsearch.
