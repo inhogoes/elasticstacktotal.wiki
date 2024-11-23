@@ -24,7 +24,7 @@ $ ss - lntp
 ```
 ![image](https://github.com/user-attachments/assets/e5341d7f-87ed-47df-a480-59231e562bd9)
 
-Nesse contexto termos que levantar as instâncias, podendo ser uma a uma ou podemos levantar as três instâncias de uma vez: 
+Nesse contexto termos que levantar as instâncias, podendo ser uma a uma ou podemos levantar as três instâncias de uma vez. 
 
 Levantando as instâncias de forma individual: 
 
@@ -64,6 +64,20 @@ $ ./bin/elasticsearch -p pid -d
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia3`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
+
+No último laboratório nosso objetivo foi levantar as três instâncias + o kibana. Ainda temos mais uma verificação a ser realizada. Verificar se o kibana está no ar. 
+
+Vamos verificar se existe algum processo relacionado com o kibana. Da mesma forma que fizemos a verificação por instância
+
+``` bash
+$ ps aux | grep kibana
+
+```
+
+![image](https://github.com/user-attachments/assets/9119c187-c1ce-497d-9f71-1037b9452d9e)
+
+
+Subindo as 3 instâncias ao mesmo tempo.
 
 
 
