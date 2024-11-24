@@ -166,6 +166,15 @@ O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui
 
 ![image](https://github.com/user-attachments/assets/f23b5381-baef-4c3e-9a82-6d92647a46dc)
 
+Ao executar o comando da chamada da função existe a opção de que você utilize a < verbosidade > para que seja inserido no resultado as colunas, facilitando assim o entendimento das informações mapeadas. 
+
+Exemplo de chamada com verbosidade: 
+
+![image](https://github.com/user-attachments/assets/9512c12a-4a7f-41b0-b2f4-0bc558dd26bb)
+
+
+![image](https://github.com/user-attachments/assets/a7a6bc5d-1a45-4ae8-83f0-730ecb009023)
+
 
 - Estaremos lidando com o API Cat da elastic. Este tópico foi detalhado no laboratório 02.
 
