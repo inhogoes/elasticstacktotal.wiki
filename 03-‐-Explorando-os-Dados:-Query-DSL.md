@@ -152,6 +152,22 @@ Resultado esperado
 
 ![image](https://github.com/user-attachments/assets/c7618cc8-3cdb-4e61-8cd2-aa77525fc479)
 
+Para o desenvolvimento das nossas atividades estaremos utilizando a API do elastic
+
+Acesse a opção de menu da página principal do kibana, vá até management e selecione < Dev Tols > 
+
+
+![image](https://github.com/user-attachments/assets/59d2c978-7040-4ca9-893d-77e7b02a1e8f)
+
+Teremos acesso a tela de Console do kibana
+
+![image](https://github.com/user-attachments/assets/c8d3763e-c270-4ea9-b5bb-018a447ca313)
+
+O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui duas seções a saber. 
+
+
+
+![image](https://github.com/user-attachments/assets/9183ebaa-447f-40d0-8f8c-d9f44e138773)
 
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
