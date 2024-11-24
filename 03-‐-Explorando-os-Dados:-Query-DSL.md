@@ -215,6 +215,14 @@ Nota: Os resultados mapeados neste exemplo foram gerados a partir do momento da 
 Para mais informações sobre o monitoramento e saúde do cluster, consulte o tópico 
 <a href="https://github.com/tornis/elasticstacktotal/wiki/02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-do-Elastic-Stack#26---api-_cat---visualizando-o-monitoramento-e-sa%C3%BAde-do-cluster" target="_blank">26 - API _cat</a>.
 
+Dica do Tornis!
+
+O Kibana possui o recurso de auto completar, dessa forma, você pode digitar o comando completo ou pode utilizar esse recurso. Para isso você deve utilizar as teclas de atalho: 
+
+ Ctrl  + SPACE 
+
+![image](https://github.com/user-attachments/assets/3493bc23-fc28-4ba7-b47f-58c1fe594416)
+
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
 
