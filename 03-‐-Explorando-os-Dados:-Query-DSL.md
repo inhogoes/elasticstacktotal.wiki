@@ -165,7 +165,8 @@ Teremos acesso a tela de Console do kibana
 
 O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui duas seções a saber. 
 
-![image](https://github.com/user-attachments/assets/f0542ea5-7eb9-402b-a881-9954e9a9cf72)
+![image](https://github.com/user-attachments/assets/f23b5381-baef-4c3e-9a82-6d92647a46dc)
+
 
 - Estaremos lidando com o API Cat da elastic. Este tópico foi detalhado no laboratório 02.
 
