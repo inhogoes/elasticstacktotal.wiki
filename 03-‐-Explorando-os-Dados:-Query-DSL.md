@@ -135,11 +135,20 @@ Uma dúvida recorrente em relação ao acesso ao kibana é como acessar a aplica
 
 - Abra o seu navegador e digite o endereço do servidor que você está acessando conforme exemplo abaixo: 
 
-Não se esqueça que o endereço IP é o respectivo endereço do seu servidor de acesso, o endereço que foi utilizado é um endereço apenas para demonstração. 
+Digite o endereço IP da seguinte forma:
+
+![image](https://github.com/user-attachments/assets/a0feea7e-be76-444d-bab4-55664314cabb)
+
+
+Resultado esperado:
+
+Não esqueça que o endereço IP é o respectivo endereço do seu servidor de acesso, o endereço que foi utilizado é um endereço apenas para demonstração. 
 
 ![image](https://github.com/user-attachments/assets/41a65790-81f9-4757-b47f-a14ffa9a61ac)
 
 Se tudo der certo ! Estaremos dentro do ambiente de trabalho do kibana. 
+
+Resultado esperado
 
 ![image](https://github.com/user-attachments/assets/c7618cc8-3cdb-4e61-8cd2-aa77525fc479)
 
