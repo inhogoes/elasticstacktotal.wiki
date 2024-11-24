@@ -102,7 +102,6 @@ $  curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 ![image](https://github.com/user-attachments/assets/2962942d-6506-414b-a94b-7426307a40f3)
 
 
-
 Podemos inclusive acrescentar o kibana para que fosse inicializado junto com as 3 ( três) instâncias, por uma questão didática vamos levantar o kibana separadamente.
 
 Subindo o Kibana
@@ -174,6 +173,10 @@ O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui
 
 Para mais informações sobre o monitoramento e saúde do cluster, consulte o tópico 
 <a href="https://github.com/tornis/elasticstacktotal/wiki/02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-do-Elastic-Stack#26---api-_cat---visualizando-o-monitoramento-e-sa%C3%BAde-do-cluster" target="_blank">26 - API _cat</a>.
+
+É muito importante que o conceitos relacionados ao ambiente de edição e de escrita das Query DSL, a estrutura de chamada da API e a função utilizada, estejam consistentes, a fim de aproveitar o máximo do aprendizado. Sempre que tiver dúvida pode recorrer a visão geral do Console do Kibana
+
+![image](https://github.com/user-attachments/assets/0186cb4a-e0c8-41d3-b693-47e1682b6d14)
 
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
