@@ -165,9 +165,7 @@ Teremos acesso a tela de Console do kibana
 
 O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui duas seções a saber. 
 
-
-
-![image](https://github.com/user-attachments/assets/9183ebaa-447f-40d0-8f8c-d9f44e138773)
+![image](https://github.com/user-attachments/assets/f0542ea5-7eb9-402b-a881-9954e9a9cf72)
 
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
