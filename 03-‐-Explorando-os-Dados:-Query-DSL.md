@@ -166,14 +166,6 @@ O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui
 
 ![image](https://github.com/user-attachments/assets/f23b5381-baef-4c3e-9a82-6d92647a46dc)
 
-Ao executar o comando da chamada da função existe a opção de que você utilize a < verbosidade > para que seja inserido no resultado as colunas, facilitando assim o entendimento das informações mapeadas. 
-
-Exemplo de chamada com verbosidade: 
-
-![image](https://github.com/user-attachments/assets/9512c12a-4a7f-41b0-b2f4-0bc558dd26bb)
-
-
-![image](https://github.com/user-attachments/assets/a7a6bc5d-1a45-4ae8-83f0-730ecb009023)
 
 - Estaremos lidando com o API Cat da elastic. Este tópico foi detalhado no laboratório 02.
 
@@ -185,6 +177,16 @@ Para mais informações sobre o monitoramento e saúde do cluster, consulte o t�
 É muito importante que o conceitos relacionados ao ambiente de edição e de escrita das Query DSL, a estrutura de chamada da API e a função utilizada, estejam consistentes, a fim de aproveitar o máximo do aprendizado. Sempre que tiver dúvida pode recorrer a visão geral do Console do Kibana
 
 ![image](https://github.com/user-attachments/assets/0186cb4a-e0c8-41d3-b693-47e1682b6d14)
+
+Ao executar o comando da chamada da função existe a opção de que você utilize a < verbosidade > para que seja inserido no resultado as colunas, facilitando assim o entendimento das informações mapeadas. 
+
+Exemplo de chamada com verbosidade: 
+
+![image](https://github.com/user-attachments/assets/9512c12a-4a7f-41b0-b2f4-0bc558dd26bb)
+
+
+![image](https://github.com/user-attachments/assets/a7a6bc5d-1a45-4ae8-83f0-730ecb009023)
+
 
 Como você já está se ambientando, todos os comandos executados dará origem a um resultado do mapeamento. Abaixo segue uma visão detalhada do resultado do mapeamento: 
 
@@ -207,6 +209,12 @@ Como você já está se ambientando, todos os comandos executados dará origem a
 
 
 Nota: Os resultados mapeados neste exemplo foram gerados a partir do momento da execução do comando, ou seja, no seu servidor os resultados serão divergentes dos apresentados na tabela. 
+
+ ✅ ## <span style="color:green;">API _CAT - Visualizando o Monitoramento e Saúde do Cluster: Query DSL</span>
+
+Para mais informações sobre o monitoramento e saúde do cluster, consulte o tópico 
+<a href="https://github.com/tornis/elasticstacktotal/wiki/02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-do-Elastic-Stack#26---api-_cat---visualizando-o-monitoramento-e-sa%C3%BAde-do-cluster" target="_blank">26 - API _cat</a>.
+
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
 
