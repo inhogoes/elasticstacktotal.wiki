@@ -178,6 +178,25 @@ Para mais informações sobre o monitoramento e saúde do cluster, consulte o t�
 
 ![image](https://github.com/user-attachments/assets/0186cb4a-e0c8-41d3-b693-47e1682b6d14)
 
+Como você já está se ambientando, todos os comandos executados dará origem a um resultado do mapeamento. Abaixo segue uma visão detalhada do resultado do mapeamento: 
+
+| **Coluna**               | **Descrição**                                                                                                                                       | **Resultado Mapeado**                       |
+|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
+| **epoch**                | Marca temporal (em segundos desde o início da era Unix, 1º de janeiro de 1970). Indica quando a verificação foi realizada.                           | `1732478476`                                |
+| **timestamp**            | Data e hora legíveis para humanos. Representa o momento exato em que o estado do cluster foi registrado.                                             | `20:01:16`                                  |
+| **cluster**              | Nome do cluster do Elasticsearch. Pode ser configurado no arquivo de configuração `elasticsearch.yml`.                                              | `cluster-sobrenome`                         |
+| **status**               | Estado atual do cluster. Os possíveis valores são: `green` (tudo funcional), `yellow` (alguns shards não replicados) e `red` (falha grave no cluster). | `green`                                     |
+| **node.total**           | Número total de nós no cluster. Um nó é uma instância do Elasticsearch em execução.                                                                  | `3`                                         |
+| **node.data**            | Número total de nós que armazenam dados no cluster. Alguns nós podem ser apenas de coordenação ou dedicados a outras funções.                        | `3`                                         |
+| **shards**               | Número total de shards no cluster, incluindo shards primários e réplicas.                                                                            | `59`                                        |
+| **pri**                  | Número de shards primários no cluster. Cada índice possui shards primários, com réplicas opcionalmente configuradas.                                 | `29`                                        |
+| **relo**                 | Número de shards atualmente sendo realocados entre nós no cluster.                                                                                  | `0`                                         |
+| **init**                 | Número de shards que estão em estado de inicialização, geralmente quando um nó foi reiniciado ou um índice foi criado.                               | `0`                                         |
+| **unassign**             | Número de shards que não estão atribuídos a nenhum nó. Isso pode ocorrer devido à falha de nós ou configurações inadequadas de alocação.             | `0`                                         |
+| **pending_tasks**        | Número de tarefas pendentes na fila do cluster, como alterações de configuração ou redistribuição de shards.                                         | `0`                                         |
+| **max_task_wait_time**   | Tempo máximo de espera para uma tarefa na fila do cluster. Um valor de `-` indica que não há tarefas aguardando.                                     | `-`                                         |
+| **active_shards_percent**| Porcentagem de shards ativos no cluster em relação ao total de shards esperados (incluindo réplicas). Idealmente, deve ser `100.0%`.                  | `100.0%`                                   |
+
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
 
