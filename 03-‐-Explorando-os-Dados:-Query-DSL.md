@@ -95,7 +95,7 @@ Resultado esperado:
 No laboratório 2 aprendemos como verificar se os nodes estão no ar: 
 
 ``` bash
-$ curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
+$  curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 ```
 
 
@@ -105,6 +105,43 @@ $ curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 
 Podemos inclusive acrescentar o kibana para que fosse inicializado junto com as 3 ( três) instâncias, por uma questão didática vamos levantar o kibana separadamente.
 
+Subindo o Kibana
+
+Como já foi demonstrado em outro laboratório, existem duas maneiras de se levantar o kibana: 
+
+- Mantendo o terminal em atividade na visualização do processo. O kibana deve ser inicializado dentro do diretório  
+
+Execute o comando ./bin/kibana dentro do diretório: $ /opt/elastic/kibana
+
+``` bash
+$  ./bin/kibana 
+```
+
+![image](https://github.com/user-attachments/assets/8742eb79-5f82-421a-b39f-a7a9b6bd4a62)
+
+- Liberado o terminal 
+
+Execute o comando ./bin/kibana dentro do diretório: $ /opt/elastic/kibana & 
+
+Olhem a diferença ! ao final do comando utilizamos o & comercial
+
+``` bash
+$  ./bin/kibana &
+```
+
+![image](https://github.com/user-attachments/assets/bad953bb-e2dc-4179-b84d-7801aad24658)
+
+Uma dúvida recorrente em relação ao acesso ao kibana é como acessar a aplicação. No laboratório 2 (dois)  tratamos de forma detalhada a instalação e configuração do kibana, dessa forma, uma vez inicializado o kibana você poderá acessá-lo através do seu navegador da seguinte forma: 
+
+- Abra o seu navegador e digite o endereço do servidor que você está acessando conforme exemplo abaixo: 
+
+Não se esqueça que o endereço IP é o respectivo endereço do seu servidor de acesso, o endereço que foi utilizado é um endereço apenas para demonstração. 
+
+![image](https://github.com/user-attachments/assets/41a65790-81f9-4757-b47f-a14ffa9a61ac)
+
+Se tudo der certo ! Estaremos dentro do ambiente de trabalho do kibana. 
+
+![image](https://github.com/user-attachments/assets/c7618cc8-3cdb-4e61-8cd2-aa77525fc479)
 
 
 
