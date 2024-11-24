@@ -1,3 +1,15 @@
+### 4.0 - Arquitetura e Tipos de Nós 
+
+Dentro de um cluster de Elastic, você tem o próprio Elastic. Existe uma relação de interação com as pilhas de software de código aberto que trabalham junto com o Elasticsearch, são eles: 
+
+O próprio Elasticsearch, logstash, Beats e o Kibana 
+
+Como funciona uma arquitetura tradicional de envio de log.
+
+- Temos os Beats e o elastic agent que envia os dados para o elastic, podendo enviar inclusive para o Logstash, o logstash recebe as informações, podendo enriquecer as informações, ou tratá-las. Porém o Elasticsearch sempre será o orquestrador das informações de log.
+
+
+
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
