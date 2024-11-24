@@ -167,6 +167,12 @@ O Dev Tools é nossa ferramenta de interação com o elastic. O Dev Tools possui
 
 ![image](https://github.com/user-attachments/assets/f0542ea5-7eb9-402b-a881-9954e9a9cf72)
 
+- Estaremos lidando com o API Cat da elastic. Este tópico foi detalhado no laboratório 02.
+
+# Editing 03 ‐ Explorando os Dados: Query DSL:
+
+Para mais informações sobre o monitoramento e saúde do cluster, consulte o tópico [26 - API _cat](https://github.com/tornis/elasticstacktotal/wiki/02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-do-Elastic-Stack#26---api-_cat---visualizando-o-monitoramento-e-sa%C3%BAde-do-cluster)
+
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
 
