@@ -175,7 +175,6 @@ Exemplo de chamada com verbosidade:
 
 ![image](https://github.com/user-attachments/assets/a7a6bc5d-1a45-4ae8-83f0-730ecb009023)
 
-
 - Estaremos lidando com o API Cat da elastic. Este tópico foi detalhado no laboratório 02.
 
  ✅ ## <span style="color:green;">API _CAT - Visualizando o Monitoramento e Saúde do Cluster: Query DSL</span>
@@ -206,6 +205,8 @@ Como você já está se ambientando, todos os comandos executados dará origem a
 | **max_task_wait_time**   | Tempo máximo de espera para uma tarefa na fila do cluster. Um valor de `-` indica que não há tarefas aguardando.                                     | `-`                                         |
 | **active_shards_percent**| Porcentagem de shards ativos no cluster em relação ao total de shards esperados (incluindo réplicas). Idealmente, deve ser `100.0%`.                  | `100.0%`                                   |
 
+
+Nota: Os resultados mapeados neste exemplo foram gerados a partir do momento da execução do comando, ou seja, no seu servidor os resultados serão divergentes dos apresentados na tabela. 
 
 ### 3.1 - Query DSL: Searches, Filters e Aggregations
 
