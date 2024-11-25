@@ -202,6 +202,8 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 ![image](https://github.com/user-attachments/assets/4c000038-dac8-4eba-a518-eb7489bee20f)
 
 
+
+
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
