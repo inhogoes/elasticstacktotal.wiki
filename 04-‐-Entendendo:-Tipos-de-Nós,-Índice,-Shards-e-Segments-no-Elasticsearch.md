@@ -237,6 +237,8 @@ O Elasticsearch é um mecanismo de busca e análise distribuído que armazena da
 
 Um índice no Elasticsearch é uma coleção de documentos que possuem características semelhantes. Por exemplo, você pode ter um índice para dados de clientes, outro para produtos, etc. Cada índice é identificado por um nome único e é onde os dados são armazenados e consultados.
 
+![image](https://github.com/user-attachments/assets/5daf8ab6-9be9-44d3-8aa3-b83a05bd8049)
+
 #### Shards
 
 Para distribuir e escalar dados horizontalmente, o Elasticsearch divide cada índice em partes menores chamadas "shards". Cada shard é, na verdade, um índice Lucene completo e independente. A divisão em shards permite que o Elasticsearch distribua dados e cargas de trabalho em vários nós, possibilitando o processamento paralelo e melhorando o desempenho e a disponibilidade.
@@ -249,6 +251,8 @@ Para distribuir e escalar dados horizontalmente, o Elasticsearch divide cada ín
 Dentro de cada shard, os dados são armazenados em estruturas chamadas "segments". Um segment é um índice invertido imutável, que é a estrutura de dados central usada pelo Lucene para armazenamento e recuperação de dados. Quando novos documentos são indexados, eles são inicialmente escritos em um buffer na memória e, eventualmente, são escritos em um novo segmento no disco.
 
 Com o tempo, para otimizar a leitura e economizar espaço, o Elasticsearch mescla periodicamente esses segmentos em segmentos maiores através de um processo chamado "segment merging".
+
+![image](https://github.com/user-attachments/assets/a107d8d7-afae-4265-a56a-5b7948906744)
 
 #### Operação de Indexação em Baixo Nível
 
