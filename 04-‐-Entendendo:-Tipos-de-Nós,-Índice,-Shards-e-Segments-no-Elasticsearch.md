@@ -294,7 +294,7 @@ Aqui está a tabela do índice invertido gerado com base nos três documentos
 
 | ID  | Termo         | Documentos                  | Documento 1                                     | Documento 2                                           | Documento 3                                 |
 |-----|---------------|-----------------------------|------------------------------------------------|------------------------------------------------------|--------------------------------------------|
-| 1   | the           | [1, 2]                      | The bright blue butterfly hangs on the breeze. | It's best to forget the greate sky and to retire... | null                                       |
+| 1   | ***<u>(The)</u>***           | [1, 2]                      | The bright blue butterfly hangs on the breeze. | It's best to forget the greate sky and to retire... | null                                       |
 | 2   | bright        | [1, 3]                      | The bright blue butterfly hangs on the breeze. | null                                                 | Under blue sky, in bright sunlight one...  |
 | 3   | blue          | [1, 3]                      | The bright blue butterfly hangs on the breeze. | null                                                 | Under blue sky, in bright sunlight one...  |
 | 4   | butterfly     | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
