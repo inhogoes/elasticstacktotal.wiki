@@ -260,6 +260,66 @@ Antes de continuar a explorar os conceitos de indexação vamos dar uma pequena 
 
 Uma estrutura de dados que mapeia termos das suas ocorrências em um documento ou conjunto de documentos. É uma estratégia de indexação que permite a realização de busca precisas e rápidas. 
 
+## O que é um índice invertido?
+
+- É como um catálogo de palavras, que mapeia termos (palavras ou tokens) para os documentos onde aparecem.
+- Ele inverte a lógica tradicional: em vez de documentos apontando para o conteúdo, temos os termos apontando para os documentos.
+
+## Como funciona ?
+Imagine que você tem 3 documentos:
+
+Documento 1: The bright blue butterfly hangs on the breeze. 
+Documento 2: It's best to forget the greate sky and to retire form every wind. 
+Documento 3: Under blue sky, in bright sunlight one need not search around 
+
+##  Porque ele é importante
+
+- Velocidade na busca
+- Escabilidade
+- Flexibilidade
+
+## Como o elasticsearch utiliza o índice invertido ?
+Tokenização:
+
+Antes de criar o índice, ele divide o texto em tokens.
+
+- Análise de texto:
+
+Remove palavras irrelevantes (stop words), aplica stemmers (reduz palavras ao radical), etc.
+
+Armazena o índice invertido:
+
+Permite localizar documentos rapidamente com base nos termos pesquisados.
+
+Aqui está a tabela do índice invertido gerado com base nos três documentos
+
+| ID  | Termo         | Documentos                  | Documento 1                                     | Documento 2                                           | Documento 3                                 |
+|-----|---------------|-----------------------------|------------------------------------------------|------------------------------------------------------|--------------------------------------------|
+| 1   | the           | [1, 2]                      | The bright blue butterfly hangs on the breeze. | It's best to forget the greate sky and to retire... | null                                       |
+| 2   | bright        | [1, 3]                      | The bright blue butterfly hangs on the breeze. | null                                                 | Under blue sky, in bright sunlight one...  |
+| 3   | blue          | [1, 3]                      | The bright blue butterfly hangs on the breeze. | null                                                 | Under blue sky, in bright sunlight one...  |
+| 4   | butterfly     | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
+| 5   | hangs         | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
+| 6   | on            | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
+| 7   | breeze        | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
+| 8   | it's          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 9   | best          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 10  | to            | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 11  | forget        | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 12  | greate        | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 13  | sky           | [2, 3]                      | null                                           | It's best to forget the greate sky and to retire... | Under blue sky, in bright sunlight one...  |
+| 14  | and           | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 15  | retire        | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 16  | form          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 17  | every         | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 18  | wind          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
+| 19  | under         | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| 20  | sunlight      | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| 21  | one           | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| 22  | need          | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| 23  | not           | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| 24  | search        | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| 25  | around        | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
 
 
 #### Operação de Indexação em Baixo Nível
