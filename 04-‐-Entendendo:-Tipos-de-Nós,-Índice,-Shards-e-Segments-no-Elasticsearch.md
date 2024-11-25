@@ -201,6 +201,21 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 
 ![image](https://github.com/user-attachments/assets/4c000038-dac8-4eba-a518-eb7489bee20f)
 
+No nosso exemplo você deve ter notado que o node.role contém uma sequência alfanumérica para os 3 (três) nodes: node1, node2, e node3. Segue explicação detalhada.
+
+| Símbolo | Role                     | Descrição                                                                 |
+|---------|--------------------------|---------------------------------------------------------------------------|
+| c       | **Cold**                 | Armazena dados raramente acessados, otimizando para custo.                |
+| d       | **Data**                 | Nodo principal para armazenar dados no cluster.                          |
+| f       | **Frozen**               | Armazena dados congelados para economia máxima de armazenamento.         |
+| h       | **Hot**                  | Armazena dados frequentemente acessados e de alto desempenho.            |
+| i       | **Ingest**               | Processa pipelines de ingestão para transformar ou enriquecer dados.     |
+| l       | **ML (Machine Learning)**| Nodo usado para tarefas de aprendizado de máquina.                       |
+| m       | **Master**               | Gerencia o estado do cluster e operações administrativas.                |
+| r       | **Remote-Cluster Client**| Realiza conexões com clusters remotos.                                   |
+| s       | **Searchable Snapshot**  | Permite buscar dados armazenados em snapshots.                           |
+| t       | **Transform**            | Executa transformações de dados.                                         |
+| w       | **Warm**                 | Armazena dados antigos, mas ainda acessíveis ocasionalmente.             |
 
 
 
