@@ -190,11 +190,16 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 
 | Tipo de Node      | Descrição        |
 |----------------|----------------|
-| Master | O nó mestre é responsável por ações leves em todo o cluster como criar ou excluir um índice, rastrear quais nós fazem parte do lcuster e decidir quais shards alocar para quais nós |
+| Master | O nó mestre é responsável por ações leves em todo o cluster como criar ou excluir um índice, rastrear quais nós fazem parte do cluster e decidir quais shards alocar para quais nós |
 | Data    | O nó armazena e indexa os dados e executa operações, como CRUD, pesquisas e agregações.    |
 | Ingest| Os nós de ingestão podem aplicar um pipeline de ingestão a um documento para transformar e enriquecer o documento antes da indexação  |
-| Coordinating    | Essencialmente, apenas nós coordenados se comportam como balanceadores de cargas ingeligentes. Eles se juntam ao cluster e recebem o estado do cluster, como qualquer outro nó, e usam o estado do cluster para rotear solicitações direamente para o(s) local(is) apropriados(s)    |
+| Coordinating    | Essencialmente, apenas nós coordenados se comportam como balanceadores de cargas ingeligentes. Eles se juntam ao cluster e recebem o estado do cluster, como qualquer outro nó, e usam o estado do cluster para rotear solicitações diretamente para o(s) local(is) apropriados(s)    |
 
+## Master eleito
+
+É muito importante que tenhamos em mente de que todos os nós ( servidores ) possuem perfil de Master, porém no cluster apenas 1 (um ) efetivamente domina o trabalho  de orquestração do elasticsearch. Vamos supor que ocorra algum problema com o Master, os outros 2 (dois) nós entram em um consenso, a fim de que um passe a assumir a orquestração dos dados. Isso garante que o cluster fique com redundância de quem orquestre o cluster. 
+
+![image](https://github.com/user-attachments/assets/4c000038-dac8-4eba-a518-eb7489bee20f)
 
 
 ### 4.1 - Fundamentos 
