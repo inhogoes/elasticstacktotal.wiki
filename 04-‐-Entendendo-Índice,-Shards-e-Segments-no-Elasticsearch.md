@@ -16,6 +16,10 @@ Vamos dar uma olhada na arquitetura.
 
 ![image](https://github.com/user-attachments/assets/6fe5fcd8-68c1-46f0-977e-425237dde7ff)
 
+## Visão Geral
+
+![image](https://github.com/user-attachments/assets/8db661d9-8df9-4b94-85af-9dfd60ca8744)
+
 ## Beats
 
 O Beats é um conjunto de agentes leves usados para coletar dados de diversas fontes e enviá-los para o Elasticsearch ou Logstash.
