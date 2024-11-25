@@ -140,9 +140,6 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 ## Vamos dar uma olhada na estrutura de um documento em formato JSON 
 
 
-
-
-
 | **Elemento**      | **Descrição**                                                                                     | **Exemplo**                              |
 |--------------------|-------------------------------------------------------------------------------------------------|------------------------------------------|
 | **Objeto**         | Uma coleção de pares chave/valor, delimitada por `{}`. Chaves são strings; valores podem ser qualquer tipo suportado pelo JSON. | `{ "nome": "João", "idade": 30 }`       |
@@ -179,8 +176,7 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 
 Vejamos com um pouco mais de detalhes uma estrutura JSON  com as referências de indexação por exemplo: 
 
-![image](https://github.com/user-attachments/assets/796f7fcb-cb8d-4368-878a-c5dd72c922c4)
-
+![image](https://github.com/user-attachments/assets/977dd1a7-e158-4840-a5ec-bcedd5ac169c)
 
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
