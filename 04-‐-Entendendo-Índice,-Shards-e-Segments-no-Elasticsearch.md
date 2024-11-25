@@ -177,6 +177,11 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 ![image](https://github.com/user-attachments/assets/185f966d-ba6c-465f-ac03-9b236a3eaf00)
 
 
+Vejamos com um pouco mais de detalhes uma estrutura JSON  com as referências de indexação por exemplo: 
+
+![image](https://github.com/user-attachments/assets/796f7fcb-cb8d-4368-878a-c5dd72c922c4)
+
+
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
