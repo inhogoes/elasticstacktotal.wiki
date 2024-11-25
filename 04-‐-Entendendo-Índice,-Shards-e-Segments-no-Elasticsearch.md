@@ -169,12 +169,11 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 ## Formato detalhado de um arquivo JSON
 
 É muito importante que já estejamos ambientado com os níveis de detalhamento que um documento JSON pode chegar. Como estamos lidando com o Elasticsearch estaremos trabalhando com os elementos específicos do Elastiscsearch para tratamento dos documentos  no formato JSON
+Vejamos com um pouco mais de detalhes uma estrutura JSON  com as referências de indexação por exemplo: 
 
 ![image](https://github.com/user-attachments/assets/0e649554-9817-473a-bac2-fdd60560c64d)
 
-Não engane-se !Conhecer a estrutura JSON considerando a infra estrutura 
-
-Vejamos com um pouco mais de detalhes uma estrutura JSON  com as referências de indexação por exemplo: 
+Não engane-se! Conhecer a estrutura JSON, e o formato e os parâmetros de tratamento do arquivo do Elasticsearch é muito importante. 
 
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
