@@ -174,6 +174,8 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 ![image](https://github.com/user-attachments/assets/185f966d-ba6c-465f-ac03-9b236a3eaf00)
 
 
+Não engane-se !Conhecer a estrutura JSON considerando a infra estrutura 
+
 Vejamos com um pouco mais de detalhes uma estrutura JSON  com as referências de indexação por exemplo: 
 
 ![image](https://github.com/user-attachments/assets/977dd1a7-e158-4840-a5ec-bcedd5ac169c)
@@ -243,7 +245,6 @@ Esta arquitetura é uma estratégia de gerenciamento de dados que permite otimiz
 - **Cold Nodes**: Nós "frios" armazenam dados que são raramente acessados, podendo ter discos de menor custo e menos recursos. A recuperação desses dados pode ser mais lenta.
 
 - **Frozen Nodes**: Introduzidos na versão 7.10 com o conceito de "searchable snapshots", os nós "congelados" permitem armazenar dados em sistemas de armazenamento de objetos baratos, como o Amazon S3. Os dados aqui são muito raramente acessados e as buscas são significativamente mais lentas.
-
 
 ![Hot-Warm-Cold Architecture](https://lh3.googleusercontent.com/pm7x4Seh65ogp117YbxthNnhpKuroCdFETcovv1ezilHVFdn6Gpl-AB_h7HiLsfYaRzm5FQ8Z6uWWIHX7LXMpiU2Aa-s_QdPD4TMxTa6sL9jacPfB0jXdksSI-FKTfBFA_ncuDAC)
 
