@@ -336,6 +336,8 @@ O que o BM25 resolve é:
 
 Se um documento contiver uma frequência alta do termo o score será equalizado em relação aos demais documentos que têm o mesmo termo. Vamos estudar o seguinte cenário. 
 
+![image](https://github.com/user-attachments/assets/0fd581e4-1df8-4e25-8a19-4943ced8a4b1)
+
 Preciso retornar o documento mais relevante com base na minha pergunta ? Do ponto de vista da análise isso faz toda a diferença.  
 
 ## Aspectos do cálculo de relevância: 
