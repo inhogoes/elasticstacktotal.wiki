@@ -321,6 +321,12 @@ Aqui está a tabela do índice invertido gerado com base nos três documentos
 | 24  | search        | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
 | 25  | around        | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
 
+## A arquitetura de Indexação
+
+![image](https://github.com/user-attachments/assets/aeb81839-37eb-4f70-9353-4eb25543ca1e)
+
+Nota: Será detalhada durante a aula devido ao seu nível de conteúdo
+
 
 #### Operação de Indexação em Baixo Nível
 
