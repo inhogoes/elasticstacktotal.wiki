@@ -181,6 +181,12 @@ O processo de busca no Elasticsearch usa o modo de seleção adaptativa de sele�
 
 ![image](https://github.com/user-attachments/assets/d70078ee-49f3-426e-87ab-7a201f726293)
 
+A fim de facilitar o entendimenot vamos fazer uma analogia com o banco de dados em relação ao Elasticsearch
+Especificamente um documento pode ser um valor único, uma linha de log, uma página de textos inteira ou um campo de um registro de uma tabela de banco de dados
+
+![image](https://github.com/user-attachments/assets/5a3771d3-69d1-4bc2-8c1d-d59d67cbb846)
+
+
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
