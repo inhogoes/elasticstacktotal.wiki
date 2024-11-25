@@ -254,6 +254,14 @@ Com o tempo, para otimizar a leitura e economizar espaço, o Elasticsearch mescl
 
 ![image](https://github.com/user-attachments/assets/a107d8d7-afae-4265-a56a-5b7948906744)
 
+Antes de continuar a explorar os conceitos de indexação vamos dar uma pequena olhada no índice invertido
+
+## Indexação - índice invertido ou lista invertida
+
+Uma estrutura de dados que mapeia termos das suas ocorrências em um documento ou conjunto de documentos. É uma estratégia de indexação que permite a realização de busca precisas e rápidas. 
+
+
+
 #### Operação de Indexação em Baixo Nível
 
 1. **Escrita**: Quando um documento é indexado, ele é adicionado a um buffer de memória e, em seguida, escrito em um novo segmento no disco. Esse segmento é imutável, o que significa que, para atualizar ou deletar um documento, o Elasticsearch marca o documento antigo como deletado e adiciona uma versão atualizada em um novo segmento.
