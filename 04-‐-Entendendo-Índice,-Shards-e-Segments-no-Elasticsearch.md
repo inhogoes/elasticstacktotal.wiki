@@ -8,7 +8,123 @@ Como funciona uma arquitetura tradicional de envio de log.
 
 - Temos os Beats e o elastic agent que envia os dados para o elastic, podendo enviar inclusive para o Logstash, o logstash recebe as informações, podendo enriquecer as informações, ou tratá-las. Porém o Elasticsearch sempre será o orquestrador das informações de log.
 
+- Cabe ressaltar que o logstash possui algumas capacidades além do elastic agent, permitindo por exemplo que sejam feitas leituras de outros Data sources, ficando Beats para objetivos bem específicos, como por exemplo leitura de arquivos, log. Temos o métricas para podermos trabalhar com métrica, Window para podermos buscar eventos do Windows e assim por diante. 
 
+O Logstash consegue buscar gados de smtnp, banco de dados, rede sociais, sensor, tudo por API, incluindo o enriquecimento dos dados. 
+
+Vamos dar uma olhada na arquitetura.
+
+![image](https://github.com/user-attachments/assets/6fe5fcd8-68c1-46f0-977e-425237dde7ff)
+
+## Beats
+
+O Beats é um conjunto de agentes leves usados para coletar dados de diversas fontes e enviá-los para o Elasticsearch ou Logstash.
+
+## Principais funções:
+
+Coleta de dados distribuída: Cada beat é um agente especializado em coletar dados de diferentes origens, como logs, métricas ou tráfego de rede.
+Leve e eficiente: Projetados para serem instalados em dispositivos ou servidores com baixa sobrecarga.
+Modularidade: Cada Beat tem uma função específica.
+
+## Principais tipos de Beats:
+
+Filebeat:
+
+Coleta e encaminha logs de arquivos, como logs de aplicativos, sistemas ou servidores.
+Metricbeat:
+
+Coleta métricas de sistema e de serviços como CPU, memória, e uso de disco.
+
+Packetbeat:
+Monitora tráfego de rede e coleta informações sobre pacotes e protocolos.
+
+Winlogbeat:
+Coleta logs de eventos do Windows.
+
+Auditbeat:
+Coleta informações de auditoria de segurança.
+
+Heartbeat:
+Monitora a disponibilidade de serviços usando verificações de ping ou HTTP.
+
+## Logstash
+
+Logstash é uma ferramenta de processamento de dados que transforma e envia os dados para o Elasticsearch. Ele é mais robusto que o Beats para manipular dados complexos.
+
+## Principais funções:
+
+Ingestão de dados:
+
+Recebe dados de várias fontes, como logs, bancos de dados e Beats.
+
+Transformação:
+Aplica filtros, transforma e organiza dados antes de enviá-los ao Elasticsearch.
+Exemplo: Remover campos irrelevantes, mascarar dados sensíveis ou adicionar campos adicionais.
+
+Multiplexação:
+Encaminha os dados para múltiplos destinos, como o Elasticsearch, sistemas de monitoramento ou outros bancos de dados.
+
+Pipeline de Dados no Logstash:
+Inputs: Origem dos dados (por exemplo, Beats, bancos de dados, APIs).
+Filters: Transformações aplicadas aos dados.
+Outputs: Destino dos dados (normalmente Elasticsearch ou outro sistema).
+
+## Elasticsearch
+O Elasticsearch é o núcleo do Elastic Stack. Ele armazena, indexa e permite buscas rápidas em grandes volumes de dados.
+
+- Principais funções:
+
+Armazenamento Distribuído:
+Os dados são distribuídos em shards, que podem ser replicados para garantir resiliência e escalabilidade.
+
+- Indexação:
+Os dados recebidos são armazenados como documentos JSON, permitindo consultas rápidas.
+
+- Análise e Busca:
+Utiliza uma poderosa engine de busca baseada em Apache Lucene para análises complexas.
+
+- Agregações:
+Permite calcular métricas, identificar tendências e criar visualizações.
+
+- Uso com Logstash e Beats:
+Recebe dados brutos ou processados do Logstash ou diretamente dos Beats.
+É a principal ferramenta para armazenar e buscar informações.
+
+## Como Funciona a Arquitetura Juntos
+- Beats:
+
+Coleta dados na borda (hosts, dispositivos, servidores) e os envia para o Logstash ou diretamente para o Elasticsearch.
+Exemplo: Filebeat coleta logs de um servidor de aplicação.
+
+-  Logstash:
+
+Recebe dados do Beats, transforma e enriquece as informações.
+Exemplo: Logstash adiciona geolocalização com base em endereços IP nos dados recebidos do Filebeat.
+
+-  Elasticsearch:
+
+Armazena os dados processados pelo Logstash ou recebidos diretamente dos Beats.
+Permite buscas e análises rápidas usando APIs ou ferramentas como Kibana.
+Fluxo de Dados Simplificado
+plaintext
+
+Beats: Coleta dados.
+
+Logstash: Transforma dados.
+
+Elasticsearch: Armazena e permite busca nos dados.
+
+Kibana: Visualiza e analisa os dados.
+
+Quando Usar Logstash ou Beats?
+
+- Beats:
+Para coleta de dados simples e eficiente.
+Exemplo: Enviar logs diretamente para o Elasticsearch.
+
+- Logstash:
+Para cenários onde há necessidade de transformar ou enriquecer dados.
+Exemplo: Normalizar logs de sistemas diferentes antes de armazená-los.
 
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
