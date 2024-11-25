@@ -194,6 +194,11 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 | Data    | O nó armazena e indexa os dados e executa operações, como CRUD, pesquisas e agregações.    |
 | Ingest| Os nós de ingestão podem aplicar um pipeline de ingestão a um documento para transformar e enriquecer o documento antes da indexação  |
 | Coordinating    | Essencialmente, apenas nós coordenados se comportam como balanceadores de cargas ingeligentes. Eles se juntam ao cluster e recebem o estado do cluster, como qualquer outro nó, e usam o estado do cluster para rotear solicitações diretamente para o(s) local(is) apropriados(s)    |
+| Content         | Os Nós da camanda de conteúdo geralmente são otimizados para desempenho de consulta. Eles priorizam o poder de processamento sobre a taxa de transferência de E/S para que possam processar pesquisas e agregações complexas e retornar resultados rapidamente.              |
+| Transform       | Os nós de transformação executam transformações e tratam de solicitações de API de transformação              |
+| Remote          | Um nó remoto atua como um cliente entre cluster e se conecta a clusters remotos. Uma vez conectado, você pode pesquisar cluster remotos usando a pesquisa entre clusters. Você também pode sincronizar dados entre cluster usando a replicação entre clusters             |
+| Machine Learning| Os nós de machine learning executam trabalhos e tratam de solicitações de API de aprendizado de máquina              |
+
 
 ## Master eleito
 
@@ -217,6 +222,12 @@ No nosso exemplo você deve ter notado que o node.role contém uma sequência al
 | t       | **Transform**            | Executa transformações de dados.                                         |
 | w       | **Warm**                 | Armazena dados antigos, mas ainda acessíveis ocasionalmente.             |
 
+
+## Arquitetura e Tipos de Nós
+
+A fim de facilitar o entendimento vamos observar de forma macro o papel de cada nó no cluster Elasticsearch. Em linhas gerais um cluster pode conviver apenas com masters e datanodes. 
+
+![image](https://github.com/user-attachments/assets/8dfec67a-e090-4dd5-b496-d95c563a8acf)
 
 
 ### 4.1 - Fundamentos 
