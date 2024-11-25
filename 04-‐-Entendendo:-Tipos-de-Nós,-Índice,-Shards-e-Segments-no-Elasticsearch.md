@@ -186,6 +186,16 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 
 ![image](https://github.com/user-attachments/assets/5a3771d3-69d1-4bc2-8c1d-d59d67cbb846)
 
+## Arquitetura e Tipos de Nós
+
+| Tipo de Node      | Descrição        |
+|----------------|----------------|
+| Master | O nó mestre é responsável por ações leves em todo o cluster como criar ou excluir um índice, rastrear quais nós fazem parte do lcuster e decidir quais shards alocar para quais nós |
+| Data    | O nó armazena e indexa os dados e executa operações, como CRUD, pesquisas e agregações.    |
+| Ingest| Os nós de ingestão podem aplicar um pipeline de ingestão a um documento para transformar e enriquecer o documento antes da indexação  |
+| Coordinating    | Essencialmente, apenas nós coordenados se comportam como balanceadores de cargas ingeligentes. Eles se juntam ao cluster e recebem o estado do cluster, como qualquer outro nó, e usam o estado do cluster para rotear solicitações direamente para o(s) local(is) apropriados(s)    |
+
+
 
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
