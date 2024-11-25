@@ -137,8 +137,45 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 
 ![image](https://github.com/user-attachments/assets/0253a7e9-51d9-41ad-bbfe-3ca8342e511e)
 
+## Vamos dar uma olhada na estrutura de um documento em formato JSON 
 
-Veja como ocorre o fluxo de indexação.
+
+
+
+
+| **Elemento**      | **Descrição**                                                                                     | **Exemplo**                              |
+|--------------------|-------------------------------------------------------------------------------------------------|------------------------------------------|
+| **Objeto**         | Uma coleção de pares chave/valor, delimitada por `{}`. Chaves são strings; valores podem ser qualquer tipo suportado pelo JSON. | `{ "nome": "João", "idade": 30 }`       |
+| **Array**          | Uma lista ordenada de valores, delimitada por `[]`. Os valores podem ser de qualquer tipo suportado pelo JSON. | `[1, 2, 3, "quatro", true]`             |
+| **String**         | Sequência de caracteres entre aspas duplas (`"`). Deve ser UTF-8.                               | `"exemplo de string"`                    |
+| **Número**         | Números inteiros ou decimais. Não há distinção entre inteiros e floats no JSON.                  | `42`, `3.14`                             |
+| **Booleano**       | Representa valores lógicos `true` ou `false`.                                                   | `true`, `false`                          |
+| **Nulo**           | Representa um valor nulo ou vazio.                                                              | `null`                                   |
+| **Chave**          | Identificadores únicos para valores dentro de um objeto. Sempre strings entre aspas duplas.     | `"nome"`, `"idade"`                      |
+| **Valor**          | Dados associados a uma chave. Pode ser de qualquer tipo permitido no JSON.                      | `"João"`, `30`, `true`, `[1, 2, 3]`     |
+
+### Exemplo completo de JSON:
+```json
+{
+  "nome": "Maria",
+  "idade": 25,
+  "hobbies": ["leitura", "música", "viagens"],
+  "empregada": true,
+  "endereco": {
+    "rua": "Rua das Flores",
+    "numero": 123,
+    "cidade": "São Paulo"
+  },
+  "filhos": null
+}
+```
+
+## Formato detalhado de um arquivo JSON
+
+É muito importante que já estejamos ambientado com os níveis de detalhamento que um documento JSON pode chegar. Como estamos lidando com o Elasticsearch estaremos trabalhando com os elementos específicos do Elastiscsearch para tratamento dos documentos  no formato JSON
+
+![image](https://github.com/user-attachments/assets/185f966d-ba6c-465f-ac03-9b236a3eaf00)
+
 
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
