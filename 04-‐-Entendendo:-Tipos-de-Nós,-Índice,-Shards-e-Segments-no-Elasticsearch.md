@@ -327,6 +327,11 @@ Aqui está a tabela do índice invertido gerado com base nos três documentos
 
 Nota: Será detalhada durante a aula devido ao seu nível de conteúdo
 
+### Sobre o processo de busca
+
+O Apache Lucene possui em sua implementação o algoritmo de relevância BM25. BM25 é uma função de classificação usada pelos mecanismos de pesquisa para estimar a relevância dos documentos para uma determinada consulta de pesquisa. Baseia-se na estrutura de recuperação probabilística desenvolvida nas décadas de 1970 e 1980 por Stephen E. Robertson, Karen Sparck Jones e outros. 
+
+![image](https://github.com/user-attachments/assets/07f23afd-0d8e-4fc4-97c3-1547b888ea6b)
 
 #### Operação de Indexação em Baixo Nível
 
