@@ -130,6 +130,16 @@ Exemplo: Enviar logs diretamente para o Elasticsearch.
 Para cenários onde há necessidade de transformar ou enriquecer dados.
 Exemplo: Normalizar logs de sistemas diferentes antes de armazená-los.
 
+
+## Fluxo de indexação 
+
+O Elasticsearch recebe dados em formato de documentos, um documento é uma estrutura conhecida e contém todos os elementos que o definem com tal, Exemplo nome, cabeçalho, conteúdo, informações de indexação para recuperação e outras informações. Esses documentos estão no formato JSON e são indexados em cada nó do cluster. O processo de pesquisa também é realizada em formado JSON e o Elasticsearch também responde no formato JASON 
+
+![image](https://github.com/user-attachments/assets/0253a7e9-51d9-41ad-bbfe-3ca8342e511e)
+
+
+Veja como ocorre o fluxo de indexação.
+
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
