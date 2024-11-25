@@ -199,7 +199,6 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 | Remote          | Um nó remoto atua como um cliente entre cluster e se conecta a clusters remotos. Uma vez conectado, você pode pesquisar cluster remotos usando a pesquisa entre clusters. Você também pode sincronizar dados entre cluster usando a replicação entre clusters             |
 | Machine Learning| Os nós de machine learning executam trabalhos e tratam de solicitações de API de aprendizado de máquina              |
 
-
 ## Master eleito
 
 É muito importante que tenhamos em mente de que todos os nós ( servidores ) possuem perfil de Master, porém no cluster apenas 1 (um ) efetivamente domina o trabalho  de orquestração do elasticsearch. Vamos supor que ocorra algum problema com o Master, os outros 2 (dois) nós entram em um consenso, a fim de que um passe a assumir a orquestração dos dados. Isso garante que o cluster fique com redundância de quem orquestre o cluster. 
@@ -332,6 +331,28 @@ Nota: Será detalhada durante a aula devido ao seu nível de conteúdo
 O Apache Lucene possui em sua implementação o algoritmo de relevância BM25. BM25 é uma função de classificação usada pelos mecanismos de pesquisa para estimar a relevância dos documentos para uma determinada consulta de pesquisa. Baseia-se na estrutura de recuperação probabilística desenvolvida nas décadas de 1970 e 1980 por Stephen E. Robertson, Karen Sparck Jones e outros. 
 
 ![image](https://github.com/user-attachments/assets/07f23afd-0d8e-4fc4-97c3-1547b888ea6b)
+
+### Como funciona a relevância no Elasticsearch
+
+O que o BM25 resolve é: 
+
+Se um documento contiver uma frequência alta do termo o score será equalizado em relação aos demais documentos que têm o mesmo termo. Vamos estudar o seguinte cenário. 
+
+Preciso retornar o documento mais relevante com base na minha pergunta ? Do ponto de vista da análise isso faz toda a diferença.  
+
+## Aspectos do cálculo de relevância: 
+
+- Quantidade de vezes que o termo aparece;
+- O número de documentos que o termo aparece;
+- A posição que os termos aparecem no documento.
+
+O que é o TF-IDF
+
+O TF-IDF: Frequência do Termo com Inverso das frequências dos Termos que é uma medida estatística que indica a importância de uma palavra em um documento em relação a um conjunto de documentos. 
+
+Vamos das uma olhada nas suas relações
+
+![image](https://github.com/user-attachments/assets/c29bec1c-1fed-4505-9cd0-6a21a09d4a7e)
 
 #### Operação de Indexação em Baixo Nível
 
