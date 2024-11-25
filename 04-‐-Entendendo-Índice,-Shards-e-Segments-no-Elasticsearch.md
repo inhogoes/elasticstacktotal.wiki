@@ -175,6 +175,12 @@ Vejamos com um pouco mais de detalhes uma estrutura JSON  com as referências de
 
 Não engane-se! Conhecer a estrutura JSON, e o formato e os parâmetros de tratamento do arquivo do Elasticsearch é muito importante. 
 
+## Funcionamento do mecanismo de indexação e Busca 
+
+O processo de busca no Elasticsearch usa o modo de seleção adaptativa de seleção, que consiste em consultar as réplicas que têm um melhor desempenho garantindo performance nas respostas. O nó que rece beru a requisição de consutla direcionna para os data nodes que processam a query e responde ao nó requisitante. Caso haja algum tipo de agregação ou ordenação, o nó requisitante fará o trabalho de consolidação de dados para então enviar ao requisitante. 
+
+![image](https://github.com/user-attachments/assets/d70078ee-49f3-426e-87ab-7a201f726293)
+
 ### 4.1 - Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
