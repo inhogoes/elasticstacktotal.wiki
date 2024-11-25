@@ -354,6 +354,10 @@ Vamos das uma olhada nas suas relações
 
 ![image](https://github.com/user-attachments/assets/c29bec1c-1fed-4505-9cd0-6a21a09d4a7e)
 
+### Como o índice é estruturado dentro da console.
+
+<<< Parei aqui >>>
+
 #### Operação de Indexação em Baixo Nível
 
 1. **Escrita**: Quando um documento é indexado, ele é adicionado a um buffer de memória e, em seguida, escrito em um novo segmento no disco. Esse segmento é imutável, o que significa que, para atualizar ou deletar um documento, o Elasticsearch marca o documento antigo como deletado e adiciona uma versão atualizada em um novo segmento.
