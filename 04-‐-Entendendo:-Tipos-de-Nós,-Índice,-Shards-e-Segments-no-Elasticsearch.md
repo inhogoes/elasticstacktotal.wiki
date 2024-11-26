@@ -264,18 +264,18 @@ Uma estrutura de dados que mapeia termos das suas ocorrências em um documento o
 - É como um catálogo de palavras, que mapeia termos (palavras ou tokens) para os documentos onde aparecem.
 - Ele inverte a lógica tradicional: em vez de documentos apontando para o conteúdo, temos os termos apontando para os documentos.
 
-## Como funciona ?
-Imagine que você tem 3 documentos:
-
-Documento 1: The bright blue butterfly hangs on the breeze. 
-Documento 2: It's best to forget the greate sky and to retire form every wind. 
-Documento 3: Under blue sky, in bright sunlight one need not search around 
-
 ##  Porque ele é importante
 
 - Velocidade na busca
 - Escabilidade
 - Flexibilidade
+
+## Como funciona ?
+Imagine que você tem 3 documentos:
+
+Documento 1: The bright blue butterfly hangs on the breeze. \
+Documento 2: It's best to forget the greate sky and to retire form every wind. \
+Documento 3: Under blue sky, in bright sunlight one need not search around 
 
 ## Como o elasticsearch utiliza o índice invertido ?
 Tokenização:
