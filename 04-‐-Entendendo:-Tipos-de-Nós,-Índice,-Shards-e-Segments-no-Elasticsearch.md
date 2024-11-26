@@ -359,10 +359,25 @@ Vamos das uma olhada nas suas relações
 No Elasticsearch, um índice é uma estrutura lógica que armazena, organiza e gerencia documentos e suas respectivas informações. Fisicamente, ele é composto por shards, que são as unidades fundamentais de armazenamento e processamento. Aqui está uma explicação de como o índice é estruturado na máquina física:
 
 ``` bash
+# Criando um índice chamado meu_indice
 PUT meu_indice
 ```
 
+``` bash
+# Lista as informações sobre o índice chamado meu_indice
+GET _cat/indices/meu_indice?v
+```
+
+``` bash
+# Lista as informações sobre o índice chamado meu_indice
+GET _cat/shards/meu_indice?v
+```
+
+
+
 ![image](https://github.com/user-attachments/assets/5cebcb4c-d5eb-4fcb-aee7-1cf9d367a8cb)
+
+![image](https://github.com/user-attachments/assets/a938d242-dc4f-447e-a931-b82182be18ca)
 
 
 
@@ -379,6 +394,9 @@ Cada shard é um segmento de dados que armazena parte dos documentos do índice.
 Cada índice tem shards primários que contêm os dados originais.
 Shards réplicas são cópias dos shards primários, usadas para garantir alta disponibilidade e tolerância a falhas.
 Por padrão, cada índice tem 1 shard primário e 1 réplica, mas essa configuração pode ser alterada.
+
+
+
 
 ## Segmentos no Shard:
 
