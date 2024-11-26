@@ -373,12 +373,13 @@ GET _cat/indices/meu_indice?v
 GET _cat/shards/meu_indice?v
 ```
 
-
-
 ![image](https://github.com/user-attachments/assets/5cebcb4c-d5eb-4fcb-aee7-1cf9d367a8cb)
 
 ![image](https://github.com/user-attachments/assets/a938d242-dc4f-447e-a931-b82182be18ca)
 
+![image](https://github.com/user-attachments/assets/ed9d6900-78f1-4500-a08f-10b293f8ebbb)
+
+![image](https://github.com/user-attachments/assets/dd8a5d6c-11e8-4962-88f0-9da5469e6318)
 
 
 ## Índice Lógico:
@@ -395,6 +396,7 @@ Cada índice tem shards primários que contêm os dados originais.
 Shards réplicas são cópias dos shards primários, usadas para garantir alta disponibilidade e tolerância a falhas.
 Por padrão, cada índice tem 1 shard primário e 1 réplica, mas essa configuração pode ser alterada.
 
+![image](https://github.com/user-attachments/assets/641934ef-81c5-449c-8752-efd06b8e14ca)
 
 
 
@@ -407,6 +409,9 @@ Estrutura de Arquivos no Disco:
 Cada shard é um diretório no disco que armazena vários arquivos de diferentes tipos, como:
 Dados dos documentos.
 
+![image](https://github.com/user-attachments/assets/b0d60315-3c0d-4434-87f8-412159394996)
+
+
 Índices invertidos para busca textual.
 
 ## Metadados do shard.
@@ -415,11 +420,16 @@ Pontos de verificação para persistência e recuperação de falhas.
 Gerenciamento de Metadados:
 
 O Elasticsearch mantém metadados sobre o índice, incluindo mapeamentos (mappings), configurações e status do shard, armazenados no nó mestre do cluster.
+
+![image](https://github.com/user-attachments/assets/bad4e64f-5ef8-4bca-8c6a-0e3acd582f76)
+
+
 Persistência e Atualização:
 
 Durante operações de escrita, os documentos são armazenados temporariamente na memória (buffer transacional) e depois gravados nos segmentos.
 Operações de compactação periódica (merge) consolidam segmentos menores em maiores para otimizar o desempenho.
 Essa estrutura combina organização lógica e armazenamento físico eficiente, permitindo ao Elasticsearch lidar com grandes volumes de dados de forma distribuída e rápida.
+
 
 
 
