@@ -354,9 +354,56 @@ Vamos das uma olhada nas suas relações
 
 ![image](https://github.com/user-attachments/assets/c29bec1c-1fed-4505-9cd0-6a21a09d4a7e)
 
-### Como o índice é estruturado dentro da console.
+### Como o índice é estruturado na máquina física.
 
-<<< Parei aqui >>>
+No Elasticsearch, um índice é uma estrutura lógica que armazena, organiza e gerencia documentos e suas respectivas informações. Fisicamente, ele é composto por shards, que são as unidades fundamentais de armazenamento e processamento. Aqui está uma explicação de como o índice é estruturado na máquina física:
+
+``` bash
+PUT meu_indice
+```
+
+![image](https://github.com/user-attachments/assets/5cebcb4c-d5eb-4fcb-aee7-1cf9d367a8cb)
+
+
+
+## Índice Lógico:
+
+Um índice no Elasticsearch é uma coleção lógica de documentos relacionados, representados em formato JSON. Cada documento é associado a um índice específico, que funciona como um banco de dados para essa coleção.
+Divisão em Shards:
+
+Quando um índice é criado, ele é dividido em partes menores chamadas shards. Essa divisão permite a distribuição de dados entre diferentes nós em um cluster, otimizando a escalabilidade e a performance.
+Cada shard é um segmento de dados que armazena parte dos documentos do índice.
+
+## Shards Primários e Réplicas:
+
+Cada índice tem shards primários que contêm os dados originais.
+Shards réplicas são cópias dos shards primários, usadas para garantir alta disponibilidade e tolerância a falhas.
+Por padrão, cada índice tem 1 shard primário e 1 réplica, mas essa configuração pode ser alterada.
+
+## Segmentos no Shard:
+
+Internamente, cada shard é dividido em segmentos, que são arquivos imutáveis armazenados no disco.
+Segmentos contêm dados comprimidos, índices invertidos para busca rápida e estruturas de dados como árvores BKD para pesquisa de campos numéricos e geoespaciais.
+Estrutura de Arquivos no Disco:
+
+Cada shard é um diretório no disco que armazena vários arquivos de diferentes tipos, como:
+Dados dos documentos.
+
+Índices invertidos para busca textual.
+
+## Metadados do shard.
+
+Pontos de verificação para persistência e recuperação de falhas.
+Gerenciamento de Metadados:
+
+O Elasticsearch mantém metadados sobre o índice, incluindo mapeamentos (mappings), configurações e status do shard, armazenados no nó mestre do cluster.
+Persistência e Atualização:
+
+Durante operações de escrita, os documentos são armazenados temporariamente na memória (buffer transacional) e depois gravados nos segmentos.
+Operações de compactação periódica (merge) consolidam segmentos menores em maiores para otimizar o desempenho.
+Essa estrutura combina organização lógica e armazenamento físico eficiente, permitindo ao Elasticsearch lidar com grandes volumes de dados de forma distribuída e rápida.
+
+
 
 #### Operação de Indexação em Baixo Nível
 
