@@ -348,26 +348,161 @@ Após definir o índice, insira os documentos representando cada cliente. Abaixo
 
 ```json
 POST /_bulk
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "1" } }
-{ "nome_completo" : "João da Silva", "sexo" : "masculino", "codigo" : 1, "endereço" : "Rua Exemplo, 123, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "2" } }
-{ "nome_completo" : "Maria Oliveira", "sexo" : "feminino", "codigo" : 2, "endereço" : "Avenida Exemplo, 456, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "3" } }
-{ "nome_completo" : "Roberto Carlos", "sexo" : "masculino", "codigo" : 3, "endereço" : "Travessa Exemplo, 789, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "4" } }
-{ "nome_completo" : "Ana Maria", "sexo" : "feminino", "codigo" : 4, "endereço" : "Rua Segunda, 101, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "5" } }
-{ "nome_completo" : "Paulo Souza", "sexo" : "masculino", "codigo" : 5, "endereço" : "Avenida Principal, 202, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "6" } }
-{ "nome_completo" : "Clara Costa", "sexo" : "feminino", "codigo" : 6, "endereço" : "Rua Terceira, 303, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "7" } }
-{ "nome_completo" : "Pedro Marques", "sexo" : "masculino", "codigo" : 7, "endereço" : "Sexta Avenida, 606, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "8" } }
-{ "nome_completo" : "Sandra Gomes", "sexo" : "feminino", "codigo" : 8, "endereço" : "Rua Quinta, 505, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "9" } }
-{ "nome_completo" : "Ricardo Almeida", "sexo" : "masculino", "codigo" : 9, "endereço" : "Avenida Sexta Feira, 606, Cidade, Estado" }
-{ "index" : { "_index" : "cadastro_clientes", "_id" : "10" } }
-{ "nome_completo" : "Tereza Costa", "sexo" : "feminino", "codigo" : 10, "endereço" : "Rua Sétima, 707, Cidade, Estado" }
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 1",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "1"
+  } 
+}
+{ 
+  "nome_completo": "João da Silva", 
+  "sexo": "masculino", 
+  "codigo": 1, 
+  "endereço": "Rua Exemplo, 123, Cidade, Estado" 
+}
+
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 2",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "2" 
+  } 
+}
+{ 
+  "nome_completo": "Maria Oliveira", 
+  "sexo": "feminino", 
+  "codigo": 2, 
+  "endereço": "Avenida Exemplo, 456, Cidade, Estado" 
+}
+
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 3",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "3" 
+  } 
+}
+{ 
+  "nome_completo": "Roberto Carlos", 
+  "sexo": "masculino", 
+  "codigo": 3, 
+  "endereço": "Travessa Exemplo, 789, Cidade, Estado" 
+}
+
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 4",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "4" 
+  } 
+}
+{ 
+  "nome_completo": "Ana Maria", 
+  "sexo": "feminino", 
+  "codigo": 4, 
+  "endereço": "Rua Segunda, 101, Cidade, Estado" 
+}
+
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 5",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "5" 
+  } 
+}
+{ 
+  "nome_completo": "Paulo Souza", 
+  "sexo": "masculino", 
+  "codigo": 5, 
+  "endereço": "Avenida Principal, 202, Cidade, Estado" 
+}
+
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 6",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "6" 
+  } 
+}
+{ 
+  "nome_completo": "Clara Costa", 
+  "sexo": "feminino", 
+  "codigo": 6, 
+  "endereço": "Rua Terceira, 303, Cidade, Estado" 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 7",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "7" 
+  } 
+}
+{ 
+  "nome_completo": "Pedro Marques", 
+  "sexo": "masculino", 
+  "codigo": 7, 
+  "endereço": "Sexta Avenida, 606, Cidade, Estado" 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 8",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "8" 
+  } 
+}
+{ 
+  "nome_completo": "Sandra Gomes", 
+  "sexo": "feminino", 
+  "codigo": 8, 
+  "endereço": "Rua Quinta, 505, Cidade, Estado" 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 9",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "9" 
+  } 
+}
+{ 
+  "nome_completo": "Ricardo Almeida", 
+  "sexo": "masculino", 
+  "codigo": 9, 
+  "endereço": "Avenida Sexta Feira, 606, Cidade, Estado" 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do cliente: 10",
+    "_fonte": "Elastic_Stack",
+    "_index": "cadastro_clientes",
+    "_id": "10" 
+  } 
+}
+{ 
+  "nome_completo": "Tereza Costa", 
+  "sexo": "feminino", 
+  "codigo": 10, 
+  "endereço": "Rua Sétima, 707, Cidade, Estado" 
+}
 
 ```
 
@@ -922,26 +1057,168 @@ Agora, vamos inserir 10 documentos aleatórios no índice "saldo". Os dados são
 
 ```json
 POST /_bulk
-{ "index" : { "_index" : "saldo", "_id" : "1" } }
-{ "num_conta": "1001", "nome": "Ana Beatriz", "sexo": "feminino", "cidade": "Recife", "estado": "PE", "saldo": 1000.00 }
-{ "index" : { "_index" : "saldo", "_id" : "2" } }
-{ "num_conta": "1002", "nome": "Carlos Eduardo", "sexo": "masculino", "cidade": "Rio de Janeiro", "estado": "RJ", "saldo": 3000.00 }
-{ "index" : { "_index" : "saldo", "_id" : "3" } }
-{ "num_conta": "1003", "nome": "Juliana Martins", "sexo": "feminino", "cidade": "Belo Horizonte", "estado": "MG", "saldo": 1500.00 }
-{ "index" : { "_index" : "saldo", "_id" : "4" } }
-{ "num_conta": "1004", "nome": "Roberto Silva", "sexo": "masculino", "cidade": "Porto Alegre", "estado": "RS", "saldo": 1800.00 }
-{ "index" : { "_index" : "saldo", "_id" : "5" } }
-{ "num_conta": "1005", "nome": "Fernanda Oliveira", "sexo": "feminino", "cidade": "Goiânia", "estado": "GO", "saldo": 2200.00 }
-{ "index" : { "_index" : "saldo", "_id" : "6" } }
-{ "num_conta": "1006", "nome": "Lucas Peixoto", "sexo": "masculino", "cidade": "Manaus", "estado": "AM", "saldo": 1900.00 }
-{ "index" : { "_index" : "saldo", "_id" : "7" } }
-{ "num_conta": "1007", "nome": "Patrícia Rocha", "sexo": "feminino", "cidade": "Recife", "estado": "PE", "saldo": 2100.00 }
-{ "index" : { "_index" : "saldo", "_id" : "8" } }
-{ "num_conta": "1008", "nome": "Eduardo Lima", "sexo": "masculino", "cidade": "Manaus", "estado": "AM", "saldo": 2300.00 }
-{ "index" : { "_index" : "saldo", "_id" : "9" } }
-{ "num_conta": "1009", "nome": "Sandra Gomes", "sexo": "feminino", "cidade": "Goiânia", "estado": "GO", "saldo": 2000.00 }
-{ "index" : { "_index" : "saldo", "_id" : "10" } }
-{ "num_conta": "1010", "nome": "André Fonseca", "sexo": "masculino", "cidade": "Goiânia", "estado": "GO", "saldo": 9000.00 }
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 1",
+    "_index": "saldo", 
+    "_id": "1" 
+  } 
+}
+{ 
+  "num_conta": "1001", 
+  "nome": "Ana Beatriz", 
+  "sexo": "feminino", 
+  "cidade": "Recife", 
+  "estado": "PE", 
+  "saldo": 1000.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 2",
+    "_index": "saldo", 
+    "_id": "2" 
+  } 
+}
+{ 
+  "num_conta": "1002", 
+  "nome": "Carlos Eduardo", 
+  "sexo": "masculino", 
+  "cidade": "Rio de Janeiro", 
+  "estado": "RJ", 
+  "saldo": 3000.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 3",
+    "_index": "saldo", 
+    "_id": "3" 
+  } 
+}
+{ 
+  "num_conta": "1003", 
+  "nome": "Juliana Martins", 
+  "sexo": "feminino", 
+  "cidade": "Belo Horizonte", 
+  "estado": "MG", 
+  "saldo": 1500.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 4",
+    "_index": "saldo", 
+    "_id": "4" 
+  } 
+}
+{ 
+  "num_conta": "1004", 
+  "nome": "Roberto Silva", 
+  "sexo": "masculino", 
+  "cidade": "Porto Alegre", 
+  "estado": "RS", 
+  "saldo": 1800.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 5",
+    "_index": "saldo", 
+    "_id": "5" 
+  } 
+}
+{ 
+  "num_conta": "1005", 
+  "nome": "Fernanda Oliveira", 
+  "sexo": "feminino", 
+  "cidade": "Goiânia", 
+  "estado": "GO", 
+  "saldo": 2200.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 6",
+    "_index": "saldo", 
+    "_id": "6" 
+  } 
+}
+{ 
+  "num_conta": "1006", 
+  "nome": "Lucas Peixoto", 
+  "sexo": "masculino", 
+  "cidade": "Manaus", 
+  "estado": "AM", 
+  "saldo": 1900.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 7",
+    "_index": "saldo", 
+    "_id": "7" 
+  } 
+}
+{ 
+  "num_conta": "1007", 
+  "nome": "Patrícia Rocha", 
+  "sexo": "feminino", 
+  "cidade": "Recife", 
+  "estado": "PE", 
+  "saldo": 2100.00 
+}
+
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 8",
+    "_index": "saldo", 
+    "_id": "8" 
+  } 
+}
+{ 
+  "num_conta": "1008", 
+  "nome": "Eduardo Lima", 
+  "sexo": "masculino", 
+  "cidade": "Manaus", 
+  "estado": "AM", 
+  "saldo": 2300.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 9",
+    "_index": "saldo", 
+    "_id": "9" 
+  } 
+}
+{ 
+  "num_conta": "1009", 
+  "nome": "Sandra Gomes", 
+  "sexo": "feminino", 
+  "cidade": "Goiânia", 
+  "estado": "GO", 
+  "saldo": 2000.00 
+}
+{ 
+  "index": { 
+    "Autor": "Tornis Tecnologia",
+    "_comentario": "Dados do saldo: 10",
+    "_index": "saldo", 
+    "_id": "10" 
+  } 
+}
+{ 
+  "num_conta": "1010", 
+  "nome": "André Fonseca", 
+  "sexo": "masculino", 
+  "cidade": "Goiânia", 
+  "estado": "GO", 
+  "saldo": 9000.00 
+}
+
 ```
 
 #### 3. Exemplos de Agregações
