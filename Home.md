@@ -77,6 +77,6 @@ Nota:
 Como podemos perceber, o acesso ao ambiente Linux em cloud exige uma série de passos, considerando a preparação do ambiente.
 
 Quaisquer dúvidas em relação aos pré-requisitos de hardware podem ser esclarecidas diretamente no site da Elastic, através do seguinte endereço:
-[Pré-requisitos de hardware - Elastic](https://www.elastic.co/guide/en/cloud-enterprise/current/ece-hardware-prereq.html)
+[Pré-requisitos de hardware - Elastic](https://www.elastic.co/guide/en
 
 
