@@ -322,6 +322,40 @@ Neste laboratório, você aprenderá a inserir documentos em um índice do Elast
 
 #### Passo 1: Definindo o Índice
 
+Antes de definirmos o índice, gostaria de trazer a memória a relação que existe entre a estrutura SQL e PUT NO Eleasticsearch
+
+SQL (Structured Query Language):
+SQL é uma linguagem padrão usada para gerenciar e manipular bancos de dados relacionais. Com SQL, é possível:
+
+- Criar tabelas e definir esquemas de dados.
+- Inserir, consultar, atualizar e excluir registros.
+- Criar índices e relações entre tabelas.
+
+Exemplo de SQL
+![image](https://github.com/user-attachments/assets/933bc416-7453-45bd-99d1-7a49b721300a)
+
+## PUT no Elasticsearch:
+O método PUT no Elasticsearch é usado para criar ou atualizar índices, mappings ou documentos. Ele é parte da API REST do Elasticsearch e permite configurar índices para armazenar, pesquisar e analisar dados.
+
+- Settings: Configurações do índice, como número de shards e réplicas.
+- Mappings: Define o esquema dos documentos, especificando os tipos de dados para cada campo.
+- Documentos: São dados inseridos no índice, como registros em SQL
+
+Exemplo de PUT no Elasticsearch
+![image](https://github.com/user-attachments/assets/2cb7dee4-958f-48bb-b0bc-ebd93bb3fb40)
+
+Comparação entre SQL e PUT do Elasticsearch:
+
+| **Aspecto**         | **SQL**                                  | **Elasticsearch (PUT)**                          |
+|----------------------|------------------------------------------|--------------------------------------------------|
+| **Estrutura**        | Baseado em tabelas e colunas.            | Baseado em índices e documentos.                |
+| **Schema**           | Define tabelas com colunas e tipos.      | Define mappings com campos e tipos.             |
+| **Tipos de dados**   | Ex: `INT`, `TEXT`, `VARCHAR`.            | Ex: `integer`, `text`, `keyword`.               |
+| **Inserção de dados**| `INSERT INTO` para adicionar registros.  | `POST /index/_doc` para adicionar documentos.   |
+| **Consultas**        | Usando `SELECT`.                        | Usando `_search` com query DSL.                 |
+
+Partil laboratório ! 
+
 Primeiramente, defina um índice onde os documentos serão armazenados. Você pode fazer isso via Kibana Dev Tools ou um cliente REST. O nome do índice será `cadastro_clientes`.
 
 ```json
