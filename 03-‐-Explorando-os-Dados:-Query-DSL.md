@@ -398,6 +398,29 @@ Detalhamento da definição do índice: Cadastro de Clientes
 | `"endereço"`            | Campo que armazena o endereço do cliente.                                                      | **Tipo:** `text` - Suporta buscas parciais ou completas com análise textual.                           |
 
 
+# Uma abordagem sobre o Efeito do aumento do número de Réplicas
+
+- Redundância Melhorada (Alta Disponibilidade)
+
+Cada réplica é uma cópia exata dos dados do shard principal.
+Com mais réplicas, o índice fica mais resiliente contra falhas. Por exemplo, se um nó que contém o shard principal cair, o cluster pode redirecionar automaticamente as operações para um nó que contém uma réplica.
+
+- Melhoria na Capacidade de Leitura
+Consultas podem ser distribuídas entre o shard principal e suas réplicas.
+Com mais réplicas, aumenta a quantidade de consultas simultâneas que o cluster pode processar.
+
+- Consumo Maior de Recursos
+Cada réplica ocupa o mesmo espaço em disco que o shard principal.
+Também consome memória e recursos de CPU, o que pode impactar o desempenho do cluster se os recursos forem limitados.
+
+- Não Aumenta a Capacidade de Escrita
+Réplicas não participam do processo de escrita (apenas o shard principal processa escrituras).
+Portanto, aumentar o número de réplicas não melhora o desempenho de indexação.
+
+- Limite de Réplicas
+O número máximo de réplicas que você pode definir é igual ao número de nós no cluster menos 1 (porque o shard principal e suas réplicas precisam ser alocados em nós diferentes).
+Se você configurar um número de réplicas maior do que o número de nós disponíveis, as réplicas ficarão no estado unassigned.
+
 #### Passo 2: Inserindo Documentos
 
 Após definir o índice, insira os documentos representando cada cliente. Abaixo está o exemplo de como inserir um documento. Repita o processo para inserir um total de 10 documentos.
