@@ -359,6 +359,9 @@ Comparação entre SQL e PUT do Elasticsearch:
 
 Partil laboratório ! 
 
+Para iniciarmos nossas atividades precisaremos do nosso ambiente no ar. Estaremos utilizado o kibana para execução de todas as atividades. 
+
+
 Primeiramente, defina um índice onde os documentos serão armazenados. Você pode fazer isso via Kibana Dev Tools ou um cliente REST. O nome do índice será `cadastro_clientes`.
 
 ```json
