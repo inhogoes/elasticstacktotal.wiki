@@ -382,6 +382,22 @@ PUT /cadastro_clientes
 }
 ```
 
+Detalhamento da definição do índice: Cadastro de Clientes
+
+| **Chave**              | **Descrição**                                                                                   | **Valor/Detalhes**                                                                                      |
+|-------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| **PUT /cadastro_clientes** | Criação de um índice chamado `cadastro_clientes`.                                            | Endpoint usado para criar ou atualizar o índice.                                                       |
+| **settings**            | Configurações do índice que definem como ele será estruturado e replicado.                     |                                                                                                         |
+| `"number_of_shards"`    | Número de shards (partições) que dividem os dados do índice.                                    | `1` - Apenas um shard será criado para este índice.                                                    |
+| `"number_of_replicas"`  | Número de réplicas de cada shard, garantindo tolerância a falhas.                               | `1` - Uma réplica para cada shard.                                                                     |
+| **mappings**            | Define o esquema de dados (estrutura e tipos dos campos) que o índice suportará.               |                                                                                                         |
+| `"properties"`          | Conjunto de propriedades (campos) definidas para os documentos no índice.                      |                                                                                                         |
+| `"nome_completo"`       | Campo que armazena o nome completo do cliente.                                                 | **Tipo:** `text` - Utilizado para buscas textuais e análise (suporta tokenização e stemming).           |
+| `"sexo"`                | Campo categórico que armazena o sexo do cliente.                                               | **Tipo:** `keyword` - Ideal para dados estruturados ou valores fixos (ex.: "Masculino", "Feminino").    |
+| `"codigo"`              | Código identificador único do cliente.                                                         | **Tipo:** `integer` - Número inteiro usado para identificações.                                        |
+| `"endereço"`            | Campo que armazena o endereço do cliente.                                                      | **Tipo:** `text` - Suporta buscas parciais ou completas com análise textual.                           |
+
+
 #### Passo 2: Inserindo Documentos
 
 Após definir o índice, insira os documentos representando cada cliente. Abaixo está o exemplo de como inserir um documento. Repita o processo para inserir um total de 10 documentos.
