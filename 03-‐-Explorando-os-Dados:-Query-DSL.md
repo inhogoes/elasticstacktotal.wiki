@@ -28,7 +28,7 @@ Nesse contexto termos que levantar as instâncias, podendo ser uma a uma ou pode
 
 Levantando as instâncias de forma individual: 
 
-Subindo a Instância 1:
+# Subindo a Instância 1:
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia1`
@@ -40,7 +40,7 @@ $ ./bin/elasticsearch -p pid -d
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
-Subindo a Instância 2
+# Subindo a Instância 2
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia2`
@@ -52,7 +52,7 @@ $ ./bin/elasticsearch -p pid -d
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia2`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
-Subindo a Instância 3
+# Subindo a Instância 3
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia3`
@@ -76,7 +76,7 @@ $ ps aux | grep kibana
 ![image](https://github.com/user-attachments/assets/9119c187-c1ce-497d-9f71-1037b9452d9e)
 
 
-Subindo as 3 instâncias ao mesmo tempo.
+# Subindo as 3 instâncias ao mesmo tempo.
 
 ``` bash
 $ cd elastic-instancia1/; ./bin/elasticsearch -p pid -d; 
@@ -98,13 +98,11 @@ No laboratório 2 aprendemos como verificar se os nodes estão no ar:
 $  curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 ```
 
-
 ![image](https://github.com/user-attachments/assets/2962942d-6506-414b-a94b-7426307a40f3)
-
 
 Podemos inclusive acrescentar o kibana para que fosse inicializado junto com as 3 ( três) instâncias, por uma questão didática vamos levantar o kibana separadamente.
 
-## Subindo o Kibana
+# Subindo o Kibana
 
 Como já foi demonstrado em outro laboratório, existem duas maneiras de se levantar o kibana: 
 
@@ -362,7 +360,7 @@ Partil laboratório !
 
 Para iniciarmos nossas atividades precisaremos do nosso ambiente no ar. Estaremos utilizado o kibana para execução de todas as atividades. Se tiver qualquer dúvida pode dar uma olhada no item referente a como inicializar o kibana
 
-[Link para "Subindo o Kibana"](#exemplo-1-subindo-o-kibana)
+[Voltar para "Subindo o Kibana"](#subindo-o-kibana)
 
 Primeiramente, defina um índice onde os documentos serão armazenados. Você pode fazer isso via Kibana Dev Tools ou um cliente REST. O nome do índice será `cadastro_clientes`.
 
