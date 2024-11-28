@@ -104,7 +104,7 @@ $  curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 
 Podemos inclusive acrescentar o kibana para que fosse inicializado junto com as 3 ( três) instâncias, por uma questão didática vamos levantar o kibana separadamente.
 
-Subindo o Kibana
+## Subindo o Kibana
 
 Como já foi demonstrado em outro laboratório, existem duas maneiras de se levantar o kibana: 
 
@@ -317,6 +317,7 @@ A Query DSL do Elasticsearch é um recurso extremamente versátil e poderoso, pe
 Neste laboratório, você aprenderá a inserir documentos em um índice do Elasticsearch representando um cadastro de clientes. Cada documento conterá informações como `nome_completo`, `sexo`, `codigo` e `endereço`.
 
 #### Pré-requisitos:
+
 - Ter o Elasticsearch instalado e em execução na sua máquina.
 - Acesso ao terminal ou a um cliente REST como Postman ou Kibana Dev Tools para enviar requisições ao Elasticsearch.
 
@@ -359,8 +360,9 @@ Comparação entre SQL e PUT do Elasticsearch:
 
 Partil laboratório ! 
 
-Para iniciarmos nossas atividades precisaremos do nosso ambiente no ar. Estaremos utilizado o kibana para execução de todas as atividades. 
+Para iniciarmos nossas atividades precisaremos do nosso ambiente no ar. Estaremos utilizado o kibana para execução de todas as atividades. Se tiver qualquer dúvida pode dar uma olhada no item referente a como inicializar o kibana
 
+[Link para "Subindo o Kibana"](#exemplo-1-subindo-o-kibana)
 
 Primeiramente, defina um índice onde os documentos serão armazenados. Você pode fazer isso via Kibana Dev Tools ou um cliente REST. O nome do índice será `cadastro_clientes`.
 
