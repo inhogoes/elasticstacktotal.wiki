@@ -434,9 +434,6 @@ Após definir o índice, insira os documentos representando cada cliente. Abaixo
 POST /_bulk
 { 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 1",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "1"
   } 
@@ -446,13 +443,8 @@ POST /_bulk
   "sexo": "masculino", 
   "codigo": 1, 
   "endereço": "Rua Exemplo, 123, Cidade, Estado" 
-}
-
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 2",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "2" 
   } 
@@ -462,13 +454,8 @@ POST /_bulk
   "sexo": "feminino", 
   "codigo": 2, 
   "endereço": "Avenida Exemplo, 456, Cidade, Estado" 
-}
-
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 3",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "3" 
   } 
@@ -478,13 +465,8 @@ POST /_bulk
   "sexo": "masculino", 
   "codigo": 3, 
   "endereço": "Travessa Exemplo, 789, Cidade, Estado" 
-}
-
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 4",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "4" 
   } 
@@ -494,13 +476,8 @@ POST /_bulk
   "sexo": "feminino", 
   "codigo": 4, 
   "endereço": "Rua Segunda, 101, Cidade, Estado" 
-}
-
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 5",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "5" 
   } 
@@ -510,28 +487,18 @@ POST /_bulk
   "sexo": "masculino", 
   "codigo": 5, 
   "endereço": "Avenida Principal, 202, Cidade, Estado" 
-}
-
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 6",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "6" 
   } 
-}
-{ 
+}{ 
   "nome_completo": "Clara Costa", 
   "sexo": "feminino", 
   "codigo": 6, 
   "endereço": "Rua Terceira, 303, Cidade, Estado" 
-}
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 7",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "7" 
   } 
@@ -541,12 +508,8 @@ POST /_bulk
   "sexo": "masculino", 
   "codigo": 7, 
   "endereço": "Sexta Avenida, 606, Cidade, Estado" 
-}
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 8",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "8" 
   } 
@@ -556,32 +519,22 @@ POST /_bulk
   "sexo": "feminino", 
   "codigo": 8, 
   "endereço": "Rua Quinta, 505, Cidade, Estado" 
-}
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 9",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "9" 
   } 
-}
-{ 
+}{ 
   "nome_completo": "Ricardo Almeida", 
   "sexo": "masculino", 
   "codigo": 9, 
   "endereço": "Avenida Sexta Feira, 606, Cidade, Estado" 
-}
-{ 
+}{ 
   "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do cliente: 10",
-    "_fonte": "Elastic_Stack",
     "_index": "cadastro_clientes",
     "_id": "10" 
   } 
-}
-{ 
+}{ 
   "nome_completo": "Tereza Costa", 
   "sexo": "feminino", 
   "codigo": 10, 
