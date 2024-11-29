@@ -1273,6 +1273,7 @@ GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggrega
 ```
 Exemplo utilizando buckets.doc_count
 
+``` bash
 GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggregations.saldo_por_estado.buckets.doc_count
 {
   "size": 0,
@@ -1284,5 +1285,7 @@ GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggrega
     }
   }
 }
+
+```
 
 
