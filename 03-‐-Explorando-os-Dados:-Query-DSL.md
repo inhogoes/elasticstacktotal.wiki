@@ -493,6 +493,14 @@ Esta consulta retorna todos os documentos no índice `cadastro_clientes`. Certif
 
 As operações CRUD (Create, Read, Update, Delete) são fundamentais para a interação com os dados armazenados no Elasticsearch. Vou demonstrar como realizar cada uma dessas operações usando o índice `cadastro_clientes` como exemplo.
 
+| **Operação** | **Descrição**                                                             | **API Principal** | **Exemplo**                              |
+|--------------|---------------------------------------------------------------------------|-------------------|------------------------------------------|
+| **Create**   | Adiciona novos documentos ao índice.                                      | `POST`, `PUT`     | `POST /indice/_doc`                      |
+| **Read**     | Recupera documentos específicos ou realiza buscas avançadas.             | `GET`             | `GET /indice/_doc/1`                     |
+| **Update**   | Altera campos de documentos existentes, parcial ou completamente.        | `POST`, `PUT`     | `POST /indice/_update/1`                 |
+| **Delete**   | Remove documentos ou índices inteiros.                                   | `DELETE`          | `DELETE /indice/_doc/1`                  |
+
+
 #### 1. Create (Criação)
 
 Para criar (ou indexar) um documento, você pode usar a API `PUT` ou `POST`. Se você especificar um ID, deve usar `PUT`; caso contrário, use `POST` e o Elasticsearch gerará um ID automaticamente.
