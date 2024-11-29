@@ -1064,37 +1064,7 @@ POST /_bulk
 
 ```
 
-### 3. Métricas Aggregations ( Média do Saldo ) - Referência 
 
-**Pipeline Aggregations (Diferença de Saldo entre os Sexos):**
-
-Vamos criar uma agregação que primeiro agrupa por sexo, calcula a média do saldo e depois utiliza uma pipeline aggregation para calcular a média total das médias do bucket sexo.
-
-```json
-GET /saldo/_search
-{
-  "size": 0,
-  "aggs": {
-    "saldo_por_sexo": {
-      "terms": {
-        "field": "sexo"
-      },
-      "aggs": {
-        "media_saldo": {
-          "avg": {
-            "field": "saldo"
-          }
-        }
-      }
-    },
-    "media_saldo_buckets": {
-          "avg_bucket": {
-            "buckets_path": "saldo_por_sexo>media_saldo"
-          }
-      }
-  }
-}
-```
 Esses exemplos ilustram como você pode realizar agregações encadeadas e dependentes para extrair insights complexos de seus dados no Elasticsearch.
 
 ## 3.1 Cálculo da média do saldo para um conjunto de documentos
@@ -1203,4 +1173,51 @@ Dentro de cada bucket criado pelo terms, calcula a média dos valores no campo s
 | `"avg": {}`              | Tipo de agregação: média.                                          |
 | `"field": "saldo"`       | Campo numérico usado para calcular a média dentro de cada bucket. |
 
+
+### 3. Métricas Aggregations ( Média do Saldo ) - Referência 
+
+**Pipeline Aggregations (Diferença de Saldo entre os Sexos):**
+
+Vamos criar uma agregação que primeiro agrupa por sexo, calcula a média do saldo e depois utiliza uma pipeline aggregation para calcular a média total das médias do bucket sexo.
+
+```json
+GET /saldo/_search
+{
+  "size": 0,
+  "aggs": {
+    "saldo_por_sexo": {
+      "terms": {
+        "field": "sexo"
+      },
+      "aggs": {
+        "media_saldo": {
+          "avg": {
+            "field": "saldo"
+          }
+        }
+      }
+    },
+    "media_saldo_buckets": {
+          "avg_bucket": {
+            "buckets_path": "saldo_por_sexo>media_saldo"
+          }
+      }
+  }
+}
+```
+
+# O que é um bucket: 
+
+- Definição de Buckets
+
+Um bucket é um contêiner lógico em uma agregação que agrupa documentos com base em:
+
+Um valor compartilhado (por exemplo, o mesmo campo ou intervalo de valores). Um critério específico definido pela consulta de agregação.
+
+Os buckets são criados por agregações de tipo bucket, como:
+
+- terms
+- range
+- date_histogram
+- filters
 
