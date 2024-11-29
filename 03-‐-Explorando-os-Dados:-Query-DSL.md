@@ -641,6 +641,16 @@ A Query DSL do Elasticsearch permite realizar buscas complexas e precisas atrav�
 
 Combina várias consultas usando operadores booleanos (must, should, must_not, filter).
 
+Descrição geral:
+
+| **Elemento**  | **Descrição**                                                                                  | **Comportamento**                                                                                                  | **Exemplo**                                                                                                             | **Lógica Booleana**       |
+|---------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|---------------------------|
+| **must**      | Condição obrigatória. Os documentos **devem** satisfazer essa cláusula para serem retornados. | Contribui para a relevância. Todos os documentos retornados precisam atender aos critérios dentro do `must`.      | ```json { "must": { "match": { "cidade": "Recife" } } } ```                                                             | `AND`                     |
+| **should**    | Condição opcional. Os documentos **podem** satisfazer essa cláusula.                         | Aumenta a pontuação de relevância dos documentos que atendem ao critério, mas não é obrigatório.                  | ```json { "should": [ { "match": { "estado": "PE" } }, { "match": { "cidade": "Olinda" } } ] } ```                      | `OR`                      |
+| **must_not**  | Condição proibida. Os documentos **não devem** satisfazer essa cláusula.                     | Exclui documentos que correspondem aos critérios definidos em `must_not`. Não afeta a pontuação.                  | ```json { "must_not": { "match": { "estado": "RJ" } } } ```                                                             | `NOT`                     |
+| **filter**    | Condição obrigatória, mas sem impacto na relevância (pontuação).                             | Aplica filtros rígidos e é ideal para melhorar o desempenho, pois não calcula relevância.                         | ```json { "filter": { "term": { "sexo": "feminino" } } } ```                                                            | `AND (sem relevância)`    |
+
+
 ```json
 GET /cadastro_clientes/_search
 {
