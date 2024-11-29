@@ -1206,7 +1206,7 @@ GET /saldo/_search
 }
 ```
 
-# O que é um bucket: 
+## O que é um bucket: 
 
 - Definição de Buckets
 
@@ -1220,4 +1220,35 @@ Os buckets são criados por agregações de tipo bucket, como:
 - range
 - date_histogram
 - filters
+
+Como estão lindando com agregações vamos dar uma olhada na Estrutura Geral da Sintaxe das Agregações: 
+
+| Componente             | Descrição                                                                                      |
+|-------------------------|-----------------------------------------------------------------------------------------------|
+| `"size": 0`            | Define o número de documentos retornados. Normalmente usado como `0` para focar apenas nas agregações. |
+| `"aggs"`               | Define o bloco de agregações. Todas as agregações devem ser declaradas dentro deste bloco.     |
+| `"nome_da_agregacao"`  | Identificador único para a agregação. É como o Elasticsearch se refere ao resultado dessa agregação. |
+| `"tipo_de_agregacao"`  | Define o tipo de agregação (ex.: `terms`, `avg`, `sum`, etc.).                                  |
+| `"field"`              | O campo no índice sobre o qual a agregação será aplicada.                                      |
+| `"opcoes_adicionais"`  | Parâmetros opcionais específicos para o tipo de agregação, como `size`, `ranges`, etc.         |
+| `"aggs"` (aninhadas)   | Permite adicionar agregações dentro de outras agregações, criando hierarquias.                 |
+
+A patir da sua estrutura temos os Tipos Comuns de Agregações: 
+
+| Tipo de Agregação    | Descrição                                    | Exemplo de Uso                 |
+|-----------------------|----------------------------------------------|---------------------------------|
+| `terms`              | Agrupa documentos por valores únicos.        | Ex: Agrupar por estado.            |
+| `avg`                | Calcula a média dos valores de um campo.     | Ex: Média de salários.             |
+| `sum`                | Soma os valores de um campo.                 | Ex: Soma de vendas.                |
+| `max`                | Retorna o valor máximo de um campo.          | Ex: Maior preço de um produto.     |
+| `min`                | Retorna o valor mínimo de um campo.          | Ex:Menor idade.                   |
+| `range`              | Agrupa documentos em intervalos de valores.  | Ex: Faixas de preços.              |
+| `date_histogram`     | Agrupa documentos em intervalos de datas.    | Ex: Agrupar por mês.               |
+| `filters`            | Agrupa documentos com base em filtros.       | Ex: Dividir entre categorias.      |
+| `histogram`          | Agrupa valores numéricos em intervalos fixos.| Ex: Agrupar por intervalos de idade. |
+| `cardinality`        | Conta valores únicos de um campo.            | Ex: Número de usuários únicos.     |
+| `percentiles`        | Calcula percentis para valores de um campo.  | Ex: Percentis de tempos de resposta. |
+| `stats`              | Calcula estatísticas (soma, média, min, max).| Ex:Estatísticas de vendas.        |
+| `value_count`        | Conta os documentos com valores em um campo. | Ex: Número de registros de vendas. |
+
 
