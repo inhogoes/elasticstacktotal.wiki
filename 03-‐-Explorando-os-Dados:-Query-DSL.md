@@ -456,7 +456,7 @@ POST /_bulk
 { "nome_completo": "Tereza Costa", "sexo": "feminino", "codigo": 10, "endereço": "Rua Sétima, 707, Cidade, Estado" }
 
 ```
-## Para que tenhamos uma visão detalhada do processo de indexação e os atributos, separamos em blocos os registros. 
+# Para que tenhamos uma visão detalhada do processo de indexação e os atributos, separamos em blocos os registros. 
 
 | **ID** | **Bloco**                                                                                                          |
 |--------|-------------------------------------------------------------------------------------------------------------------|
