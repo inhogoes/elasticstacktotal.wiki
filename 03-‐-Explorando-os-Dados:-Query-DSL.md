@@ -1095,5 +1095,21 @@ GET /saldo/_search
   }
 }
 ```
-
 Esses exemplos ilustram como você pode realizar agregações encadeadas e dependentes para extrair insights complexos de seus dados no Elasticsearch.
+
+## 3.1 Cálculo da média do saldo para um conjunto de documentos
+
+``` bash
+GET /saldo/_search
+{
+  "size": 0,
+  "aggs": {
+    "media_saldo" :{
+      "avg": {
+        "field": "saldo"
+      }
+    }
+  }
+}
+
+``` 
