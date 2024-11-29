@@ -1289,6 +1289,41 @@ aggregations.saldo_por_estado.buckets.doc_count
 }
 
 ```
+## Tipos de agregações
+
+| Tipo de Agregação       | Descrição                                                                 | Principais Campos/Opções            | Exemplo de Uso                       |
+|--------------------------|---------------------------------------------------------------------------|--------------------------------------|---------------------------------------|
+| `terms`                 | Agrupa documentos por valores únicos de um campo.                        | `field`, `size`, `order`             | Agrupar por estado ou categoria.     |
+| `range`                 | Agrupa documentos em intervalos definidos.                               | `field`, `ranges`                    | Faixas de preços, idades.            |
+| `date_histogram`        | Agrupa documentos em intervalos de tempo.                                | `field`, `calendar_interval`, `format`| Agrupar por meses, anos.             |
+| `histogram`             | Agrupa valores numéricos em intervalos fixos.                            | `field`, `interval`, `min_doc_count` | Intervalos de dados como idades.     |
+| `filters`               | Cria buckets com base em condições de filtro.                            | `filters`                            | Separar categorias por condição.     |
+| `avg`                   | Calcula a média dos valores de um campo numérico.                        | `field`                              | Média de vendas ou salários.         |
+| `sum`                   | Soma os valores de um campo numérico.                                    | `field`                              | Soma de transações ou valores.       |
+| `min`                   | Retorna o menor valor de um campo numérico.                              | `field`                              | Menor preço ou idade.                |
+| `max`                   | Retorna o maior valor de um campo numérico.                              | `field`                              | Maior valor de vendas.               |
+| `value_count`           | Conta os documentos que possuem valores em um campo específico.          | `field`                              | Número de vendas registradas.        |
+| `cardinality`           | Calcula o número de valores únicos em um campo.                          | `field`, `precision_threshold`       | Usuários únicos em um sistema.       |
+| `percentiles`           | Calcula os percentis para valores de um campo numérico.                  | `field`, `percents`, `hdr`           | Percentis de tempos de resposta.     |
+| `stats`                 | Retorna estatísticas como média, soma, min, max e contagem de documentos.| `field`                              | Estatísticas de vendas.              |
+| `extended_stats`        | Retorna estatísticas adicionais, incluindo variância e desvio padrão.    | `field`                              | Análise de variação de dados.        |
+| `bucket_script`         | Permite cálculos personalizados com buckets.                             | `script`, `buckets_path`             | Cálculos derivados de agregações.    |
+| `top_hits`              | Retorna os documentos mais relevantes dentro de um bucket.               | `size`, `sort`, `_source`            | Exibir produtos mais vendidos.       |
+| `geo_distance`          | Cria buckets com base na distância de um ponto geográfico.               | `field`, `origin`, `ranges`          | Faixas de distância de uma localização. |
+| `nested`                | Realiza agregações dentro de campos aninhados (nested).                  | `path`                               | Agrupar dados em objetos aninhados.  |
+| `reverse_nested`        | Permite sair de uma agregação nested para o nível pai.                   | `path`                               | Reverter para o escopo pai.          |
+| `children`              | Agrupa documentos com base em relações pai-filho.                        | `type`                               | Contar documentos filhos por tipo.   |
+
+## Explicação dos Campos/Opções
+
+- field: Especifica o campo sobre o qual a agregação será aplicada.
+- size: Define o número máximo de buckets retornados.
+- interval: Tamanho dos intervalos em agregações como histogram.
+- filters: Define as condições para a agregação filters.
+- ranges: Define os intervalos para agregações como range ou geo_distance.
+- buckets_path: Usado para referenciar buckets em cálculos personalizados (bucket_script).
+- precision_threshold: Define a precisão para cálculos de valores únicos em cardinality.
+
 
 #  Tarefa do Tornis !
 
