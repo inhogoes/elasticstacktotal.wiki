@@ -428,6 +428,8 @@ Se você configurar um número de réplicas maior do que o número de nós dispo
 
 #### Passo 2: Inserindo Documentos
 
+Uma questão importante está relacionada com o formato JSON.  A API _bulk só aceita campos pré-definidos, como _index, _id, _type (para versões antigas), entre outros. Sua estrutura deve seguir os padrões conforme descrito abaixo.
+
 Após definir o índice, insira os documentos representando cada cliente. Abaixo está o exemplo de como inserir um documento. Repita o processo para inserir um total de 10 documentos.
 
 ```json
@@ -454,6 +456,20 @@ POST /_bulk
 { "nome_completo": "Tereza Costa", "sexo": "feminino", "codigo": 10, "endereço": "Rua Sétima, 707, Cidade, Estado" }
 
 ```
+
+| **ID** | **Bloco**                                                                                                          |
+|--------|-------------------------------------------------------------------------------------------------------------------|
+| 1      | { "index": { "_index": "cadastro_clientes", "_id": "1" } }<br>{ "nome_completo": "João da Silva", "sexo": "masculino", "codigo": 1, "endereço": "Rua Exemplo, 123, Cidade, Estado" } |
+| 2      | { "index": { "_index": "cadastro_clientes", "_id": "2" } }<br>{ "nome_completo": "Maria Oliveira", "sexo": "feminino", "codigo": 2, "endereço": "Avenida Exemplo, 456, Cidade, Estado" } |
+| 3      | { "index": { "_index": "cadastro_clientes", "_id": "3" } }<br>{ "nome_completo": "Roberto Carlos", "sexo": "masculino", "codigo": 3, "endereço": "Travessa Exemplo, 789, Cidade, Estado" } |
+| 4      | { "index": { "_index": "cadastro_clientes", "_id": "4" } }<br>{ "nome_completo": "Ana Maria", "sexo": "feminino", "codigo": 4, "endereço": "Rua Segunda, 101, Cidade, Estado" } |
+| 5      | { "index": { "_index": "cadastro_clientes", "_id": "5" } }<br>{ "nome_completo": "Paulo Souza", "sexo": "masculino", "codigo": 5, "endereço": "Avenida Principal, 202, Cidade, Estado" } |
+| 6      | { "index": { "_index": "cadastro_clientes", "_id": "6" } }<br>{ "nome_completo": "Clara Costa", "sexo": "feminino", "codigo": 6, "endereço": "Rua Terceira, 303, Cidade, Estado" } |
+| 7      | { "index": { "_index": "cadastro_clientes", "_id": "7" } }<br>{ "nome_completo": "Pedro Marques", "sexo": "masculino", "codigo": 7, "endereço": "Sexta Avenida, 606, Cidade, Estado" } |
+| 8      | { "index": { "_index": "cadastro_clientes", "_id": "8" } }<br>{ "nome_completo": "Sandra Gomes", "sexo": "feminino", "codigo": 8, "endereço": "Rua Quinta, 505, Cidade, Estado" } |
+| 9      | { "index": { "_index": "cadastro_clientes", "_id": "9" } }<br>{ "nome_completo": "Ricardo Almeida", "sexo": "masculino", "codigo": 9, "endereço": "Avenida Sexta Feira, 606, Cidade, Estado" } |
+| 10     | { "index": { "_index": "cadastro_clientes", "_id": "10" } }<br>{ "nome_completo": "Tereza Costa", "sexo": "feminino", "codigo": 10, "endereço": "Rua Sétima, 707, Cidade, Estado" } |
+
 
 Altere os valores de `nome_completo`, `sexo`, `codigo`, e `endereço` para refletir as informações de cada cliente. O número após `_doc/` representa o ID do documento, que deve ser único para cada cliente (neste caso, de 1 a 10).
 
