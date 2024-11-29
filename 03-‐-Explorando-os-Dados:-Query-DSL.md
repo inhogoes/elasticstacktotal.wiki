@@ -1064,6 +1064,8 @@ POST /_bulk
 
 ```
 
+### 3. Métricas Aggregations ( Média do Saldo ) - Referência 
+
 **Pipeline Aggregations (Diferença de Saldo entre os Sexos):**
 
 Vamos criar uma agregação que primeiro agrupa por sexo, calcula a média do saldo e depois utiliza uma pipeline aggregation para calcular a média total das médias do bucket sexo.
