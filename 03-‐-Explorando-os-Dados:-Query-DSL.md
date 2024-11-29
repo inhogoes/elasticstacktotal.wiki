@@ -1288,4 +1288,7 @@ GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggrega
 
 ```
 
+# Desafio do Tornis !
+
+Com base em na consulta da média de saldo por estado. Encontre a soma dos buckets do Estados. 
 
