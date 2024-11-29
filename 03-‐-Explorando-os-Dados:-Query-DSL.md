@@ -1023,213 +1023,27 @@ Agora, vamos inserir 10 documentos aleatórios no índice "saldo". Os dados são
 
 ```json
 POST /_bulk
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 1",
-    "_index": "saldo", 
-    "_id": "1" 
-  } 
-}
-{ 
-  "num_conta": "1001", 
-  "nome": "Ana Beatriz", 
-  "sexo": "feminino", 
-  "cidade": "Recife", 
-  "estado": "PE", 
-  "saldo": 1000.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 2",
-    "_index": "saldo", 
-    "_id": "2" 
-  } 
-}
-{ 
-  "num_conta": "1002", 
-  "nome": "Carlos Eduardo", 
-  "sexo": "masculino", 
-  "cidade": "Rio de Janeiro", 
-  "estado": "RJ", 
-  "saldo": 3000.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 3",
-    "_index": "saldo", 
-    "_id": "3" 
-  } 
-}
-{ 
-  "num_conta": "1003", 
-  "nome": "Juliana Martins", 
-  "sexo": "feminino", 
-  "cidade": "Belo Horizonte", 
-  "estado": "MG", 
-  "saldo": 1500.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 4",
-    "_index": "saldo", 
-    "_id": "4" 
-  } 
-}
-{ 
-  "num_conta": "1004", 
-  "nome": "Roberto Silva", 
-  "sexo": "masculino", 
-  "cidade": "Porto Alegre", 
-  "estado": "RS", 
-  "saldo": 1800.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 5",
-    "_index": "saldo", 
-    "_id": "5" 
-  } 
-}
-{ 
-  "num_conta": "1005", 
-  "nome": "Fernanda Oliveira", 
-  "sexo": "feminino", 
-  "cidade": "Goiânia", 
-  "estado": "GO", 
-  "saldo": 2200.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 6",
-    "_index": "saldo", 
-    "_id": "6" 
-  } 
-}
-{ 
-  "num_conta": "1006", 
-  "nome": "Lucas Peixoto", 
-  "sexo": "masculino", 
-  "cidade": "Manaus", 
-  "estado": "AM", 
-  "saldo": 1900.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 7",
-    "_index": "saldo", 
-    "_id": "7" 
-  } 
-}
-{ 
-  "num_conta": "1007", 
-  "nome": "Patrícia Rocha", 
-  "sexo": "feminino", 
-  "cidade": "Recife", 
-  "estado": "PE", 
-  "saldo": 2100.00 
-}
+{ "index" : { "_index" : "saldo", "_id" : "1" } }
+{ "num_conta": "1001", "nome": "Ana Beatriz", "sexo": "feminino", "cidade": "Recife", "estado": "PE", "saldo": 1000.00 }
+{ "index" : { "_index" : "saldo", "_id" : "2" } }
+{ "num_conta": "1002", "nome": "Carlos Eduardo", "sexo": "masculino", "cidade": "Rio de Janeiro", "estado": "RJ", "saldo": 3000.00 }
+{ "index" : { "_index" : "saldo", "_id" : "3" } }
+{ "num_conta": "1003", "nome": "Juliana Martins", "sexo": "feminino", "cidade": "Belo Horizonte", "estado": "MG", "saldo": 1500.00 }
+{ "index" : { "_index" : "saldo", "_id" : "4" } }
+{ "num_conta": "1004", "nome": "Roberto Silva", "sexo": "masculino", "cidade": "Porto Alegre", "estado": "RS", "saldo": 1800.00 }
+{ "index" : { "_index" : "saldo", "_id" : "5" } }
+{ "num_conta": "1005", "nome": "Fernanda Oliveira", "sexo": "feminino", "cidade": "Goiânia", "estado": "GO", "saldo": 2200.00 }
+{ "index" : { "_index" : "saldo", "_id" : "6" } }
+{ "num_conta": "1006", "nome": "Lucas Peixoto", "sexo": "masculino", "cidade": "Manaus", "estado": "AM", "saldo": 1900.00 }
+{ "index" : { "_index" : "saldo", "_id" : "7" } }
+{ "num_conta": "1007", "nome": "Patrícia Rocha", "sexo": "feminino", "cidade": "Recife", "estado": "PE", "saldo": 2100.00 }
+{ "index" : { "_index" : "saldo", "_id" : "8" } }
+{ "num_conta": "1008", "nome": "Eduardo Lima", "sexo": "masculino", "cidade": "Manaus", "estado": "AM", "saldo": 2300.00 }
+{ "index" : { "_index" : "saldo", "_id" : "9" } }
+{ "num_conta": "1009", "nome": "Sandra Gomes", "sexo": "feminino", "cidade": "Goiânia", "estado": "GO", "saldo": 2000.00 }
+{ "index" : { "_index" : "saldo", "_id" : "10" } }
+{ "num_conta": "1010", "nome": "André Fonseca", "sexo": "masculino", "cidade": "Goiânia", "estado": "GO", "saldo": 9000.00 }
 
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 8",
-    "_index": "saldo", 
-    "_id": "8" 
-  } 
-}
-{ 
-  "num_conta": "1008", 
-  "nome": "Eduardo Lima", 
-  "sexo": "masculino", 
-  "cidade": "Manaus", 
-  "estado": "AM", 
-  "saldo": 2300.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 9",
-    "_index": "saldo", 
-    "_id": "9" 
-  } 
-}
-{ 
-  "num_conta": "1009", 
-  "nome": "Sandra Gomes", 
-  "sexo": "feminino", 
-  "cidade": "Goiânia", 
-  "estado": "GO", 
-  "saldo": 2000.00 
-}
-{ 
-  "index": { 
-    "Autor": "Tornis Tecnologia",
-    "_comentario": "Dados do saldo: 10",
-    "_index": "saldo", 
-    "_id": "10" 
-  } 
-}
-{ 
-  "num_conta": "1010", 
-  "nome": "André Fonseca", 
-  "sexo": "masculino", 
-  "cidade": "Goiânia", 
-  "estado": "GO", 
-  "saldo": 9000.00 
-}
-
-```
-
-#### 3. Exemplos de Agregações
-
-**Métricas Aggregations (Média do Saldo):**
-
-Primeiro, vamos calcular a média do saldo para todos os documentos.
-
-```json
-GET /saldo/_search
-{
-  "size": 0,
-  "aggs": {
-    "media_saldo": {
-      "avg": {
-        "field": "saldo"
-      }
-    }
-  }
-}
-```
-
-**Bucket Aggregations (Agrupando por Estado):**
-
-Agora, vamos agrupar os dados por estado e calcular a média do saldo para cada estado.
-
-```json
-GET /saldo/_search
-{
-  "size": 0,
-  "aggs": {
-    "saldo_por_estado": {
-      "terms": {
-        "field": "estado"
-      },
-      "aggs": {
-        "media_saldo": {
-          "avg": {
-            "field": "saldo"
-          }
-        }
-      }
-    }
-  }
-}
 ```
 
 **Pipeline Aggregations (Diferença de Saldo entre os Sexos):**
