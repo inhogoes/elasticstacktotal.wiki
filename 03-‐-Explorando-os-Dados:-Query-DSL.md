@@ -1251,4 +1251,38 @@ A patir da sua estrutura temos os Tipos Comuns de Agregações:
 | `stats`              | Calcula estatísticas (soma, média, min, max).| Ex:Estatísticas de vendas.        |
 | `value_count`        | Conta os documentos com valores em um campo. | Ex: Número de registros de vendas. |
 
+## Explorando o filter_path
+
+Um recurso muito poderoso é sem dúvida o filter_path. Ao usar o parâmetro filter_path, você pode especificar os caminhos (ou campos) da resposta que deseja incluir no retorno. Isso reduz a quantidade de dados processados e enviados pela API, tornando as consultas mais eficientes.
+
+Vamos fazer uma consulta da média de saldo por estado: 
+
+``` bash
+GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggregations.saldo_por_estado.buckets.media_saldo
+{
+  "size": 0,
+  "aggs": {
+    "saldo_por_estado": {
+      "terms": {
+        "field": "estado"
+      }
+    }
+  }
+}
+
+```
+Exemplo utilizando buckets.doc_count
+
+GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggregations.saldo_por_estado.buckets.doc_count
+{
+  "size": 0,
+  "aggs": {
+    "saldo_por_estado": {
+      "terms": {
+        "field": "estado"
+      }
+    }
+  }
+}
+
 
