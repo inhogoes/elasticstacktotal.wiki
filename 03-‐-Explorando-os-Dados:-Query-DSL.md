@@ -1258,7 +1258,8 @@ Um recurso muito poderoso é sem dúvida o filter_path. Ao usar o parâmetro fil
 Vamos fazer uma consulta da média de saldo por estado: 
 
 ``` bash
-GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggregations.saldo_por_estado.buckets.media_saldo
+GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,
+aggregations.saldo_por_estado.buckets.media_saldo
 {
   "size": 0,
   "aggs": {
@@ -1274,7 +1275,8 @@ GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggrega
 Exemplo utilizando buckets.doc_count
 
 ``` bash
-GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,aggregations.saldo_por_estado.buckets.doc_count
+GET /saldo/_search?filter_path=aggregations.saldo_por_estado.buckets.key,
+aggregations.saldo_por_estado.buckets.doc_count
 {
   "size": 0,
   "aggs": {
