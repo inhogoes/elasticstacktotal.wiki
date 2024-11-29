@@ -381,6 +381,11 @@ PUT /cadastro_clientes
   }
 }
 ```
+## Resultado esperado 
+
+Lembre-se ! Este comando foi executado no console do Kibana 
+
+![image](https://github.com/user-attachments/assets/d4a5d8f6-c98b-4cab-b7cb-29057617a11b)
 
 Detalhamento da definição do índice: Cadastro de Clientes
 
