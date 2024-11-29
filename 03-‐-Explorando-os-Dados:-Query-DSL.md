@@ -1297,5 +1297,6 @@ Com base em na consulta da média de saldo por estado. Encontre a soma dos bucke
 Quer saber mais sobre agregação ! Acesse o link: 
 <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations.html" target="_blank">Documentação do Elasticsearch - Agregações</a>
 
+<a href="#" onclick="window.open('https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations.html'); return false;">Abrir Documentação do Elasticsearch</a>
 
 
