@@ -432,114 +432,26 @@ Após definir o índice, insira os documentos representando cada cliente. Abaixo
 
 ```json
 POST /_bulk
-{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "1"
-  } 
-}
-{ 
-  "nome_completo": "João da Silva", 
-  "sexo": "masculino", 
-  "codigo": 1, 
-  "endereço": "Rua Exemplo, 123, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "2" 
-  } 
-}
-{ 
-  "nome_completo": "Maria Oliveira", 
-  "sexo": "feminino", 
-  "codigo": 2, 
-  "endereço": "Avenida Exemplo, 456, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "3" 
-  } 
-}
-{ 
-  "nome_completo": "Roberto Carlos", 
-  "sexo": "masculino", 
-  "codigo": 3, 
-  "endereço": "Travessa Exemplo, 789, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "4" 
-  } 
-}
-{ 
-  "nome_completo": "Ana Maria", 
-  "sexo": "feminino", 
-  "codigo": 4, 
-  "endereço": "Rua Segunda, 101, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "5" 
-  } 
-}
-{ 
-  "nome_completo": "Paulo Souza", 
-  "sexo": "masculino", 
-  "codigo": 5, 
-  "endereço": "Avenida Principal, 202, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "6" 
-  } 
-}{ 
-  "nome_completo": "Clara Costa", 
-  "sexo": "feminino", 
-  "codigo": 6, 
-  "endereço": "Rua Terceira, 303, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "7" 
-  } 
-}
-{ 
-  "nome_completo": "Pedro Marques", 
-  "sexo": "masculino", 
-  "codigo": 7, 
-  "endereço": "Sexta Avenida, 606, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "8" 
-  } 
-}
-{ 
-  "nome_completo": "Sandra Gomes", 
-  "sexo": "feminino", 
-  "codigo": 8, 
-  "endereço": "Rua Quinta, 505, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "9" 
-  } 
-}{ 
-  "nome_completo": "Ricardo Almeida", 
-  "sexo": "masculino", 
-  "codigo": 9, 
-  "endereço": "Avenida Sexta Feira, 606, Cidade, Estado" 
-}{ 
-  "index": { 
-    "_index": "cadastro_clientes",
-    "_id": "10" 
-  } 
-}{ 
-  "nome_completo": "Tereza Costa", 
-  "sexo": "feminino", 
-  "codigo": 10, 
-  "endereço": "Rua Sétima, 707, Cidade, Estado" 
-}
+{ "index": { "_index": "cadastro_clientes", "_id": "1" } }
+{ "nome_completo": "João da Silva", "sexo": "masculino", "codigo": 1, "endereço": "Rua Exemplo, 123, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "2" } }
+{ "nome_completo": "Maria Oliveira", "sexo": "feminino", "codigo": 2, "endereço": "Avenida Exemplo, 456, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "3" } }
+{ "nome_completo": "Roberto Carlos", "sexo": "masculino", "codigo": 3, "endereço": "Travessa Exemplo, 789, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "4" } }
+{ "nome_completo": "Ana Maria", "sexo": "feminino", "codigo": 4, "endereço": "Rua Segunda, 101, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "5" } }
+{ "nome_completo": "Paulo Souza", "sexo": "masculino", "codigo": 5, "endereço": "Avenida Principal, 202, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "6" } }
+{ "nome_completo": "Clara Costa", "sexo": "feminino", "codigo": 6, "endereço": "Rua Terceira, 303, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "7" } }
+{ "nome_completo": "Pedro Marques", "sexo": "masculino", "codigo": 7, "endereço": "Sexta Avenida, 606, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "8" } }
+{ "nome_completo": "Sandra Gomes", "sexo": "feminino", "codigo": 8, "endereço": "Rua Quinta, 505, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "9" } }
+{ "nome_completo": "Ricardo Almeida", "sexo": "masculino", "codigo": 9, "endereço": "Avenida Sexta Feira, 606, Cidade, Estado" }
+{ "index": { "_index": "cadastro_clientes", "_id": "10" } }
+{ "nome_completo": "Tereza Costa", "sexo": "feminino", "codigo": 10, "endereço": "Rua Sétima, 707, Cidade, Estado" }
 
 ```
 
