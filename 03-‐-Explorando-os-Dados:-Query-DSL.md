@@ -1294,3 +1294,7 @@ aggregations.saldo_por_estado.buckets.doc_count
 
 Com base em na consulta da média de saldo por estado. Encontre a soma dos buckets do Estados. 
 
+Quer saber mais sobre agregação ! Acesse o link: 
+[Documentação do Elasticsearch - Agregações](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations.html){:target="_blank"}
+
+
