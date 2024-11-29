@@ -1099,6 +1099,8 @@ Esses exemplos ilustram como você pode realizar agregações encadeadas e depen
 
 ## 3.1 Cálculo da média do saldo para um conjunto de documentos
 
+- Sem agregação: Aggretations
+
 ``` bash
 GET /saldo/_search
 {
@@ -1113,3 +1115,92 @@ GET /saldo/_search
 }
 
 ``` 
+
+- Com agregação: Aggregations
+
+``` bash
+
+GET /saldo/_search?filter_path=aggregations
+{
+  "size": 0,
+  "aggs": {
+    "media_saldo" :{
+      "avg": {
+        "field": "saldo"
+      }
+    }
+  }
+}
+
+```
+Resultado esperado: 
+
+![image](https://github.com/user-attachments/assets/e1bafffa-9ecf-48b7-a96a-7bd312485f6f)
+
+## Bucket Aggregations (Agrupando por Estado):
+
+Agora, vamos agrupar os dados por estado e calcular a média do saldo para cada estado.
+
+``` bash
+GET /saldo/_search
+{
+  "size": 0,
+  "aggs": {
+    "saldo_por_estado": {
+      "terms": {
+        "field": "estado"
+      },
+      "aggs": {
+        "media_saldo": {
+          "avg": {
+            "field": "saldo"
+          }
+        }
+      }
+    }
+  }
+}
+``` 
+
+Este JSON representa uma consulta no Elasticsearch com agregações aninhadas para calcular o saldo médio por estado. Vamos detalhar o funcionamento:
+
+1. O que é agregação aninhada?
+
+Uma agregação aninhada ocorre quando uma agregação é definida dentro de outra. Isso permite empilhar as análises e dividir os resultados em níveis. No exemplo fornecido:
+
+O primeiro nível usa a agregação terms para agrupar documentos por estado.
+O segundo nível aplica uma agregação avg dentro de cada grupo criado pelo primeiro nível para calcular a média do saldo.
+
+2. Explicação do JSON
+
+- Consulta
+
+Define que a consulta não deve retornar os documentos do índice, apenas os resultados das agregações. Isso é comum em análises agregadas.
+
+| Componente  | Explicação                                                   |
+|-------------|-------------------------------------------------------------|
+| `"size": 0` | Não retorna os documentos; apenas o resultado das agregações.|
+
+
+- Primeira agregação ( terms ) 
+Agrupa os documentos pelo campo estado. Cada valor único no campo será um bucket (ou grupo).
+
+| Componente               | Explicação                                                         |
+|---------------------------|-------------------------------------------------------------------|
+| `"saldo_por_estado": {}` | Define a agregação principal por `terms`.                          |
+| `"terms": {}`            | Especifica que será feito agrupamento com base nos valores únicos. |
+| `"field": "estado"`      | Campo usado para agrupar os documentos (neste caso, `estado`).     |
+
+
+- Agregação aninhada (avg)
+
+Dentro de cada bucket criado pelo terms, calcula a média dos valores no campo saldo.
+
+| Componente               | Explicação                                                         |
+|---------------------------|-------------------------------------------------------------------|
+| `"aggs": {}`             | Declara uma agregação filha para o bucket criado acima.            |
+| `"media_saldo": {}`      | Nome da agregação filha que calculará a média.                    |
+| `"avg": {}`              | Tipo de agregação: média.                                          |
+| `"field": "saldo"`       | Campo numérico usado para calcular a média dentro de cada bucket. |
+
+
