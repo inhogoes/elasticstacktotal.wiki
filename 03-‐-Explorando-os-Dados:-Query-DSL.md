@@ -705,6 +705,11 @@ Vamos dar uma olhada das definições dos operadores booleanos novamente:
 | `fuzzy`                  | Busca valores semelhantes com tolerância a erros. | `{ "fuzzy": { "nome": "Jonh" } }`          |
 
 
+###  Boolean Query  x  Estrutura lógica
+
+- Como objetivo de em demonstrar as correções entre a estrutura de construção dos elementos booleanos e modelos lógicos segue tabela da relação entre boolean Query e estrutura lógica de controle: 
+
+![image](https://github.com/user-attachments/assets/63736b83-53fd-4b08-b273-ef10e0c582f7)
 
 ```json
 GET /cadastro_clientes/_search
