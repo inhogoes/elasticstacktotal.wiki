@@ -651,6 +651,45 @@ Descrição geral:
 | **filter**    | Condição obrigatória, mas sem impacto na relevância (pontuação).                             | Aplica filtros rígidos e é ideal para melhorar o desempenho, pois não calcula relevância.                         | ```json { "filter": { "term": { "sexo": "feminino" } } } ```                                                            | `AND (sem relevância)`    |
 
 
+## Sobre uma Query DSL
+
+A Query DSL ( Domain Specific Language ) no Elasticsearch é uma linguagem específica usada para construir consultas. É baseada em JSON e permite criar buscas avançadas, combinar filtros, realizar agregações e estruturar queries complexas de forma flexível e eficiente. 
+
+Os atributos da Query DSL no Elasticsearch variam dependendo do tipo de consulta que você está construindo. Aqui estão os principais elementos usados na construção de Queries: 
+
+| **#** | **Elemento**   | **Descrição**                                                                 |
+|-------|-----------------|-------------------------------------------------------------------------------|
+| 1     | `query`        | Define a consulta principal a ser executada. Pode incluir vários tipos de busca. |
+| 2     | `match`        | Realiza buscas baseadas na análise de texto.                                 |
+| 3     | `term`         | Busca exata por valores (não analisados).                                    |
+| 4     | `range`        | Busca documentos com valores dentro de um intervalo (números, datas, etc.).  |
+| 5     | `bool`         | Combina múltiplas condições (`must`, `should`, `must_not`, `filter`).         |
+| 6     | `must`         | Define condições obrigatórias dentro de uma consulta `bool`.                 |
+| 7     | `should`       | Especifica condições desejáveis, mas não obrigatórias, dentro de `bool`.     |
+| 8     | `must_not`     | Exclui documentos que atendem a certas condições.                            |
+| 9     | `filter`       | Aplica condições sem afetar a pontuação dos resultados.                      |
+| 10    | `match_all`    | Retorna todos os documentos do índice.                                        |
+| 11    | `boost`        | Ajusta o peso de um campo ou condição na relevância do resultado.            |
+| 12    | `aggs`         | Realiza agregações para cálculos e agrupamentos (contagens, médias, etc.).   |
+| 13    | `size`         | Define o número de documentos retornados na consulta.                        |
+| 14    | `from`         | Controla a posição inicial para paginação dos resultados.                    |
+| 15    | `sort`         | Ordena os documentos com base em campos específicos.                         |
+| 16    | `exists`       | Verifica se um campo específico existe em um documento.                      |
+| 17    | `missing`      | Verifica se um campo está ausente em um documento.                           |
+| 18    | `wildcard`     | Realiza buscas utilizando curingas (`*` ou `?`).                             |
+| 19    | `fuzzy`        | Busca valores semelhantes, tolerando erros de digitação ou variações.        |
+
+
+Vamos dar uma olhada das definições dos operadores booleanos novamente: 
+
+| **Operador**  | **Descrição**                                                             | **Comportamento**                                                          | **Operador Lógico Equivalente** |
+|---------------|---------------------------------------------------------------------------|----------------------------------------------------------------------------|---------------------------------|
+| `must`        | Define condições que **devem obrigatoriamente** ser atendidas pelos       | documentos para serem retornados.                                          | AND                             |
+| `should`      | Especifica condições **desejáveis**, mas não obrigatórias.                | Aumenta a pontuação se atendido. Pelo menos uma condição pode ser suficiente. | OR                              |
+| `must_not`    | Exclui documentos que atendem às condições especificadas.                 | Remove totalmente documentos correspondentes.                               | NOT                             |
+| `filter`      | Aplica condições que precisam ser verdadeiras, mas sem influenciar        | a pontuação dos resultados.                                                | AND (sem relevância)            |
+
+
 ```json
 GET /cadastro_clientes/_search
 {
