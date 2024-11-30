@@ -510,6 +510,10 @@ PUT /_cluster/settings
 }
 ```
 
+- Descrição
+
+Este JSON desativa a realocação de shards no cluster Elasticsearch ao definir a configuração persistente cluster.routing.allocation.enable como "none". Essa alteração impede que shards sejam movidos automaticamente entre os nós do cluster, o que é especialmente útil durante operações de manutenção, como atualizações ou intervenções planejadas. A configuração é aplicada de forma persistente, permanecendo ativa mesmo após reinicializações do cluster, e deve ser usada com cautela, pois pode impactar a disponibilidade dos dados. Para reverter, é necessário redefinir o valor para "all" ou outra configuração apropriada.
+
 Esse comando impede a alocação de novos shards, útil durante a manutenção.
 
 **Reativar a alocação de shards:**
@@ -522,6 +526,10 @@ PUT /_cluster/settings
   }
 }
 ```
+
+- Descrição
+
+Este JSON reativa a realocação de shards no cluster Elasticsearch ao definir a configuração persistente cluster.routing.allocation.enable como "all". Isso permite que o Elasticsearch mova shards automaticamente entre os nós do cluster, restaurando o comportamento padrão de balanceamento e alocação. É utilizado normalmente após concluir operações de manutenção, como atualizações ou intervenções planejadas, para garantir que o cluster volte a operar com eficiência e equilíbrio. Essa configuração será mantida mesmo após reinicializações do cluster.
 
 #### 2. Configurações de Alocação de Shards Baseadas em Disco
 
@@ -537,6 +545,16 @@ PUT /_cluster/settings
   }
 }
 ```
+
+- Descrição
+Este JSON configura limites de uso de disco no cluster Elasticsearch para controlar a alocação de shards com base na capacidade disponível nos discos. Ele ajusta três níveis de marcos de água (watermarks) persistentes:
+
+cluster.routing.allocation.disk.watermark.low: Define o limite de 85% de uso do disco. Quando esse nível é atingido, o Elasticsearch tenta evitar a alocação de novos shards no nó afetado.
+
+cluster.routing.allocation.disk.watermark.high: Define o limite de 90% de uso do disco. Quando esse nível é atingido, o Elasticsearch tenta realocar shards do nó para outros com mais espaço disponível.
+
+cluster.routing.allocation.disk.watermark.flood_stage: Define o limite crítico de 95% de uso do disco. Quando atingido, o Elasticsearch marca os índices como somente leitura para evitar novos dados, protegendo o sistema de problemas graves.
+Essas configurações ajudam a gerenciar o uso de disco e evitar a degradação do cluster, garantindo que ele opere de forma estável mesmo sob alta carga de dados.
 
 Essas configurações ajudam a evitar problemas de espaço em disco ao alocar shards:
 
@@ -579,6 +597,10 @@ PUT /_cluster/settings
 }
 ```
 
+- Descrição 
+
+Este JSON configura a consciência de alocação (allocation awareness) no Elasticsearch para garantir que os shards sejam distribuídos com base no atributo "datacenter". Isso permite que o cluster aloque shards primários e réplicas em nós localizados em diferentes data centers, promovendo alta disponibilidade e resiliência. Essa configuração é especialmente útil em ambientes distribuídos, pois minimiza o impacto de falhas em um único data center, garantindo que os dados permaneçam acessíveis e protegidos em cenários de recuperação de desastres.
+
 Isso instrui o Elasticsearch a considerar o atributo `datacenter` na alocação de shards. O Elasticsearch irá equilibrar até onde for possível a alocação de shards entre os dois datacenters. Quando não for mais possível garantir a redundância, ele aloca os shards restantes em um dos dois datacenters (mesmo sem redundância).
 
 **Forçar a consciência de alocação:**
@@ -591,6 +613,9 @@ PUT /_cluster/settings
   }
 }
 ```
+
+Este JSON configura a consciência de alocação forçada no Elasticsearch, limitando a distribuição de shards exclusivamente entre os data centers "datacenter1" e "datacenter2". Essa configuração garante que shards primários e réplicas sejam alocados apenas em nós pertencentes a esses locais, evitando a alocação fora dos data centers especificados. É uma abordagem essencial para clusters distribuídos em um número controlado de data centers, promovendo alta disponibilidade, recuperação de desastres e consistência na distribuição de dados.
+
 
 Isso garante que os shards sejam equilibrados entre os datacenters especificados. Caso não seja possível equilibrar, o Elastic opta por deixar o shard réplica não alocado em nenhum nó (unassigned).
 
@@ -610,6 +635,10 @@ PUT /_cluster/settings
 }
 ```
 
+- Descrição: 
+
+Este JSON remove as configurações de consciência de alocação (allocation awareness) no Elasticsearch, permitindo que os shards sejam alocados em qualquer nó do cluster, sem considerar atributos como data centers ou zonas de falha. A configuração cluster.routing.allocation.awareness.force.datacenter.values é redefinida para null, eliminando restrições de alocação baseadas em valores específicos, enquanto cluster.routing.allocation.awareness.attributes também é desativada, eliminando a lógica de awareness. Isso retorna o cluster ao comportamento padrão, onde a alocação de shards ocorre sem distinção de localização ou atributo, sendo útil em cenários de simplificação ou reconfiguração do ambiente.
+
 ```json
 PUT /_cluster/settings
 {
@@ -620,6 +649,10 @@ PUT /_cluster/settings
   }
 }
 ```
+
+- Descrição
+
+Este JSON configura regras de exclusão de alocação no Elasticsearch para evitar que shards sejam alocados em nós ou locais específicos. Ele exclui o nó "node3" com base no nome do host e do nó no cluster, além de impedir a alocação de shards em qualquer nó localizado no data center "datacenter2". Essa configuração é útil durante operações de manutenção, migração de dados ou ao desativar nós ou data centers específicos, garantindo que shards sejam realocados para outros nós do cluster sem interromper o funcionamento ou a disponibilidade dos dados.
 
 Essas configurações direcionam o cluster para evitar a alocação para o `node3`, como pode ser verificado através do comando abaixo:
 
@@ -639,6 +672,10 @@ PUT /_cluster/settings
   }
 }
 ```
+
+- Descrição 
+
+Este JSON remove as regras de exclusão de alocação no Elasticsearch, permitindo que shards sejam alocados novamente em quaisquer nós ou data centers que estavam previamente restritos. As configurações para excluir hosts, nomes de nós e data centers são redefinidas para null, restaurando o comportamento padrão do cluster. Isso é útil após operações de manutenção ou migração, quando não há mais necessidade de restringir a alocação de shards em determinados locais, garantindo que todos os recursos do cluster estejam disponíveis para uso.
 
 Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
 
