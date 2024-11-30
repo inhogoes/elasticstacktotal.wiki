@@ -1055,6 +1055,7 @@ GET /cadastro_clientes/_search
 ```
 
 - Descrição
+
 Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query bool com a cláusula filter, aplicando um filtro baseado em um intervalo (range). A consulta retorna documentos onde o campo codigo possui valores entre 5 e 10, inclusive:
 
 gte (greater than or equal): Define que o valor deve ser maior ou igual a 5.
