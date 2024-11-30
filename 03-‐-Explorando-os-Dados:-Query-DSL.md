@@ -529,6 +529,10 @@ Para criar (ou indexar) um documento, você pode usar a API `PUT` ou `POST`. Se 
   }
   ```
 
+- Descrição
+
+O JSON realiza uma consulta no índice cadastro_clientes para buscar clientes que obrigatoriamente tenham o campo nome_completo com o valor "Costa" e o campo endereço como "Atualizado". Adicionalmente, favorece clientes cujo campo sexo seja "feminino", aumentando a relevância desses resultados, mas sem torná-los obrigatórios. Por fim, exclui documentos onde o campo codigo possui um valor menor que 5. A consulta combina critérios obrigatórios, desejáveis e de exclusão para retornar resultados filtrados e ranqueados.
+
 #### 2. Read (Leitura)
 
 Para ler ou buscar documentos, você pode usar a API `GET`. Para buscar um documento pelo ID, basta especificar o índice e o ID do documento.
@@ -554,6 +558,10 @@ Para realizar buscas mais complexas, você pode usar a API `search` com a Query 
   }
   ```
 
+- Descrição: 
+
+Este JSON realiza uma consulta no índice cadastro_clientes para buscar todos os documentos onde o campo sexo contenha o valor "feminino". A consulta utiliza o operador match, que permite buscar valores analisados no campo especificado, sendo adequada para pesquisas textuais que consideram análise de texto, como stemming ou divisão de tokens. Ela retorna todos os documentos que correspondem ao critério definido.
+
 #### 3. Update (Atualização)
 
 Para atualizar um documento, use a API `POST` com o endpoint `_update` e o ID do documento. Você pode usar a seção `doc` para especificar as alterações.
@@ -569,6 +577,10 @@ Para atualizar um documento, use a API `POST` com o endpoint `_update` e o ID do
   }
   ```
 
+- Descrição: 
+
+Este JSON realiza uma atualização parcial no documento de ID 1 no índice cadastro_clientes. A operação altera o campo endereço do documento, substituindo o valor atual pelo novo valor "Nova Rua, 123, Nova Cidade, Estado". Utiliza o método POST com o endpoint _update e a chave "doc", que permite modificar apenas os campos especificados, sem a necessidade de substituir todo o documento. Se o documento não existir, a operação falhará.
+
 #### 4. Delete (Deleção)
 
 Para deletar um documento, use a API `DELETE` com o índice e o ID do documento.
@@ -578,6 +590,10 @@ Para deletar um documento, use a API `DELETE` com o índice e o ID do documento.
   ```json
   DELETE /cadastro_clientes/_doc/1
   ```
+
+- Descrição:
+
+Este JSON realiza a exclusão do documento com o ID 1 no índice cadastro_clientes. Utiliza o método DELETE no endpoint específico do documento (/_doc/1), removendo permanentemente o registro correspondente do índice. Após a execução, o documento não estará mais disponível para consultas ou atualizações. Caso o documento não exista, o Elasticsearch retornará um erro ou indicará que não há nada a excluir
 
 #### Operações Avançadas de Atualização e Deleção no Elasticsearch
 
@@ -606,6 +622,10 @@ A operação `update_by_query` permite atualizar múltiplos documentos com base 
   }
   ```
 
+- Descrição:
+
+Este JSON realiza uma atualização em massa nos documentos do índice cadastro_clientes cujo campo sexo contenha o valor "feminino". Utiliza o endpoint _update_by_query e aplica um script em Painless para alterar o campo endereço, definindo-o como "Endereço Atualizado". Todos os documentos que correspondem ao critério da consulta match serão modificados, sem a necessidade de especificar IDs individuais. Essa abordagem é útil para realizar alterações simultâneas em múltiplos documentos com base em critérios de filtragem
+
 Neste exemplo, todos os documentos que têm o campo `sexo` com o valor "feminino" terão seu campo `endereço` atualizado para "Endereço Atualizado".
 
 #### Delete by Query (Deleção por Consulta)
@@ -628,6 +648,10 @@ A operação `delete_by_query` permite deletar documentos com base em uma consul
     }
   }
   ```
+
+- Descrição: 
+
+Este JSON realiza a exclusão em massa de documentos no índice cadastro_clientes cujo campo codigo tenha valores menores que 5. Utiliza o endpoint _delete_by_query, que combina uma consulta definida pelo usuário (neste caso, a consulta range) com a operação de exclusão. O critério especifica que apenas os documentos com o campo codigo inferior a 5 serão removidos. Essa operação é útil para limpar dados desatualizados ou indesejados com base em condições específicas. Se não houver documentos que atendam ao critério, nenhuma ação será executada.
 
 Esse comando deletará todos os documentos no índice `cadastro_clientes` cujo campo `codigo` seja menor que 5.
 
@@ -731,6 +755,10 @@ GET /cadastro_clientes/_search
 }
 ```
 
+- Descrição 
+
+Este JSON realiza uma consulta no índice cadastro_clientes para buscar documentos que atendam a critérios combinados. Na condição obrigatória (must), o campo nome_completo deve conter o valor "Costa" e o campo endereço deve ser "Atualizado". Na condição desejável (should), documentos com o campo sexo igual a "feminino" terão relevância aumentada. Por outro lado, a condição de exclusão (must_not) remove da consulta documentos onde o campo codigo tenha valores menores que 5. Essa combinação permite filtrar resultados com precisão, ordenando-os por relevância.
+
 #### 2. Boosting Query
 
 Diminui a relevância dos resultados que correspondem a uma condição indesejada.
@@ -757,6 +785,9 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+
+- Descrição
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando o mecanismo de boosting para ajustar a relevância dos resultados. Documentos que atendem à condição positiva (positive) — onde o campo sexo é igual a "masculino" — terão prioridade na relevância. Por outro lado, documentos que atendem à condição negativa (negative) — onde o campo codigo é menor ou igual a 7 (lte: 7) — terão sua relevância reduzida, conforme o fator definido pelo parâmetro "negative_boost" (neste caso, 0.2). Isso significa que documentos com codigo menor ou igual a 7 ainda podem aparecer nos resultados, mas serão penalizados em termos de relevância. Essa consulta é útil para balancear resultados positivos e negativos de acordo com a prioridade desejada.
 
 #### 3. Intervals Query
 
@@ -785,6 +816,10 @@ GET /cadastro_clientes/_search
 }
 ```
 
+- Descrição 
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a funcionalidade de intervals, que permite buscar padrões em campos textuais com base em intervalos de termos. A consulta filtra documentos no campo endereço que contenham os termos "Avenida" e "Cidade" aparecendo juntos, com no máximo 2 palavras intermediárias ("max_gaps": 2) e na mesma ordem em que foram especificados ("ordered": true). Essa abordagem é útil para realizar buscas detalhadas em texto, garantindo maior controle sobre a proximidade e sequência dos termos no campo analisado.
+
 #### 4. Match Query
 
 Busca por documentos que correspondam ao texto fornecido, com análise de texto.
@@ -799,6 +834,9 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+- Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes para buscar documentos cujo campo nome_completo contenha o valor "Sandra Gomes". Utiliza a query match, que faz uma busca textual analisada, considerando possíveis variações ou tokens no campo. Por exemplo, a consulta pode encontrar documentos com "Sandra Gomes" exato ou variações que incluam os termos "Sandra" e "Gomes" separados. Essa consulta é ideal para buscas textuais flexíveis, que permitem resultados aproximados em vez de exigirem uma correspondência exata.
 
 #### 5. Match Phrase Query
 
@@ -829,6 +867,13 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+- Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a funcionalidade query_string, que permite construir buscas complexas combinando operadores lógicos como AND e OR. A consulta retorna documentos onde:
+
+Os termos "Avenida" e "Sexta" aparecem juntos (AND) no mesmo campo, ou Os termos "Carlos" e "Rua" aparecem juntos (AND).
+A combinação lógica especificada com OR garante que documentos atendendo a pelo menos um dos dois conjuntos de critérios sejam retornados. Essa consulta é útil para realizar buscas avançadas que utilizam operadores lógicos explícitos para refinar os resultados.
+
 
 #### 7. Simple Query String
 
@@ -844,6 +889,13 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+- Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a funcionalidade simple_query_string, que oferece uma forma simplificada de realizar buscas com operadores lógicos. A consulta retorna documentos que:
+
+Contenham os termos "Carlos" e "Costa".
+Não contenham o termo "Avenida" (indicado pelo operador -).
+Diferentemente de query_string, o simple_query_string é mais seguro e tolerante a erros de sintaxe, sendo ideal para aplicações onde os usuários finais podem digitar as consultas. É útil para buscas textuais refinadas com exclusão de termos específicos.
 
 #### 8. Term e Terms Query
 
@@ -859,6 +911,9 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+
+- Descrição
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query term, que busca documentos onde o campo sexo contenha exatamente o valor "masculino". Diferentemente de consultas como match, o term não realiza análise textual, o que significa que o valor deve ser armazenado no índice exatamente como especificado. Essa consulta é ideal para buscas precisas em campos não analisados, como palavras-chave, IDs ou valores categóricos.
 
 Para múltiplos termos:
 
@@ -887,6 +942,9 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+-Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query terms, que busca documentos onde o campo codigo contenha qualquer um dos valores especificados na lista [4, 7, 8]. Essa consulta é útil para filtrar documentos com base em múltiplos valores exatos de um campo, sem a necessidade de realizar consultas separadas. O terms é ideal para campos categóricos ou numéricos que não passam por análise textual.
 
 #### 10. Fuzzy Query
 
@@ -905,6 +963,11 @@ GET /cadastro_clientes/_search
 }
 ```
 
+- Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query fuzzy, que busca documentos no campo nome_completo contendo termos semelhantes ao valor "Tiexeira". Essa consulta permite lidar com erros de digitação ou pequenas variações nos textos, como retornar resultados para "Teixeira" ao buscar por "Tiexeira". A fuzzy é útil para melhorar a experiência de busca em sistemas que precisam lidar com entradas imprecisas ou aproximadas, especialmente em campos analisados textualmente.
+
+
 #### 11. Range Query
 
 Permite encontrar documentos cujos valores estão dentro de um intervalo especificado.
@@ -922,6 +985,14 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+
+- Descrição 
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query range, que busca documentos onde o campo codigo contenha valores dentro do intervalo de 5 a 10, inclusive.
+
+gte: Define o limite inferior, especificando que o valor deve ser maior ou igual a 5.
+lte: Define o limite superior, especificando que o valor deve ser menor ou igual a 10.
+Essa consulta é ideal para filtrar documentos com base em intervalos numéricos, datas ou outros tipos de valores ordenáveis. É frequentemente usada em análises temporais, limites de IDs ou valores categóricos contínuos
 
 Cada um desses tipos de consultas oferece uma maneira única e poderosa de interagir com seus dados no Elasticsearch, permitindo desde buscas simples até análises complexas e detalhadas.
 
@@ -954,6 +1025,13 @@ GET /cadastro_clientes/_search
 }
 ```
 
+- Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query bool com a cláusula filter. Ele busca documentos onde o campo sexo contenha exatamente o valor "masculino".
+
+A cláusula filter aplica o critério sem influenciar a pontuação dos documentos, ou seja, ela é usada apenas para inclusão ou exclusão lógica, sem afetar a relevância do resultado.
+Essa consulta é eficiente para filtragens exatas, como categorias ou rótulos, sendo ideal quando não há necessidade de ordenação por relevância.
+
 **2. Range Filter**
 
 Permite encontrar documentos cujos valores estão dentro de um determinado intervalo.
@@ -976,6 +1054,14 @@ GET /cadastro_clientes/_search
 }
 ```
 
+- Descrição
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query bool com a cláusula filter, aplicando um filtro baseado em um intervalo (range). A consulta retorna documentos onde o campo codigo possui valores entre 5 e 10, inclusive:
+
+gte (greater than or equal): Define que o valor deve ser maior ou igual a 5.
+lte (less than or equal): Define que o valor deve ser menor ou igual a 10.
+A cláusula filter não influencia a pontuação dos documentos, sendo usada apenas para inclusão lógica dos resultados que atendem ao critério. Essa abordagem é eficiente para filtros exatos baseados em intervalos, como numéricos ou datas.
+
+
 **3. Exists Filter**
 
 Busca por documentos em que um determinado campo está presente.
@@ -994,6 +1080,14 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+
+- Descrição 
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query bool com a cláusula filter, verificando a existência do campo endereço em cada documento.
+
+A cláusula exists é usada para retornar apenas os documentos que possuem o campo endereço presente, independentemente do seu valor.
+A consulta dentro de filter não influencia a pontuação dos resultados, funcionando apenas como um critério lógico.
+Essa abordagem é útil para identificar documentos que possuem campos específicos preenchidos, ajudando a filtrar dados incompletos ou inválidos.
 
 **4. Bool Filter**
 
@@ -1022,6 +1116,14 @@ GET /cadastro_clientes/_search
   }
 }
 ```
+
+- Descrição
+
+Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query bool com múltiplos filtros dentro da cláusula filter. A consulta retorna documentos que atendem simultaneamente às seguintes condições:
+
+term: O campo sexo deve conter exatamente o valor "feminino".
+range: O campo codigo deve ser maior ou igual a 5 (gte: 5).
+A cláusula filter não influencia a pontuação dos documentos, sendo usada exclusivamente para filtrar os resultados com base nos critérios especificados. Essa abordagem é ideal para combinar condições lógicas simples, garantindo eficiência e precisão na filtragem de dados.
 
 Usar filtros é essencial quando você está interessado apenas em determinar se um documento corresponde ou não aos critérios, sem se importar com a relevância ou ordenação por relevância. Ao aproveitar o cacheamento e evitar cálculos desnecessários de relevância, os filtros oferecem uma maneira rápida e eficiente de realizar buscas no Elasticsearch, especialmente em grandes volumes de dados.
 
@@ -1061,6 +1163,8 @@ GET /cadastro_clientes/_search
 }
 ```
 
+Este JSON realiza uma consulta no índice cadastro_clientes para contar e agrupar documentos com base no campo sexo.
+
 Explicação:
 
 - `"size": 0`: Não retorna os documentos em si, apenas o resultado da agregação.
@@ -1095,6 +1199,18 @@ PUT /saldo
 }
 ```
 
+- Descrição
+
+Este JSON cria um índice chamado saldo no Elasticsearch com um mapeamento (mappings) que define a estrutura dos dados que serão armazenados. Cada campo possui um tipo específico para garantir a correta indexação e funcionalidade de busca:
+
+num_conta: Tipo keyword, utilizado para valores exatos (como IDs ou números de conta) que não passam por análise textual.
+nome: Tipo text, usado para realizar buscas analisadas, como correspondência parcial ou baseada em tokens.
+sexo: Tipo keyword, ideal para valores categóricos fixos, como "masculino" ou "feminino".
+cidade e estado: Tipo keyword, usado para valores exatos que não necessitam de análise, como nomes fixos de cidades ou estados.
+saldo: Tipo double, utilizado para armazenar valores numéricos de ponto flutuante, como saldos bancários.
+Este mapeamento define como o Elasticsearch deve armazenar e processar os dados para consultas e análises eficientes.
+
+
 #### 2. Inserindo Documentos com a API Bulk
 
 Agora, vamos inserir 10 documentos aleatórios no índice "saldo". Os dados são fictícios e servem apenas para ilustrar o exemplo.
@@ -1124,7 +1240,6 @@ POST /_bulk
 
 ```
 
-
 Esses exemplos ilustram como você pode realizar agregações encadeadas e dependentes para extrair insights complexos de seus dados no Elasticsearch.
 
 ## 3.1 Cálculo da média do saldo para um conjunto de documentos
@@ -1143,7 +1258,6 @@ GET /saldo/_search
     }
   }
 }
-
 ``` 
 
 - Com agregação: Aggregations
