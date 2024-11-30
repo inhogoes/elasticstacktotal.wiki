@@ -682,12 +682,28 @@ Os atributos da Query DSL no Elasticsearch variam dependendo do tipo de consulta
 
 Vamos dar uma olhada das definições dos operadores booleanos novamente: 
 
-| **Operador**  | **Descrição**                                                             | **Comportamento**                                                          | **Operador Lógico Equivalente** |
-|---------------|---------------------------------------------------------------------------|----------------------------------------------------------------------------|---------------------------------|
-| `must`        | Define condições que **devem obrigatoriamente** ser atendidas pelos       | documentos para serem retornados.                                          | AND                             |
-| `should`      | Especifica condições **desejáveis**, mas não obrigatórias.                | Aumenta a pontuação se atendido. Pelo menos uma condição pode ser suficiente. | OR                              |
-| `must_not`    | Exclui documentos que atendem às condições especificadas.                 | Remove totalmente documentos correspondentes.                               | NOT                             |
-| `filter`      | Aplica condições que precisam ser verdadeiras, mas sem influenciar        | a pontuação dos resultados.                                                | AND (sem relevância)            |
+| **Operador**  | **Descrição**                                                             | **Comportamento**                                                          | **Operador Lógico Equivalente** | **Explicação do Operador Lógico**                                 |
+|---------------|---------------------------------------------------------------------------|----------------------------------------------------------------------------|---------------------------------|-------------------------------------------------------------------|
+| `must`        | Define condições que **devem obrigatoriamente** ser atendidas pelos       | documentos para serem retornados.                                          | AND                             | Retorna documentos que atendem **todas as condições especificadas**. |
+| `should`      | Especifica condições **desejáveis**, mas não obrigatórias.                | Aumenta a pontuação se atendido. Pelo menos uma condição pode ser suficiente. | OR                              | Retorna documentos que atendem **qualquer uma das condições** especificadas. |
+| `must_not`    | Exclui documentos que atendem às condições especificadas.                 | Remove totalmente documentos correspondentes.                               | NOT                             | Retorna documentos que **não atendem as condições especificadas**. |
+| `filter`      | Aplica condições que precisam ser verdadeiras, mas sem influenciar        | a pontuação dos resultados.                                                | AND (sem relevância)            | Retorna documentos que atendem todas as condições, mas sem relevância associada. |
+
+
+- Além dos operadores lógicos, podem ser agregados ao operadores booleanos os valores condicionais conforme tabela abaixo: 
+
+| **Operador Condicional** | **Descrição**                               | **Exemplo**                                  |
+|---------------------------|---------------------------------------------|----------------------------------------------|
+| `lt`                     | Verifica se o valor é **menor que**.        | `{ "range": { "idade": { "lt": 30 } } }`    |
+| `lte`                    | Verifica se o valor é **menor ou igual a**. | `{ "range": { "idade": { "lte": 30 } } }`   |
+| `gt`                     | Verifica se o valor é **maior que**.        | `{ "range": { "idade": { "gt": 18 } } }`    |
+| `gte`                    | Verifica se o valor é **maior ou igual a**. | `{ "range": { "idade": { "gte": 18 } } }`   |
+| `range`                  | Define um intervalo de valores.             | `{ "range": { "data": { "gte": "2024", "lte": "2025" } } }` |
+| `exists`                 | Verifica se um campo **existe** no documento. | `{ "exists": { "field": "endereco" } }`     |
+| `missing`                | Verifica se um campo **não existe** no documento. | `{ "bool": { "must_not": { "exists": { "field": "telefone" } } } }` |
+| `wildcard`               | Realiza buscas com **caracteres curingas**. | `{ "wildcard": { "nome": "Jo*o" } }`        |
+| `fuzzy`                  | Busca valores semelhantes com tolerância a erros. | `{ "fuzzy": { "nome": "Jonh" } }`          |
+
 
 
 ```json
