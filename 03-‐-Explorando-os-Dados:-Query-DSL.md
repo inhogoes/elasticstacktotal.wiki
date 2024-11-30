@@ -1506,3 +1506,6 @@ Com base em na consulta da média de saldo por estado. Encontre a soma dos bucke
 
 Quer saber mais sobre agregação ! Acesse o link: 
 <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations.html" target="_blank">Documentação do Elasticsearch - Agregações</a>
+
+Uma referência de busca do elasticsearch equivale ao conteúdo de consultado do Apache Lucene. - Query Parser Syntax
+[Lucene Query Parser Syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html)
