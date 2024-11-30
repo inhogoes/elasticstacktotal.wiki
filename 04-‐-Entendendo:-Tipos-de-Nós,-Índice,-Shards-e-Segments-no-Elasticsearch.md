@@ -576,7 +576,9 @@ Para configurar a consciência de alocação, primeiro, você precisa adicionar 
 node.attr.datacenter: datacenter1
 ```
 
-Ajuste o valor (`datacenter1`, `datacenter2`, etc.) conforme apropriado para cada nó.
+![image](https://github.com/user-attachments/assets/39e738af-0d6d-498d-999d-eb3d7873d1ec)
+
+> **🚨 IMPORTANTE:** Ajuste o valor (datacenter1, datacenter2, etc.) conforme apropriado para cada nó.
 
 **Verificar os atributos aplicados:**
 
