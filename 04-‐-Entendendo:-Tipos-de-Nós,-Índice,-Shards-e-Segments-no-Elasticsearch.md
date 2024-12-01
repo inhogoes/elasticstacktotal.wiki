@@ -612,7 +612,8 @@ GET _cat/nodeattrs
 
 Veja como fica o resultado da consulta que foi feita. 
 
-![image](https://github.com/user-attachments/assets/eaac5608-c202-4999-8c9e-6575a367ea0a)
+![image](https://github.com/user-attachments/assets/7149d9e2-b959-4f1a-8c86-b8cc12f05934)
+
 
 Espera-se observar os atributos de datacenter aplicados para os 3 nós.
 
