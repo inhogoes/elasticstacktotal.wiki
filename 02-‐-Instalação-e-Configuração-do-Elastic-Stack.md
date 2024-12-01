@@ -55,7 +55,7 @@ Quando nos referimos a cluster ou ao processo de clusterização, estamos nos re
 
 ![image](https://github.com/user-attachments/assets/0e22a8f0-733e-4c74-a9c7-e719ac79e0c9)
 
-## **2.2.8 Explicações sobre a tabela
+## **2.2.8 Explicações sobre a tabela**
 
 - **Banco de Dados vs Índice**: No Elasticsearch, um índice é como um 'banco de dados' em um sistema de banco de dados relacional. Os índices permitem que você divida seus documentos em grupos distintos.
 
@@ -65,7 +65,7 @@ Quando nos referimos a cluster ou ao processo de clusterização, estamos nos re
 
 - **Coluna vs Campo**: No Elasticsearch, um 'campo' é como uma 'coluna' em uma tabela de banco de dados relacional. Cada campo representa um tipo específico de dado, como texto, data, número etc., que é usado para indexar os documentos de maneira eficiente.
 
-### 2.3. Instalação e Configuração do Elasticsearch
+## **2.2.9. Instalação e Configuração do Elasticsearch**
 
 O objetivo do ambiente de configuração é rodar o Elasticsearch, ou "levantar uma aplicação", o que se refere ao processo de iniciar a aplicação para que ela esteja em funcionamento. Iremos colocar três instâncias no ar, simulando três nós. Embora estejamos utilizando apenas uma máquina, devemos entender o conceito como se estivéssemos trabalhando em máquinas diferentes. Não se preocupe, essa definição será consolidada aos poucos.
 
@@ -77,7 +77,7 @@ A heap deve ser alocada considerando sempre metade (½) da memória disponível.
 
 Vamos então iniciar a configuração da nossa instancia. 
 
-#### **Ajustando o sistema operacional**
+## **2.2.10 Ajustando o sistema operacional**
 
 Ao acessar seu ambiente Linux, você estará no terminal de trabalho. Note que estamos logados como o usuário root, com todos os privilégios necessários para manipulação do Sistema Operacional. 
 
@@ -88,20 +88,21 @@ O momento Linux foi criado para que você se familiarize com os conceitos relaci
 Exemplo: 
 
 Comando:  
-## cat/etc/passwd
+- cat/etc/passwd
 Lista de todos os usuários do sistema operacional
 
 Comando: 
-## usear add -d /opt/elastic -m elastic
+- usear add -d /opt/elastic -m elastic
 criação do usuário elastic e diretório dentro da pasta: /opt/elastic. 
 
 Comando: 
-## ls /opt/elastic -lf 
+- ls /opt/elastic -lf 
 Você verá que a pasta elastic já está disponível com os dados já disponíveis
 
 ![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
 
-# Ajustando o Sistema Operacional
+## ** 2.10.11 Ajustando o Sistema Operacional**
+
 | Passo          | Sintaxe do comando       | Resultado esperado    |
 |----------------|--------------------------|-----------------------|
 | 01             |useradd -d /opt/elastic -m elastic   | Criação do diretório <elastic> e usuário elastic dentro da pasta /opt/elastic              | 
@@ -114,7 +115,7 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 
 
 
-#### **Baixando o binário da instalação do Elasticsearch**
+## **2.2.11 Baixando o binário da instalação do Elasticsearch**
 
 A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
 
@@ -132,8 +133,7 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 Após a execução do passo 07 nós teremos a seguinte estrutura: 
 ![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
 
-
-#### **Configurando o Elasticsearch em modo automático**
+## **2.10.12 Configurando o Elasticsearch em modo automático**
 
 Neste ponto nos vamos editar o arquivo elasticsearch.yml (ou YAML) são arquivos de texto em formatos de serialização de dados. Esses dados são organizados podendo ser editados sempre que necessário. No caso do Elasticsearch arquivos com extensão yml são utilizado para configuração da nossa aplicação. 
 
@@ -151,7 +151,7 @@ https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 | 02    | /opt/elastic/elastic-instancia1  |Acessando o diretório conforme linha de comando, o arquivo de edição será o elasticsearch.yml    |
 | 03    | Vi config/elasticsearch.yml    | Editando o arquivo elasticsearch.yml   |
 
-## **Detalhamento da alteração**
+## **2.10.13 Detalhamento da alteração**
 
 cluster.name: cluster-sobrenome \
 node.name: node1
@@ -163,7 +163,7 @@ Atenção: \
 Poderá ser utilizado no cluster.name qualquer nome, ficando a cargo do desenvolvedor a sua defininição. Nesse exemplo você poderá utilizar o seu sobrenome com referência.
 Dentro do ambiente elastic o cluster.name é utilizado como referência para que todos os nós se conheçam. Fazendo com que o nó faça parte deste cluster. Desta forma todos os nós deverão ter o mesmo nome. 
 
-#### **Ajustando a Memória Heap do Elasticsearch**
+## **2.10.13 Ajustando a Memória Heap do Elasticsearch**
 
 A memória Heap é uma área da memória onde os programas alocam espaço para armazenar dados dinâmicos, ou seja, dados que podem mudar de tamanho durante a execução. Ao contrário da memória Stack, que é usada para armazenar variáveis locais e segue uma estrutura de Last In, First Out (LIFO), a Heap permite uma alocação e desalocação de memória de forma mais flexível.
 
@@ -181,8 +181,7 @@ Detalhamento da alteração:
 Nota: 
 A JVM que foi criada para esta instância será de 1g. O tamanho deverá ser igual para os dois parâmetros. 
 
-
-#### **Iniciando a instancia Elasticsearch**
+## **2.10.13 Iniciando a instancia Elasticsearch**
 Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos inicializando a aplicação, para que as configurações essenciais contribuam para o seu bom funcionamento como ferramenta de análise. A inicialização é necessária para que sejam configurados componentes e recursos fundamentais, tais como: 
 
 - Configuração do cluster;
@@ -231,7 +230,8 @@ cd /opt/elastic/elastic-instancia1
 ```
 Assim que o Elasticsearch é inicializado, entra em ação o Security Autoconfiguration Information. Essa funcionalidade tem como objetivo configurar automaticamente as definições de segurança essenciais para proteger o cluster, especialmente em ambientes de produção. Foi introduzida para simplificar o processo de segurança, reduzindo a necessidade de configuração manual e contribuindo diretamente para a proteção dos dados.
 
-Visão Geral 
+## **2.10.1 Visão Geral - Security Autoconfiguration Information
+ 
 | Passo      | Coluna 2   | Coluna 3   | Coluna 4   |
 |------------|------------|------------|------------|
 | 01         | # Enable security features    | xpack.security.enabled: true     | Habilitou a segurnça   |
