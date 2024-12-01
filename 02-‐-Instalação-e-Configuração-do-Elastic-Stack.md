@@ -357,7 +357,7 @@ Caso você tenha excluído o arquivo e/ou ainda não tenha executado o download 
 https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
 
 
-## **2.3 **Instalando a Instância 2 do Elastisearch**
+## **2.3 Instalando a Instância 2 do Elastisearch**
 
 A primeira atividade de configuração do nosso laboratório será a configuração da Instância 2, utilizando os mesmos critérios de configuração da instância, com uma única diferença. O processo será exatamente o mesmo considerando as questões de empacotamento, e pequenas particularidades. Também vamos gerar um novo token para que a instância 2 possa ingressar no cluster. 
 
