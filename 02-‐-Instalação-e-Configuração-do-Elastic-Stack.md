@@ -55,7 +55,7 @@ Quando nos referimos a cluster ou ao processo de clusterização, estamos nos re
 
 ![image](https://github.com/user-attachments/assets/0e22a8f0-733e-4c74-a9c7-e719ac79e0c9)
 
-## **2.2.8 Explicações sobre a tabela:
+## **2.2.8 Explicações sobre a tabela
 
 - **Banco de Dados vs Índice**: No Elasticsearch, um índice é como um 'banco de dados' em um sistema de banco de dados relacional. Os índices permitem que você divida seus documentos em grupos distintos.
 
