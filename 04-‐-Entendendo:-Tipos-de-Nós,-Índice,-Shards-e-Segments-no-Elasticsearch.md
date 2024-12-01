@@ -610,6 +610,10 @@ node.attr.datacenter: datacenter1
 GET _cat/nodeattrs
 ```
 
+Veja como fica o resultado da consulta que foi feita. 
+
+![image](https://github.com/user-attachments/assets/eaac5608-c202-4999-8c9e-6575a367ea0a)
+
 Espera-se observar os atributos de datacenter aplicados para os 3 nós.
 
 **Aplicar configurações de consciência de alocação via API:**
