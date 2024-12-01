@@ -404,7 +404,7 @@ Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na ins
 
 Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 2. Para isso siga o modelo abaixo:
 
-## **2.3.2 Acessando o diretório elastic-instancia2
+## **2.3.2 Acessando o diretório elastic-instancia2 **
 
 cd /opt/elastic/elastic-instancia2
 vi config/elasticsearch.yml
