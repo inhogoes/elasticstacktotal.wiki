@@ -696,7 +696,7 @@ kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
    ```
 3. Salve e feche o arquivo `kibana.yml`.
 
-## **2.4.8 Reiniciar o Kibana
+## **2.4.8 Reiniciar o Kibana **
 
 Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as alterações.
 
@@ -710,7 +710,7 @@ Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as
 
 - Se você iniciou o Kibana manualmente, basta parar o processo atual e iniciá-lo novamente.
 
-## **2.4.9 Verificar a Configuração
+## **2.4.9 Verificar a Configuração **
 
 Após reiniciar o Kibana, acesse-o usando um navegador web e verifique se a conexão está segura, observando o ícone de cadeado na barra de endereço do navegador. Como os certificados são autoassinados, o navegador pode alertar sobre a segurança do certificado, mas você pode prosseguir para acessar o Kibana.
 
@@ -738,8 +738,8 @@ Como root instalar o Unzip
 
 O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
 
-1. Abra o terminal no servidor onde o Elasticsearch está instalado.
-2. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
+a. Abra o terminal no servidor onde o Elasticsearch está instalado.
+b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 
    ```shell
    su - elastic 
