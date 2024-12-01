@@ -368,7 +368,6 @@ Você pode verificar através do comando:
 
 ![image](https://github.com/user-attachments/assets/9ede163d-ac13-4c92-8bbb-bb16ab1fb6b4)
 
-
 Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
 
 ```bash
@@ -401,11 +400,11 @@ Resultado esperado:
 
 Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 2. Para isso siga o modelo abaixo:
 
-#### **Configurando a Instância 2 do Elastisearch**
+## **2.3.1 Configurando a Instância 2 do Elastisearch**
 
 Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 2. Para isso siga o modelo abaixo:
 
-Acessando o diretório elastic-instancia2
+## **2.3.2 Acessando o diretório elastic-instancia2
 
 cd /opt/elastic/elastic-instancia2
 vi config/elasticsearch.yml
@@ -430,7 +429,7 @@ Outro ajuste que deverá ser feito é a troca de portas
 Como estaremos utilizando o mesmo IP, as portas necessitam ser alteradas evitando conflitos no momento da execução.
 Como você deve ter percebido também foi incluído o parâmetro de transport na porta 9301. 
 
-#### **Configurando Heap da Instância 2 do Elastisearch**
+## **2.3.3 Configurando Heap da Instância 2 do Elastisearch**
 
 Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
 ```bash
@@ -444,7 +443,7 @@ Conforme já estudamos este parâmetro tem o objetivo de limitar o tamanho da in
 
 Salve o arquivo e vamos iniciar a nossa instância 2.
 
-#### **Iniciando a Instância 2 do Elastisearch**
+## **2.3.4 Iniciando a Instância 2 do Elastisearch**
 
 Para iniciar a instancia2 será necessário utilizar o token gerado a partir da instância 1.  Não esqueça, você deve estar dentro da instancia 2 para inicialização do segundo < nó > 
 
@@ -452,7 +451,7 @@ Para iniciar a instancia2 será necessário utilizar o token gerado a partir da 
 cd /opt/elastic/elastic-instancia2
 ./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
-#### **Instalando a Instância 3 do Elastisearch**
+## **2.3.5 Instalando a Instância 3 do Elastisearch**
 
 Vamos gerar um novo token para que a instância 3 possa ingressar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo:
 
@@ -476,7 +475,7 @@ tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
 mv elasticsearch-8.12.1 elastic-instancia3
 ```
 
-#### **Configurando a Instância 3 do Elastisearch**
+## **2.3.6 Configurando a Instância 3 do Elastisearch**
 
 Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na instância 3. Para isso siga o modelo abaixo:
 
@@ -496,7 +495,7 @@ Alterando as portas:
 ![image](https://github.com/user-attachments/assets/e8f77fd1-44f4-4f7c-903a-49df2206a548)
 
 
-#### **Configurando Heap da Instância 3 do Elastisearch**
+## **2.3.7 Configurando Heap da Instância 3 do Elastisearch**
 
 Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
 
@@ -509,14 +508,14 @@ vi config/jvm.options.d/lab.options
 ```
 Salve o arquivo e vamos iniciar a nossa instância 3.
 
-#### **Iniciando a Instância 3 do Elastisearch**
+## **2.3.8 Iniciando a Instância 3 do Elastisearch**
 
 ```bash
 cd /opt/elastic/elastic-instancia3
 ./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
 
-#### **Verificando se todos os nodes estão ativos e funcionas**
+## **2.3.9 Verificando se todos os nodes estão ativos e funcionas**
 
 Em qualquer instancia execute o comando abaixo:
 
@@ -527,7 +526,6 @@ Em qualquer instancia execute o comando abaixo:
 curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic 
 ```
 Deverá ser exibido 3 linhas contendo as informações das 3 instancias configuradas 
-
 
 Momento Linux !
 ![image](https://github.com/user-attachments/assets/d2f15bd0-f116-4c93-ab2d-6b1313b4d871)
@@ -564,8 +562,6 @@ Agora que estamos familiarizados com as atividades de instalação e configuraç
 /opt/elastic
 
 ![image](https://github.com/user-attachments/assets/579b7be8-6a15-4381-83ae-bd5110023332)
- 
-
 
 | Passo | Sintaxe do comando       | Resultado esperado |
 |------ |--------------------------|--------------------|
@@ -577,7 +573,7 @@ Agora que estamos familiarizados com as atividades de instalação e configuraç
 | 06    |  cd kibana   | Acessando o diretório do kibana |
 
 
-#### **Instalando o Kibana**
+## **2.4 Instalando o Kibana**
 
 ```bash
 su - elastic 
@@ -592,7 +588,7 @@ Já foi a referência para a extensão dos arquivos que estamos trabalhando, ass
 O arquivo kibana.yml estará disponível dentro do config.
 
 
-#### **Configurando o Kibana**
+## **2.4.1 Configurando o Kibana**
 
 ```bash
 vi /opt/elastic/kibana/config/kibana.yml
@@ -606,7 +602,7 @@ Resultado esperado:
 - Uma outra alteração que será realizada é na estrutura de System: Loggin: Estaremos alterando o nível de log de debug para info 
 - E o diretório onde serão registrados os logs da aplicação 
 
-# Configurando o nível de log e sua saida
+## **2.4.2 Configurando o nível de log e sua saida
 logging.root.level: info
 logging.appenders.default:
   type: file
@@ -616,10 +612,7 @@ logging.appenders.default:
 ```
 ![image](https://github.com/user-attachments/assets/d138ad6b-19d9-4668-b178-bf9f99e469cc)
 
-
-
-
-#### **Gerando o token para configuração do Kibana**
+## **2.4.3 Gerando o token para configuração do Kibana**
 Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso, vamos gerar o token na instância 1 conforme comandos abaixo, não esqueça o kibana é uma aplicação client por isso a necessidade da geração do token.
 
 Nossa configuração será realizada com base no token ! Muito parecido do que nós fazemos com a configuração do nó. O token vai informar para o kibana onde está o master, ou seja, o principal. 
@@ -653,10 +646,7 @@ Guarde o token gerado pois iremos utiliza-lo em breve!
 
 Agora você deve voltar para o diretório do kibana.
 
-#### **Iniciando o Kibana**
-
-
-
+## **2.4.4 Iniciando o Kibana**
 
 ```bash
 su - elastic
@@ -668,13 +658,11 @@ Se tudo der certo ! Uffa.. Tenho certeza que dará certo.  Seguiu todos os passo
 
 ![image](https://github.com/user-attachments/assets/91afeaf3-10dd-4d66-87b0-d50d682a7b86)
 
-
-
 Observação: No console o Kibana exibirá uma url. Abra seu navegador e acessa a url informada conforme exemplo abaixo: 
 ![](https://github.com/tornis/elastic-observability/blob/main/kibana_token.png)
 
 
-#### **Inserindo token no Kibana**
+## **2.4.5 Inserindo token no Kibana**
 
 A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o ingresso do kibana conforme exemplo e depois clique no botão "Configure Elastic". Agora o Kibana solicita um token de validação para que a configuração possa iniciar. Esse token está na tela de start do Kibana
 
@@ -682,7 +670,7 @@ A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o 
 
 Observação: Algumas instalações podem solicitar um novo token pós fornecimento do token. Esse token de 6 caracteres está localizado no console quando vc iniciou o Kibana  
 
-#### **Iniciando o Kibana em background**
+## **2.4.6 Iniciando o Kibana em background**
 
 Inicializar o Elasticsearch em background significa iniciar o serviço do Elasticsearch como um processo que continua a ser executado no sistema, mesmo que você saia do terminal ou do ambiente onde ele foi iniciado. Isso é útil quando você deseja que o Elasticsearch funcione continuamente como um serviço, sem depender de sua interação direta para inicialização do serviço.
 
@@ -692,13 +680,12 @@ cd /opt/elastic/kibana
 ./bin/kibana &
 ```
 
-#### **Parando o Kibana**
+## **2.4.7 Parando o Kibana**
 ```bash
 su - elastic
 cd /opt/elastic/kibana
 kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
 ```
-
 1. Abra o arquivo `config/kibana.yml` no editor de sua preferência.
 2. Adicione ou atualize as seguintes configurações para apontar para os certificados que você acabou de criar:
 
@@ -707,10 +694,9 @@ kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
    server.ssl.certificate: /opt/elastic/kibana/config/kibana/kibana.crt
    server.ssl.key: /opt/elastic/kibana/config/kibana/kibana.key
    ```
-
 3. Salve e feche o arquivo `kibana.yml`.
 
-#### Passo 3: Reiniciar o Kibana
+## **2.4.8 Reiniciar o Kibana
 
 Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as alterações.
 
@@ -724,19 +710,19 @@ Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as
 
 - Se você iniciou o Kibana manualmente, basta parar o processo atual e iniciá-lo novamente.
 
-#### Passo 4: Verificar a Configuração
+## **2.4.9 Verificar a Configuração
 
 Após reiniciar o Kibana, acesse-o usando um navegador web e verifique se a conexão está segura, observando o ícone de cadeado na barra de endereço do navegador. Como os certificados são autoassinados, o navegador pode alertar sobre a segurança do certificado, mas você pode prosseguir para acessar o Kibana.
 
 Esses passos garantem que a comunicação entre os usuários e o Kibana seja criptografada, aumentando a segurança do seu ambiente Elastic Stack.
 
-### 2.5 - Ferramentas de Linha de Comando do Elasticsearch
+### **2.4.10 Ferramentas de Linha de Comando do Elasticsearch**
 
 O Elasticsearch oferece várias ferramentas de linha de comando que auxiliam na gestão, manutenção e interação com o cluster. Aqui estão alguns dos principais scripts de linha de comando e suas respectivas funções:
 
 _Observação: Todos os scripts citados estão dentro de do diretório padrão do Elasticsearch em $ES_PATH/bin_ 
 
-### 2.4 - Configurando Certificados no Kibana
+### **2.4.11 Configurando Certificados no Kibana**
 
 Para configurar o Kibana com certificados autoassinados, você precisa gerar os certificados usando as ferramentas fornecidas pelo Elasticsearch e, em seguida, configurar o Kibana para usá-los. Abaixo está um guia passo a passo sobre como realizar esse processo.
 
@@ -748,7 +734,7 @@ Como root instalar o Unzip
    apt install unzip
    ```
 
-#### Passo 1: Gerar Certificados Autoassinados
+### **2.4.12 Gerar Certificados Autoassinados
 
 O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
 
@@ -765,7 +751,7 @@ O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para ger
    ```
    Esse comando cria um arquivo (`ca.zip`) no diretório `config/kibana/`.
 
-#### Passo 2: Gerar certificado do Kibana
+### **2.4.13 Gerar certificado do Kibana**
 
   ```shell
    cd /opt/elastic/elastic-instancia1
@@ -776,8 +762,6 @@ O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para ger
    Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
 
 Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
-
-
 
 #### 1. `elasticsearch`
 
