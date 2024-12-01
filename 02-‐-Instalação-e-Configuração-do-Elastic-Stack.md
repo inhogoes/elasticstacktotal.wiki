@@ -696,7 +696,7 @@ kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
    ```
 3. Salve e feche o arquivo `kibana.yml`.
 
-## **2.4.8 Reiniciar o Kibana **
+## **2.4.8 Reiniciar o Kibana**
 
 Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as alterações.
 
@@ -710,7 +710,7 @@ Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as
 
 - Se você iniciou o Kibana manualmente, basta parar o processo atual e iniciá-lo novamente.
 
-## **2.4.9 Verificar a Configuração **
+## **2.4.9 Verificar a Configuração**
 
 Após reiniciar o Kibana, acesse-o usando um navegador web e verifique se a conexão está segura, observando o ícone de cadeado na barra de endereço do navegador. Como os certificados são autoassinados, o navegador pode alertar sobre a segurança do certificado, mas você pode prosseguir para acessar o Kibana.
 
@@ -734,7 +734,7 @@ Como root instalar o Unzip
    apt install unzip
    ```
 
-### **2.4.12 Gerar Certificados Autoassinados
+### **2.4.12 Gerar Certificados Autoassinados**
 
 O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
 
@@ -763,52 +763,52 @@ b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 
 Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
 
-#### 1. `elasticsearch`
+#### a. `elasticsearch`
 
 - **Descrição**: Este é o comando principal para iniciar uma instância do Elasticsearch. Quando executado sem parâmetros, ele inicia o servidor Elasticsearch com a configuração padrão.
 - **Função**: Iniciar o servidor Elasticsearch.
 
-#### 2. `elasticsearch-keystore`
+#### b. `elasticsearch-keystore`
 
 - **Descrição**: Ferramenta utilizada para gerenciar o keystore do Elasticsearch, um arquivo seguro onde são armazenadas configurações sensíveis, como senhas.
 - **Função**: Adicionar, listar ou remover entradas no keystore.
 
-#### 3. `elasticsearch-node`
+#### c. `elasticsearch-node`
 
 - **Descrição**: Utilitário para gerenciar aspectos específicos de nós do Elasticsearch. Pode ser usado para tarefas como mudar a alocação de shards ou realizar operações de recuperação em nível de nó.
 - **Função**: Gerenciar operações em nível de nó no cluster Elasticsearch.
 
-#### 4. `elasticsearch-plugin`
+#### d. `elasticsearch-plugin`
 
 - **Descrição**: Comando usado para gerenciar plugins do Elasticsearch. Permite instalar, remover e listar plugins.
 - **Função**: Instalar, remover e listar plugins no Elasticsearch.
 
-#### 5. `elasticsearch-setup-passwords`
+#### e. `elasticsearch-setup-passwords`
 
 - **Descrição**: Script utilizado para configurar senhas para usuários internos do Elasticsearch após a ativação do X-Pack security.
 - **Função**: Configurar senhas de usuários internos de forma interativa ou automática.
 
-#### 6. `elasticsearch-shard`
+#### f. `elasticsearch-shard`
 
 - **Descrição**: Ferramenta de linha de comando para ajudar na recuperação de shards. Pode ser usada para reparar shards corrompidos ou para remover a alocação de um shard específico.
 - **Função**: Auxiliar na recuperação e reparo de shards.
 
-#### 7. `elasticsearch-sql-cli`
+#### g. `elasticsearch-sql-cli`
 
 - **Descrição**: Interface de linha de comando que permite a execução de consultas SQL no Elasticsearch, facilitando a interação com os dados de forma mais familiar para quem está acostumado com SQL.
 - **Função**: Executar consultas SQL no Elasticsearch.
 
-#### 8. `elasticsearch-certutil`
+#### h. `elasticsearch-certutil`
 
 - **Descrição**: Ferramenta para facilitar a criação e gestão de certificados SSL/TLS para o Elasticsearch, ajudando na configuração de comunicação segura entre os nós do cluster.
 - **Função**: Gerar e gerenciar certificados SSL/TLS para o cluster.
 
-#### 9. `elasticsearch-migrate`
+#### i. `elasticsearch-migrate`
 
 - **Descrição**: Utilitário para ajudar na migração de configurações entre diferentes versões do Elasticsearch, garantindo a compatibilidade e facilitando upgrades.
 - **Função**: Auxiliar na migração de configurações do Elasticsearch.
 
-#### 10. `elasticsearch-reset-password`
+#### 1. `elasticsearch-reset-password`
 
 - **Descrição**: Uma ferramenta introduzida em versões mais recentes do Elasticsearch que permite redefinir as senhas de usuários internos do Elasticsearch. É particularmente útil em situações onde a senha de um usuário é perdida ou precisa ser alterada por razões de segurança.
 - **Função**: Redefinir senhas de usuários internos de forma interativa ou automática, oferecendo um método direto para atualizar credenciais sem necessitar acessar o sistema de gerenciamento de usuários completo.
