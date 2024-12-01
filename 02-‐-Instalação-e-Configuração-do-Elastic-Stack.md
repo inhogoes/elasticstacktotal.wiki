@@ -275,7 +275,7 @@ Generate an enrollment token for Elasticsearch nodes with
 ```
 ![image](https://github.com/user-attachments/assets/fc8d624b-5e8a-403e-9e6e-dca7e5d518b5)
 
-#### **Alterando a senha do usuário Elastic**
+## **2.2.18 Alterando a senha do usuário Elastic**
 
 Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do Autoconfiguration Information, uma vez que a autenticação e autorização foram habilitadas no momento da inicialização. Ou seja, o TLS, assim como as camadas de transporte e HTTP, foram devidamente habilitados e configurados. São elas:
 
@@ -292,8 +292,7 @@ Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do 
 |   05   | Geração do token para os nó do Elasticsearch | ./bin/elasticsearch-create-enrollment-token -s node  |
 |        |            |            |
 
-
-## **2.2.18 Alterando senha do Elasticsearch**
+## **2.2.19 Alterando senha do Elasticsearch**
 
 Conforme já mencionamos, nossa primeira interação após a inicialização do Elasticsearch será a alteração da senha do Elastic. No exemplo abaixo estaremos executando o Passo 03
 
@@ -342,7 +341,7 @@ Resultado esperado:
   "tagline" : "You Know, for Search" \
 } 
 
-## **2.3 Paranbéns ! Nossa primeira instância está no ar.
+Paranbéns ! Nossa primeira instância está no ar.
 
 Momento Linux !
 
@@ -358,14 +357,14 @@ Caso você tenha excluído o arquivo e/ou ainda não tenha executado o download 
 https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
 
 
-#### **Instalando a Instância 2 do Elastisearch**
+## **2.3 **Instalando a Instância 2 do Elastisearch**
 
 A primeira atividade de configuração do nosso laboratório será a configuração da Instância 2, utilizando os mesmos critérios de configuração da instância, com uma única diferença. O processo será exatamente o mesmo considerando as questões de empacotamento, e pequenas particularidades. Também vamos gerar um novo token para que a instância 2 possa ingressar no cluster. 
 
 Para que o token possa ser gerado o pré-requisito é que a Instância 1 esteja no ar, ou seja, a instância 1 utilizada para a geração do token. 
 
 Você pode verificar através do comando: 
-# ss -lntp
+- ss -lntp
 
 ![image](https://github.com/user-attachments/assets/9ede163d-ac13-4c92-8bbb-bb16ab1fb6b4)
 
