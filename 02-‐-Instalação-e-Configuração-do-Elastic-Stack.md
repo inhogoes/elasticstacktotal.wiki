@@ -51,11 +51,11 @@ Quando nos referimos a cluster ou ao processo de clusterização, estamos nos re
 - **Escalabilidade Horizontal:** Adicionar mais nodes ao cluster permite que o Elasticsearch redistribua automaticamente shards e réplicas, aumentando a capacidade e o desempenho.
 - **Pesquisa Distribuída:** As consultas são executadas em paralelo nos shards relevantes, resultando em respostas rápidas, mesmo com grandes volumes de dados.
 
-## **Analogia de um Índice Elasticsearch e Banco de Dados Relacional**
+## **2.2.7 Analogia de um Índice Elasticsearch e Banco de Dados Relacional**
 
 ![image](https://github.com/user-attachments/assets/0e22a8f0-733e-4c74-a9c7-e719ac79e0c9)
 
-## **2.2.7. Explicações sobre a tabela:
+## **2.2.8. Explicações sobre a tabela:
 
 - **Banco de Dados vs Índice**: No Elasticsearch, um índice é como um 'banco de dados' em um sistema de banco de dados relacional. Os índices permitem que você divida seus documentos em grupos distintos.
 
