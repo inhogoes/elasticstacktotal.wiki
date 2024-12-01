@@ -11,8 +11,7 @@ Projetado para operar em um ambiente distribuído, o Elasticsearch oferece alta 
 - **Schema-Free:** \
 Utiliza o formato JSON (JavaScript Object Notation), um formato aberto para transferência de dados, o que permite flexibilidade na indexação de diferentes tipos de dados sem a necessidade de um esquema pré-definido. A indexação, que será abordada mais adiante, visa promover o gerenciamento dos dados independentemente de sua origem, aumentando significativamente a produtividade.
 
-
-### 2.2. Arquitetura do Elasticsearch
+## 2.2. Arquitetura do Elasticsearch
 
 A arquitetura do Elasticsearch é projetada para ser altamente escalável e resiliente. Vale lembrar que escalabilidade está diretamente relacionada à capacidade do sistema de lidar com o crescimento rápido de volume de dados. Vamos explorar os principais componentes que compõem um cluster do Elasticsearch, incluindo shards, réplicas e tipos de nodes.
 
@@ -20,11 +19,11 @@ A arquitetura do Elasticsearch é projetada para ser altamente escalável e resi
 
 Quando nos referimos a cluster ou ao processo de clusterização, estamos nos referindo à disponibilização de recursos de infraestrutura, independentemente de estarem disponíveis de forma física ou virtualizada. Para facilitar a compreensão, sempre que mencionarmos cluster, estaremos nos referindo a servidores.
 
-#### **2.2.1. Cluster**
+## **2.2.1. Cluster**
 - **Definição:** Um cluster é uma coleção de um ou mais nodes (servidores) que juntos armazenam seus dados e fornecem recursos de indexação e pesquisa.
 - **Cluster ID:** Cada cluster é identificado por um nome único, que é importante para a comunicação entre os nodes.
 
-#### **2.2.2. Node**
+## **2.2.2. Node**
 - **Definição:** Um node é um único servidor que faz parte do cluster e participa do armazenamento de dados, pesquisa, e outras operações essenciais.
 - **Tipos de Nodes:**
   - **Master Node:** Responsável pela gestão do cluster, como a criação ou deleção de índices e a adição ou remoção de nodes.
@@ -32,11 +31,11 @@ Quando nos referimos a cluster ou ao processo de clusterização, estamos nos re
   - **Ingest Node:** Utilizado para pré-processamento de dados antes de serem indexados.
   - **Coordination Node:** Encaminha operações para os nodes apropriados.
 
-#### **2.2.3. Índice**
+## **2.2.3. Índice**
 - **Definição:** Um índice é uma coleção de documentos que têm características semelhantes. É identificado por um nome único.
 - **Funcionalidade:** O índice é a unidade de armazenamento e pesquisa no Elasticsearch.
 
-#### **2.2.4. Shards e Réplicas**
+## **2.2.4. Shards e Réplicas**
 - **Shard:**
   - **Definição:** Um shard é uma subdivisão de um índice. Cada índice pode ser dividido em múltiplos shards.
   - **Propósito:** Isso permite a distribuição de dados e a realização de operações de forma paralela em diferentes nodes, melhorando o desempenho e a escalabilidade.
@@ -44,19 +43,19 @@ Quando nos referimos a cluster ou ao processo de clusterização, estamos nos re
   - **Definição:** Cada shard pode ter zero ou mais cópias chamadas réplicas.
   - **Propósito:** Réplicas fornecem redundância de dados, o que aumenta a resiliência do sistema e permite consultas paralelas, melhorando a capacidade de leitura.
 
-#### **2.2.5. Balanceamento de Carga e Resiliência**
+## **2.2.5. Balanceamento de Carga e Resiliência**
 - **Distribuição Automática de Shards:** O Elasticsearch distribui automaticamente shards e réplicas pelos nodes do cluster, balanceando a carga e otimizando o uso de recursos.
 - **Recuperação de Falhas:** Em caso de falha de um node, as réplicas nos outros nodes garantem que não haja perda de dados e que o sistema continue operando normalmente.
 
-#### **2.2.6. Escalabilidade e Desempenho**
+## **2.2.6. Escalabilidade e Desempenho**
 - **Escalabilidade Horizontal:** Adicionar mais nodes ao cluster permite que o Elasticsearch redistribua automaticamente shards e réplicas, aumentando a capacidade e o desempenho.
 - **Pesquisa Distribuída:** As consultas são executadas em paralelo nos shards relevantes, resultando em respostas rápidas, mesmo com grandes volumes de dados.
 
-#### **Analogia de um Índice Elasticsearch e Banco de Dados Relacional**
+## **Analogia de um Índice Elasticsearch e Banco de Dados Relacional**
 
 ![image](https://github.com/user-attachments/assets/0e22a8f0-733e-4c74-a9c7-e719ac79e0c9)
 
-Explicações sobre a tabela:
+## **2.2.7. Explicações sobre a tabela:
 
 - **Banco de Dados vs Índice**: No Elasticsearch, um índice é como um 'banco de dados' em um sistema de banco de dados relacional. Os índices permitem que você divida seus documentos em grupos distintos.
 
