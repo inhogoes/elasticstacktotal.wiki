@@ -497,6 +497,30 @@ Utilizar essa arquitetura permite que organizações grandes e pequenas gerencie
 
 Este laboratório abordará como ajustar configurações de alocação de shards em vários níveis no Elasticsearch, incluindo a configuração de consciência de alocação de shards no arquivo `elasticsearch.yml`.
 
+Estaremos aprendendo a fazer alocação com base em atributo, que estaremos chamando de tagueamento de máquina. Tem como objetivo principal demonstrar onde a instância está realmente alocada, e/ou hospedada. Por questão de segurança, uma forma de garantir que os shards não fiquem em apenas uma parte do Data Center, essa configuração permite que os Shards sejam distribuídos entre os Data Center's.  Dessa forma é garantida a redundância física da informação. 
+
+Tagueamento de máquina refere-se ao processo de atribuir metadados (ou "tags") a informações geradas por sistemas computacionais ou equipamentos, facilitando sua identificação, organização, análise e automação. Esse termo é amplamente utilizado em contextos como:
+
+## Sistemas de Monitoramento e Controle:
+
+Em engenharia e automação industrial, máquinas e dispositivos são monitorados por sensores que geram dados. Cada dado gerado é identificado por um "tag" único, que funciona como um rótulo. Por exemplo, em um sistema SCADA, um sensor de temperatura pode ser identificado como T101, indicando sua localização e função.
+
+## Elasticsearch e Indexação:
+
+No contexto de big data e análise, como no Elasticsearch, "tagueamento" é usado para associar palavras-chave ou identificadores aos documentos indexados. Isso ajuda a categorizar e facilitar buscas e correlações entre dados armazenados.
+Aprendizado de Máquina (Machine Learning):
+
+Aqui, o "tagueamento" pode se referir à rotulagem de dados de entrada (ex.: imagens, texto ou áudio) para treinar modelos de aprendizado de máquina. Por exemplo, uma imagem pode ser "tagueada" como contendo um carro, para ajudar o modelo a identificar carros automaticamente.
+Documentação Técnica:
+
+Em projetos de engenharia, o tagueamento de máquina é usado para associar equipamentos e dispositivos a códigos únicos em diagramas, como os diagramas P&ID (Process and Instrumentation Diagrams), para garantir a rastreabilidade.
+Benefícios do Tagueamento de Máquina:
+
+- Facilita a organização e o acesso aos dados.
+- Melhora a automação e integração de sistemas.
+- Auxilia na manutenção preditiva e no diagnóstico de falhas.
+- Permite análises e correlações mais precisas.
+
 #### 1. Configurações de Alocação de Shards em Nível de Cluster
 
 **Desativar a alocação de shards:**
