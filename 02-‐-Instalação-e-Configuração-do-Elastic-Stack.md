@@ -297,7 +297,6 @@ Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do 
 
 Conforme já mencionamos, nossa primeira interação após a inicialização do Elasticsearch será a alteração da senha do Elastic. No exemplo abaixo estaremos executando o Passo 03
 
-
 cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-reset-password -u elastic -i 
 
@@ -317,7 +316,6 @@ Mas podemos verificar se o elasticsearch subiu e/ou está rodando na porta padr�
 ``` bash
 Sintaxe do comando: \
 $ ss - lntp
-
 ```
 
 ![image](https://github.com/user-attachments/assets/8e99a5c3-ab27-4cff-9dc8-c88af1ee7281)
@@ -326,7 +324,6 @@ Também podemos verificar informações do node, na linha de comando digite:
 curl –u elastic –X GET https://localhost:9200/ –k
 
 Resultado esperado: 
-
 {
   "name" : "node1", \
   "cluster_name" : "cluster-sobrenome", \
@@ -345,7 +342,7 @@ Resultado esperado:
   "tagline" : "You Know, for Search" \
 } 
 
-### Paranbéns ! Nossa primeira instância está no ar.
+## **2.3 Paranbéns ! Nossa primeira instância está no ar.
 
 Momento Linux !
 
