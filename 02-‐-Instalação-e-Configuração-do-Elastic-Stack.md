@@ -101,7 +101,7 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 
 ![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
 
-## ** 2.10.11 Ajustando o Sistema Operacional**
+## **2.2.11 Ajustando o Sistema Operacional**
 
 | Passo          | Sintaxe do comando       | Resultado esperado    |
 |----------------|--------------------------|-----------------------|
@@ -113,9 +113,7 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 | 06    | sysctl -p    | Aplicando as configurações que foram realizadas.    |
 | 07    | swapoff -a   | Desligando a swap.   |
 
-
-
-## **2.2.11 Baixando o binário da instalação do Elasticsearch**
+## **2.2.12 Baixando o binário da instalação do Elasticsearch**
 
 A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
 
@@ -133,7 +131,7 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 Após a execução do passo 07 nós teremos a seguinte estrutura: 
 ![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
 
-## **2.10.12 Configurando o Elasticsearch em modo automático**
+## **2.2.13 Configurando o Elasticsearch em modo automático**
 
 Neste ponto nos vamos editar o arquivo elasticsearch.yml (ou YAML) são arquivos de texto em formatos de serialização de dados. Esses dados são organizados podendo ser editados sempre que necessário. No caso do Elasticsearch arquivos com extensão yml são utilizado para configuração da nossa aplicação. 
 
@@ -151,7 +149,7 @@ https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 | 02    | /opt/elastic/elastic-instancia1  |Acessando o diretório conforme linha de comando, o arquivo de edição será o elasticsearch.yml    |
 | 03    | Vi config/elasticsearch.yml    | Editando o arquivo elasticsearch.yml   |
 
-## **2.10.13 Detalhamento da alteração**
+## **2.2.14 Detalhamento da alteração**
 
 cluster.name: cluster-sobrenome \
 node.name: node1
@@ -163,7 +161,7 @@ Atenção: \
 Poderá ser utilizado no cluster.name qualquer nome, ficando a cargo do desenvolvedor a sua defininição. Nesse exemplo você poderá utilizar o seu sobrenome com referência.
 Dentro do ambiente elastic o cluster.name é utilizado como referência para que todos os nós se conheçam. Fazendo com que o nó faça parte deste cluster. Desta forma todos os nós deverão ter o mesmo nome. 
 
-## **2.10.13 Ajustando a Memória Heap do Elasticsearch**
+## **2.2.15 Ajustando a Memória Heap do Elasticsearch**
 
 A memória Heap é uma área da memória onde os programas alocam espaço para armazenar dados dinâmicos, ou seja, dados que podem mudar de tamanho durante a execução. Ao contrário da memória Stack, que é usada para armazenar variáveis locais e segue uma estrutura de Last In, First Out (LIFO), a Heap permite uma alocação e desalocação de memória de forma mais flexível.
 
@@ -181,7 +179,7 @@ Detalhamento da alteração:
 Nota: 
 A JVM que foi criada para esta instância será de 1g. O tamanho deverá ser igual para os dois parâmetros. 
 
-## **2.10.13 Iniciando a instancia Elasticsearch**
+## **2.2.16 Iniciando a instancia Elasticsearch**
 Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos inicializando a aplicação, para que as configurações essenciais contribuam para o seu bom funcionamento como ferramenta de análise. A inicialização é necessária para que sejam configurados componentes e recursos fundamentais, tais como: 
 
 - Configuração do cluster;
@@ -230,7 +228,7 @@ cd /opt/elastic/elastic-instancia1
 ```
 Assim que o Elasticsearch é inicializado, entra em ação o Security Autoconfiguration Information. Essa funcionalidade tem como objetivo configurar automaticamente as definições de segurança essenciais para proteger o cluster, especialmente em ambientes de produção. Foi introduzida para simplificar o processo de segurança, reduzindo a necessidade de configuração manual e contribuindo diretamente para a proteção dos dados.
 
-## **2.10.1 Visão Geral - Security Autoconfiguration Information
+## **2.2.17 Visão Geral - Security Autoconfiguration Information
  
 | Passo      | Coluna 2   | Coluna 3   | Coluna 4   |
 |------------|------------|------------|------------|
@@ -295,7 +293,7 @@ Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do 
 |        |            |            |
 
 
-Alterando senha do Elasticsearch
+## **2.2.18 Alterando senha do Elasticsearch**
 
 Conforme já mencionamos, nossa primeira interação após a inicialização do Elasticsearch será a alteração da senha do Elastic. No exemplo abaixo estaremos executando o Passo 03
 
