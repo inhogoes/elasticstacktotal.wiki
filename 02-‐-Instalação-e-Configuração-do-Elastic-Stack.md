@@ -228,7 +228,7 @@ cd /opt/elastic/elastic-instancia1
 ```
 Assim que o Elasticsearch é inicializado, entra em ação o Security Autoconfiguration Information. Essa funcionalidade tem como objetivo configurar automaticamente as definições de segurança essenciais para proteger o cluster, especialmente em ambientes de produção. Foi introduzida para simplificar o processo de segurança, reduzindo a necessidade de configuração manual e contribuindo diretamente para a proteção dos dados.
 
-## **2.2.17 Visão Geral - Security Autoconfiguration Information
+## **2.2.17 Visão Geral - Security Autoconfiguration Information**
  
 | Passo      | Coluna 2   | Coluna 3   | Coluna 4   |
 |------------|------------|------------|------------|
