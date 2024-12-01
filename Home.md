@@ -1,8 +1,8 @@
-# 1 - Bem vindo ao Curso Domine o Elastic Stack em 15 dias
+## 1 - Bem vindo ao Curso Domine o Elastic Stack em 15 dias
 
 ![Domine o Elastic Stack Total Ambientação - Apresentação do Treinamento](https://github.com/user-attachments/assets/8b07467b-a0ee-4943-8859-af9d6b9598a4)
 
-# 2 - Preparando o ambiente
+## 2 - Preparando o ambiente
 
 A proposta do nosso curso é oferecer a oportunidade de lidarmos com o máximo de conceitos que nos auxiliem durante a execução dos laboratórios. Conhecimentos básicos são necessários em todas as áreas do saber. Existem alguns requisitos de infraestrutura que serão essenciais para o desenvolvimento das atividades. Em qualquer cenário, os laboratórios serão realizados em terminal Linux
 
