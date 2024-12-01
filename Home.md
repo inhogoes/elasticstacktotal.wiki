@@ -1,12 +1,12 @@
-# Bem vindo ao Curso Domine o Elastic Stack em 15 dias
+# 1-Bem vindo ao Curso Domine o Elastic Stack em 15 dias
 
 ![Domine o Elastic Stack Total Ambientação - Apresentação do Treinamento](https://github.com/user-attachments/assets/8b07467b-a0ee-4943-8859-af9d6b9598a4)
 
-# Preparando o ambiente
+# 2-Preparando o ambiente
 
 A proposta do nosso curso é oferecer a oportunidade de lidarmos com o máximo de conceitos que nos auxiliem durante a execução dos laboratórios. Conhecimentos básicos são necessários em todas as áreas do saber. Existem alguns requisitos de infraestrutura que serão essenciais para o desenvolvimento das atividades. Em qualquer cenário, os laboratórios serão realizados em terminal Linux
 
-## Sistema Operacional: Windows
+## 3-Sistema Operacional: Windows
 
 Considerando que você possui certa experiência com o sistema operacional Windows, será possível instalar, no Windows, uma máquina virtual (software instalado em um computador físico, com o objetivo de permitir a instalação de sistemas operacionais e aplicativos diversos, como se estivesse em uma máquina física. Lembre-se: a máquina virtual é, literalmente, uma abstração do mundo real).
 
