@@ -5,19 +5,19 @@ O Elastic Stack, anteriormente conhecido como ELK Stack, é uma coleção de pro
 
 O Elasticsearch é uma das soluções de indexação de dados mais utilizadas no mercado de tecnologia e teve um início humilde e inesperado. Sua história está intrinsecamente ligada à trajetória de seu fundador, Shay Banon, um empreendedor e desenvolvedor apaixonado por tecnologia.
 
-**O Início:**
+## **1.1.2 O Início:**
 
 Em 2009, Shay Banon, então CTO da LogLogic, buscava uma maneira mais eficiente de armazenar e pesquisar receitas culinárias. Frustrado com as soluções disponíveis, ele decidiu criar seu próprio sistema. Utilizando a linguagem de programação Java e a biblioteca Apache Lucene, Banon desenvolveu um protótipo que permitia buscas rápidas e precisas em grandes volumes de dados textuais.
 
-**O Nascimento do Elasticsearch:**
+## **1.1.3 O Nascimento do Elasticsearch:**
 
 Impressionado com o potencial da tecnologia, Banon decidiu torná-la pública em 2012, sob o nome de Elasticsearch. A solução rapidamente ganhou popularidade entre a comunidade de desenvolvedores, atraindo a atenção de empresas que buscavam uma alternativa mais flexível e escalável aos tradicionais bancos de dados relacionais.
 
-**Evolução e Crescimento:**
+## **1.1.4 Evolução e Crescimento:**
 
 Em 2014, Shay Banon fundou a Elastic NV, empresa responsável pelo desenvolvimento e comercialização do Elasticsearch. A empresa rapidamente se tornou líder no mercado de soluções de busca e análise de dados, com o Elasticsearch sendo utilizado por milhares de empresas em todo o mundo.
 
-**Fatores de Sucesso:**
+## **1.1.5 Fatores de Sucesso:**
 
 O sucesso do Elasticsearch pode ser atribuído a diversos fatores, entre eles:
 
