@@ -713,6 +713,7 @@ vi config/jvm.options.d/lab.options
 ```
 
 Altere o arquivo
+```
 -Xms1g
 -Xmx1g
 ```
