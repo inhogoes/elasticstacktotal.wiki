@@ -317,7 +317,7 @@ Neste laboratório, você aprenderá a inserir documentos em um índice do Elast
 - Ter o Elasticsearch instalado e em execução na sua máquina.
 - Acesso ao terminal ou a um cliente REST como Postman ou Kibana Dev Tools para enviar requisições ao Elasticsearch.
 
-## **3.4.2 Passo 1: Definindo o Índice
+## **3.4.2 Passo 1: Definindo o Índice**
 
 Antes de definirmos o índice, gostaria de trazer a memória a relação que existe entre a estrutura SQL e PUT NO Eleasticsearch
 
@@ -340,7 +340,7 @@ O método PUT no Elasticsearch é usado para criar ou atualizar índices, mappin
 - Mappings: Define o esquema dos documentos, especificando os tipos de dados para cada campo.
 - Documentos: São dados inseridos no índice, como registros em SQL
 
-## **3.4.4 Exemplo de PUT no Elasticsearch
+## **3.4.4 Exemplo de PUT no Elasticsearch**
 
 ![image](https://github.com/user-attachments/assets/2cb7dee4-958f-48bb-b0bc-ebd93bb3fb40)
 
