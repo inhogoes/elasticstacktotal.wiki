@@ -21,6 +21,8 @@ Introduzido em versões mais recentes, permite definir campos calculados dinamic
 | **Explicit Mapping**    | Esquema definido manualmente antes de indexar documentos.                   | Controle total sobre estrutura e comportamento dos campos.  | Requer esforço inicial para configurar o índice.            |
 | **Runtime Mapping**     | Campos calculados dinamicamente no momento da consulta, sem armazenamento.  | Flexível e reduz o tamanho do índice.                       | Pode ser mais lento devido ao cálculo em tempo de execução. |
 
+Referência: 
+
 [Documentação oficial sobre mapeamento no Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html)
 
 
@@ -57,9 +59,18 @@ Se você não definir um mapping e indexar um documento, o Elasticsearch criará
 POST /clientes/_doc/1
 {
   "nome": "Maria",
-  "idade": 28
+  "idade": 28,
+  "genero: "Feminino"
+
 }
 ```
+Resultado esperado: 
+
+![image](https://github.com/user-attachments/assets/6844af3b-64f2-4e25-abbb-6c21fe7ce701)
+
+Olha como fica: 
+
+![image](https://github.com/user-attachments/assets/6f86248a-2fb4-4ee6-90a0-46f247df5051)
 
 Neste caso, o Elasticsearch inferirá `nome` como `text` e `idade` como `integer`.
 
