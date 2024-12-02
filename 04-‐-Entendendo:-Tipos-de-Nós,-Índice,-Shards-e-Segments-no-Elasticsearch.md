@@ -428,11 +428,18 @@ Essa estrutura combina organização lógica e armazenamento físico eficiente, 
 
 ## 4.15  Operação de Indexação em Baixo Nível
 
-## 4.15.1 **Escrita**: Quando um documento é indexado, ele é adicionado a um buffer de memória e, em seguida, escrito em um novo segmento no disco. Esse segmento é imutável, o que significa que, para atualizar ou deletar um documento, o Elasticsearch marca o documento antigo como deletado e adiciona uma versão atualizada em um novo segmento.
 
-## 4.15.2  **Busca**: Durante uma operação de busca, o Elasticsearch consulta todos os segmentos relevantes (em todos os shards pertinentes) e, em seguida, consolida os resultados antes de retorná-los ao usuário.
+## 4.15.1 **Escrita**
 
-## 4.15.3 **Merge**: Periodicamente, o Elasticsearch mescla segmentos pequenos em segmentos maiores para manter a eficiência na busca. Documentos marcados como deletados são removidos durante esse processo de merge.
+Quando um documento é indexado, ele é adicionado a um buffer de memória e, em seguida, escrito em um novo segmento no disco. Esse segmento é imutável, o que significa que, para atualizar ou deletar um documento, o Elasticsearch marca o documento antigo como deletado e adiciona uma versão atualizada em um novo segmento.
+
+## 4.15.2  **Busca**
+
+Durante uma operação de busca, o Elasticsearch consulta todos os segmentos relevantes (em todos os shards pertinentes) e, em seguida, consolida os resultados antes de retorná-los ao usuário.
+
+## 4.15.3 **Merge**
+
+Periodicamente, o Elasticsearch mescla segmentos pequenos em segmentos maiores para manter a eficiência na busca. Documentos marcados como deletados são removidos durante esse processo de merge.
 
 ![Elasticsearch Indexing Process](https://www.elastic.co/guide/en/elasticsearch/reference/current/images/data_processing_flow.png)
 
