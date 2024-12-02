@@ -124,43 +124,42 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 | 06    | sysctl -p    | Aplicando as configurações que foram realizadas.    |
 | 07    | swapoff -a   | Desligando a swap.   |
 
-Passo: 01
+** Passo: 01**
 ```bash
 chown elastic.elastic /opt/elastic -R
 
 ````
 
-Passo: 02
+** Passo: 02**
 ```basch
 chown elastic.elastic /opt/elastic -R
 ```
 
-Passo: 03
+** Passo: 03**
 ```basch
 echo "elastic - nofile 65536" >> /etc/security/limits.conf
 
 ```
 
-Passo: 04
+** Passo: 04**
 
 ```basch
 echo "vm.swappiness = 1" >> /etc/sysctl.conf
 
 ```
-
-Passo: 05
+** Passo: 05**
 ```basch
 echo "vm.max_map_count = 262144" >> /etc/sysctl.conf
 
 ```
 
-Passo: 06
+**Passo: 06**
 ```basch
 sysctl -p
 
 ```
 
-Passo: 07
+**Passo: 07**
 ```basch
 swapoff -a
 
@@ -181,54 +180,51 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 07    | mv elasticsearch-8.12.1 elastic-instancia1   | O comando mv nesse contexto tem o objetivo de renomear o diretório elasticsearch-8.12.1 para elastic-instancia1.     |
 | 08    | mkdir elastic-instancia1/config/certs   | Criação do diretório certs   |
 
-Passo: 01
+**Passo: 01**
 ```bash
 su – elastic
 
 ```
 
-Passo: 02
+**Passo: 02**
 ```bash
 pwd
 
 ```
-Passo: 03
+**Passo: 03**
 ```bash
 https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
 
 ```
 
-Passo: 04
+**Passo: 04**
 ```bash
 tar zxfv elasticsearch-8.12.1-linux-x86_64.tar
 
 ```
 
-Passo: 05
+**Passo: 05**
 ```bash
 mv elasticsearch-8.12.1 elastic-instancia1
 
 ```
 
-Passo: 06
+**Passo: 06**
 ```bash
 mkdir elastic-instancia1/config/certs
 
 ```
 
-Passo: 07
+**Passo: 07**
 ```bash
 mv elasticsearch-8.12.1 elastic-instancia1
 
 ```
-Passo: 08
+**Passo: 08**
 ```bash
 mkdir elastic-instancia1/config/certs
 
 ```
-
-
-
 
 Após a execução do passo 07 nós teremos a seguinte estrutura: 
 ![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
@@ -251,18 +247,18 @@ https://lief.if.ufrgs.br/pub/vi/comandos_vi.html
 | 02    | /opt/elastic/elastic-instancia1  |Acessando o diretório conforme linha de comando, o arquivo de edição será o elasticsearch.yml    |
 | 03    | Vi config/elasticsearch.yml    | Editando o arquivo elasticsearch.yml   |
 
-Passo:01
+**Passo:01**
 ```bash
 su – elastic
 
 ````
 
-Passo:02
+**Passo:02**
 ```bash
 cd /opt/elastic/elastic-instancia1
 
 ````
-Passo:03
+**Passo:03**
 ```bash
 vi config/elasticsearch.yml
 
@@ -289,18 +285,16 @@ A memória Heap é uma área da memória onde os programas alocam espaço para a
 | 01    | cd /opt/elastic/elastic-instancia1    | Acessando o diretório elastic-instancia1    |
 | 02    | vi config/jvm.options.d/lab.options    | Criação do arquivo lab.options    |
 
-Passo:01
+**Passo:01**
 ```bash
 cd /opt/elastic/elastic-instancia1    
 ```
 
-Passo:02
+**Passo:02**
 ```bash
 vi config/jvm.options.d/lab.options    
 
 ```
-
-
 O arquivo lab.options terá no seu conteúdo 2(duas) linhas, conforme detalhamento da alteração.
 
 Detalhamento da alteração: 
@@ -326,12 +320,12 @@ Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos 
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
 | 02 | './bin/elasticsearch -p pid -d' | Inicialização do Elasticsearch liberando o terminal  |
 
-Passo:01
+**Passo:01**
 ```bash
 cd /opt/elastic/elastic-instancia1
 
 ```
-Passo:02
+**Passo:02**
 ```bash
 ./bin/elasticsearch -p pid -d
 ```
@@ -482,7 +476,6 @@ curl –u elastic –X GET https://localhost:9200/ –k
 
 ```
 
-
 Resultado esperado: 
 {
   "name" : "node1", \
@@ -516,7 +509,6 @@ Note que a instancia1 foi criada a partir do arquivo binário após ter sido des
 Caso você tenha excluído o arquivo e/ou ainda não tenha executado o download você pode utilizar o seguinte comando: 
 
 https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
-
 
 ## **2.3 Instalando a Instância 2 do Elastisearch**
 
