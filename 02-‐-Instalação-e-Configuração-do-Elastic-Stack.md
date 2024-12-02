@@ -693,7 +693,7 @@ cluster.name: cluster-tornis
 node.name: node3
 http.port: 9203
 transport.port: 9303
-```
+
 ![image](https://github.com/user-attachments/assets/5932b394-f4e3-435f-99c8-8371a032f875)
 
 Alterando as portas: 
