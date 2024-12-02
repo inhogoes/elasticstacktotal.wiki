@@ -496,7 +496,7 @@ Introduzidos na versão 7.10 com o conceito de "searchable snapshots", os nós "
 
 *Fonte: Opster - ILM: Manage the index lifecycle*
 
-#### Benefícios da Arquitetura
+- Benefícios da Arquitetura
 
 - **Otimização de Custos**: Ao mover dados antigos ou raramente acessados para hardware mais barato, você reduz os custos operacionais.
 - **Desempenho Aprimorado**: Alocar dados ativos em hardware de alto desempenho melhora a velocidade de indexação e busca.
