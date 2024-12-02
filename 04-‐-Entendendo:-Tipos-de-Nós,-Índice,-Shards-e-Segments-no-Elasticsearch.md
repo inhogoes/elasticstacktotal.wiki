@@ -352,7 +352,7 @@ Vamos das uma olhada nas suas relações
 
 ![image](https://github.com/user-attachments/assets/c29bec1c-1fed-4505-9cd0-6a21a09d4a7e)
 
-### Como o índice é estruturado na máquina física.
+- Como o índice é estruturado na máquina física.
 
 No Elasticsearch, um índice é uma estrutura lógica que armazena, organiza e gerencia documentos e suas respectivas informações. Fisicamente, ele é composto por shards, que são as unidades fundamentais de armazenamento e processamento. Aqui está uma explicação de como o índice é estruturado na máquina física:
 
