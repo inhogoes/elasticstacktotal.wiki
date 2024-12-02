@@ -21,6 +21,8 @@ Introduzido em versões mais recentes, permite definir campos calculados dinamic
 | **Explicit Mapping**    | Esquema definido manualmente antes de indexar documentos.                   | Controle total sobre estrutura e comportamento dos campos.  | Requer esforço inicial para configurar o índice.            |
 | **Runtime Mapping**     | Campos calculados dinamicamente no momento da consulta, sem armazenamento.  | Flexível e reduz o tamanho do índice.                       | Pode ser mais lento devido ao cálculo em tempo de execução. |
 
+[Documentação oficial sobre mapeamento no Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html)
+
 
 **Importância e Benefícios:** 
 
