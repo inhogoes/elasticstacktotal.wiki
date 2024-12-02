@@ -98,7 +98,7 @@ Lista de todos os usuários do sistema operacional
 
 Comando: 
 ``` Comando
-$ usear add -d /opt/elastic -m elastic
+$ useradd -d /opt/elastic -m elastic
 
 ```
 criação do usuário elastic e diretório dentro da pasta: /opt/elastic. 
