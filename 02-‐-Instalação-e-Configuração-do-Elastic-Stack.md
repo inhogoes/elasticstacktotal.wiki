@@ -445,8 +445,15 @@ Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do 
 
 Conforme já mencionamos, nossa primeira interação após a inicialização do Elasticsearch será a alteração da senha do Elastic. No exemplo abaixo estaremos executando o Passo 03
 
+```shell
 cd /opt/elastic/elastic-instancia1
+
+```
+
+```shell
 ./bin/elasticsearch-reset-password -u elastic -i 
+
+```
 
 This tool will reset the password of the [elastic] user.
 You will be prompted to enter the password.
@@ -462,14 +469,19 @@ O que já é um indicativo de que a instância está no ar e rodando normalmente
 Mas podemos verificar se o elasticsearch subiu e/ou está rodando na porta padrão que é a porta 9200. Também podemos realizar um teste de comunicação com a porta. 
 
 ``` bash
-Sintaxe do comando: \
 $ ss - lntp
+
 ```
 
 ![image](https://github.com/user-attachments/assets/8e99a5c3-ab27-4cff-9dc8-c88af1ee7281)
 
 Também podemos verificar informações do node, na linha de comando digite: 
+
+```bash
 curl –u elastic –X GET https://localhost:9200/ –k
+
+```
+
 
 Resultado esperado: 
 {
@@ -513,7 +525,10 @@ A primeira atividade de configuração do nosso laboratório será a configuraç
 Para que o token possa ser gerado o pré-requisito é que a Instância 1 esteja no ar, ou seja, a instância 1 utilizada para a geração do token. 
 
 Você pode verificar através do comando: 
+
+```bash
 - ss -lntp
+```
 
 ![image](https://github.com/user-attachments/assets/9ede163d-ac13-4c92-8bbb-bb16ab1fb6b4)
 
@@ -521,7 +536,12 @@ Vamos gerar um novo token para que a instância 2 possa ingressar no cluster. Pa
 
 ```bash
 su - elastic
+```
+```bash
 cd /opt/elastic/elastic-instancia1
+```
+
+```bash
 ./bin/elasticsearch-create-enrollment-token -s node
 ```
 Resultado Experado: Token 
@@ -539,7 +559,11 @@ Momento Linux !
 
 ```bash
 cd /opt/elastic
+```
+```bash
 tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
+```
+``` bash
 mv elasticsearch-8.12.1 elastic-instancia2
 ```
 
@@ -555,8 +579,13 @@ Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na ins
 
 ## **2.3.2 Acessando o diretório elastic-instancia2**
 
+```bash
 cd /opt/elastic/elastic-instancia2
+```
+
+```bash
 vi config/elasticsearch.yml
+```
 
 O nome do cluster deve ser o mesmo nome que foi utilizado para a instancia1 
 
@@ -564,7 +593,10 @@ O nome do cluster deve ser o mesmo nome que foi utilizado para a instancia1
 
 ```bash
 cd /opt/elastic/elastic-instancia2
+```
+```bash
 vi config/elasticsearch.yml
+```
 
 cluster.name: cluster-tornis
 node.name: node2
@@ -581,13 +613,20 @@ Como você deve ter percebido também foi incluído o parâmetro de transport na
 ## **2.3.3 Configurando Heap da Instância 2 do Elastisearch**
 
 Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
+
 ```bash
 cd /opt/elastic/elastic-instancia2
+```
+
+```bash
 vi config/jvm.options.d/lab.options
+```
+
+Insira os dados
 
 -Xms1g
 -Xmx1g
-```
+
 Conforme já estudamos este parâmetro tem o objetivo de limitar o tamanho da instância. 
 
 Salve o arquivo e vamos iniciar a nossa instância 2.
@@ -598,6 +637,8 @@ Para iniciar a instancia2 será necessário utilizar o token gerado a partir da 
 
 ```bash
 cd /opt/elastic/elastic-instancia2
+```
+```bash
 ./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
 ## **2.3.5 Instalando a Instância 3 do Elastisearch**
@@ -606,7 +647,13 @@ Vamos gerar um novo token para que a instância 3 possa ingressar no cluster. Pa
 
 ```bash
 su - elastic
+```
+
+```bash
 cd /opt/elastic/elastic-instancia1
+```
+
+```bash
 ./bin/elasticsearch-create-enrollment-token -s node
 ```
 Resultado esperado: 
@@ -620,8 +667,14 @@ Salve o Token
 
 ```bash
 cd /opt/elastic
+```
+```bash
 tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
+```
+
+``` bash
 mv elasticsearch-8.12.1 elastic-instancia3
+
 ```
 
 ## **2.3.6 Configurando a Instância 3 do Elastisearch**
@@ -630,7 +683,11 @@ Vamos agora ajustar os seguintes parâmetros do arquivo elasticsearch.yml na ins
 
 ```bash
 cd /opt/elastic/elastic-instancia3
+```
+
+```bash
 vi config/elasticsearch.yml
+```
 
 cluster.name: cluster-tornis
 node.name: node3
@@ -650,8 +707,12 @@ Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo a
 
 ```bash
 cd /opt/elastic/elastic-instancia3
+```
+```bash
 vi config/jvm.options.d/lab.options
+```
 
+Altere o arquivo
 -Xms1g
 -Xmx1g
 ```
@@ -661,6 +722,8 @@ Salve o arquivo e vamos iniciar a nossa instância 3.
 
 ```bash
 cd /opt/elastic/elastic-instancia3
+```
+```bash
 ./bin/elasticsearch -p pid -d --enrollment-token <coloque o token aqui>
 ```
 
@@ -689,7 +752,6 @@ Objetivo: Verificar se existem processos java que estão rodando
 
 ```bash
 $ ps aux | grep java
-
 ```
 Resultado esperado: Número do PID do processo java para a Instância 1
 
