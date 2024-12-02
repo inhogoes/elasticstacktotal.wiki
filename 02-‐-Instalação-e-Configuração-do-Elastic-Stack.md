@@ -204,16 +204,24 @@ pid: Arquivo gerado onde será gravado o número do processo
 Após a execução do comando, o terminal será liberado para novas entradas. Podemos então verificar se o Elasticsearch conseguiu realizar todas as configurações corretamente.
 
 Sintaxe do comando: \
+``` comando
 $ ss -ltnp 
 
+```
 Resultado esperado: \
 Verificando qual o valor do pid indicando o número da porta que está sendo utilizada 
 
-$ ps aux | grep node \ 
+``` Comando
+$ ps aux | grep node 
+```
 Resultado esperado: \
 Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada  
 
-$ ps aux | grep instancia 
+``` Comando
+$ ps aux | grep instancia
+ 
+```
+ 
 Resultado esperado: \
 Verificando qual o valor do pid, indicando o número da porta que está sendo utilizada \
 Nota: mesmo efeito do comando $ ss –lntp
