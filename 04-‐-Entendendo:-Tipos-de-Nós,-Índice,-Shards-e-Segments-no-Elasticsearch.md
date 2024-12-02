@@ -724,7 +724,9 @@ Este JSON remove as regras de exclusão de alocação no Elasticsearch, permitin
 Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
 
 
-## 4.20.5 - Laboratório 2: Configuração da Arquitetura Hot-Warm-Cold no Elasticsearch
+## 4.20.5 - Laboratório 2
+
+Configuração da Arquitetura Hot-Warm-Cold no Elasticsearch
 
 Este laboratório detalha a configuração de um cluster Elasticsearch com três nós, denominados `elastic-instancia1`, `elastic-instancia2` e `elastic-instancia3`, respectivamente configurados para as camadas hot, warm e cold. Também são apresentadas as instruções para iniciar e parar cada instância usando comandos específicos.
 
@@ -827,7 +829,6 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
    ```json
    GET _cat/shards/hot_index
    ```
-
 
    Isso modificará a preferência de alocação do índice para a camada warm.
 
