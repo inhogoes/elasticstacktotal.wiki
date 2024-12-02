@@ -875,16 +875,30 @@ Inicializar o Elasticsearch em background significa iniciar o serviço do Elasti
 
 ```bash
 su - elastic
+```
+
+```bash
 cd /opt/elastic/kibana
+```
+
+```bash
 ./bin/kibana &
 ```
 
 ## **2.4.7 Parando o Kibana**
+
 ```bash
 su - elastic
+```
+
+```bash
 cd /opt/elastic/kibana
+```
+
+```bash
 kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 4)
 ```
+
 1. Abra o arquivo `config/kibana.yml` no editor de sua preferência.
 2. Adicione ou atualize as seguintes configurações para apontar para os certificados que você acabou de criar:
 
@@ -901,11 +915,18 @@ Após ajustar a configuração, você precisa reiniciar o Kibana para aplicar as
 
 - Se você estiver usando um sistema baseado em systemd, pode usar o seguinte comando:
 
-  ```shell
+```shell
   cd /opt/elastic/kibana
+```
+
+```shell
   kill -9 $(ps aux | grep node | grep cli/dist | cut -d " " -f 5)
+```
+
+```shell
   ./bin/kibana &
-  ```
+```
+
 
 - Se você iniciou o Kibana manualmente, basta parar o processo atual e iniciá-lo novamente.
 
@@ -928,10 +949,14 @@ Para configurar o Kibana com certificados autoassinados, você precisa gerar os 
 **Pré-Requisitos
 Como root instalar o Unzip
 
-   ```shell
+```shell
    su - root 
+```
+
+```shell
    apt install unzip
-   ```
+```
+
 
 ### **2.4.12 Gerar Certificados Autoassinados**
 
@@ -940,25 +965,48 @@ O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para ger
 a. Abra o terminal no servidor onde o Elasticsearch está instalado.
 b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 
-   ```shell
+
+```shell
    su - elastic 
+```
+```shell
    bash
+```
+```shell
    cd /opt/elastic/elastic-instancia1
+```
+```shell
    ./bin/elasticsearch-certutil ca --days 365 --pem --out /opt/elastic/kibana/config/ca.zip
+```
+```shell
    cd /opt/elastic/kibana/config
+```
+```shell
    unzip ca.zip
-   ```
+
+```
    Esse comando cria um arquivo (`ca.zip`) no diretório `config/kibana/`.
+
 
 ### **2.4.13 Gerar certificado do Kibana**
 
-  ```shell
+```shel
    cd /opt/elastic/elastic-instancia1
+```
+
+```shel
    ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
+
+```
    cd /opt/elastic/kibana/config
+```shel
+
+```
+```shel
    unzip kibana.zip
-   ```
-   Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
+
+```
+Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
 
 Após gerar os certificados, você precisa configurar o Kibana para utilizá-los. Faça isso editando o arquivo de configuração `kibana.yml`.
 
