@@ -28,7 +28,7 @@ Nesse contexto termos que levantar as instâncias, podendo ser uma a uma ou pode
 
 Levantando as instâncias de forma individual: 
 
-# Subindo a Instância 1:
+## **3.1.1 Subindo a Instância 1:**
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia1`
@@ -40,7 +40,7 @@ $ ./bin/elasticsearch -p pid -d
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
-# Subindo a Instância 2
+## **3.1.2Subindo a Instância 2**
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia2`
@@ -52,7 +52,7 @@ $ ./bin/elasticsearch -p pid -d
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia2`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
-# Subindo a Instância 3
+## **3.1.3Subindo a Instância 3**
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia3`
@@ -75,8 +75,7 @@ $ ps aux | grep kibana
 ```
 ![image](https://github.com/user-attachments/assets/9119c187-c1ce-497d-9f71-1037b9452d9e)
 
-
-# Subindo as 3 instâncias ao mesmo tempo.
+## **3.1.4Subindo as 3 instâncias ao mesmo tempo.**
 
 ``` bash
 $ cd elastic-instancia1/; ./bin/elasticsearch -p pid -d; 
@@ -102,7 +101,7 @@ $  curl -X GET 'https://localhost:9200/_cat/nodes?v' -k -u elastic
 
 Podemos inclusive acrescentar o kibana para que fosse inicializado junto com as 3 ( três) instâncias, por uma questão didática vamos levantar o kibana separadamente.
 
-# Subindo o Kibana
+## **3.2Subindo o Kibana**
 
 Como já foi demonstrado em outro laboratório, existem duas maneiras de se levantar o kibana: 
 
@@ -185,7 +184,6 @@ Exemplo de chamada com verbosidade:
 
 ![image](https://github.com/user-attachments/assets/a7a6bc5d-1a45-4ae8-83f0-730ecb009023)
 
-
 Como você já está se ambientando, todos os comandos executados dará origem a um resultado do mapeamento. Abaixo segue uma visão detalhada do resultado do mapeamento: 
 
 | **Coluna**               | **Descrição**                                                                                                                                       | **Resultado Mapeado**                       |
@@ -204,7 +202,6 @@ Como você já está se ambientando, todos os comandos executados dará origem a
 | **pending_tasks**        | Número de tarefas pendentes na fila do cluster, como alterações de configuração ou redistribuição de shards.                                         | `0`                                         |
 | **max_task_wait_time**   | Tempo máximo de espera para uma tarefa na fila do cluster. Um valor de `-` indica que não há tarefas aguardando.                                     | `-`                                         |
 | **active_shards_percent**| Porcentagem de shards ativos no cluster em relação ao total de shards esperados (incluindo réplicas). Idealmente, deve ser `100.0%`.                  | `100.0%`                                   |
-
 
 Nota: Os resultados mapeados neste exemplo foram gerados a partir do momento da execução do comando, ou seja, no seu servidor os resultados serão divergentes dos apresentados na tabela. 
 
@@ -314,12 +311,12 @@ A Query DSL do Elasticsearch é um recurso extremamente versátil e poderoso, pe
 
 Neste laboratório, você aprenderá a inserir documentos em um índice do Elasticsearch representando um cadastro de clientes. Cada documento conterá informações como `nome_completo`, `sexo`, `codigo` e `endereço`.
 
-#### Pré-requisitos:
+## **3.2.1Pré-requisitos:**
 
 - Ter o Elasticsearch instalado e em execução na sua máquina.
 - Acesso ao terminal ou a um cliente REST como Postman ou Kibana Dev Tools para enviar requisições ao Elasticsearch.
 
-#### Passo 1: Definindo o Índice
+## **3.2.2 Passo 1: Definindo o Índice
 
 Antes de definirmos o índice, gostaria de trazer a memória a relação que existe entre a estrutura SQL e PUT NO Eleasticsearch
 
@@ -334,7 +331,7 @@ Exemplo de SQL
 
 ![image](https://github.com/user-attachments/assets/933bc416-7453-45bd-99d1-7a49b721300a)
 
-## PUT no Elasticsearch:
+## **3.2.3PUT no Elasticsearch:**
 
 O método PUT no Elasticsearch é usado para criar ou atualizar índices, mappings ou documentos. Ele é parte da API REST do Elasticsearch e permite configurar índices para armazenar, pesquisar e analisar dados.
 
@@ -381,7 +378,7 @@ PUT /cadastro_clientes
   }
 }
 ```
-## Resultado esperado 
+## **3.2.4Resultado esperado **
 
 Lembre-se ! Este comando foi executado no console do Kibana 
 
@@ -402,8 +399,7 @@ Detalhamento da definição do índice: Cadastro de Clientes
 | `"codigo"`              | Código identificador único do cliente.                                                         | **Tipo:** `integer` - Número inteiro usado para identificações.                                        |
 | `"endereço"`            | Campo que armazena o endereço do cliente.                                                      | **Tipo:** `text` - Suporta buscas parciais ou completas com análise textual.                           |
 
-
-# Uma abordagem sobre o Efeito do aumento do número de Réplicas
+## **3.2.5 Uma abordagem sobre o Efeito do aumento do número de Réplicas**
 
 - Redundância Melhorada (Alta Disponibilidade)
 
