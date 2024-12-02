@@ -69,6 +69,14 @@ Até mesmo profissionais experientes têm dificuldades em entender este conceito
 
 ![image](https://github.com/user-attachments/assets/72accafa-00e9-49f3-a9ec-364bddeaca69)
 
+- Arquitetura Básica
+
+![image](https://github.com/user-attachments/assets/d746c43b-4dcd-400a-919e-e71ec22039f2)
+
+## Minha homenagem 
+
+![image](https://github.com/user-attachments/assets/51529c9a-f84d-410f-ae0b-adde5c83f7e6)
+
 
 ## **1.2.2 Logstash**
 
