@@ -51,6 +51,25 @@ Motores de busca têm como objetivo encontrar informações diversas. Geralmente
 
 Até mesmo profissionais experientes têm dificuldades em entender este conceito.
 
+![image](https://github.com/user-attachments/assets/8ee8eb01-e90b-4787-95db-a26c7a513c48)
+
+- Produtos da Elasticsearch - Parte 1
+
+![image](https://github.com/user-attachments/assets/ba271f9c-0ac1-4dd8-a225-2240b4e2cf49)
+
+- Produtos da Elasticsearch - Parte 2
+
+![image](https://github.com/user-attachments/assets/dfe96e1f-7e8c-4057-b589-949b36609a3e)
+
+- Produtos da Elasticsearch - Parte 3
+
+![image](https://github.com/user-attachments/assets/6e97a4c0-91f1-4fe1-94ef-c040c612b8e0)
+
+- Produtos da Elasticsearch - Parte 4
+
+![image](https://github.com/user-attachments/assets/72accafa-00e9-49f3-a9ec-364bddeaca69)
+
+
 ## **1.2.2 Logstash**
 
 Logstash foi criado por Jordan Sissel. Jordan começou a trabalhar no Logstash em 2009 como um projeto pessoal para facilitar a gestão de logs. O Logstash foi inicialmente desenvolvido para ser uma ferramenta independente, mas sua integração com o Elasticsearch e o Kibana acabou se tornando uma parte crucial do Elastic Stack, oferecendo uma solução abrangente para o processamento e análise de logs.
