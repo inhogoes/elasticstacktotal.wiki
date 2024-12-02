@@ -792,7 +792,7 @@ Este laboratório detalha a configuração de um cluster Elasticsearch com três
 
 Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do Elasticsearch para aplicar as mudanças.
 
-#### Criação de Índices e Alocação Dinâmica
+- Criação de Índices e Alocação Dinâmica
 
 ## 4.21.4 **Criação de um Índice no Nó Hot**:
 
