@@ -88,15 +88,26 @@ O momento Linux foi criado para que você se familiarize com os conceitos relaci
 Exemplo: 
 
 Comando:  
-- cat/etc/passwd
+
+```Comando
+cat/etc/passwd
+
+```
+
 Lista de todos os usuários do sistema operacional
 
 Comando: 
-- usear add -d /opt/elastic -m elastic
+``` Comando
+$ usear add -d /opt/elastic -m elastic
+
+```
 criação do usuário elastic e diretório dentro da pasta: /opt/elastic. 
 
 Comando: 
-- ls /opt/elastic -lf 
+``` Comando
+ls /opt/elastic -lf 
+
+```
 Você verá que a pasta elastic já está disponível com os dados já disponíveis
 
 ![image](https://github.com/user-attachments/assets/3036d527-4ff5-4b4c-8303-fd54f8f2874c)
@@ -112,6 +123,19 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 | 05    | echo "vm.max_map_count = 262144" >> /etc/sysctl.conf   | Aumentando a capacidade de memória   |
 | 06    | sysctl -p    | Aplicando as configurações que foram realizadas.    |
 | 07    | swapoff -a   | Desligando a swap.   |
+
+NEW TABLE
+
+| Passo | Sintaxe do comando | Resultado esperado |
+|-------|---------------------|--------------------|
+| 01    | ```useradd -d /opt/elastic -m elastic``` | Criação do diretório `<elastic>` e usuário `elastic` dentro da pasta `/opt/elastic`. |
+| 02    | ```chown elastic.elastic /opt/elastic -R``` | Mudar o permissionamento da pasta no sentido de quem é do e quem é o grupo dono da pasta. |
+| 03    | ```echo "elastic - nofile 65536" >> /etc/security/limits.conf``` | Setando o limits do kernel para o máximo possível. Este recurso é utilizado pelo elastic. |
+| 04    | ```echo "vm.swappiness = 1" >> /etc/sysctl.conf``` | Desabilitando o swappiness da máquina. No nó de elastic não habilitamos swap. |
+| 05    | ```echo "vm.max_map_count = 262144" >> /etc/sysctl.conf``` | Aumentando a capacidade de memória. |
+| 06    | ```sysctl -p``` | Aplicando as configurações que foram realizadas. |
+| 07    | ```swapoff -a``` | Desligando a swap. |
+
 
 ## **2.2.12 Baixando o binário da instalação do Elasticsearch**
 
