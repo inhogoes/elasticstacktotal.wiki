@@ -220,7 +220,7 @@ O Kibana possui o recurso de auto completar, dessa forma, você pode digitar o c
 ![image](https://github.com/user-attachments/assets/3493bc23-fc28-4ba7-b47f-58c1fe594416)
 
 
-### 3.1 - Query DSL: Searches, Filters e Aggregations
+## 3.3 Query DSL: Searches, Filters e Aggregations
 
 A Query DSL (Domain-Specific Language) do Elasticsearch é uma poderosa linguagem de consulta baseada em JSON que permite aos usuários realizar pesquisas complexas, filtrar dados e executar agregações para extrair insights significativos de seus dados armazenados no Elasticsearch.
 
