@@ -842,9 +842,16 @@ Agora você deve voltar para o diretório do kibana.
 
 ```bash
 su - elastic
+```
+
+```bash
 cd /opt/elastic/kibana
+```
+
+```bash
 ./bin/kibana
 ```
+
 
 Se tudo der certo ! Uffa.. Tenho certeza que dará certo.  Seguiu todos os passos ... Então vai dar certo. O kibana vai emitir a seguinte mensagem: 
 
