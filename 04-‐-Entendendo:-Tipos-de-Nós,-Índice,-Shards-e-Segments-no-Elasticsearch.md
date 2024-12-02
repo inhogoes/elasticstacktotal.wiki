@@ -603,7 +603,7 @@ Essas configurações ajudam a evitar problemas de espaço em disco ao alocar sh
 
 É comum alterar essas configurações quando essas porcentagens refletem em mudanças significativas no uso do disco.
 
-## 4.20.3. Consciência de Alocação de Shards e Forçar Consciência
+## 4.20.3. Consciência de Alocação de Shards
 
 **Configurar a consciência de alocação no `elasticsearch.yml`:**
 
