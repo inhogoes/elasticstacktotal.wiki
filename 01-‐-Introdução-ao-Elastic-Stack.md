@@ -121,13 +121,13 @@ Essas são as principais ferramentas e soluções oferecidas pelo Elastic Stack,
 
 A Elastic NV, empresa por trás do Elastic Stack, historicamente utilizou a licença Apache 2.0 para muitos de seus produtos, incluindo Elasticsearch e Kibana. Isso permitiu que a comunidade e as empresas usassem, modificassem e distribuíssem seu código de forma bastante livre.
 
-## **1.4.1 Mudança de Licenciamento em 2021
+## **1.4.1 Mudança de Licenciamento em 2021**
 
 Em janeiro de 2021, a Elastic anunciou uma mudança significativa em seu modelo de licenciamento. O Elasticsearch e o Kibana passaram a ser oferecidos sob a Elastic License v2.0 e a Server Side Public License (SSPL). Essa mudança foi feita para restringir provedores de cloud, como a Amazon Web Services (AWS), de oferecer esses produtos como um serviço sem colaborar com a Elastic.
 
 A Elastic License v2.0 é uma licença que permite o uso, modificação e distribuição, mas com restrições que impedem a oferta do produto como um serviço gerenciado sem um acordo com a Elastic. A SSPL é semelhante em seu objetivo, exigindo que quem oferece o software como um serviço disponibilize o código-fonte e a infraestrutura subjacente.
 
-## **1.5 Briga Jurídica com a AWS
+## **1.5 Briga Jurídica com a AWS**
 
 A mudança nas licenças foi, em parte, uma resposta à competição entre a Elastic e a AWS. A AWS oferecia o Amazon Elasticsearch Service, um serviço gerenciado baseado no Elasticsearch, o que causou tensões entre as duas empresas. A Elastic acusou a AWS de se aproveitar do Elasticsearch, monetizando o produto sem contribuir adequadamente para o seu desenvolvimento.
 
