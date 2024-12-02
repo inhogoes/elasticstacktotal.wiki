@@ -1243,7 +1243,7 @@ Esses exemplos ilustram como você pode realizar agregações encadeadas e depen
 
 ## **3.9 Cálculo da média do saldo para um conjunto de documentos**
 
-- Sem agregação: Aggretations
+## 3.9.1  Sem agregação: Aggretations
 
 ``` bash
 GET /saldo/_search
@@ -1259,7 +1259,7 @@ GET /saldo/_search
 }
 ``` 
 
-- Com agregação: Aggregations
+## 3.9.2 Com agregação: Aggregations
 
 ``` bash
 
