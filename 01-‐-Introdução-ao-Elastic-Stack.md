@@ -19,14 +19,14 @@ Em 2014, Shay Banon fundou a Elastic NV, empresa responsável pelo desenvolvimen
 
 ## **1.1.5 Fatores de Sucesso:**
 
-O sucesso do Elasticsearch pode ser atribuído a diversos fatores, entre eles:
+## **1.1.6 O sucesso do Elasticsearch pode ser atribuído a diversos fatores, entre eles:**
 
 * **Código Aberto:** A natureza open-source da plataforma permitiu que uma comunidade vibrante de desenvolvedores contribuísse para seu desenvolvimento e aprimoramento.
 * **Flexibilidade e Escalabilidade:** O Elasticsearch oferece uma arquitetura altamente flexível e escalável, capaz de lidar com grandes volumes de dados em tempo real.
 * **Facilidade de Uso:** A plataforma oferece uma interface gráfica intuitiva que facilita o gerenciamento e a análise dos dados.
 * **Ampla Gama de Recursos:** O Elasticsearch oferece uma ampla gama de recursos, como buscas complexas, agregações de dados, machine learning e anomaly detection.
 
-**Aplicações:**
+## 1.1.7 **Aplicações:**
 
 O Elasticsearch é utilizado em diversos setores, como:
 
