@@ -75,7 +75,7 @@ $ ps aux | grep kibana
 ```
 ![image](https://github.com/user-attachments/assets/9119c187-c1ce-497d-9f71-1037b9452d9e)
 
-## **3.1.4Subindo as 3 instâncias ao mesmo tempo.**
+## **3.1.4 Subindo as 3 instâncias ao mesmo tempo**
 
 ``` bash
 $ cd elastic-instancia1/; ./bin/elasticsearch -p pid -d; 
