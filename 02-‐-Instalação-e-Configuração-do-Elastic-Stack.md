@@ -794,6 +794,21 @@ Nossa configuração será realizada com base no token ! Muito parecido do que n
 | 02    |  cd /opt/elastic/elastic-instancia1  | Acessando o diretório da instância 1  |
 | 03    |  ./bin/elasticsearch-create-enrollment-token -s kibana  | Gerando o token do kibana a partir da instância 1|
 
+Passo:01 
+```bash
+su - elastic     
+
+```
+Passo:02
+```bash
+ cd /opt/elastic/elastic-instancia1
+```
+
+Passo:03
+```
+ ./bin/elasticsearch-create-enrollment-token -s kibana
+```
+
 Momento Linux !
 
 ![image](https://github.com/user-attachments/assets/e2744ef9-3a60-4d99-8917-f5c90604b5ed)
