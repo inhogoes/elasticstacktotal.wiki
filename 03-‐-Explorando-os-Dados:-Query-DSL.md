@@ -593,7 +593,7 @@ Para deletar um documento, use a API `DELETE` com o índice e o ID do documento.
 
 Este JSON realiza a exclusão do documento com o ID 1 no índice cadastro_clientes. Utiliza o método DELETE no endpoint específico do documento (/_doc/1), removendo permanentemente o registro correspondente do índice. Após a execução, o documento não estará mais disponível para consultas ou atualizações. Caso o documento não exista, o Elasticsearch retornará um erro ou indicará que não há nada a excluir
 
-#### Operações Avançadas de Atualização e Deleção no Elasticsearch
+## 3.5.5 Operações Avançadas de Atualização e Deleção no Elasticsearch
 
 Além das operações básicas de CRUD, o Elasticsearch oferece métodos poderosos para atualizar e deletar documentos em massa, baseados em critérios específicos, utilizando `update_by_query` e `delete_by_query`.
 
