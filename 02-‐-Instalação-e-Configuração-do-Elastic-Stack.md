@@ -326,6 +326,16 @@ Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos 
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia1`   | acesse o diretório da instancia1 |
 | 02 | './bin/elasticsearch -p pid -d' | Inicialização do Elasticsearch liberando o terminal  |
 
+Passo:01
+```bash
+cd /opt/elastic/elastic-instancia1
+
+```
+Passo:02
+```bash
+./bin/elasticsearch -p pid -d
+```
+
 Nota: 
 
 ./bin : Diretório do binário elasticsearch \
