@@ -824,10 +824,16 @@ Nota: Este token tem validade de 30 minutos
 
 ```bash
 su - elastic
-cd /opt/elastic/elastic-instancia1
-./bin/elasticsearch-create-enrollment-token -s kibana
-
 ```
+
+```bash
+cd /opt/elastic/elastic-instancia1
+```
+
+```bash
+./bin/elasticsearch-create-enrollment-token -s kibana
+```
+
 Guarde o token gerado pois iremos utiliza-lo em breve! 
 
 Agora você deve voltar para o diretório do kibana.
