@@ -39,9 +39,9 @@ O Elasticsearch é utilizado em diversos setores, como:
 
 ![image](https://github.com/user-attachments/assets/5ff5e6b1-cee9-47e8-8758-751d41a26cda)
 
-### **1.2 Fundadores do Elasticsearch, Logstash e Kibana**
+## **1.2 Fundadores do Elasticsearch, Logstash e Kibana**
 
-#### **1.2.1 Elasticsearch**
+## **1.2.1 Elasticsearch**
 
 O Elasticsearch foi criado por Shay Banon. Antes de desenvolver o Elasticsearch, Banon criou o Compass, um motor de busca baseado em Lucene que tinha limitações em termos de escalabilidade. A experiência com o Compass inspirou Banon a criar uma solução mais robusta, escalável e distribuída, levando ao desenvolvimento do Elasticsearch em 2010. Shay Banon é frequentemente reconhecido como o fundador do Elasticsearch e, posteriormente, da Elastic.
 
@@ -51,15 +51,15 @@ Motores de busca têm como objetivo encontrar informações diversas. Geralmente
 
 Até mesmo profissionais experientes têm dificuldades em entender este conceito.
 
-#### **1.2.2 Logstash
+## **1.2.2 Logstash**
 
 Logstash foi criado por Jordan Sissel. Jordan começou a trabalhar no Logstash em 2009 como um projeto pessoal para facilitar a gestão de logs. O Logstash foi inicialmente desenvolvido para ser uma ferramenta independente, mas sua integração com o Elasticsearch e o Kibana acabou se tornando uma parte crucial do Elastic Stack, oferecendo uma solução abrangente para o processamento e análise de logs.
 
-#### **1.2.3 Kibana
+## **1.2.3 Kibana
 
 Kibana foi criado por Rashid Khan. Inicialmente desenvolvido como uma interface de usuário para visualizar logs indexados pelo Logstash no Elasticsearch, o Kibana rapidamente evoluiu para se tornar uma plataforma poderosa de visualização e análise de dados. Khan lançou o Kibana em 2013, e o projeto ganhou tração significativa, tornando-se um componente essencial do que agora é conhecido como Elastic Stack.
 
-### **1.2.4 Fundadores da Elastic BV
+## **1.2.4 Fundadores da Elastic BV
 
 A Elastic BV foi oficialmente fundada por Shay Banon, Uri Boness, Steven Schuurman e Simon Willnauer.
 
@@ -75,7 +75,7 @@ Juntos, esses fundadores criaram uma empresa que se tornou sinônimo de busca e 
 
 ## **1.3 - Produtos que compõem o Elastic Stack **
 
-### **1.3.1 Elasticsearch**
+## **1.3.1 Elasticsearch**
 
 O Elasticsearch é um mecanismo de busca e análise distribuído, projetado para lidar com grandes volumes de dados em tempo real. Utiliza uma estrutura baseada em documentos, que são indexados e podem ser pesquisados com uma linguagem de consulta própria. Suporta operações complexas de busca, incluindo filtragem, agregação de dados e análises textuais. A escalabilidade e a capacidade de recuperação são pontos fortes do Elasticsearch, permitindo que ele distribua dados e consultas em vários nós para garantir desempenho e disponibilidade.
 
@@ -83,35 +83,35 @@ Nunca esqueça:
 
 A indexação de documentos é um processo que tem como objetivo identificar e, consequentemente, possibilitar que o conteúdo desse documento possa ser descrito. Seu objetivo principal sempre será a localização e a recuperação desse documento.
 
-### **1.3.2 Kibana**
+## **1.3.2 Kibana**
 
 Kibana é uma interface de usuário gráfica para visualização de dados armazenados no Elasticsearch. Permite aos usuários criar e compartilhar dashboards dinâmicos, que exibem gráficos e visualizações variadas para analisar e interpretar grandes volumes de dados. O Kibana oferece recursos como descoberta de dados, visualização e gerenciamento do Elastic Stack, facilitando o entendimento e a apresentação dos dados de forma intuitiva.
 
 É importante ressaltar que o Kibana não é considerado um front-end; conforme já apresentado, é uma ferramenta de visualização de dados.
 
-### **1.3.3 Beats**
+## **1.3.3 Beats**
 
 Beats é uma plataforma de agentes leves de envio de dados que podem ser instalados em servidores para coletar diferentes tipos de dados operacionais, como logs, métricas e tráfego de rede. Cada Beat é projetado para uma finalidade específica, e os dados coletados podem ser enviados diretamente para o Elasticsearch ou para o Logstash para processamento adicional. O Beats simplifica a coleta de dados de vários pontos da infraestrutura e sua centralização no Elasticsearch.
 
 Os agentes leves de envio de dados são softwares que têm como objetivo a coleta e a transmissão de informações de um sistema para outro. Esse processo é executado de forma otimizada, visando a diminuição do uso de recursos.
 
-### **1.3.4 Logstash**
+## **1.3.4 Logstash**
 
 Logstash é um pipeline de processamento de dados que coleta, transforma e envia dados para um "stash", como o Elasticsearch. Suporta uma vasta gama de inputs, filters e outputs, permitindo aos usuários enriquecer, limpar e transformar dados de diversas fontes antes de armazená-los. O Logstash é extensivamente utilizado para análise de logs, permitindo a extração de insights valiosos de dados brutos.
 
-### **1.3.5 Elastic Observability**
+## **1.3.5 Elastic Observability**
 
 Elastic Observability é uma solução unificada que combina logs, métricas e rastreamento de aplicações, permitindo aos usuários monitorar e analisar o desempenho de suas infraestruturas e aplicações em tempo real. A integração entre o Elasticsearch, Kibana, Beats e APM (Application Performance Monitoring) possibilita uma visão abrangente e detalhada dos ambientes monitorados, facilitando a detecção e a solução de problemas.
 
-### **1.3.6 Elastic Security**
+## **1.3.6 Elastic Security**
 
 Elastic Security oferece recursos avançados para prevenir, detectar e responder a ameaças cibernéticas. Com a integração de machine learning, análise de comportamento e inteligência de ameaças, fornece uma plataforma abrangente para proteger contra ataques e vulnerabilidades. O Elastic Security integra-se perfeitamente ao Elastic Stack, permitindo a utilização de dados de logs, rede e endpoints para uma visão holística da segurança.
 
-### **1.3.7 Elastic Cloud Enterprise (ECE)**
+## **1.3.7 Elastic Cloud Enterprise (ECE)**
 
 Elastic Cloud Enterprise é uma solução que permite implantar, gerenciar e escalar o Elastic Stack, Beats e Elastic Cloud em qualquer infraestrutura. Com o ECE, os usuários podem criar, gerenciar e monitorar clusters do Elasticsearch e Kibana em uma plataforma centralizada, simplificando a operacionalização e o gerenciamento de ambientes Elastic em grande escala.
 
-### **1.3.8 Elastic Cloud on Kubernetes (ECK)**
+## **1.3.8 Elastic Cloud on Kubernetes (ECK)**
 
 Elastic Cloud on Kubernetes é uma solução orquestrada que simplifica a implantação, gestão e escalonamento do Elastic Stack em ambientes Kubernetes. O ECK estende o Kubernetes com operadores customizados para gerenciar recursos do Elastic Stack, automatizando tarefas como deployment, upgrades e configuração de clusters Elasticsearch e Kibana, aproveitando a flexibilidade e a portabilidade do Kubernetes.
 
