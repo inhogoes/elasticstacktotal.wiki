@@ -1,7 +1,7 @@
 ## **1.1 - História, evolução e futuro**
 O Elastic Stack, anteriormente conhecido como ELK Stack, é uma coleção de produtos de código aberto da Elastic, uma empresa americana-holandesa que fornece software autogerenciado, incluindo a metodologia de serviço (SaaS) e software como serviço. Ele utiliza pesquisa, fontes de dados, registros, padrões de observação e análises de desempenho que, juntos, formam uma solução poderosa para busca e análise de dados. A evolução do Elastic Stack tem sido notável, com a adição de novos produtos e recursos ao longo dos anos. O futuro do Elastic Stack é promissor, com a Elastic continuamente inovando e expandindo suas ofertas de produtos.
 
-### A História por Trás do Elasticsearch: Do Armazenamento de Receitas à Gigante da Indexação
+## **1.1.1 A História por Trás do Elasticsearch: Do Armazenamento de Receitas à Gigante da Indexação**
 
 O Elasticsearch é uma das soluções de indexação de dados mais utilizadas no mercado de tecnologia e teve um início humilde e inesperado. Sua história está intrinsecamente ligada à trajetória de seu fundador, Shay Banon, um empreendedor e desenvolvedor apaixonado por tecnologia.
 
