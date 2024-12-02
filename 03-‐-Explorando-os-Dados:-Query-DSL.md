@@ -1005,7 +1005,7 @@ A principal vantagem dos filtros em relação às queries tradicionais é o dese
 
 ## **3.7.1. Term Filter****
 
-## Exemplos de Uso de Filters
+- Exemplos de Uso de Filters
 
 Utilizado para encontrar documentos que contêm exatamente o termo especificado em um campo.
 
@@ -1057,9 +1057,9 @@ GET /cadastro_clientes/_search
 
 Este JSON realiza uma consulta no índice cadastro_clientes utilizando a query bool com a cláusula filter, aplicando um filtro baseado em um intervalo (range). A consulta retorna documentos onde o campo codigo possui valores entre 5 e 10, inclusive:
 
-gte (greater than or equal): Define que o valor deve ser maior ou igual a 5.
-lte (less than or equal): Define que o valor deve ser menor ou igual a 10.
-A cláusula filter não influencia a pontuação dos documentos, sendo usada apenas para inclusão lógica dos resultados que atendem ao critério. Essa abordagem é eficiente para filtros exatos baseados em intervalos, como numéricos ou datas.
+- gte (greater than or equal): Define que o valor deve ser maior ou igual a 5.
+- lte (less than or equal): Define que o valor deve ser menor ou igual a 10.
+- A cláusula filter não influencia a pontuação dos documentos, sendo usada apenas para inclusão lógica dos resultados que atendem ao critério. Essa abordagem é eficiente para filtros exatos baseados em intervalos, como numéricos ou datas.
 
 
 ## **3.7.3 Exists Filter**
