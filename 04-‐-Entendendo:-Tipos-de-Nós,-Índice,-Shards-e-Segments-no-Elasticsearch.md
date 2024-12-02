@@ -227,7 +227,7 @@ A fim de facilitar o entendimento vamos observar de forma macro o papel de cada 
 
 ![image](https://github.com/user-attachments/assets/8dfec67a-e090-4dd5-b496-d95c563a8acf)
 
-### 4.5.1 Fundamentos 
+## 4.5.1 Fundamentos 
 O Elasticsearch é um mecanismo de busca e análise distribuído que armazena dados em uma estrutura chamada "índice". Para entender como os dados são indexados e consultados no Elasticsearch, é crucial compreender os conceitos de índices, shards e segments.
 
 ## 4.5.2 Índice
