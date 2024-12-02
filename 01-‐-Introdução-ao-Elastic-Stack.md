@@ -73,7 +73,7 @@ A Elastic BV foi oficialmente fundada por Shay Banon, Uri Boness, Steven Schuurm
 
 Juntos, esses fundadores criaram uma empresa que se tornou sinônimo de busca e análise de dados, oferecendo um conjunto de ferramentas amplamente utilizado por desenvolvedores e empresas ao redor do mundo.
 
-## **1.3 - Produtos que compõem o Elastic Stack **
+## **1.3 - Produtos que compõem o Elastic Stack**
 
 ## **1.3.1 Elasticsearch**
 
