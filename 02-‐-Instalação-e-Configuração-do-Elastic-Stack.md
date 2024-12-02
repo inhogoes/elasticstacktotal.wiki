@@ -124,11 +124,49 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 | 06    | sysctl -p    | Aplicando as configurações que foram realizadas.    |
 | 07    | swapoff -a   | Desligando a swap.   |
 
-
+Passo: 01
 ```bash
 chown elastic.elastic /opt/elastic -R
 
 ````
+
+Passo: 02
+```basch
+chown elastic.elastic /opt/elastic -R
+```
+
+Passo: 03
+```basch
+echo "elastic - nofile 65536" >> /etc/security/limits.conf
+
+```
+
+Passo: 04
+
+```basch
+echo "vm.swappiness = 1" >> /etc/sysctl.conf
+
+```
+
+Passo: 05
+```basch
+echo "vm.max_map_count = 262144" >> /etc/sysctl.conf
+
+```
+
+Passo: 06
+```basch
+sysctl -p
+
+```
+
+Passo: 07
+```basch
+swapoff -a
+
+```
+
+
 
 
 ## **2.2.12 Baixando o binário da instalação do Elasticsearch**
