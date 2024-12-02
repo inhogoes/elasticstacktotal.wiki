@@ -924,6 +924,6 @@ Ao final do laboratório, comentar o parâmetro `node.roles` no arquivo `elastic
    ./bin/elasticsearch -p pid -d
    ```
 
-#### Considerações Finais
+## 4.22 Considerações Finais
 
 A utilização do parâmetro `node.role` facilita a configuração de cada nó para um papel específico dentro da arquitetura hot-warm-cold, permitindo uma gestão de dados mais eficaz e otimizada no cluster Elasticsearch.
