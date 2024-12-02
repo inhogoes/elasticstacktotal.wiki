@@ -995,7 +995,7 @@ Essa consulta é ideal para filtrar documentos com base em intervalos numéricos
 
 Cada um desses tipos de consultas oferece uma maneira única e poderosa de interagir com seus dados no Elasticsearch, permitindo desde buscas simples até análises complexas e detalhadas.
 
-## **3.7. - Utilizando Filters na Query DSL no Elasticsearch**
+## **3.7 Utilizando Filters na Query DSL no Elasticsearch**
 
 Os filtros (`filters`) no Elasticsearch são utilizados para refinar os resultados da busca com base em critérios específicos, sem levar em conta a relevância ou pontuação do documento (`scoring`). Eles são uma ferramenta poderosa para melhorar a performance das buscas, pois os resultados dos filtros são cacheáveis, o que acelera consultas subsequentes com os mesmos critérios.
 
@@ -1003,9 +1003,9 @@ Os filtros (`filters`) no Elasticsearch são utilizados para refinar os resultad
 
 A principal vantagem dos filtros em relação às queries tradicionais é o desempenho. Quando um filtro é aplicado, o Elasticsearch pode utilizar caches de bitsets, que são maneiras eficientes de armazenar resultados de consultas em memória. Isso significa que, se o mesmo filtro for usado novamente, o Elasticsearch pode recuperar rapidamente o resultado do cache, em vez de recalculá-lo. Além disso, os filtros não calculam pontuações, reduzindo a carga computacional.
 
-#### Exemplos de Uso de Filters
-
 ## **3.7.1. Term Filter****
+
+## Exemplos de Uso de Filters
 
 Utilizado para encontrar documentos que contêm exatamente o termo especificado em um campo.
 
