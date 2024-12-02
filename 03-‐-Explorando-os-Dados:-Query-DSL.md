@@ -308,7 +308,7 @@ As agregações são uma poderosa funcionalidade do Elasticsearch que permite pr
 
 A Query DSL do Elasticsearch é um recurso extremamente versátil e poderoso, permitindo aos usuários realizar consultas detalhadas e análises profundas dos seus dados, ajustando-se às mais diversas necessidades de busca e análise de informações.
 
-### 3.4 Laboratório: Inserindo Documentos de Cadastro de Clientes no Elasticsearch
+### 3.4 Laboratório: Inserindo Documentos de Cadastro de Clientes no Elasticsearch**
 
 Neste laboratório, você aprenderá a inserir documentos em um índice do Elasticsearch representando um cadastro de clientes. Cada documento conterá informações como `nome_completo`, `sexo`, `codigo` e `endereço`.
 
