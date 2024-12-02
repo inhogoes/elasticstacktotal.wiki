@@ -1,5 +1,27 @@
 ### 5.1 - Mapping
 
+No Elasticsearch, existem três tipos principais de mapeamento para definir como os dados são estruturados e processados.
+
+- O Dynamic Mapping:
+
+Cria automaticamente os campos no índice com base nos valores dos documentos inseridos, sendo ideal para cenários com esquemas indefinidos, mas com risco de inferir tipos incorretos. 
+
+- O Explicit Mapping:
+
+Oferece controle total sobre a estrutura e o comportamento dos campos, exigindo que o esquema seja definido manualmente antes de indexar, o que o torna ideal para ambientes de produção onde consistência é essencial.
+
+- O Runtime Mapping:
+
+Introduzido em versões mais recentes, permite definir campos calculados dinamicamente no momento da consulta, sem armazená-los no índice, sendo útil para análises temporárias ou experimentação, embora possa impactar a performance em consultas complexas.
+
+
+| **Tipo de Mapping**    | **Descrição**                                                                 | **Vantagens**                                                | **Desvantagens**                                              |
+|-------------------------|-------------------------------------------------------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|
+| **Dynamic Mapping**     | Cria automaticamente campos no índice à medida que novos documentos chegam. | Conveniente para índices com esquema indefinido.            | Pode inferir tipos incorretamente, gerando inconsistências.  |
+| **Explicit Mapping**    | Esquema definido manualmente antes de indexar documentos.                   | Controle total sobre estrutura e comportamento dos campos.  | Requer esforço inicial para configurar o índice.            |
+| **Runtime Mapping**     | Campos calculados dinamicamente no momento da consulta, sem armazenamento.  | Flexível e reduz o tamanho do índice.                       | Pode ser mais lento devido ao cálculo em tempo de execução. |
+
+
 **Importância e Benefícios:** 
 
 O mapping no Elasticsearch define como os dados são armazenados e indexados. Uma configuração de mapping adequada permite que você otimize o armazenamento, melhore a performance das consultas e controle a análise de texto.
