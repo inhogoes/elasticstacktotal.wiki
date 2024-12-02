@@ -724,12 +724,34 @@ Agora que estamos familiarizados com as atividades de instalação e configuraç
 
 ## **2.4 Instalando o Kibana**
 
+Passo:01
 ```bash
 su - elastic 
+
+```
+Passo:02 
+```bash
 cd /opt/elastic/
+```
+
+Passo:03 
+```basch
 wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz 
+
+```
+
+Passo:04
+```bash
 tar zxfv kibana-8.12.1-linux-x86_64.tar.gz
+```
+
+Passo:05
+```
 mv kibana-8.12.1 kibana
+```
+
+Passo:06
+```bash
 cd kibana 
 ```
 
