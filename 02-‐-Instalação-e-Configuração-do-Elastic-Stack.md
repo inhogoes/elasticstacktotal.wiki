@@ -995,7 +995,7 @@ b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 ```
 
 ```shell
-   ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key \ --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
+   ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key <br> --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
 ```
 
 ```shell  
