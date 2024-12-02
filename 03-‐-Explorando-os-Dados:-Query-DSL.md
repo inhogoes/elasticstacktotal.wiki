@@ -52,7 +52,7 @@ $ ./bin/elasticsearch -p pid -d
 | 01  | Diretório: `cd /opt/elastic/elastic-instancia2`   | acesse o diretório da instancia1 |
 | 02 | `./bin/elasticsearch -p pid -d` | Inicialização do Elasticsearch liberando o terminal  |
 
-## **3.1.3Subindo a Instância 3**
+## **3.1.3 Subindo a Instância 3**
 
 ``` bash
 $ `cd /opt/elastic/elastic-instancia3`
