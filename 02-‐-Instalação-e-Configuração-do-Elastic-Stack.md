@@ -990,21 +990,21 @@ b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 
 ### **2.4.13 Gerar certificado do Kibana**
 
-```shel
+```shell
    cd /opt/elastic/elastic-instancia1
 ```
 
-```shel
+```shell
    ./bin/elasticsearch-certutil cert --ca-key /opt/elastic/kibana/config/ca/ca.key --ca-cert /opt/elastic/kibana/config/ca/ca.crt --dns localhost --ip 127.0.0.1 --days 365 --pem --name kibana --out /opt/elastic/kibana/config/kibana.zip
+```
+
+```shell  
+ cd /opt/elastic/kibana/config
 
 ```
-   cd /opt/elastic/kibana/config
-```shel
 
-```
 ```shel
    unzip kibana.zip
-
 ```
 Esse comando cria um arquivo (`kibana.zip`) no diretório `config/kibana/`.
 
