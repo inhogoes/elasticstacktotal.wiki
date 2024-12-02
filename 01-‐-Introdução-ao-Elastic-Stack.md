@@ -55,11 +55,11 @@ Até mesmo profissionais experientes têm dificuldades em entender este conceito
 
 Logstash foi criado por Jordan Sissel. Jordan começou a trabalhar no Logstash em 2009 como um projeto pessoal para facilitar a gestão de logs. O Logstash foi inicialmente desenvolvido para ser uma ferramenta independente, mas sua integração com o Elasticsearch e o Kibana acabou se tornando uma parte crucial do Elastic Stack, oferecendo uma solução abrangente para o processamento e análise de logs.
 
-## **1.2.3 Kibana
+## **1.2.3 Kibana**
 
 Kibana foi criado por Rashid Khan. Inicialmente desenvolvido como uma interface de usuário para visualizar logs indexados pelo Logstash no Elasticsearch, o Kibana rapidamente evoluiu para se tornar uma plataforma poderosa de visualização e análise de dados. Khan lançou o Kibana em 2013, e o projeto ganhou tração significativa, tornando-se um componente essencial do que agora é conhecido como Elastic Stack.
 
-## **1.2.4 Fundadores da Elastic BV
+## **1.2.4 Fundadores da Elastic BV**
 
 A Elastic BV foi oficialmente fundada por Shay Banon, Uri Boness, Steven Schuurman e Simon Willnauer.
 
