@@ -166,9 +166,6 @@ swapoff -a
 
 ```
 
-
-
-
 ## **2.2.12 Baixando o binário da instalação do Elasticsearch**
 
 A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
@@ -183,6 +180,55 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 06   | mkdir elastic-instancia1/config/certs    | Criando dentro do diretório elastic-instancia1/config/certs    |
 | 07    | mv elasticsearch-8.12.1 elastic-instancia1   | O comando mv nesse contexto tem o objetivo de renomear o diretório elasticsearch-8.12.1 para elastic-instancia1.     |
 | 08    | mkdir elastic-instancia1/config/certs   | Criação do diretório certs   |
+
+Passo: 01
+```bash
+su – elastic
+
+```
+
+Passo: 02
+```bash
+pwd
+
+```
+Passo: 03
+```bash
+https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-linux-x86_64.tar.gz
+
+```
+
+Passo: 04
+```bash
+tar zxfv elasticsearch-8.12.1-linux-x86_64.tar
+
+```
+
+Passo: 05
+```bash
+mv elasticsearch-8.12.1 elastic-instancia1
+
+```
+
+Passo: 06
+```bash
+mkdir elastic-instancia1/config/certs
+
+```
+
+Passo: 07
+```bash
+mv elasticsearch-8.12.1 elastic-instancia1
+
+```
+Passo: 08
+```bash
+mkdir elastic-instancia1/config/certs
+
+```
+
+
+
 
 Após a execução do passo 07 nós teremos a seguinte estrutura: 
 ![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
