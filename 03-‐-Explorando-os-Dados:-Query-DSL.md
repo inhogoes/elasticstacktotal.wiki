@@ -379,7 +379,7 @@ PUT /cadastro_clientes
   }
 }
 ```
-## **3.4.5 Resultado esperado **
+## **3.4.5 Resultado esperado**
 
 Lembre-se ! Este comando foi executado no console do Kibana 
 
@@ -453,7 +453,7 @@ POST /_bulk
 { "nome_completo": "Tereza Costa", "sexo": "feminino", "codigo": 10, "endereço": "Rua Sétima, 707, Cidade, Estado" }
 
 ```
-## **3.4.8 Processo de indexação e atributos
+## **3.4.8 Processo de indexação e atributos**
 
 Para que tenhamos uma visão detalhada do processo de indexação e os atributos, separamos em blocos os registros. 
 
