@@ -268,8 +268,6 @@ vi config/elasticsearch.yml
 
 ````
 
-
-
 ## **2.2.14 Detalhamento da alteração**
 
 cluster.name: cluster-sobrenome \
@@ -290,6 +288,18 @@ A memória Heap é uma área da memória onde os programas alocam espaço para a
 |----------------|----------------|----------------|
 | 01    | cd /opt/elastic/elastic-instancia1    | Acessando o diretório elastic-instancia1    |
 | 02    | vi config/jvm.options.d/lab.options    | Criação do arquivo lab.options    |
+
+Passo:01
+```bash
+cd /opt/elastic/elastic-instancia1    
+```
+
+Passo:02
+```bash
+vi config/jvm.options.d/lab.options    
+
+```
+
 
 O arquivo lab.options terá no seu conteúdo 2(duas) linhas, conforme detalhamento da alteração.
 
