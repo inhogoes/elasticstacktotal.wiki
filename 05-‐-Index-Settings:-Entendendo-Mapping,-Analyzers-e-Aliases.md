@@ -70,7 +70,8 @@ Resultado esperado:
 
 Olha como fica: 
 
-![image](https://github.com/user-attachments/assets/6f86248a-2fb4-4ee6-90a0-46f247df5051)
+![image](https://github.com/user-attachments/assets/ea7e35a0-8f1c-4533-ad8e-efa567a83774)
+
 
 Neste caso, o Elasticsearch inferirá `nome` como `text` e `idade` como `integer`.
 
