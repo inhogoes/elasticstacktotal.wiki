@@ -602,7 +602,7 @@ cluster.name: cluster-tornis
 node.name: node2
 http.port: 9201
 transport.port: 9301
-```
+
 Outro ajuste que deverá ser feito é a troca de portas
 
 ![image](https://github.com/user-attachments/assets/372f6fc3-bcfc-45da-934c-09aca613ccfe)
