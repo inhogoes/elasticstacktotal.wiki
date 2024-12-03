@@ -71,7 +71,27 @@ Os **Dashboards** no Kibana são uma das suas funcionalidades mais poderosas, pe
 - **Interatividade**: Dashboards no Kibana são interativos, permitindo que os usuários apliquem filtros dinâmicos e explorem os dados em diferentes perspectivas.
 - **Compartilhamento**: Os dashboards podem ser facilmente compartilhados com outros usuários ou exportados, facilitando a colaboração e a análise de dados em equipe.
 
-### 7.5 Laboratório 1: Criando Gráficos no Lens
+### Iniciando laboratório: 
+
+Para a execução da nossa atividades estaremos trabalhando com o DATASE < brazil_car_price.zip >. Essa fonte de dados contém dados referente os preços médios de carros no Brasil, extraído da Tabela FIPE, estaremos trabalhando com uma fonte de 2022. Base nacional com os preços de veículos novos e usados. Incluindo informações do tipo: 
+
+- marca;
+- modelo;
+- ano do modelo;
+- preço médio em reais (BRL);  
+
+https://github.com/tornis/elastic-machine-learning/blob/main/brazil_car_price.zip
+
+![image](https://github.com/user-attachments/assets/686aa81a-1ce9-4033-9e17-476e8b236a5e)
+
+Este conjunto de dados também podem ser encontrado kaggle, oferecendo informações sobre o preço médio de carros vendidos no Brasil. 
+
+https://www.kaggle.com/datasets/vagnerbessa/average-car-prices-bazil/code
+
+
+
+
+### 7.5 Laboratório : Criando Gráficos no Lens
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
 
