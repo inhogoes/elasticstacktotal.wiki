@@ -179,11 +179,14 @@ Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está
 
 1 - Na opção de menu do kibana selecione Machine Learning 
 
+
 ![image](https://github.com/user-attachments/assets/ad832ebe-6153-49e2-a543-210516bd3ca0)
+
 
 2 - Na página Machine Learning  temos acesso ao Data Visualizer
 
 A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados, analisando as métricas e os campos em um arquivo de log ou em um índice Elastisearch existente.
+
 
 3 - Selecione a opção "Select file"
 
@@ -191,7 +194,18 @@ A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados,
 
 4 - Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
 
+
 ![image](https://github.com/user-attachments/assets/95b388f5-efdf-4d8a-87e4-79d71a1aa316)
+
+5 - Tela de Data Visualizer
+
+
+![image](https://github.com/user-attachments/assets/e95ae893-ed24-47f3-a6dd-25b86fa63e7d)
+
+6 - Sumário de importação 
+
+![image](https://github.com/user-attachments/assets/267d26d3-74a0-4b40-a05f-4edb5623cced)
+
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
