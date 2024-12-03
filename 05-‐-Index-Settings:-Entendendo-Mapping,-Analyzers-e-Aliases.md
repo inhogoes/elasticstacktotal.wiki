@@ -586,7 +586,7 @@ Nessa busca, estamos procurando por "TAMLINHASAEREAS" no campo `nome_fornecedor_
 
 Neste laboratório, você aprendeu a criar um analyzer customizado usando `edge_ngram` no Elasticsearch, aplicá-lo a um campo específico e testar sua funcionalidade. Além disso, você viu como inserir dados e realizar uma busca efetiva utilizando o analyzer customizado para melhorar a relevância dos resultados.
 
-### 5.6 - Laboratório 3 - Criando Aliases de Índices
+## 5.6 - Laboratório 3 - Criando Aliases de Índices
 
 Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos índices no Elasticsearch usando aliases. Primeiramente, criaremos dois índices, `fornecedor_matriz` e `fornecedor_filial`, e depois configuraremos aliases para unificá-los e criar uma visão filtrada.
 
