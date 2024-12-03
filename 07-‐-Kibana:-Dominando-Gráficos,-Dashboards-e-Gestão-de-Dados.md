@@ -175,7 +175,6 @@ Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está
 | max                 | R$ 550.000,00      | Maior preço médio encontrado no dataset.                                                   |
 
 
-
 ### Importação e dados com a criação de índice
 
 1 - Na opção de menu do kibana selecione Machine Learning 
@@ -189,6 +188,10 @@ A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados,
 3 - Selecione a opção "Select file"
 
 ![image](https://github.com/user-attachments/assets/f949f3ba-f363-4760-afb1-5e51ec1a3df9)
+
+4 - Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
+
+![image](https://github.com/user-attachments/assets/95b388f5-efdf-4d8a-87e4-79d71a1aa316)
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
