@@ -1,8 +1,34 @@
 ### Introdução
 
+Nosso objetivo é que iniciemos nossas atividades de análise. Foram concluídas as atividades envolvendo o ambiente do Elasticsearch. 
+
+| **Etapa**                        | **Atividade**                                 | **Descrição**                                                                                                                                                       |
+|-----------------------------------|-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Configuração do Elasticsearch** | Instalação e inicialização                   | Certifique-se de que o Elasticsearch está instalado e em execução.                                                                                               |
+|                                   | Índices configurados                         | Garanta que os índices necessários já foram criados no Elasticsearch.                                                                                            |
+|                                   | Autenticação e permissões                    | Configure usuários e permissões, caso esteja usando o recurso de segurança do Elasticsearch.                                                                     |
+| **Instalação do Kibana**          | Download e instalação                        | Baixe a versão do Kibana compatível com o Elasticsearch e instale-a.                                                                                             |
+|                                   | Configuração do `kibana.yml`                 | Configure o arquivo de configuração para conectar o Kibana ao Elasticsearch:                                                                                     |
+|                                   |                                               | - Endereço do host do Elasticsearch.                                                                                                                             |
+|                                   |                                               | - Credenciais (caso necessário).                                                                                                                                 |
+|                                   |                                               | - Parâmetros de segurança (se SSL/TLS estiver habilitado).                                                                                                       |
+| **Conexão com o Elasticsearch**   | Testar conexão                               | Certifique-se de que o Kibana consegue se conectar ao Elasticsearch.                                                                                             |
+|                                   | Verificar acesso ao painel                   | Teste a conexão acessando o Kibana pelo navegador e verificando se o painel principal é carregado.                                                               |
+| **Importação ou criação de dados**| Envio de dados                               | Caso ainda não tenha dados no Elasticsearch, envie-os utilizando APIs, ferramentas de ingestão ou outros métodos.                                               |
+|                                   | Criação de índices                           | No Kibana, configure os padrões de índice (index patterns) para vincular os dados ao painel de visualização.                                                     |
+| **Configuração de segurança**     | Controle de acesso baseado em funções (RBAC) | Ative o controle de acesso baseado em funções para gerenciar quem pode visualizar e modificar informações no Kibana.                                             |
+|                                   | Criptografia e autenticação                  | Habilite criptografia e autenticação para proteger suas conexões.                                                                                                |
+| **Personalização do Kibana**      | Exploração de recursos                       | Explore os recursos de dashboards, visualizações e ferramentas como Canvas, Lens, e Elastic Maps.                                                                |
+|                                   | Criação de painéis                           | Crie os painéis de controle que atendam às suas necessidades.                                                                                                    |
+
+
+
 O **Kibana** é uma ferramenta essencial no Elastic Stack, projetada para visualização e análise de dados armazenados no Elasticsearch. Ele oferece uma interface intuitiva que facilita a criação de gráficos e dashboards interativos, permitindo que usuários de diferentes níveis técnicos extraiam insights visuais a partir de grandes volumes de dados.
 
 As principais características do Kibana incluem a capacidade de criar gráficos em tempo real, personalizar dashboards para diferentes necessidades, e utilizar diversas ferramentas de visualização, como o **Lens**, **Maps**, **Canvas**, e os próprios **Dashboards**.
+
+Nesta fase do Projeto nosso cluster 
+
 
 #### 7.1 Lens
 
