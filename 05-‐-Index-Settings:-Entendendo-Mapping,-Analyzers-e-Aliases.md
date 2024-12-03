@@ -137,15 +137,15 @@ PUT /clientes
 
 Neste exemplo, `nome` é indexado como `text` e como `keyword` no subcampo `raw`.
 
-### 5.2 - Análise de Texto: Analysis, Analyzers, Tokenization e Normalizers
+## 5.2 - Análise de Texto: Analysis, Analyzers, Tokenization e Normalizers
 
-#### Analysis
+## 5.2.1 Analysis
 
 ![Analysis Elastic](https://codingexplained.com/wp-content/uploads/Introduction-to-analysis.png)
 
 A análise de texto no Elasticsearch é um processo fundamental que transforma texto bruto em termos ou tokens que podem ser indexados. Esse processo é composto por várias etapas, incluindo tokenização, filtragem de tokens, e, em alguns casos, normalização. A análise é essencial para realizar buscas eficientes em campos de texto, permitindo que o Elasticsearch entenda e compare os dados de texto.
 
-#### Analyzers
+## 5.2.2 Analyzers
 
 ![Analyzers Elastic](https://codingexplained.com/wp-content/uploads/Analyzer-flow-1024x326.png)
 
@@ -170,7 +170,7 @@ GET /_analyze
 
 Este exemplo demonstra como um texto será analisado usando o analyzer `standard`.
 
-#### Tokenization
+## 5.2.3 Tokenization
 
 Tokenization é o processo de dividir o texto em uma série de tokens ou termos. É o primeiro passo crítico na análise de texto, pois determina a granularidade dos dados que serão indexados e pesquisados.
 
@@ -186,7 +186,7 @@ POST /_analyze
 
 Este exemplo mostra como o texto será dividido em tokens usando o tokenizer `standard`.
 
-#### Normalizers
+## 5.2.4 Normalizers
 
 Os normalizers são usados para campos do tipo `keyword` e aplicam uma transformação de normalização de texto. Diferentemente dos analyzers, que podem alterar o número de termos, os normalizers sempre produzem exatamente um termo por termo de entrada, sendo úteis para normalizar tokens para buscas consistentes, como converter textos para minúsculas.
 
@@ -195,6 +195,7 @@ Os normalizers são usados para campos do tipo `keyword` e aplicam uma transform
 Suponha que você tenha definido um normalizer no seu mapping que converte texto para minúsculas:
 
 ```json
+
 PUT /meu_index
 {
   "settings": {
@@ -242,7 +243,7 @@ GET meu_index/_search
 }
 ```
 
-### 5.3 - Alias
+## 5.3 - Alias
 
 **Aliases e sua Aplicabilidade:**
 
@@ -287,11 +288,11 @@ POST /_aliases
 
 Este alias `clientes_adultos` só expõe documentos de clientes com 18 anos ou mais.
 
-### 5.4 - Laboratório 1: Criando um Índice com Mapeamento Específico no Elasticsearch
+## 5.4 - Laboratório 1: Criando um Índice com Mapeamento Específico no Elasticsearch
 
 Neste laboratório, vamos criar um índice no Elasticsearch chamado `clientes` com um mapeamento específico para os campos `codigo`, `nome`, `sexo`, `estado_civil`, `data_nascimento` e `caracteristicas`. Além disso, configuraremos um mapeamento dinâmico para campos com o prefixo `logradouro` para serem tratados como `keyword`.
 
-#### Etapa 1: Criar o Índice com Mapeamento
+## 5.4.1  Etapa 1: Criar o Índice com Mapeamento
 
 1. **Definir o Índice e o Mapeamento:**
 
@@ -349,7 +350,7 @@ Explicação:
 - `caracteristicas`: Campo do tipo `text` para armazenar texto livre.
 - `dynamic_templates`: Template dinâmico que aplica o tipo `keyword` a qualquer campo que comece com `logradouro`.
 
-#### Etapa 2: Indexando Documentos de Exemplo
+## 5.4.2 Etapa 2: Indexando Documentos de Exemplo
 
 Agora, vamos indexar um documento de exemplo para ver o mapeamento em ação.
 
@@ -369,7 +370,7 @@ POST /clientes/_doc/1
 
 Neste exemplo, os campos `logradouro_principal` e `logradouro_secundario` são tratados como `keyword` devido ao nosso mapeamento dinâmico.
 
-#### Etapa 3: Validando o Mapeamento
+## 5.4.3 Etapa 3: Validando o Mapeamento
 
 Você pode verificar o mapeamento efetivo usando a seguinte chamada API:
 
@@ -379,7 +380,7 @@ GET /clientes/_mapping
 
 Essa chamada retornará o mapeamento atual do índice `clientes`, permitindo que você confirme se todos os campos estão configurados conforme desejado.
 
-#### Etapa 4: Acrescentando Parâmetro Dynamic no Mapeamento
+## 5.4.4 Etapa 4: Acrescentando Parâmetro Dynamic no Mapeamento
 
 O parâmetro `dynamic` no mapeamento do Elasticsearch controla como os campos não especificados no mapeamento são tratados quando novos documentos são indexados. Ele pode ter três valores: `true`, `false` e `strict`.
 
@@ -463,11 +464,11 @@ O parâmetro `dynamic` no mapeamento do Elasticsearch controla como os campos n�
 
 Ao definir `dynamic` como `strict`, o Elasticsearch garantirá que somente os campos definidos no mapeamento possam ser indexados, oferecendo um controle estrito sobre a estrutura dos dados no índice.
 
-### 5.5 - Laboratório 2 - Customizando Analysis e Analyzers
+## 5.5 - Laboratório 2 - Customizando Analysis e Analyzers
 
 Neste laboratório, vamos aprender a customizar um analyzer no Elasticsearch usando o tokenizer `edge_ngram`. Vamos aplicar isso no contexto de um índice chamado `fornecedor`, focando na tokenização do campo `nome_fornecedor` para aprimorar as buscas.
 
-#### Passo 1: Criando o Índice com Analyzer Customizado
+## 5.5.1 Passo 1: Criando o Índice com Analyzer Customizado
 
 1. **Defina o índice `fornecedor` com o analyzer customizado:**
 
@@ -516,7 +517,7 @@ Neste laboratório, vamos aprender a customizar um analyzer no Elasticsearch usa
 
    Aqui, criamos um tokenizer `edge_ngram` chamado `split_3_ngram`, que gera tokens com um comprimento de 3 a 15 caracteres. Este tokenizer é usado no analyzer `my_analyzer_ngram_3`, que é aplicado ao campo `nome_fornecedor_engram`.
 
-#### Passo 2: Testando o Tokenizer
+## 5.5.2 Passo 2: Testando o Tokenizer
 
 Para entender como o texto será tokenizado, você pode usar o seguinte comando:
 
@@ -530,7 +531,7 @@ POST fornecedor/_analyze
 
 Esse comando irá demonstrar como o texto "GOLLINHASAEREAS" será dividido em tokens pelo tokenizer customizado `my_analyzer_ngram_3`.
 
-#### Passo 3: Inserindo Documentos para Teste
+## 5.5.3 Passo 3: Inserindo Documentos para Teste
 
 1. **Insira o primeiro documento:**
 
@@ -564,7 +565,7 @@ Esse comando irá demonstrar como o texto "GOLLINHASAEREAS" será dividido em to
    }
    ```
 
-#### Passo 4: Realizando uma Busca
+## 5.5.4 Passo 4: Realizando uma Busca
 
 Agora, vamos realizar uma busca para verificar a eficácia do nosso analyzer:
 
@@ -581,7 +582,7 @@ GET fornecedor/_search
 
 Nessa busca, estamos procurando por "TAMLINHASAEREAS" no campo `nome_fornecedor_engram`. Graças ao nosso analyzer customizado, mesmo que não haja uma correspondência exata, a busca será capaz de encontrar "TAM Linhas Aereas" graças à tokenização feita pelo `edge_ngram`.
 
-#### Conclusão
+## 5.5.5 Conclusão
 
 Neste laboratório, você aprendeu a criar um analyzer customizado usando `edge_ngram` no Elasticsearch, aplicá-lo a um campo específico e testar sua funcionalidade. Além disso, você viu como inserir dados e realizar uma busca efetiva utilizando o analyzer customizado para melhorar a relevância dos resultados.
 
@@ -589,7 +590,7 @@ Neste laboratório, você aprendeu a criar um analyzer customizado usando `edge_
 
 Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos índices no Elasticsearch usando aliases. Primeiramente, criaremos dois índices, `fornecedor_matriz` e `fornecedor_filial`, e depois configuraremos aliases para unificá-los e criar uma visão filtrada.
 
-#### Passo 1: Criação dos Índices
+## 5.6.1 Passo 1: Criação dos Índices
 
 1. **Crie o índice `fornecedor_matriz`:**
 
@@ -635,7 +636,7 @@ Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos í
    }
    ```
 
-#### Passo 2: Inserindo Documentos nos Índices
+## 5.6.2 Passo 2: Inserindo Documentos nos Índices
 
 1. **Insira um documento no `fornecedor_matriz`:**
 
@@ -667,7 +668,7 @@ Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos í
    }
    ```
 
-#### Passo 3: Criando o Alias "corporacao"
+## 5.6.3 Passo 3: Criando o Alias "corporacao"
 
 1. **Configure o alias `corporacao` para unificar os dois índices:**
 
@@ -699,7 +700,7 @@ Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos í
 
    Essa busca retornará resultados de ambos os índices, `fornecedor_matriz` e `fornecedor_filial`.
 
-#### Passo 4: Criando um Alias Filtrado "fornecedores_sp"
+## 5.6.4 Passo 4: Criando um Alias Filtrado "fornecedores_sp"
 
 1. **Crie um alias `fornecedores_sp` com um filtro para a UF "SP":**
 
@@ -730,6 +731,6 @@ Neste laboratório, aprenderemos a unificar e organizar o acesso a múltiplos í
 
    A consulta retornará apenas os documentos do estado de São Paulo.
 
-#### Conclusão
+## 5.6.5  Conclusão
 
 Você aprendeu a criar e configurar aliases para unificar o acesso a múltiplos índices no Elasticsearch, além de poder restringir o acesso a informações especificas de determinados índices. Com o alias, também é possível aplicar o versionamento de um índice sem que o seu nome original seja alterado. 
