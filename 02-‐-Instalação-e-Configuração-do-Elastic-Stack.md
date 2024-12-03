@@ -296,12 +296,14 @@ vi config/jvm.options.d/lab.options
 ```
 O arquivo lab.options terá no seu conteúdo 2(duas) linhas, conforme detalhamento da alteração.
 
-Detalhamento da alteração: 
--Xms1g
--Xmx1g
+Detalhamento da alteração:
+```bash
+-Xms2g
+-Xmx2g
 
+```
 Nota: 
-A JVM que foi criada para esta instância será de 1g. O tamanho deverá ser igual para os dois parâmetros. 
+A JVM que foi criada para esta instância será de 2g. O tamanho deverá ser igual para os dois parâmetros. 
 
 ## **2.2.16 Iniciando a instancia Elasticsearch**
 Agora que já temos uma visão geral da arquitetura do Elasticsearch, estaremos inicializando a aplicação, para que as configurações essenciais contribuam para o seu bom funcionamento como ferramenta de análise. A inicialização é necessária para que sejam configurados componentes e recursos fundamentais, tais como: 
