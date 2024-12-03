@@ -1,6 +1,6 @@
 ### Introdução
 
-Nosso objetivo é que iniciemos nossas atividades de análise. Foram concluídas as atividades envolvendo o ambiente do Elasticsearch. 
+Nosso objetivo é que iniciemos nossas atividades de análise. Nesse contexto estaremos trabalhando com o Kibana. Segue abaixo a relação das principais etapas que precisam ser concluídas para o desenvolvimento do nosso laboratório. 
 
 | **Etapa**                        | **Atividade**                                 | **Descrição**                                                                                                                                                       |
 |-----------------------------------|-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -21,13 +21,14 @@ Nosso objetivo é que iniciemos nossas atividades de análise. Foram concluídas
 | **Personalização do Kibana**      | Exploração de recursos                       | Explore os recursos de dashboards, visualizações e ferramentas como Canvas, Lens, e Elastic Maps.                                                                |
 |                                   | Criação de painéis                           | Crie os painéis de controle que atendam às suas necessidades.                                                                                                    |
 
+Devemos partir do princípio das relações entre o kibana e os índices que serão analisados, podendo ser apenas um ou quantos índices estiverem relacionados com a atividade de análise. 
+
+![image](https://github.com/user-attachments/assets/432396d7-36ae-494b-9060-e64aaace41ba)
 
 
 O **Kibana** é uma ferramenta essencial no Elastic Stack, projetada para visualização e análise de dados armazenados no Elasticsearch. Ele oferece uma interface intuitiva que facilita a criação de gráficos e dashboards interativos, permitindo que usuários de diferentes níveis técnicos extraiam insights visuais a partir de grandes volumes de dados.
 
 As principais características do Kibana incluem a capacidade de criar gráficos em tempo real, personalizar dashboards para diferentes necessidades, e utilizar diversas ferramentas de visualização, como o **Lens**, **Maps**, **Canvas**, e os próprios **Dashboards**.
-
-Nesta fase do Projeto nosso cluster 
 
 
 #### 7.1 Lens
