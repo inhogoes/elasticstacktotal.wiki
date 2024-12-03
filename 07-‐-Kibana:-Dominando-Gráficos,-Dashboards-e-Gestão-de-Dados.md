@@ -90,6 +90,90 @@ https://www.kaggle.com/datasets/vagnerbessa/average-car-prices-bazil/code
 
 ![image](https://github.com/user-attachments/assets/6dba789f-ba9a-488c-b8db-c9c4972c5f6e)
 
+Entendendo o layout do arquivo de trabalho. 
+
+Descrição Geral 
+
+O dataset contém informações sobre veículos no Brasil, com dados estruturados em várias categorias que auxiliam na análise de preços médios de carros. Ele é útil para estudos de mercado, avaliação de veículos usados e novos, e análise de tendências de preços no setor automobilístico
+
+| **Coluna**       | **Descrição**                                                                                 |
+|-------------------|-----------------------------------------------------------------------------------------------|
+| **Marca**         | Nome da fabricante do veículo (ex.: Fiat, Volkswagen, Chevrolet).                            |
+| **Modelo**        | Descrição do modelo do carro (ex.: Gol, Uno, Corolla).                                        |
+| **Ano**           | Ano do modelo do veículo (ex.: 2020, 2022).                                                  |
+| **Combustível**   | Tipo de combustível utilizado (ex.: Gasolina, Diesel, Etanol).                                |
+| **Câmbio**        | Tipo de transmissão (ex.: Manual, Automático).                                               |
+| **Preço Médio**   | Valor médio de mercado do veículo no ano correspondente.                                      |
+| **Código FIPE**   | Código único para cada combinação de marca, modelo e ano, usado para consultas na Tabela FIPE. |
+
+Suas possíveis aplicações podem ser:
+
+- Estudos de Mercado: Análise de tendências de preços de veículos por ano, marca ou modelo.
+- Avaliação de Veículos: Determinar o valor médio de um veículo específico para compra, venda ou seguro.
+- Previsões e Modelagens: Usado em modelos de machine learning para prever preços com base em características como ano, combustível e marca.
+- Consultas e Referências: Ferramenta essencial para concessionárias, seguradoras e consumidores finais.
+
+1. Estrutura e Utilidade do Dataset
+
+Organização e Clareza: O dataset parece bem estruturado, com colunas claras e intuitivas, o que facilita a análise e a exploração dos dados.
+Abrangência: Com informações como marca, modelo, ano, combustível e câmbio, é possível realizar análises ricas sobre o mercado automotivo brasileiro.
+Relevância: A presença do código FIPE, um identificador único, permite o cruzamento com outras bases de dados ou verificações mais precisas.
+
+2. Possibilidades de Análises Estatísticas
+
+- Tendência de Preços por Ano:
+- Identificar a desvalorização média de veículos conforme o ano do modelo.
+- Verificar a diferença de preço entre carros novos e usados.
+- Comparação por Combustível:
+- Analisar a diferença de preço entre carros que utilizam gasolina, diesel, etanol ou outras opções.
+- Identificar quais combustíveis estão associados aos veículos de maior ou menor valor médio.
+
+Impacto do Tipo de Câmbio:
+
+- Comparar preços entre veículos com transmissão manual e automática.
+- Avaliar a evolução do mercado em termos de preferência por câmbios automáticos.
+- Marcas e Modelos Mais Valorizados:
+- Determinar quais marcas e modelos possuem o maior preço médio. 
+- Identificar padrões de desvalorização entre diferentes fabricantes.
+
+3. Possíveis Insights de Mercado
+ Preferências do Mercado: A distribuição de dados entre marcas e modelos pode indicar quais fabricantes dominam o mercado.
+
+Segmentação por Preço:
+
+- Classificar veículos em categorias (popular, intermediário, premium) com base no preço médio.
+- Efeito da Idade do Veículo: Identificar os anos mais comuns em que veículos desvalorizam significativamente.
+
+4. Limitações e Validações Necessárias
+
+- Verificação de Dados Faltantes ou Inconsistentes:
+- Checar se há valores ausentes ou anômalos, como preços muito baixos ou excessivamente altos.
+
+Atualidade dos Dados:
+
+Verificar se os preços médios estão atualizados ou se representam apenas um ano específico.
+
+5. Análises Avançadas
+
+Com técnicas analíticas mais elaboradas, podemos:
+
+- Predizer Preços: Usar modelos de Machine Learning para prever preços de veículos com base nos atributos disponíveis.
+- Agrupamento por Similaridade: Criar clusters de veículos com características semelhantes para entender padrões no mercado.
+- Comparações Regionais (se disponível): Associar os dados com regiões para analisar variações geográficas nos preços.
+
+Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está a tabela contendo informações referente as principais análises do nosso DATASET. 
+
+| **Métrica**         | **Valor (R$)**      | **Descrição**                                                                                 |
+|---------------------|---------------------|---------------------------------------------------------------------------------------------|
+| count               | 10.746 registros   | Número total de registros avaliados no dataset.                                             |
+| mean                | R$ 105.837,56      | Média aritmética do preço médio dos veículos no dataset.                                    |
+| std                 | R$ 75.463,12       | Desvio padrão, representando a dispersão dos preços médios em relação à média.              |
+| min                 | R$ 25.000,00       | Menor preço médio encontrado no dataset.                                                   |
+| 25%                 | R$ 60.000,00       | Valor que delimita os 25% dos veículos mais baratos (primeiro quartil).                     |
+| 50% (mediana)       | R$ 85.000,00       | Valor central que separa os 50% inferiores dos 50% superiores dos preços (mediana).         |
+| 75%                 | R$ 130.000,00      | Valor que delimita os 25% dos veículos mais caros (terceiro quartil).                       |
+| max                 | R$ 550.000,00      | Maior preço médio encontrado no dataset.                                                   |
+
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
