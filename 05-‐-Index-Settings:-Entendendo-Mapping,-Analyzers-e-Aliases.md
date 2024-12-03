@@ -1,4 +1,4 @@
-### 5.1 - Mapping
+## 5.1 - Mapping
 
 No Elasticsearch, existem três tipos principais de mapeamento para definir como os dados são estruturados e processados.
 
