@@ -616,9 +616,10 @@ vi config/jvm.options.d/lab.options
 ```
 
 Insira os dados
-
--Xms1g
--Xmx1g
+```bash
+-Xms2g
+-Xmx2g
+```
 
 Conforme já estudamos este parâmetro tem o objetivo de limitar o tamanho da instância. 
 
@@ -706,9 +707,9 @@ vi config/jvm.options.d/lab.options
 ```
 
 Altere o arquivo
-```
--Xms1g
--Xmx1g
+```bash
+-Xms2g
+-Xmx2g
 ```
 Salve o arquivo e vamos iniciar a nossa instância 3.
 
