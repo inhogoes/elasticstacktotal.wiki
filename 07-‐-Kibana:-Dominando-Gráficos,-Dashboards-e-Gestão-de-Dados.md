@@ -23,6 +23,8 @@ Nosso objetivo é que iniciemos nossas atividades de análise. Nesse contexto es
 
 Devemos partir do princípio das relações entre o kibana e os índices que serão analisados, podendo ser apenas um ou quantos índices estiverem relacionados com a atividade de análise. 
 
+Tela de boas vindas do kibana
+
 ![image](https://github.com/user-attachments/assets/432396d7-36ae-494b-9060-e64aaace41ba)
 
 
