@@ -206,7 +206,11 @@ A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados,
 
 ![image](https://github.com/user-attachments/assets/267d26d3-74a0-4b40-a05f-4edb5623cced)
 
+Importante ressaltar o fato de que o processo de importação realizou preliminarmente uma análise descritiva. 
 
+Breve descrição: 
+
+A estatística descritiva tem como objetivo coletar, organizar, resumir e apresentar dados de forma clara e objetiva, utilizando tabelas, gráficos e medidas numéricas como média, mediana, desvio padrão, percentis e amplitude. Seu objetivo é descrever as principais características de um conjunto de dados, permitindo uma compreensão inicial dos padrões e tendências presentes, sem fazer inferências ou previsões sobre uma população maior. É amplamente utilizada como etapa preliminar em análises mais complexas.
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
