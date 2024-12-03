@@ -175,6 +175,15 @@ Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está
 | max                 | R$ 550.000,00      | Maior preço médio encontrado no dataset.                                                   |
 
 
+
+### Importação e dados com a criação de índice
+
+Na opção de menu do kibana selecione Machine Learning 
+
+![image](https://github.com/user-attachments/assets/ad832ebe-6153-49e2-a543-210516bd3ca0)
+
+
+
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
