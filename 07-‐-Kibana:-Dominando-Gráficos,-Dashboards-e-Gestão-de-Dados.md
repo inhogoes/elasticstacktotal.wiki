@@ -178,10 +178,17 @@ Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está
 
 ### Importação e dados com a criação de índice
 
-Na opção de menu do kibana selecione Machine Learning 
+1 - Na opção de menu do kibana selecione Machine Learning 
 
 ![image](https://github.com/user-attachments/assets/ad832ebe-6153-49e2-a543-210516bd3ca0)
 
+2 - Na página Machine Learning  temos acesso ao Data Visualizer
+
+A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados, analisando as métricas e os campos em um arquivo de log ou em um índice Elastisearch existente.
+
+3 - Selecione a opção "Select file"
+
+![image](https://github.com/user-attachments/assets/f949f3ba-f363-4760-afb1-5e51ec1a3df9)
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
