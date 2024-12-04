@@ -405,6 +405,8 @@ Selecione "Color" como formato.
 
 Configure intervalos ou condições para aplicar cores específicas. Benefícios do Formato de Cor. Destaque visual: Ajuda a identificar valores críticos rapidamente, como altos custos ou temperaturas extremas. Análise mais eficiente: Simplifica a detecção de padrões e anomalias nos dados.
 
+![image](https://github.com/user-attachments/assets/9ada8298-5549-4947-a6e2-56cdbf316206)
+
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
