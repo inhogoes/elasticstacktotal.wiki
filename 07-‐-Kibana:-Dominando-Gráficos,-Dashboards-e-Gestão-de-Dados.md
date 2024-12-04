@@ -288,7 +288,18 @@ Definir o destino dos logs, como Elasticsearch, Logstash ou outro endpoint.
 Estaremos a partir deste ponto criando nossos painéis a partir dos dados que foram importados, faremos algumas descobertas, estaremos utilizado o Discovery. Para que possamos executar nossa atividades será necessário a criação do nosso Data View. O Data View é o que faz o link entre o kibana e ao índice ou aos índices, para que possamos construir nossas análises através do Data View. 
 
 
+14 - Data View
 
+Siga o fluxo:
+
+![image](https://github.com/user-attachments/assets/a22eac69-df8a-4d4b-b8f2-af3dfa826d1f)
+
+14.1 Criando Data View
+
+Selecione a opção : Create Data View
+
+![image](https://github.com/user-attachments/assets/784a98b3-af08-448c-8af3-fcb677b0bc4c)
+ 
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
