@@ -375,7 +375,35 @@ Sabemos que na nossa fonte de dados existem veículos com mais de 30(trinta) ano
 | 🟡 (Amarelo)          | Veículos entre 10 e 20 anos | 10 - 20                    | Veículos usados moderadamente | Apto com restrição            |
 | 🔴 (Vermelho)         | Veículos acima de 20 anos   | > 20                       | Veículos antigos ou clássicos | Seguro especial          |
 
+Para nosso laboratório estaremos utilizado o Set format tipo: Color
 
+- "Set your preferred format for displaying the value"
+Este parâmetro permite escolher como os valores de um campo específico serão exibidos no Discover, Visualizations, Dashboards, e outras partes do Kibana.
+Exemplos de formatações:
+
+- Numérica: Milhares separados por vírgulas ou pontos, ou formatação decimal com número fixo de casas.
+Moeda: Exibir valores com símbolos monetários (e.g., $100.00).
+Data/Hora: Ajustar o formato de timestamps.
+Color: Alterar a cor do valor com base em condições específicas.
+
+- "Changing the format can affect the value and prevent highlighting in discover"
+
+Alterar o formato pode modificar a representação dos dados, mas isso é apenas visual; o valor bruto no Elasticsearch permanece o mesmo.
+Problemas com destaque (highlighting):
+O Discover aplica realce (highlighting) aos termos correspondentes em consultas de busca.
+Quando um campo é formatado, o valor exibido pode não corresponder ao valor bruto armazenado, o que pode desabilitar o destaque de trechos na interface.
+
+- "Format: (Color)"
+O formato "Color" é usado para aplicar cores a valores com base em condições definidas pelo usuário.
+
+Exemplo de uso:
+Você pode configurar que valores acima de um limite (e.g., 1000) sejam exibidos em vermelho, valores médios em amarelo, e baixos em verde.
+Como configurar:
+
+No painel de definição do campo no Kibana:
+Selecione "Color" como formato.
+
+Configure intervalos ou condições para aplicar cores específicas. Benefícios do Formato de Cor. Destaque visual: Ajuda a identificar valores críticos rapidamente, como altos custos ou temperaturas extremas. Análise mais eficiente: Simplifica a detecção de padrões e anomalias nos dados.
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
