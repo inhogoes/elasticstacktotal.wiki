@@ -279,6 +279,17 @@ Saída (output):
 
 Definir o destino dos logs, como Elasticsearch, Logstash ou outro endpoint.
 
+12 - Vamos dar uma olhada no Filebeat configuration
+
+![image](https://github.com/user-attachments/assets/526c6e40-e537-48c6-b3da-3ff206d70d43)
+
+13 - Criação dos Painéis
+
+Estaremos a partir deste ponto criando nossos painéis a partir dos dados que foram importados, faremos algumas descobertas, estaremos utilizado o Discovery. Para que possamos executar nossa atividades será necessário a criação do nosso Data View. O Data View é o que faz o link entre o kibana e ao índice ou aos índices, para que possamos construir nossas análises através do Data View. 
+
+
+
+
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
