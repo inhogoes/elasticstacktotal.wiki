@@ -361,6 +361,8 @@ Vamos dar uma olhada na estrutura de colunas que foram utilizadas para visualiza
 
 ![image](https://github.com/user-attachments/assets/f539e3d2-7378-4210-a84d-ee0197107a4c)
 
+Nota: Ao selecionar a opção de brand você será direcionado para o site da referência pois ele se transformou em um link conforme nossas configurações. 
+
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
