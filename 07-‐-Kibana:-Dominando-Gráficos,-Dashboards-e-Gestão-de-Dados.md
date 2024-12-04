@@ -235,6 +235,14 @@ Se dermos uma olhada na opção "Advanced" serão apresentada algumas opções t
 ![image](https://github.com/user-attachments/assets/13f31292-fbb1-48a1-badd-40a4e072bf7f)
 
 
+10 - Fluxo de importação 
+
+Para nosso laboratório deverão ser importados, um total de 600.000 registros aproximadamente
+
+![image](https://github.com/user-attachments/assets/f4d5923f-14c1-4fe6-85dc-6eb87f1d2463)
+
+
+
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
