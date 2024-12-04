@@ -369,12 +369,11 @@ Partindo do pressuposto que já entendemos como editar os atributos, ou seja, no
 
 Analisemos o seguinte cenário.
 Sabemos que na nossa fonte de dados existem veículos com mais de 30(trinta) anos. Vamos dar uma olhada na nossa tabela: 
-
-| **Sinalizador**       | **Faixa Etária do Veículo** | **Referência (anos de uso)** | **Descrição**             |
-|-----------------------|-----------------------------|-----------------------------|--------------------------|
-| 🟢 (Verde)            | Veículos com até 10 anos    | 0 - 10                     | Veículos relativamente novos |
-| 🟡 (Amarelo)          | Veículos entre 10 e 20 anos | 10 - 20                    | Veículos usados moderadamente |
-| 🔴 (Vermelho)         | Veículos acima de 20 anos   | > 20                       | Veículos antigos ou clássicos |
+| **Sinalizador**       | **Faixa Etária do Veículo** | **Referência (anos de uso)** | **Descrição**             | **Aptidão para Seguro**       |
+|-----------------------|-----------------------------|-----------------------------|--------------------------|-------------------------------|
+| 🟢 (Verde)            | Veículos com até 10 anos    | 0 - 10                     | Veículos relativamente novos | Apto                          |
+| 🟡 (Amarelo)          | Veículos entre 10 e 20 anos | 10 - 20                    | Veículos usados moderadamente | Apto com restrição            |
+| 🔴 (Vermelho)         | Veículos acima de 20 anos   | > 20                       | Veículos antigos ou clássicos | Inapto para seguro            |
 
 
 
