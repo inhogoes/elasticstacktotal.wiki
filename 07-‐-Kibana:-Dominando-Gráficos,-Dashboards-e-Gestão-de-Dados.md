@@ -317,14 +317,12 @@ Apenas para que você se familiarize com os atributos, segue a tabela com a trad
 | **Campo**              | **Tradução**              |
 |-------------------------|---------------------------|
 | _id                    | Identificação única       |
-| Edit                   | Editar                   |
 | _index                 | Índice                   |
 | _score                 | Relevância (pontuação)   |
 | _source                | Fonte (dados originais)  |
 | authentication         | Autenticação             |
 | keyword                | Palavra-chave            |
 | avg_price_brl          | Preço médio (BRL)        |
-| double                 | Número decimal (ponto flutuante) |
 | brand                  | Marca                    |
 | engine_size            | Tamanho do motor         |
 | fipe_code              | Código FIPE             |
@@ -334,7 +332,6 @@ Apenas para que você se familiarize com os atributos, segue a tabela com a trad
 | text                   | Texto                    |
 | month_of_reference     | Mês de referência        |
 | year_model             | Ano do modelo            |
-| long                   | Número inteiro longo     |
 | year_of_reference      | Ano de referência        |
 
 
