@@ -312,6 +312,31 @@ Assim que salvo o arquivo o kibana fará uma leitura do Mapping do Data View
 
 ![image](https://github.com/user-attachments/assets/35f1f8aa-3a7d-4b9e-b7db-9b2ea2a00363)
 
+Apenas para que você se familiarize com os atributos, segue a tabela com a tradução. 
+
+| **Campo**              | **Tradução**              |
+|-------------------------|---------------------------|
+| _id                    | Identificação única       |
+| Edit                   | Editar                   |
+| _index                 | Índice                   |
+| _score                 | Relevância (pontuação)   |
+| _source                | Fonte (dados originais)  |
+| authentication         | Autenticação             |
+| keyword                | Palavra-chave            |
+| avg_price_brl          | Preço médio (BRL)        |
+| double                 | Número decimal (ponto flutuante) |
+| brand                  | Marca                    |
+| engine_size            | Tamanho do motor         |
+| fipe_code              | Código FIPE             |
+| fuel                   | Combustível              |
+| gear                   | Transmissão (câmbio)     |
+| model                  | Modelo                   |
+| text                   | Texto                    |
+| month_of_reference     | Mês de referência        |
+| year_model             | Ano do modelo            |
+| long                   | Número inteiro longo     |
+| year_of_reference      | Ano de referência        |
+
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
