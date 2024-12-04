@@ -306,6 +306,12 @@ Na criação do Nosso Data View será necessário que façamos a identificação
 
 ![image](https://github.com/user-attachments/assets/8197760a-ff1b-43eb-a3c5-a23c487343ba)
 
+14.3 Leitura do Mapping 
+
+Assim que salvo o arquivo o kibana fará uma leitura do Mapping do Data View
+
+![image](https://github.com/user-attachments/assets/35f1f8aa-3a7d-4b9e-b7db-9b2ea2a00363)
+
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
