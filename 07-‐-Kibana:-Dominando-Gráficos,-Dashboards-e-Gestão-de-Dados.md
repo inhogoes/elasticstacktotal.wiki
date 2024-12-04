@@ -344,6 +344,15 @@ Como estaremos visualizado os dados no Discovery o link criou a relação com a 
 
 ![image](https://github.com/user-attachments/assets/fb04f88d-2a6d-40f9-bfe9-6618cda7f7f1)
 
+14.5 Visualizando dados no Discover
+
+No menu principal selecione a opção Discovery. Estaremos acessando a nossa referência do Data View
+
+
+![image](https://github.com/user-attachments/assets/582f8bb5-6daa-4ae5-a58e-7d2377303ec4)
+
+
+
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
