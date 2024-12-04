@@ -407,6 +407,11 @@ Configure intervalos ou condições para aplicar cores específicas. Benefícios
 
 ![image](https://github.com/user-attachments/assets/9ada8298-5549-4947-a6e2-56cdbf316206)
 
+Vamos dar uma olhada no Discovery para ver a aplicação das nossas alterações: 
+
+![image](https://github.com/user-attachments/assets/cdbdde28-c5c6-425e-b4ce-606122e82edb)
+
+
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
