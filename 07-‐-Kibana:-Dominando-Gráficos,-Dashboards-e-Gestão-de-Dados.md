@@ -218,6 +218,23 @@ A estatística descritiva tem como objetivo coletar, organizar, resumir e aprese
 
 ![image](https://github.com/user-attachments/assets/63cb5b79-7377-4802-a6a6-f4ba9188f14a)
 
+8 - Importando efetivamente nosso Dataset
+
+
+![image](https://github.com/user-attachments/assets/6b701998-c6bd-492b-8572-6195abfd6a59)
+
+
+9 - Opção Advanced
+
+Se dermos uma olhada na opção "Advanced" serão apresentada algumas opções tais como: 
+
+- Definição do meu Index settings para o índice; 
+- Mapeamento onde já foram identificados os tipos de campos, sugerindo o mapeamento; 
+- Construção do pipeline para carga do arquivo. 
+
+![image](https://github.com/user-attachments/assets/13f31292-fbb1-48a1-badd-40a4e072bf7f)
+
+
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
