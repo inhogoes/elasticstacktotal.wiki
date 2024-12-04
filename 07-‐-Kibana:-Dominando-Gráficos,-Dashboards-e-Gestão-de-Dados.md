@@ -242,7 +242,42 @@ Para nosso laboratório deverão ser importados, um total de 600.000 registros a
 ![image](https://github.com/user-attachments/assets/f4d5923f-14c1-4fe6-85dc-6eb87f1d2463)
 
 
+11 - Descrição
 
+- Index Management
+
+O Index Management no Elasticsearch é a funcionalidade responsável por gerenciar os índices de dados armazenados no cluster. Ele engloba a criação, configuração, manutenção e exclusão de índices. As principais ações incluem:
+
+Criação de índices: Definir o mapeamento, número de shards e réplicas.
+Rotação de índices: Configurar políticas para a criação de novos índices, garantindo que os dados antigos sejam arquivados ou excluídos.
+Políticas de ciclo de vida (ILM): Automatizar a transição de dados entre fases (hot, warm, cold, delete) para otimizar custos e desempenho.
+Monitoramento e otimização: Analisar a saúde dos índices, alocação de shards e utilização de recursos.
+
+- Data View Management
+
+O Data View Management (anteriormente conhecido como Index Patterns no Kibana) é utilizado para criar e gerenciar as visualizações de dados disponíveis na interface do Kibana. Ele atua como uma camada lógica sobre os índices físicos, permitindo:
+
+Definir padrões de índices: Agrupar múltiplos índices usando expressões como logs-* para unificar a análise.
+Campos e mapeamentos: Personalizar quais campos são exibidos e suas características, como tipos de dados ou scripts personalizados.
+Interação com ferramentas do Kibana: Data views são essenciais para dashboards, visualizações e ferramentas analíticas como Lens, Discover e Visualize.
+
+- Create Filebeat Configuration
+
+O Filebeat é um agente leve que coleta e envia logs para o Elasticsearch ou Logstash. A configuração do Filebeat envolve:
+
+Configuração de inputs:
+
+Identificar os arquivos de log ou streams que o Filebeat deve monitorar.
+Exemplos incluem logs de sistemas, servidores web (Apache/Nginx), ou aplicações customizadas.
+Configuração de módulos:
+
+Ativar módulos predefinidos para simplificar a coleta de logs específicos, como Apache, MySQL, ou Redis.
+Processamento de logs:
+
+Aplicar processadores para filtrar, enriquecer ou transformar os logs antes de enviá-los, como adicionar campos customizados ou remover dados sensíveis.
+Saída (output):
+
+Definir o destino dos logs, como Elasticsearch, Logstash ou outro endpoint.
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
