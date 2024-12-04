@@ -411,6 +411,37 @@ Vamos dar uma olhada no Discovery para ver a aplicação das nossas alterações
 
 ![image](https://github.com/user-attachments/assets/cdbdde28-c5c6-425e-b4ce-606122e82edb)
 
+Sobre as principais implementações de Set Custom Label, Set Custom Description e Set Format no Kibana para atributos do Data View
+
+![image](https://github.com/user-attachments/assets/ea8d12a0-0bb3-4956-b43b-1a28b84d011f)
+
+O Kibana oferece opções de personalização de campos no Data View, permitindo que você ajuste a apresentação e usabilidade dos dados para melhor análise e interpretação. Vamos detalhar as possibilidades de cada configuração com exemplos
+
+1. Set Custom Label
+Define um rótulo personalizado para os campos exibidos nas visualizações do Kibana, substituindo o nome original do campo.
+
+Possibilidades:
+Renomear campos técnicos: Torna os nomes de campos mais amigáveis para os usuários.
+Contextualizar campos: Adiciona mais clareza sobre o propósito do dado.
+
+![image](https://github.com/user-attachments/assets/dd6f89cf-56d6-431b-b248-59f7fe7ffa51)
+
+2. Set Custom Description
+Adiciona uma descrição informativa para os campos, que aparece como uma dica para os usuários ao interagir com o campo no Discover ou ao criar visualizações.
+
+![image](https://github.com/user-attachments/assets/86708d88-22b0-46e0-a547-cec2bcba0199)
+
+Controla como os valores de um campo são exibidos no Kibana. Alterar o formato pode destacar, simplificar ou contextualizar os dados apresentados.
+
+Possibilidades:
+Aplicar formatos numéricos: Definir casas decimais, moeda, porcentagem, etc.
+Adicionar cores: Destaque visual para valores críticos.
+Formatar datas e horários: Ajustar a exibição de timestamps.
+
+Possibilidades:
+Documentar campos: Explica o uso ou a origem dos dados.
+Facilitar entendimento para novos usuários: Indica como o campo deve ser interpretado.
+
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
