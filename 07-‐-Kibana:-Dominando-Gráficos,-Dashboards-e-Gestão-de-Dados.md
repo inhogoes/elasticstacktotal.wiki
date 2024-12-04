@@ -258,7 +258,49 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
 7. **Verificar o índice**:
    - Após a importação, vá até o **Managemento>Index Management** no Kibana e verifique se o índice **brasil-eventos** foi criado.
    - Você pode navegar pelos dados para confirmar que as colunas e registros estão corretamente mapeados.
+
 ![image](https://github.com/user-attachments/assets/85daea6d-65b8-4efb-9b17-34da3e1c0feb)
+
+
+8. File stats
+
+No Elasticsearch, _file_stats ou "File Stats" refere-se a uma funcionalidade que fornece estatísticas sobre o uso do armazenamento em disco por parte do Elasticsearch. Ele é usado para monitorar como os arquivos e índices estão ocupando o armazenamento nos nós do cluster. 
+
+![image](https://github.com/user-attachments/assets/7dcb41a4-f7ef-4829-877e-eb3bbcb00383)
+
+| **Estatística**    | **Valor** | **Explicação**                                                                                   |
+|---------------------|-----------|-----------------------------------------------------------------------------------------------|
+| Mínimo (min)        | 1991      | Representa o menor valor do conjunto, indicando o início do intervalo.                        |
+| Mediana (median)    | 2006      | Valor central da distribuição, com metade dos dados abaixo e metade acima.                   |
+| Máximo (max)        | 2021      | Representa o maior valor do conjunto, indicando o fim do intervalo.                           |
+| Intervalo (Range)   | 30        | Diferença entre o valor máximo e mínimo, mostrando a amplitude da variação (2021 - 1991).     |
+| Observação          | -         | A mediana está mais próxima do máximo, sugerindo uma possível assimetria na distribuição.     |
+
+## Os valores fornecidos representam uma distribuição numérica que descreve os dados dos Top 10, com as seguintes estatísticas:
+
+Mínimo (min): 6586
+Este é o menor valor do conjunto, indicando o ponto mais baixo entre os dados dos Top 10. Ele mostra que, mesmo no nível mais baixo do ranking, o valor é significativo.
+
+Mediana (median): 50.494
+A mediana indica o valor central, significando que metade dos valores do Top 10 estão abaixo de 50.494 e metade acima. Como ela está distante do valor mínimo, sugere que a maioria dos dados está concentrada em níveis intermediários.
+
+Máximo (max): 1.678.001
+O maior valor na distribuição reflete uma disparidade significativa em relação ao restante dos dados, mostrando que o Top 1 é consideravelmente mais elevado.
+
+Análise da Distribuição:
+Intervalo (Range):
+
+Range = max − min = 1.678.001 − 6.586 = 1.671.415
+
+O intervalo amplo indica alta variabilidade entre os valores do Top 10.
+
+Assimetria na Distribuição:
+A mediana (50.494) está muito mais próxima do valor mínimo (6.586) do que do máximo (1.678.001). Isso sugere uma distribuição altamente assimétrica, com uma grande concentração de valores em faixas mais baixas ou intermediárias e um ou dois valores extremos (outliers) puxando o máximo para cima.
+
+Interpretação para os Top 10:
+
+Os dados apresentam uma grande disparidade entre os primeiros colocados e os últimos, com valores do topo muito mais elevados em comparação com os demais.
+Pode ser indicativo de um efeito de concentração, onde os maiores valores são dominantes (por exemplo, um ou dois elementos superam significativamente os outros).
 
 #### 7.5.3 Próximos Passos
 
