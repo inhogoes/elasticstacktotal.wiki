@@ -304,7 +304,7 @@ Selecione a opção : Create Data View
 
 Na criação do Nosso Data View será necessário que façamos a identificação do Data View e o seu Index pattern
 
-![image](https://github.com/user-attachments/assets/969ca635-63a4-4c7d-bdcb-3b22bb696b24)
+![image](https://github.com/user-attachments/assets/8197760a-ff1b-43eb-a3c5-a23c487343ba)
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
