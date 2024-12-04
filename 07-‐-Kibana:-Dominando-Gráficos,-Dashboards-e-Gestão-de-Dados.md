@@ -334,6 +334,15 @@ Apenas para que você se familiarize com os atributos, segue a tabela com a trad
 | year_model             | Ano do modelo            |
 | year_of_reference      | Ano de referência        |
 
+14.4 Ajustes possíveis no Data View
+
+Vamos criar o seguinte cenário: 
+
+A partir de um field mapeado e identificado no meu Data View, gostaria de ao selecionar uma opção como por exemplo "brand" , gostaria que o kibana apontasse para a referência da origem dos dados, como por exemplo uma página externa. Isso só é possível através do tratamento do campo. Vamos criar um link de acesso externo, criando a relação do campo com uma página externa. 
+
+Como estaremos visualizado os dados no Discovery o link criou a relação com a página externa. 
+
+![image](https://github.com/user-attachments/assets/fb04f88d-2a6d-40f9-bfe9-6618cda7f7f1)
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
 
