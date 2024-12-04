@@ -346,11 +346,20 @@ Como estaremos visualizado os dados no Discovery o link criou a relação com a 
 
 14.5 Visualizando dados no Discover
 
-No menu principal selecione a opção Discovery. Estaremos acessando a nossa referência do Data View
+No menu principal selecione a opção Discovery. 
 
 
 ![image](https://github.com/user-attachments/assets/582f8bb5-6daa-4ae5-a58e-7d2377303ec4)
 
+
+Estaremos acessando a nossa referência do Data View. 
+
+![image](https://github.com/user-attachments/assets/6a18f277-16c7-44d8-b152-5323d82f92f1)
+
+Vamos dar uma olhada na estrutura de colunas que foram utilizadas para visualização dos dados no Discovery
+
+
+![image](https://github.com/user-attachments/assets/f539e3d2-7378-4210-a84d-ee0197107a4c)
 
 
 ### 7.5 Laboratório : Criando Gráficos no Lens
