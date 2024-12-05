@@ -177,28 +177,32 @@ Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está
 
 ## 7.7 Importação e dados com a criação de índice
 
-## 7.7.1 Na opção de menu do kibana selecione Machine Learning 
+## 7.7.1 Machine Learing
 
+Na opção de menu do kibana selecione Machine Learning 
 
 ![image](https://github.com/user-attachments/assets/ad832ebe-6153-49e2-a543-210516bd3ca0)
 
+## 7.7.2 Data Visualizer
 
-## 7.7.2 Na página Machine Learning  temos acesso ao Data Visualizer
+Na página Machine Learning  temos acesso ao Data Visualizer
 
 A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados, analisando as métricas e os campos em um arquivo de log ou em um índice Elastisearch existente.
 
+## 7.7.3 Select file
 
-## 7.7.3 Selecione a opção "Select file"
+- Selecione a opção "Select file"
 
 ![image](https://github.com/user-attachments/assets/f949f3ba-f363-4760-afb1-5e51ec1a3df9)
 
-## 7.7.4  Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
+## Select or drag and drop
+
+-  Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
 
 
 ![image](https://github.com/user-attachments/assets/95b388f5-efdf-4d8a-87e4-79d71a1aa316)
 
 ## 7.7.5 Tela de Data Visualizer
-
 
 ![image](https://github.com/user-attachments/assets/e95ae893-ed24-47f3-a6dd-25b86fa63e7d)
 
@@ -218,11 +222,9 @@ A estatística descritiva tem como objetivo coletar, organizar, resumir e aprese
 
 ![image](https://github.com/user-attachments/assets/63cb5b79-7377-4802-a6a6-f4ba9188f14a)
 
-## 7.7.8 Importando efetivamente nosso Dataset
-
+## 7.7.8 Importando dados -  Dataset
 
 ![image](https://github.com/user-attachments/assets/6b701998-c6bd-492b-8572-6195abfd6a59)
-
 
 ## 7.7.9  Opção Advanced
 
@@ -233,7 +235,6 @@ Se dermos uma olhada na opção "Advanced" serão apresentada algumas opções t
 - Construção do pipeline para carga do arquivo. 
 
 ![image](https://github.com/user-attachments/assets/13f31292-fbb1-48a1-badd-40a4e072bf7f)
-
 
 ## 7.7.10  Fluxo de importação 
 
@@ -279,7 +280,9 @@ Saída (output):
 
 Definir o destino dos logs, como Elasticsearch, Logstash ou outro endpoint.
 
-## 7.7.12 Vamos dar uma olhada no Filebeat configuration
+## 7.7.12 Filebeat Configuration
+
+- Vamos dar uma olhada no Filebeat configuration
 
 ![image](https://github.com/user-attachments/assets/526c6e40-e537-48c6-b3da-3ff206d70d43)
 
@@ -333,9 +336,9 @@ Apenas para que você se familiarize com os atributos, segue a tabela com a trad
 | year_model             | Ano do modelo            |
 | year_of_reference      | Ano de referência        |
 
-## 7.7.14.4 Ajustes possíveis no Data View
+## 7.7.14.4 Ajustes no Data View
 
-Vamos criar o seguinte cenário: 
+- Vamos criar o seguinte cenário: 
 
 A partir de um field mapeado e identificado no meu Data View, gostaria de ao selecionar uma opção como por exemplo "brand" , gostaria que o kibana apontasse para a referência da origem dos dados, como por exemplo uma página externa. Isso só é possível através do tratamento do campo. Vamos criar um link de acesso externo, criando a relação do campo com uma página externa. 
 
@@ -345,11 +348,9 @@ Como estaremos visualizado os dados no Discovery o link criou a relação com a 
 
 ## 7.7.14.5 Visualizando dados no Discover
 
-No menu principal selecione a opção Discovery. 
-
+- No menu principal selecione a opção Discovery. 
 
 ![image](https://github.com/user-attachments/assets/582f8bb5-6daa-4ae5-a58e-7d2377303ec4)
-
 
 Estaremos acessando a nossa referência do Data View. 
 
@@ -362,11 +363,12 @@ Vamos dar uma olhada na estrutura de colunas que foram utilizadas para visualiza
 
 Nota: Ao selecionar a opção de brand você será direcionado para o site da referência pois ele se transformou em um link conforme nossas configurações. 
 
-## 7.7.14.6 Editando Data Viewer ( year_model ) 
+## 7.7.14.6 Editando Data Viewer(year_model) 
 
 Partindo do pressuposto que já entendemos como editar os atributos, ou seja, nossas colunas do Data Viewer, Vamos editar o campo: year_model 
 
 Analisemos o seguinte cenário.
+
 Sabemos que na nossa fonte de dados existem veículos com mais de 30(trinta) anos. Vamos dar uma olhada na nossa tabela: 
 | **Sinalizador**       | **Faixa Etária do Veículo** | **Referência (anos de uso)** | **Descrição**             | **Aptidão para Seguro**       |
 |-----------------------|-----------------------------|-----------------------------|--------------------------|-------------------------------|
@@ -417,6 +419,7 @@ Sobre as principais implementações de Set Custom Label, Set Custom Description
 O Kibana oferece opções de personalização de campos no Data View, permitindo que você ajuste a apresentação e usabilidade dos dados para melhor análise e interpretação. Vamos detalhar as possibilidades de cada configuração com exemplos
 
 ## 7.7.14.7 Set Custom Label
+
 Define um rótulo personalizado para os campos exibidos nas visualizações do Kibana, substituindo o nome original do campo.
 
 Possibilidades:
@@ -426,6 +429,7 @@ Contextualizar campos: Adiciona mais clareza sobre o propósito do dado.
 ![image](https://github.com/user-attachments/assets/dd6f89cf-56d6-431b-b248-59f7fe7ffa51)
 
 ## 7.7.14.8. Set Custom Description
+
 Adiciona uma descrição informativa para os campos, que aparece como uma dica para os usuários ao interagir com o campo no Discover ou ao criar visualizações.
 
 ![image](https://github.com/user-attachments/assets/86708d88-22b0-46e0-a547-cec2bcba0199)
@@ -433,6 +437,7 @@ Adiciona uma descrição informativa para os campos, que aparece como uma dica p
 Controla como os valores de um campo são exibidos no Kibana. Alterar o formato pode destacar, simplificar ou contextualizar os dados apresentados.
 
 Possibilidades:
+
 Aplicar formatos numéricos: Definir casas decimais, moeda, porcentagem, etc.
 Adicionar cores: Destaque visual para valores críticos.
 Formatar datas e horários: Ajustar a exibição de timestamps.
@@ -440,7 +445,6 @@ Formatar datas e horários: Ajustar a exibição de timestamps.
 Possibilidades:
 Documentar campos: Explica o uso ou a origem dos dados.
 Facilitar entendimento para novos usuários: Indica como o campo deve ser interpretado.
-
 
 ## 7.8 Laboratório : Criando Gráficos no Lens
 
@@ -451,7 +455,8 @@ Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um d
 Primeiro, precisamos baixar o dataset que será usado para criar os gráficos. Siga os passos abaixo:
 
 ## 7.8.1.1 Acesse o link para download do dataset:
-   - **Dataset:** [Conflitos no Brasil](https://github.com/tornis/datasets/raw/refs/heads/master/brazil_conflict.zip).
+
+ **Dataset:** [Conflitos no Brasil](https://github.com/tornis/datasets/raw/refs/heads/master/brazil_conflict.zip).
 
 ## 7.8.1.2 Download: brazil_conflict.zip
 
@@ -466,6 +471,7 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
 ![image](https://github.com/user-attachments/assets/f51f7197-0cdd-476c-859c-d8fd6317dc5a)
 
 ## 7.8.1.5 **Abrir o Data Visualizer**:
+
    - Dentro da seção de **Machine Learning**, clique em **File** em Data Visualizer.
 ![image](https://github.com/user-attachments/assets/d85e945f-755a-4158-9aef-ceda16a1951e)
    - Selecione a opção **Importar dados de um arquivo**.
@@ -473,26 +479,29 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
    - Clique no botão **** e selecione o arquivo **Brazil Political Violence and Protests Dataset.csv** que foi extraído do arquivo zip.
 
 ## 7.8.1.6 **Visualizar os dados**:
+
    - Após o upload, o Data Visualizer irá analisar o CSV e mostrar uma prévia dos dados. Verifique se os dados foram carregados corretamente. Você verá as colunas do CSV como `ACTOR1`, `ACTOR2`, `COUNTRY`, `EVENT_DATE`,`FATALITIES`, etc.
    - O Kibana detecta automaticamente os tipos de dados para cada coluna, como datas, números e strings.
 ![image](https://github.com/user-attachments/assets/745fd8b7-0c5f-4102-bda7-98c67875a03c)
 
 ## 7.8.1.7. **Configurar o índice**:
+
    - Selecione a aba **Advanced** e escolha o nome do índice no campo **Index name**. Por exemplo, insira **brasil-eventos** como o nome do índice.
    - Verifique as configurações automáticas de mapeamento que o Kibana sugeriu. Vamos ajustar o mapeamento e Ingest Pipeline conforme a figura abaixo substituindo o nome "location" para geo_location e altere o type dos campos ACTOR1 e ACTOR2 no mapeamento para "Keyword", também acrescente o DATA_EVENTO no mapeamento e acrescente no Pipeline de ingestão o processor date para converter o campo EVENT_DATE para data como o Target DATA_EVENTO conforme exmplo da figura abaixo.
 ![image](https://github.com/user-attachments/assets/79418a1d-841f-4e87-81cd-618f578d7ff2)
 
 ## 7.8.1.8. **Iniciar a importação**:
+
    - Clique em **Importar** para começar a importação dos dados. O Kibana criará um índice no Elasticsearch e carregará os dados nele.
    - Se tudo correr bem, você verá a seguinte tela de sucesso:
 ![image](https://github.com/user-attachments/assets/2ebbb1d4-6f51-4584-a7cf-6499581f2a8e)
 
 ## 7.8.1.9 **Verificar o índice**:
+
    - Após a importação, vá até o **Managemento>Index Management** no Kibana e verifique se o índice **brasil-eventos** foi criado.
    - Você pode navegar pelos dados para confirmar que as colunas e registros estão corretamente mapeados.
 
 ![image](https://github.com/user-attachments/assets/85daea6d-65b8-4efb-9b17-34da3e1c0feb)
-
 
 ## 7.8.1.10. File stats
 
