@@ -90,7 +90,7 @@ https://www.kaggle.com/datasets/vagnerbessa/average-car-prices-bazil/code
 
 ![image](https://github.com/user-attachments/assets/6dba789f-ba9a-488c-b8db-c9c4972c5f6e)
 
-### 7.6.2 Layout do arquivo de trabalho. 
+## 7.6.2 Layout do arquivo de trabalho. 
 
 - Descrição Geral 
 
