@@ -1,4 +1,4 @@
-### Introdução
+## 7.1  Introdução
 
 Nosso objetivo é que iniciemos nossas atividades de análise. Nesse contexto estaremos trabalhando com o Kibana. Segue abaixo a relação das principais etapas que precisam ser concluídas para o desenvolvimento do nosso laboratório. 
 
@@ -23,7 +23,7 @@ Nosso objetivo é que iniciemos nossas atividades de análise. Nesse contexto es
 
 Devemos partir do princípio das relações entre o kibana e os índices que serão analisados, podendo ser apenas um ou quantos índices estiverem relacionados com a atividade de análise. 
 
-Tela de boas vindas do kibana
+## 7.2 Boas vindas do kibana
 
 ![image](https://github.com/user-attachments/assets/432396d7-36ae-494b-9060-e64aaace41ba)
 
@@ -33,7 +33,7 @@ O **Kibana** é uma ferramenta essencial no Elastic Stack, projetada para visual
 As principais características do Kibana incluem a capacidade de criar gráficos em tempo real, personalizar dashboards para diferentes necessidades, e utilizar diversas ferramentas de visualização, como o **Lens**, **Maps**, **Canvas**, e os próprios **Dashboards**.
 
 
-#### 7.1 Lens
+## 7.3 Lens
 
 O **Kibana Lens** é uma ferramenta de visualização altamente intuitiva, projetada para que usuários possam criar gráficos de maneira rápida e flexível. A interface drag-and-drop (arrastar e soltar) facilita a construção de visualizações de dados complexas sem a necessidade de conhecimento profundo de consulta ou de linguagens específicas.
 
@@ -43,7 +43,7 @@ O **Kibana Lens** é uma ferramenta de visualização altamente intuitiva, proje
 
 O Lens é ideal para usuários que precisam criar gráficos rapidamente sem precisar escrever consultas complexas, mas também é robusto o suficiente para aqueles que desejam fazer análises mais detalhadas.
 
-#### 7.2 Maps
+## 7.4 Maps
 
 O **Kibana Maps** permite a visualização de dados geoespaciais, tornando-o uma ferramenta poderosa para explorar informações que incluem coordenadas geográficas. Ele é ideal para monitoramento de ativos, análise de dados espaciais e acompanhamento de eventos em locais específicos.
 
@@ -53,7 +53,7 @@ O **Kibana Maps** permite a visualização de dados geoespaciais, tornando-o uma
 
 O Kibana Maps é extremamente útil para empresas que monitoram dados distribuídos geograficamente, como redes de distribuição de produtos, segurança pública ou operações logísticas.
 
-#### 7.3 Canvas
+## 7.5 Canvas
 
 O **Kibana Canvas** é uma ferramenta visual avançada que permite criar apresentações ricas e interativas, utilizando dados em tempo real do Elasticsearch. Ele é ideal para a criação de **dashboards personalizados e infográficos** com um alto grau de flexibilidade e personalização gráfica.
 
@@ -63,7 +63,7 @@ O **Kibana Canvas** é uma ferramenta visual avançada que permite criar apresen
 
 O Canvas é ideal para criar relatórios e painéis executivos com alto impacto visual, combinando dados e design gráfico em um só lugar.
 
-#### 7.4 Dashboards
+## 7.6 Dashboards
 
 Os **Dashboards** no Kibana são uma das suas funcionalidades mais poderosas, permitindo que você combine várias visualizações (gráficos, mapas, tabelas) em um único painel interativo. Eles são utilizados para monitorar dados em tempo real e fornecer insights rápidos para diferentes públicos.
 
@@ -71,7 +71,7 @@ Os **Dashboards** no Kibana são uma das suas funcionalidades mais poderosas, pe
 - **Interatividade**: Dashboards no Kibana são interativos, permitindo que os usuários apliquem filtros dinâmicos e explorem os dados em diferentes perspectivas.
 - **Compartilhamento**: Os dashboards podem ser facilmente compartilhados com outros usuários ou exportados, facilitando a colaboração e a análise de dados em equipe.
 
-### Iniciando laboratório: 
+## 7.6.1 Iniciando laboratório: 
 
 Para a execução da nossa atividades estaremos trabalhando com o DATASE < brazil_car_price.zip >. Essa fonte de dados contém dados referente os preços médios de carros no Brasil, extraído da Tabela FIPE, estaremos trabalhando com uma fonte de 2022. Base nacional com os preços de veículos novos e usados. Incluindo informações do tipo: 
 
@@ -90,9 +90,9 @@ https://www.kaggle.com/datasets/vagnerbessa/average-car-prices-bazil/code
 
 ![image](https://github.com/user-attachments/assets/6dba789f-ba9a-488c-b8db-c9c4972c5f6e)
 
-Entendendo o layout do arquivo de trabalho. 
+### 7.6.2 Layout do arquivo de trabalho. 
 
-Descrição Geral 
+- Descrição Geral 
 
 O dataset contém informações sobre veículos no Brasil, com dados estruturados em várias categorias que auxiliam na análise de preços médios de carros. Ele é útil para estudos de mercado, avaliação de veículos usados e novos, e análise de tendências de preços no setor automobilístico
 
@@ -106,20 +106,20 @@ O dataset contém informações sobre veículos no Brasil, com dados estruturado
 | **Preço Médio**   | Valor médio de mercado do veículo no ano correspondente.                                      |
 | **Código FIPE**   | Código único para cada combinação de marca, modelo e ano, usado para consultas na Tabela FIPE. |
 
-Suas possíveis aplicações podem ser:
+- Suas possíveis aplicações podem ser:
 
 - Estudos de Mercado: Análise de tendências de preços de veículos por ano, marca ou modelo.
 - Avaliação de Veículos: Determinar o valor médio de um veículo específico para compra, venda ou seguro.
 - Previsões e Modelagens: Usado em modelos de machine learning para prever preços com base em características como ano, combustível e marca.
 - Consultas e Referências: Ferramenta essencial para concessionárias, seguradoras e consumidores finais.
 
-1. Estrutura e Utilidade do Dataset
+## 7.6.3. Estrutura e Utilidade do Dataset
 
 Organização e Clareza: O dataset parece bem estruturado, com colunas claras e intuitivas, o que facilita a análise e a exploração dos dados.
 Abrangência: Com informações como marca, modelo, ano, combustível e câmbio, é possível realizar análises ricas sobre o mercado automotivo brasileiro.
 Relevância: A presença do código FIPE, um identificador único, permite o cruzamento com outras bases de dados ou verificações mais precisas.
 
-2. Possibilidades de Análises Estatísticas
+## 7.6.3.1. Possibilidades de Análises Estatísticas
 
 - Tendência de Preços por Ano:
 - Identificar a desvalorização média de veículos conforme o ano do modelo.
@@ -128,7 +128,7 @@ Relevância: A presença do código FIPE, um identificador único, permite o cru
 - Analisar a diferença de preço entre carros que utilizam gasolina, diesel, etanol ou outras opções.
 - Identificar quais combustíveis estão associados aos veículos de maior ou menor valor médio.
 
-Impacto do Tipo de Câmbio:
+## 7.6.3.2 Impacto do Tipo de Câmbio:
 
 - Comparar preços entre veículos com transmissão manual e automática.
 - Avaliar a evolução do mercado em termos de preferência por câmbios automáticos.
@@ -136,15 +136,15 @@ Impacto do Tipo de Câmbio:
 - Determinar quais marcas e modelos possuem o maior preço médio. 
 - Identificar padrões de desvalorização entre diferentes fabricantes.
 
-3. Possíveis Insights de Mercado
+## 7.6.3.3 Possíveis Insights de Mercado
  Preferências do Mercado: A distribuição de dados entre marcas e modelos pode indicar quais fabricantes dominam o mercado.
 
-Segmentação por Preço:
+- Segmentação por Preço:
 
 - Classificar veículos em categorias (popular, intermediário, premium) com base no preço médio.
 - Efeito da Idade do Veículo: Identificar os anos mais comuns em que veículos desvalorizam significativamente.
 
-4. Limitações e Validações Necessárias
+## 7.6.3.4 Limitações e Validações Necessárias
 
 - Verificação de Dados Faltantes ou Inconsistentes:
 - Checar se há valores ausentes ou anômalos, como preços muito baixos ou excessivamente altos.
@@ -153,7 +153,7 @@ Atualidade dos Dados:
 
 Verificar se os preços médios estão atualizados ou se representam apenas um ano específico.
 
-5. Análises Avançadas
+## 7.6.3.5. Análises Avançadas
 
 Com técnicas analíticas mais elaboradas, podemos:
 
@@ -175,34 +175,34 @@ Apenas para que tenhamos uma visão geral das análises possíveis, abaixo está
 | max                 | R$ 550.000,00      | Maior preço médio encontrado no dataset.                                                   |
 
 
-### Importação e dados com a criação de índice
+## 7.7 Importação e dados com a criação de índice
 
-1 - Na opção de menu do kibana selecione Machine Learning 
+## 7.7.1 Na opção de menu do kibana selecione Machine Learning 
 
 
 ![image](https://github.com/user-attachments/assets/ad832ebe-6153-49e2-a543-210516bd3ca0)
 
 
-2 - Na página Machine Learning  temos acesso ao Data Visualizer
+## 7.7.2 Na página Machine Learning  temos acesso ao Data Visualizer
 
 A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados, analisando as métricas e os campos em um arquivo de log ou em um índice Elastisearch existente.
 
 
-3 - Selecione a opção "Select file"
+## 7.7.3 Selecione a opção "Select file"
 
 ![image](https://github.com/user-attachments/assets/f949f3ba-f363-4760-afb1-5e51ec1a3df9)
 
-4 - Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
+## 7.7.4  Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
 
 
 ![image](https://github.com/user-attachments/assets/95b388f5-efdf-4d8a-87e4-79d71a1aa316)
 
-5 - Tela de Data Visualizer
+## 7.7.5 Tela de Data Visualizer
 
 
 ![image](https://github.com/user-attachments/assets/e95ae893-ed24-47f3-a6dd-25b86fa63e7d)
 
-6 - Sumário de importação 
+## 7.7.6  Sumário de importação 
 
 ![image](https://github.com/user-attachments/assets/267d26d3-74a0-4b40-a05f-4edb5623cced)
 
@@ -210,21 +210,21 @@ Importante ressaltar o fato de que o processo de importação realizou prelimina
 
 ![image](https://github.com/user-attachments/assets/924b7731-06f1-4bd1-b457-f7bd257d2db1)
 
-Breve descrição: 
+ - Breve descrição: 
 
 A estatística descritiva tem como objetivo coletar, organizar, resumir e apresentar dados de forma clara e objetiva, utilizando tabelas, gráficos e medidas numéricas como média, mediana, desvio padrão, percentis e amplitude. Seu objetivo é descrever as principais características de um conjunto de dados, permitindo uma compreensão inicial dos padrões e tendências presentes, sem fazer inferências ou previsões sobre uma população maior. É amplamente utilizada como etapa preliminar em análises mais complexas.
 
-7 - Outras análises 
+- Outras análises 
 
 ![image](https://github.com/user-attachments/assets/63cb5b79-7377-4802-a6a6-f4ba9188f14a)
 
-8 - Importando efetivamente nosso Dataset
+## 7.7.8 Importando efetivamente nosso Dataset
 
 
 ![image](https://github.com/user-attachments/assets/6b701998-c6bd-492b-8572-6195abfd6a59)
 
 
-9 - Opção Advanced
+## 7.7.9  Opção Advanced
 
 Se dermos uma olhada na opção "Advanced" serão apresentada algumas opções tais como: 
 
@@ -235,14 +235,14 @@ Se dermos uma olhada na opção "Advanced" serão apresentada algumas opções t
 ![image](https://github.com/user-attachments/assets/13f31292-fbb1-48a1-badd-40a4e072bf7f)
 
 
-10 - Fluxo de importação 
+## 7.7.10  Fluxo de importação 
 
 Para nosso laboratório deverão ser importados, um total de 600.000 registros aproximadamente
 
 ![image](https://github.com/user-attachments/assets/f4d5923f-14c1-4fe6-85dc-6eb87f1d2463)
 
 
-11 - Descrição
+## 7.7.11  Descrição
 
 - Index Management
 
@@ -279,34 +279,33 @@ Saída (output):
 
 Definir o destino dos logs, como Elasticsearch, Logstash ou outro endpoint.
 
-12 - Vamos dar uma olhada no Filebeat configuration
+## 7.7.12 Vamos dar uma olhada no Filebeat configuration
 
 ![image](https://github.com/user-attachments/assets/526c6e40-e537-48c6-b3da-3ff206d70d43)
 
-13 - Criação dos Painéis
+## 7.7.13 Criação dos Painéis
 
 Estaremos a partir deste ponto criando nossos painéis a partir dos dados que foram importados, faremos algumas descobertas, estaremos utilizado o Discovery. Para que possamos executar nossa atividades será necessário a criação do nosso Data View. O Data View é o que faz o link entre o kibana e ao índice ou aos índices, para que possamos construir nossas análises através do Data View. 
 
-
-14 - Data View
+## 7.7.14 Data View
 
 Siga o fluxo:
 
 ![image](https://github.com/user-attachments/assets/a22eac69-df8a-4d4b-b8f2-af3dfa826d1f)
 
-14.1 Criando Data View
+## 7.7.14.1 Criando Data View
 
 Selecione a opção : Create Data View
 
 ![image](https://github.com/user-attachments/assets/784a98b3-af08-448c-8af3-fcb677b0bc4c)
  
-14.2  Tela de criação do Data View
+## 7.7.14.2  Tela de criação do Data View
 
 Na criação do Nosso Data View será necessário que façamos a identificação do Data View e o seu Index pattern
 
 ![image](https://github.com/user-attachments/assets/8197760a-ff1b-43eb-a3c5-a23c487343ba)
 
-14.3 Leitura do Mapping 
+## 7.7.14.3 Leitura do Mapping 
 
 Assim que salvo o arquivo o kibana fará uma leitura do Mapping do Data View
 
@@ -334,7 +333,7 @@ Apenas para que você se familiarize com os atributos, segue a tabela com a trad
 | year_model             | Ano do modelo            |
 | year_of_reference      | Ano de referência        |
 
-14.4 Ajustes possíveis no Data View
+## 7.7.14.4 Ajustes possíveis no Data View
 
 Vamos criar o seguinte cenário: 
 
@@ -344,7 +343,7 @@ Como estaremos visualizado os dados no Discovery o link criou a relação com a 
 
 ![image](https://github.com/user-attachments/assets/fb04f88d-2a6d-40f9-bfe9-6618cda7f7f1)
 
-14.5 Visualizando dados no Discover
+## 7.7.14.5 Visualizando dados no Discover
 
 No menu principal selecione a opção Discovery. 
 
@@ -363,7 +362,7 @@ Vamos dar uma olhada na estrutura de colunas que foram utilizadas para visualiza
 
 Nota: Ao selecionar a opção de brand você será direcionado para o site da referência pois ele se transformou em um link conforme nossas configurações. 
 
-14.6 Editando Data Viewer ( year_model ) 
+## 7.7.14.6 Editando Data Viewer ( year_model ) 
 
 Partindo do pressuposto que já entendemos como editar os atributos, ou seja, nossas colunas do Data Viewer, Vamos editar o campo: year_model 
 
@@ -417,7 +416,7 @@ Sobre as principais implementações de Set Custom Label, Set Custom Description
 
 O Kibana oferece opções de personalização de campos no Data View, permitindo que você ajuste a apresentação e usabilidade dos dados para melhor análise e interpretação. Vamos detalhar as possibilidades de cada configuração com exemplos
 
-1. Set Custom Label
+## 7.7.14.7 Set Custom Label
 Define um rótulo personalizado para os campos exibidos nas visualizações do Kibana, substituindo o nome original do campo.
 
 Possibilidades:
@@ -426,7 +425,7 @@ Contextualizar campos: Adiciona mais clareza sobre o propósito do dado.
 
 ![image](https://github.com/user-attachments/assets/dd6f89cf-56d6-431b-b248-59f7fe7ffa51)
 
-2. Set Custom Description
+## 7.7.14.8. Set Custom Description
 Adiciona uma descrição informativa para os campos, que aparece como uma dica para os usuários ao interagir com o campo no Discover ou ao criar visualizações.
 
 ![image](https://github.com/user-attachments/assets/86708d88-22b0-46e0-a547-cec2bcba0199)
@@ -443,57 +442,57 @@ Documentar campos: Explica o uso ou a origem dos dados.
 Facilitar entendimento para novos usuários: Indica como o campo deve ser interpretado.
 
 
-### 7.5 Laboratório : Criando Gráficos no Lens
+## 7.8 Laboratório : Criando Gráficos no Lens
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
 
-#### 7.5.1 Download do dataset
+## 7.8.1 Download do dataset
 
 Primeiro, precisamos baixar o dataset que será usado para criar os gráficos. Siga os passos abaixo:
 
-1. Acesse o link para download do dataset:
+## 7.8.1.1 Acesse o link para download do dataset:
    - **Dataset:** [Conflitos no Brasil](https://github.com/tornis/datasets/raw/refs/heads/master/brazil_conflict.zip).
 
-2. Baixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
+## 7.8.1.2. Baixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
 
-#### 7.5.2 Importar o dataset no Kibana usando o Data Visualizer
+## 7.8.1.3  Importar o dataset no Kibana usando o Data Visualizer
 
 O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a importação de arquivos CSV para análise. Vamos utilizá-la para importar o dataset que baixamos. Siga os passos abaixo:
 
-1. **Acesse o Kibana**:
+## 7.8.1.4. **Acesse o Kibana**:
    - No painel do Kibana, acesse o menu lateral esquerdo e clique em **Machine Learning**.
 ![image](https://github.com/user-attachments/assets/f51f7197-0cdd-476c-859c-d8fd6317dc5a)
 
-2. **Abrir o Data Visualizer**:
+## 7.8.1.5 **Abrir o Data Visualizer**:
    - Dentro da seção de **Machine Learning**, clique em **File** em Data Visualizer.
 ![image](https://github.com/user-attachments/assets/d85e945f-755a-4158-9aef-ceda16a1951e)
    - Selecione a opção **Importar dados de um arquivo**.
 ![image](https://github.com/user-attachments/assets/5469871f-3dda-488d-9965-105c80e96dd1)
    - Clique no botão **** e selecione o arquivo **Brazil Political Violence and Protests Dataset.csv** que foi extraído do arquivo zip.
 
-3. **Visualizar os dados**:
+## 7.8.1.6 **Visualizar os dados**:
    - Após o upload, o Data Visualizer irá analisar o CSV e mostrar uma prévia dos dados. Verifique se os dados foram carregados corretamente. Você verá as colunas do CSV como `ACTOR1`, `ACTOR2`, `COUNTRY`, `EVENT_DATE`,`FATALITIES`, etc.
    - O Kibana detecta automaticamente os tipos de dados para cada coluna, como datas, números e strings.
 ![image](https://github.com/user-attachments/assets/745fd8b7-0c5f-4102-bda7-98c67875a03c)
 
-4. **Configurar o índice**:
+## 7.8.1.7. **Configurar o índice**:
    - Selecione a aba **Advanced** e escolha o nome do índice no campo **Index name**. Por exemplo, insira **brasil-eventos** como o nome do índice.
    - Verifique as configurações automáticas de mapeamento que o Kibana sugeriu. Vamos ajustar o mapeamento e Ingest Pipeline conforme a figura abaixo substituindo o nome "location" para geo_location e altere o type dos campos ACTOR1 e ACTOR2 no mapeamento para "Keyword", também acrescente o DATA_EVENTO no mapeamento e acrescente no Pipeline de ingestão o processor date para converter o campo EVENT_DATE para data como o Target DATA_EVENTO conforme exmplo da figura abaixo.
 ![image](https://github.com/user-attachments/assets/79418a1d-841f-4e87-81cd-618f578d7ff2)
 
-6. **Iniciar a importação**:
+## 7.8.1.8. **Iniciar a importação**:
    - Clique em **Importar** para começar a importação dos dados. O Kibana criará um índice no Elasticsearch e carregará os dados nele.
    - Se tudo correr bem, você verá a seguinte tela de sucesso:
 ![image](https://github.com/user-attachments/assets/2ebbb1d4-6f51-4584-a7cf-6499581f2a8e)
 
-7. **Verificar o índice**:
+## 7.8.1.9 **Verificar o índice**:
    - Após a importação, vá até o **Managemento>Index Management** no Kibana e verifique se o índice **brasil-eventos** foi criado.
    - Você pode navegar pelos dados para confirmar que as colunas e registros estão corretamente mapeados.
 
 ![image](https://github.com/user-attachments/assets/85daea6d-65b8-4efb-9b17-34da3e1c0feb)
 
 
-8. File stats
+## 7.8.1.10. File stats
 
 No Elasticsearch, _file_stats ou "File Stats" refere-se a uma funcionalidade que fornece estatísticas sobre o uso do armazenamento em disco por parte do Elasticsearch. Ele é usado para monitorar como os arquivos e índices estão ocupando o armazenamento nos nós do cluster. 
 
@@ -533,6 +532,6 @@ Interpretação para os Top 10:
 Os dados apresentam uma grande disparidade entre os primeiros colocados e os últimos, com valores do topo muito mais elevados em comparação com os demais.
 Pode ser indicativo de um efeito de concentração, onde os maiores valores são dominantes (por exemplo, um ou dois elementos superam significativamente os outros).
 
-#### 7.5.3 Próximos Passos
+## 7.9 Próximos Passos
 
 Agora que o dataset foi importado com sucesso para o Elasticsearch, você está pronto para configurar o Data View para permitir a criação de Dashboards e Gráficos no Lens. No próximo laboratório, vamos explorar como configurar um **Data View** para permitir a análise dos conflitos no Brasil ao longo do tempo.
