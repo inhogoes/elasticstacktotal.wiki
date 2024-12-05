@@ -149,6 +149,8 @@ A análise de texto no Elasticsearch é um processo fundamental que transforma t
 
 ![Analyzers Elastic](https://codingexplained.com/wp-content/uploads/Analyzer-flow-1024x326.png)
 
+Link oficial para Builti-in analyzer reference
+https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html?ref=lucassaldanha.com
 
 Um analyzer no Elasticsearch é uma ferramenta que encapsula o processo de análise de texto, combinando três componentes principais: o tokenizer e, opcionalmente, vários token filters e character filters.
 
