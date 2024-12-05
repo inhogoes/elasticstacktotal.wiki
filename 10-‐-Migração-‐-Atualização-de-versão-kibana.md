@@ -36,7 +36,7 @@
 
 ![image](https://github.com/user-attachments/assets/f357d40b-46de-4f5b-aa19-54b609d6941a)
 
-A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
+A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estará realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
 
 | Passo       | Sintaxe do comando       | Resultado esperado      |
 |----------------|----------------|----------------|
@@ -44,6 +44,11 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 02    | pwd     | Mostra o diretório corrente.    |
 | 03    |wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz   | Download da versão de trabalho do elasticsearch    |
 | 04   | wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz   | Descompactando o arquivo binário do elasticsearch   |
+
+Nosso laboratório está sendo executado a partir da perspectiva de trabalho do diretório /opt/elastic. 
+
+![image](https://github.com/user-attachments/assets/8a163dab-b7d3-4432-b917-8a6077a1afae)
+
 
 **Passo: 01**
 ```bash
@@ -59,5 +64,12 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-l
 **Passo: 03**
 ```bash
 wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz
+```
+
+**Passo:04**
+Descompactar o arquivo elasticsearch-8.15.1-linux-x86_64.tar.gz no diretório: /opt/elastic
+
+```bash
+$ tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz
 ```
 
