@@ -29,7 +29,6 @@
 |                         |                                                                                                          | - Prevenção da exclusão de políticas de agentes com agentes inativos a partir da interface do usuário.  |
 
 
-
 ## Modelo 
 
 ## ** Baixando o binário da instalação kibana**
@@ -67,6 +66,7 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x8
 ```
 
 **Passo: 04**
+
 Descompactar o arquivo elasticsearch-8.15.1-linux-x86_64.tar.gz no diretório: /opt/elastic
 
 ```bash
@@ -112,10 +112,27 @@ Nessa fase do processo estaremos gerando um cópia de duas pastas, são elas: da
 ![image](https://github.com/user-attachments/assets/445deedf-41b6-4728-ad18-fd1b21fb34b3)
 
 ```bash
-
-
+cp -ra data ../elastic-instancia1.8.15
 
 ```
+** Passo: 11** 
+Copiando a pasta config
 
- 
+```bash
+cp -ra config ../elastic-instancia1.8.15
+
+``` 
+
+** Passo: 12**
+
+```
+cd /elastic-instancia1.8.15
+```
+
+** Passo: 13**
+Levantando a Instância
+
+```bash
+./bin/elasticsearch -p pid -d
+```
 
