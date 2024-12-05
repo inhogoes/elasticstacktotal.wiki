@@ -66,10 +66,56 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-l
 wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz
 ```
 
-**Passo:04**
+**Passo: 04**
 Descompactar o arquivo elasticsearch-8.15.1-linux-x86_64.tar.gz no diretório: /opt/elastic
 
 ```bash
-$ tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz
+tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz
 ```
+
+**Passo: 05
+```bash
+mv elasticsearch-8.15.1 elastic-instancia1.8.15
+
+```
+
+**Passo: 06
+```bash
+cd elstic-instancia1
+
+```
+
+** Passo: 07 **
+Pare a instancia 1
+```bash
+pkill -F pid
+
+```
+** Passo: 08 ** 
+Verificando se a instância está no ar
+
+```
+ss -lntp | grep 9200
+```
+
+** Passo: 09 **
+Resgatando o número do pid da instancia1. 
+
+```
+ps aux | grep instancia1
+```
+
+** Passo: 10 **
+
+Nessa fase do processo estaremos gerando um cópia de duas pastas, são elas: data e config. Nossa proposta é mover todas as configurações de elastic-instancia1 para a elastic-instancia1.8.15 
+
+![image](https://github.com/user-attachments/assets/445deedf-41b6-4728-ad18-fd1b21fb34b3)
+
+```bash
+
+
+
+```
+
+ 
 
