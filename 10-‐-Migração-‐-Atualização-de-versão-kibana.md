@@ -50,20 +50,14 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 su – elastic
 
 ```
-
 **Passo: 02**
-```bash
-pwd
-
-```
-**Passo: 03**
 ```bash
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz
 
 ```
 
-**Passo: 04**
+**Passo: 03**
 ```bash
 wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz
-
 ```
+
