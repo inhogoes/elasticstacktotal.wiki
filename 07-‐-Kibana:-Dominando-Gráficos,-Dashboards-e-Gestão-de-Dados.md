@@ -453,7 +453,9 @@ Primeiro, precisamos baixar o dataset que será usado para criar os gráficos. S
 ## 7.8.1.1 Acesse o link para download do dataset:
    - **Dataset:** [Conflitos no Brasil](https://github.com/tornis/datasets/raw/refs/heads/master/brazil_conflict.zip).
 
-## 7.8.1.2. Baixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
+## 7.8.1.2 Download: brazil_conflict.zip
+
+aixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
 
 ## 7.8.1.3  Importar o dataset no Kibana usando o Data Visualizer
 
