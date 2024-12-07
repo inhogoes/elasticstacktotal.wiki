@@ -42,7 +42,8 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 01   | su – elastic    | Mudando para o usuário elastic   |
 | 02    | pwd     | Mostra o diretório corrente.    |
 | 03    |wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz   | Download da versão de trabalho do elasticsearch    |
-| 04   | wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz   | Descompactando o arquivo binário do elasticsearch   |
+| 04   | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz
+   | Descompactando o arquivo binário do elasticsearch   |
 
 Nosso laboratório está sendo executado a partir da perspectiva de trabalho do diretório /opt/elastic. 
 
