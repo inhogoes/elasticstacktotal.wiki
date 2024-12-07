@@ -124,7 +124,6 @@ cd elastic-instancia1
 Para que possamos parar a instancia1 vamos precisar que estejamos dentro do diretório da instancia1
 
 ** Passo: 07 **
-
 Também podemos verificar se a instancia1 está no ar
 
 ```bash
@@ -132,9 +131,11 @@ ps aux | grep instancia1
 ss -nltp | grep 9200
 
 ```
-Nota: Se houver informações a respeito da porta, temos que matar o processo com o número do pid:
- ``` pkill -9 pid < número do processo >
- ```
+Nota: Se houver informações a respeito da porta, temos que matar o processo com o número do pid
+
+```bash 
+pkill -9 pid < número do processo >
+```
 
 Pare a instancia 1
 ```bash
