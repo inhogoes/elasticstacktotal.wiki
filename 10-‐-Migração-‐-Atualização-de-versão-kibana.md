@@ -132,7 +132,9 @@ ps aux | grep instancia1
 ss -nltp | grep 9200
 
 ```
-Nota: Se houver informações a respeito da porta, temos que matar o processo com o número do pid ``` pkill -9 pid < número do processo > ```
+Nota: Se houver informações a respeito da porta, temos que matar o processo com o número do pid:
+ ``` pkill -9 pid < número do processo >
+ ```
 
 Pare a instancia 1
 ```bash
