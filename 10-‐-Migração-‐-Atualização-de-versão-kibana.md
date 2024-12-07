@@ -102,6 +102,8 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-l
 wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz
 ```
 
+Tabela de resumo
+
 | **Atualizando Instância 1**                                                                                              |
 |--------------------------------------------------------------------------------------------------------------------------|
 | **Número do Passo** | **Comando**                                                                                          | **Explicação do Comando**                                                                                                                                          |
@@ -117,7 +119,6 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x8
 | **Passo 12**         | `cd /elastic-instancia1.8.15`                                                                      | Navega para o diretório `elastic-instancia1.8.15`, onde a instância será iniciada.                                                                                 |
 | **Passo 13**         | `./bin/elasticsearch -p pid -d`                                                                    | Inicia a instância do Elasticsearch no modo daemon (`-d`) e salva o PID em um arquivo.                                                                             |
 | **Passo 14**         | `curl -u elastic -K -X GET 'https://localhost:9200/_cat/nodes'`                                    | Verifica se a instância está ativa, retornando informações sobre os nós configurados no cluster.                                                                   |
-
 
 
 **Passo: 04**
