@@ -187,3 +187,11 @@ Levantando a Instância
 ./bin/elasticsearch -p pid -d
 ```
 
+** Passo 14 **
+Verificando se a instância está no ar
+
+```bash
+curl -u elastic -K -X GET 'https://localhost:6200/_cat/nodes'
+
+```
+
