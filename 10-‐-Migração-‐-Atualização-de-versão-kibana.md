@@ -77,7 +77,9 @@ Se fizermos um upgrade dos binários no mesmo cluster e subir, automaticamente s
 
 ![image](https://github.com/user-attachments/assets/488f21f3-5184-4c53-b622-609a596b5527)
 
+Na seção 02 item  2.3.9 Verificando se todos os nodes estão ativos e funcionas, aprendemos como verificar se nossas instâncias estão no ar. 
 
+[Verificando se todos os nodes estão ativos e funcionais](#239-verificando-se-todos-os-nodes-estao-ativos-e-funcionais)
 
 
 ```bash
