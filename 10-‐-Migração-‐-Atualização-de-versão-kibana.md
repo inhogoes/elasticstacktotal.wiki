@@ -48,6 +48,32 @@ Nosso laboratório está sendo executado a partir da perspectiva de trabalho do 
 
 ![image](https://github.com/user-attachments/assets/8a163dab-b7d3-4432-b917-8a6077a1afae)
 
+Preparando o laboratório
+
+Antes de executarmos os passos da laboratório, vamos dar uma olhada na nossa infra estrutura. Demos ter em mente que o domínio da nossa infra estrutura é fundamental para o controle das atividades que estão sendo realizadas. Dessa forma teremos certeza de ao executarmos um comando, estamos cientes da sua aplicabilidade. 
+
+Memória: 
+
+O Elasticsearch trabalha com os arquivos de configuração de onde são retiradas instruções que viabilizam a sua execução. Vamos dar uma olhada no contexto do arquivo elasticsearcy.yml 
+
+Diretório: /elastic-instancia1/config $ cat elasticsearch.yml
+
+É muito importante relembra que este arquivo contem diversas configurações, porém a única que faz parte do processo do elastic é a parte de segurança. Estamos apenas reforçando os estabilidade os parâmetros de configuração dos arquivos no elasticsearch. 
+
+Esse tema tem o propósito de esclarecer que durante o um período de tempo eu posso conviver com duas versões do elasticsearch ao mesmo tempo. Dessa forma existe a possibilidade de escalonamento do elasticsearch até que o processo de migração seja concluído. 
+
+
+
+![image](https://github.com/user-attachments/assets/bf938faf-e60d-476d-a714-cb3884d16d97)
+
+
+```bash
+cat elasticsearch.yml 
+``` 
+
+
+
+
 
 **Passo: 01**
 ```bash
