@@ -67,27 +67,22 @@ Esse tema tem o propósito de esclarecer que durante o um período de tempo eu p
 
 Já adquirimos o conhecimento necessário para fazermos as diversas verificações a respeito da saúde do nosso cluster.  Um fato muito importante é que no processo de migração, nós não conseguimos restaurar snapshot de sistemas de versões diferentes.  Vejamos o seguinte cenário.
 
-
-Se fizermos um upgrade dos binários no mesmo cluster e subir, automaticamente são atualizados os índices. Nesse caso consigo realizar backup de sistema, os índices de negócio eu consigo restaurar em versões diferentes. Nesse contexto, no nosso laboratório vamos fazer uma atualização do nosso binário para vermos como funciona. 
-
 Importante: 
 
 A exemplo do filbeat, um snapshot que foi feito na versão 7.17 eu consigo restaurar na versão 7.15. Pois ele não representa um backup de sistema. 
 O shapshot do índice de sistema que envolve arquivos como .security, o .kibana, esses arquivos irão falhar. Eles existem que as versões sejam compatíveis. 
 
-
+Se fizermos um upgrade dos binários no mesmo cluster e subir, automaticamente são atualizados os índices. Nesse caso consigo realizar backup de sistema, os índices de negócio eu consigo restaurar em versões diferentes. Nesse contexto, no nosso laboratório vamos fazer uma atualização do nosso binário para vermos como funciona. 
 
 
 ![image](https://github.com/user-attachments/assets/488f21f3-5184-4c53-b622-609a596b5527)
 
 
+
+
 ```bash
 cat elasticsearch.yml 
 ``` 
-
-
-
-
 
 **Passo: 01**
 ```bash
