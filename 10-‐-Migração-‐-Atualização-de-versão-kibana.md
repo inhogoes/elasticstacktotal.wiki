@@ -79,8 +79,7 @@ Se fizermos um upgrade dos binários no mesmo cluster e subir, automaticamente s
 
 Na seção 02 item  2.3.9 Verificando se todos os nodes estão ativos e funcionas, aprendemos como verificar se nossas instâncias estão no ar. 
 
-[Verificando se todos os nodes estão ativos e funcionais](#239-verificando-se-todos-os-nodes-estao-ativos-e-funcionais)
-
+[Verificando se todos os nodes estão ativos e funcionais](https://github.com/tornis/elasticstacktotal/wiki/02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-do-Elastic-Stack#239-verificando-se-todos-os-nodes-est%C3%A3o-ativos-e-funcionas)
 
 ```bash
 cat elasticsearch.yml 
