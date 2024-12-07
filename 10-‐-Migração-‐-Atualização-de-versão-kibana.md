@@ -212,3 +212,9 @@ curl -u elastic -K -X GET 'https://localhost:9200/_cat/nodes'
 
 ```
 
+⚠️ ALERTA IMPORTANTE ⚠️
+
+Todos os passos descritos neste documento deverão ser repetidos também para a Instância 2 e para a Instância 3, garantindo que ambas sejam atualizadas corretamente até a finalização do processo de atualização do Kibana.
+
+Certifique-se de substituir os nomes dos diretórios e configurações conforme necessário para cada instância, mantendo a integridade do ambiente Elasticsearch durante a execução das atualizações.
+
