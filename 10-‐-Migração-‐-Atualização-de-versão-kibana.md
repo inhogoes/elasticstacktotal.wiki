@@ -43,7 +43,9 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 02    | pwd     | Mostra o diretório corrente.    |
 | 03    |wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz   | Download da versão de trabalho do elasticsearch    |
 | 04   | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz
-   | Descompactando o arquivo binário do elasticsearch   |
+   | Baixando a versão 8.12 do kibana|
+| 05   | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz
+   | Baixando a versão 8.15 kibana|
 
 Nosso laboratório está sendo executado a partir da perspectiva de trabalho do diretório /opt/elastic. 
 
@@ -220,15 +222,116 @@ Certifique-se de substituir os nomes dos diretórios e configurações conforme 
 
 Tabela de equivalência
 
-
-
 É muito importante que para o processo de migração, utilizamos as configurações de cada instancia. Conforme já foi demonstrados a estrutura de diretório dos arquivos de "config" e "data" foram copiados para a nova versão com o objetivo de manter a integridade das configurações iniciais. 
 
 ![image](https://github.com/user-attachments/assets/c5e98f73-d89c-4531-9e6f-4acf78977aba)
 
 Atualizando Kibana
 
+Download do kibana
+
 *** Passo 01 ***
+```bash
+wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz
+
+```
+
+*** Passo 02 ***
+Descompactando o kibana
+
+```bash
+tar zxfv kibana-8.1.15
+
+```
+
+*** Passo 03 ***
+Parando o kibana através do processo node
+
+Para identificar o processo do kibana basta utilizar o comando $ ps aux | grep node. A sintaxe do comando que identifica o node está disponível no diretório bin conforme descrição abaixo: 
+
+./bin/ ..node/bin/node .bin/ ..src/cli/dist
+
+![image](https://github.com/user-attachments/assets/c6c8c2e7-8f7a-4012-a8be-4eaa2438d881)
+
+```bash
+ps aux | grep node 
+```
+
+*** Passo 04 ***
+Ex: kill -9 << número >> do processo 
+
+````bash
+kil -9 4203
+```
+
+*** Passo 05 ***
+Movendo o kibana para kibana-8.12
+
+```
+mv kibana kibana-8.12
+
+```
+
+*** Passo 06 *** 
+Criando um link simbólico 
+Um link simbólico (ou symlink) é um tipo especial de arquivo que aponta para outro arquivo ou diretório. Ele funciona como um "atalho" que redireciona para o local original do recurso referenciado.
+
+```bash
+ln -s kibana-8.15.1 kibana
+
+```
+
+Os benefícios de um link simbólico de forma reduzida são:
+
+- Flexibilidade: Facilita alternar entre arquivos ou configurações sem mover ou copiar dados.
+- Organização: Permite gerenciar diretórios e arquivos de forma modular.
+- Facilidade de Atualização: Simplifica mudanças em versões ou configurações, apontando para novos locais.
+- Eficiência: Evita duplicação de arquivos, economizando espaço.
+- Manutenção Simples: Torna alterações e rollback rápidos e seguros.
+
+*** Passo 07 ***
+Copiando arquivos config
+
+```bash
+cp -ra ../kibana-8.12/config
+
+```
+
+*** Passo 08 ***
+Copiando diretório data
+
+```bash
+cp -ra ../kibana-8.12/data
+
+```
+
+Tabela de inicialização para todas as instâncias: 
+
+| **Instância**     | **Diretório**                             | **Comando de Inicialização**                          |
+|--------------------|-------------------------------------------|------------------------------------------------------|
+| Instância 1        | `/opt/elastic/elastic-instancia1.8.15/`   | `./bin/elasticsearch -p pid -d`                      |
+| Instância 2        | `/opt/elastic/elastic-instancia2.8.15/`   | `./bin/elasticsearch -p pid -d`                      |
+| Instância 3        | `/opt/elastic/elastic-instacia3.8.15/`    | `./bin/elasticsearch -p pid -d`                      |
+| Kibana             | `/opt/elastic/kibana/`                   | `./bin/kibana &`                                     |
+
+*** Passo 09 **
+```bash
+./bin/elasticsearch -p pid -d
+```
+
+*** Passo 10 ***
+```bash
+./bin/elasticsearch -p pid -d
+```
+
+*** Passo 11 ***
+```bash
+./bin/elasticsearch -p pid -d
+```
+
+
+
+
 
 
 
