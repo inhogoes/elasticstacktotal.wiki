@@ -329,6 +329,11 @@ Tabela de inicialização para todas as instâncias:
 ./bin/elasticsearch -p pid -d
 ```
 
+Correção do Stack Monitoring
+
+A correção do Stack Monitoring será abordada durante a execução do laboratório
+
+![image](https://github.com/user-attachments/assets/8af5458f-a073-4a3e-823c-b9e0f5d64c95)
 
 
 
