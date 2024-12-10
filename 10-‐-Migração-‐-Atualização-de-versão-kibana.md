@@ -261,7 +261,7 @@ ps aux | grep node
 
 Ex: kill -9 << número >> do processo 
 
-````bash
+```bash
 kil -9 4203
 ```
 
@@ -270,7 +270,6 @@ Movendo o kibana para kibana-8.12
 
 ```
 mv kibana kibana-8.12
-
 ```
 
 *** Passo 06 *** 
