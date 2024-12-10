@@ -125,19 +125,19 @@ tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz
 
 ```
 
-**Passo: 05
+**Passo: 05**
 ```bash
 mv elasticsearch-8.15.1 elastic-instancia1.8.15
 ```
 
-**Passo: 06
+**Passo: 06**
 ```bash
 cd elastic-instancia1
 
 ```
 Para que possamos parar a instancia1 vamos precisar que estejamos dentro do diretório da instancia1
 
-** Passo: 07 **
+**Passo: 07**
 Também podemos verificar se a instancia1 está no ar
 
 ```bash
@@ -158,21 +158,21 @@ pkill -9 pid < número do processo >
 pkill -F pid
 
 ```
-** Passo: 08 ** 
+**Passo: 08** 
 Verificando se a instância está no ar
 
 ```
 ss -lntp | grep 9200
 ```
 
-** Passo: 09 **
+**Passo: 09**
 Resgatando o número do pid da instancia1. 
 
 ```
 ps aux | grep instancia1
 ```
 
-** Passo: 10 **
+**Passo:10**
 
 Nessa fase do processo estaremos gerando um cópia de duas pastas, são elas: data e config. Nossa proposta é mover todas as configurações de elastic-instancia1 para a elastic-instancia1.8.15 
 
@@ -182,27 +182,27 @@ Nessa fase do processo estaremos gerando um cópia de duas pastas, são elas: da
 cp -ra data ../elastic-instancia1.8.15
 
 ```
-** Passo: 11** 
+**Passo: 11** 
 -- Copiando a pasta config
 
 ```bash
 cp -ra config ../elastic-instancia1.8.15
 ``` 
 
-** Passo: 12**
+**Passo: 12**
 
 ```
 cd /elastic-instancia1.8.15
 ```
 
-** Passo: 13**
+**Passo:13**
 Levantando a Instância
 
 ```bash
 ./bin/elasticsearch -p pid -d
 ```
 
-** Passo 14 **
+**Passo 14**
 Verificando se a instância está no ar
 
 ```bash
@@ -221,17 +221,17 @@ Tabela de equivalência
 
 ![image](https://github.com/user-attachments/assets/c5e98f73-d89c-4531-9e6f-4acf78977aba)
 
-## 10.6 Atualizando Kibana
+##10.6 Atualizando Kibana
 
 - Download do kibana
 
-*** Passo 01 ***
+**Passo 01 **
 ```bash
 wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz
 
 ```
 
-*** Passo 02 ***
+**Passo 02**
 - Descompactando o kibana
 
 ```bash
@@ -239,7 +239,7 @@ tar zxfv kibana-8.1.15
 
 ```
 
-*** Passo 03 ***
+**Passo 03**
 - Parando o kibana através do processo node
 
 Para identificar o processo do kibana basta utilizar o comando $ ps aux | grep node. A sintaxe do comando que identifica o node está disponível no diretório bin conforme descrição abaixo: 
@@ -252,7 +252,7 @@ Para identificar o processo do kibana basta utilizar o comando $ ps aux | grep n
 ps aux | grep node 
 ```
 
-*** Passo 04 ***
+**Passo 04**
 
 Ex: kill -9 << número >> do processo 
 
@@ -260,14 +260,14 @@ Ex: kill -9 << número >> do processo
 kil -9 4203
 ```
 
-*** Passo 05 ***
+**Passo 05**
 Movendo o kibana para kibana-8.12
 
 ```
 mv kibana kibana-8.12
 ```
 
-*** Passo 06 *** 
+**Passo 06** 
 Criando um link simbólico 
 Um link simbólico (ou symlink) é um tipo especial de arquivo que aponta para outro arquivo ou diretório. Ele funciona como um "atalho" que redireciona para o local original do recurso referenciado.
 
@@ -283,7 +283,7 @@ ln -s kibana-8.15.1 kibana
 - Eficiência: Evita duplicação de arquivos, economizando espaço.
 - Manutenção Simples: Torna alterações e rollback rápidos e seguros.
 
-*** Passo 07 ***
+**Passo 07**
 Copiando arquivos config
 
 ```bash
@@ -291,7 +291,7 @@ cp -ra ../kibana-8.12/config
 
 ```
 
-*** Passo 08 ***
+**Passo 08**
 Copiando diretório data
 
 ```bash
@@ -308,30 +308,23 @@ cp -ra ../kibana-8.12/data
 | Instância 3        | `/opt/elastic/elastic-instacia3.8.15/`    | `./bin/elasticsearch -p pid -d`                      |
 | Kibana             | `/opt/elastic/kibana/`                   | `./bin/kibana &`                                     |
 
-*** Passo 09 **
+**Passo 09**
 ```bash
 ./bin/elasticsearch -p pid -d
 ```
 
-*** Passo 10 ***
+**Passo 10**
 ```bash
 ./bin/elasticsearch -p pid -d
 ```
 
-*** Passo 11 ***
+**Passo 11**
 ```bash
 ./bin/elasticsearch -p pid -d
 ```
 
-## 10.6.3 Correção do Stack Monitoring
+##10.6.3 Correção do Stack Monitoring
 
 A correção do Stack Monitoring será abordada durante a execução do laboratório
 
 ![image](https://github.com/user-attachments/assets/8af5458f-a073-4a3e-823c-b9e0f5d64c95)
-
-
-
-
-
-
-
