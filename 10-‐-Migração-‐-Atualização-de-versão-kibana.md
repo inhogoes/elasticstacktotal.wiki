@@ -218,3 +218,8 @@ Todos os passos descritos neste documento deverão ser repetidos também para a 
 
 Certifique-se de substituir os nomes dos diretórios e configurações conforme necessário para cada instância, mantendo a integridade do ambiente Elasticsearch durante a execução das atualizações.
 
+Tabela de equivalência
+
+É muito importante que para o processo de migração, utilizamos as configurações de cada instancia. Conforme já foi demonstrados a estrutura de diretório dos arquivos de "config" e "data" foram copiados para a nova versão com o objetivo de manter a integridade das configurações iniciais. 
+
+![image](https://github.com/user-attachments/assets/c5e98f73-d89c-4531-9e6f-4acf78977aba)
