@@ -61,7 +61,7 @@ O Elasticsearch trabalha com os arquivos de configuração de onde são retirada
 
 Diretório: /elastic-instancia1/config $ cat elasticsearch.yml
 
-É muito importante relembra que este arquivo contem diversas configurações, porém a única que faz parte do processo do elastic é a parte de segurança. Estamos apenas reforçando os estabilidade os parâmetros de configuração dos arquivos no elasticsearch. 
+É muito importante que, para o processo de migração, sejam utilizadas as configurações de cada instância. Conforme já foi demonstrado, a estrutura de diretórios dos arquivos de "config" e "data" foi copiada para a nova versão, com o objetivo de manter a integridade das configurações iniciais.
 
 Esse tema tem o propósito de esclarecer que durante o um período de tempo eu posso conviver com duas versões do elasticsearch ao mesmo tempo. Dessa forma existe a possibilidade de escalonamento do elasticsearch até que o processo de migração seja concluído. 
 
