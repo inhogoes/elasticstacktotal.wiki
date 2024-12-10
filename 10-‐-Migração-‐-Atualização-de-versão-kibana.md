@@ -221,9 +221,9 @@ Tabela de equivalência
 
 ![image](https://github.com/user-attachments/assets/c5e98f73-d89c-4531-9e6f-4acf78977aba)
 
-Atualizando Kibana
+## 10.6 Atualizando Kibana
 
-Download do kibana
+- Download do kibana
 
 *** Passo 01 ***
 ```bash
@@ -232,7 +232,7 @@ wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.ta
 ```
 
 *** Passo 02 ***
-Descompactando o kibana
+- Descompactando o kibana
 
 ```bash
 tar zxfv kibana-8.1.15
@@ -240,7 +240,7 @@ tar zxfv kibana-8.1.15
 ```
 
 *** Passo 03 ***
-Parando o kibana através do processo node
+- Parando o kibana através do processo node
 
 Para identificar o processo do kibana basta utilizar o comando $ ps aux | grep node. A sintaxe do comando que identifica o node está disponível no diretório bin conforme descrição abaixo: 
 
@@ -275,8 +275,7 @@ Um link simbólico (ou symlink) é um tipo especial de arquivo que aponta para o
 ln -s kibana-8.15.1 kibana
 
 ```
-
-Os benefícios de um link simbólico de forma reduzida são:
+## 10.6.1 Os benefícios de um link simbólico de forma reduzida são:
 
 - Flexibilidade: Facilita alternar entre arquivos ou configurações sem mover ou copiar dados.
 - Organização: Permite gerenciar diretórios e arquivos de forma modular.
@@ -300,7 +299,7 @@ cp -ra ../kibana-8.12/data
 
 ```
 
-Tabela de inicialização para todas as instâncias: 
+## 10.6.2 Tabela de inicialização para todas as instâncias: 
 
 | **Instância**     | **Diretório**                             | **Comando de Inicialização**                          |
 |--------------------|-------------------------------------------|------------------------------------------------------|
@@ -324,7 +323,7 @@ Tabela de inicialização para todas as instâncias:
 ./bin/elasticsearch -p pid -d
 ```
 
-Correção do Stack Monitoring
+## 10.6.3 Correção do Stack Monitoring
 
 A correção do Stack Monitoring será abordada durante a execução do laboratório
 
