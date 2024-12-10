@@ -28,7 +28,7 @@
 |                         |                                                                                                          | - Prevenção da exclusão de políticas de agentes com agentes inativos a partir da interface do usuário.  |
 
 
-## 10.4 ** Baixando o binário da instalação kibana**
+## 10.4 Baixando o binário da instalação kibana
 
 ![image](https://github.com/user-attachments/assets/f357d40b-46de-4f5b-aa19-54b609d6941a)
 
@@ -41,7 +41,6 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | 03           | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz` | Download da versão 8.15.1 do Elasticsearch.    |
 | 04           | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz`      | Download da versão 8.12 do Kibana.             |
 | 05           | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz`      | Download da versão 8.15 do Kibana.             |
-
 
 Nosso laboratório está sendo executado a partir da perspectiva de trabalho do diretório /opt/elastic. 
 
