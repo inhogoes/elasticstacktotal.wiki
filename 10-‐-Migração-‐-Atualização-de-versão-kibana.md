@@ -127,12 +127,12 @@ Descompactar o arquivo elasticsearch-8.15.1-linux-x86_64.tar.gz no diretório: /
 
 ```bash
 tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz
+
 ```
 
 **Passo: 05
 ```bash
 mv elasticsearch-8.15.1 elastic-instancia1.8.15
-
 ```
 
 **Passo: 06
@@ -154,9 +154,11 @@ Nota: Se houver informações a respeito da porta, temos que matar o processo co
 
 ```bash 
 pkill -9 pid < número do processo >
+
 ```
 
 Pare a instancia 1
+
 ```bash
 pkill -F pid
 
@@ -190,7 +192,6 @@ Copiando a pasta config
 
 ```bash
 cp -ra config ../elastic-instancia1.8.15
-
 ``` 
 
 ** Passo: 12**
@@ -211,7 +212,6 @@ Verificando se a instância está no ar
 
 ```bash
 curl -u elastic -K -X GET 'https://localhost:9200/_cat/nodes'
-
 ```
 
 ⚠️ ALERTA IMPORTANTE ⚠️
@@ -258,6 +258,7 @@ ps aux | grep node
 ```
 
 *** Passo 04 ***
+
 Ex: kill -9 << número >> do processo 
 
 ````bash
