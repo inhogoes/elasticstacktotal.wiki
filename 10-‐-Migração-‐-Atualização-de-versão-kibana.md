@@ -34,15 +34,14 @@
 
 A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estará realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
 
-| Passo       | Sintaxe do comando       | Resultado esperado      |
-|----------------|----------------|----------------|
-| 01   | su – elastic    | Mudando para o usuário elastic   |
-| 02    | pwd     | Mostra o diretório corrente.    |
-| 03    |wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz   | Download da versão de trabalho do elasticsearch    |
-| 04   | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz
-   | Baixando a versão 8.12 do kibana|
-| 05   | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz
-   | Baixando a versão 8.15 kibana|
+| **Passo**    | **Sintaxe do Comando**                                                                      | **Resultado Esperado**                          |
+|--------------|---------------------------------------------------------------------------------------------|------------------------------------------------|
+| 01           | `su – elastic`                                                                             | Mudança para o usuário `elastic`.              |
+| 02           | `pwd`                                                                                      | Mostra o diretório atual.                      |
+| 03           | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz` | Download da versão 8.15.1 do Elasticsearch.    |
+| 04           | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz`      | Download da versão 8.12 do Kibana.             |
+| 05           | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz`      | Download da versão 8.15 do Kibana.             |
+
 
 Nosso laboratório está sendo executado a partir da perspectiva de trabalho do diretório /opt/elastic. 
 
