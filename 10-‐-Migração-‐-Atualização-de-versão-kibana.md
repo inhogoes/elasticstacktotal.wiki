@@ -1,4 +1,4 @@
-## Introdução 
+## 10.1 Introdução 
 
 
 | **Alterações Principais**                                                      | **Versão 8.12**                                                                                      | **Versão 8.15**                                                                                      |
@@ -7,7 +7,7 @@
 | **Novos Recursos**                                                             | Melhorias no ES|QL, incluindo funcionalidades para consulta e edição direta no Dashboard.                       | Introdução do tipo de campo `semantic_text` para buscas semânticas e geração de embeddings.          |
 | **Correções de Bugs**                                                          | Solução de problemas em agregações, autenticação, autorização e estabilidade geral.                  | Resolução de falhas relacionadas a agregações, ES|QL e outros componentes.                            |
 
-## Previsão das alterações 8.16
+## 10.2 Previsão das alterações 8.16
 
 | **Melhorias**                                | **Descrição**                                                                                                                      |
 |----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
@@ -16,8 +16,7 @@
 | **Reciprocal Rank Fusion (RRF)**             | Implementação para uso em produção, permitindo a combinação de métodos de busca para resultados mais precisos e relevantes.        |
 | **Melhorias no Kibana Discover**             | Adaptação dinâmica de tabelas de dados no Discover com base no tipo de informação analisada, facilitando a exploração de dados.    |
 
-
-## Tabela de comparação da versão do Kibana
+## 10.3 Tabela de comparação da versão do Kibana
 
 | **Categoria**          | **Kibana 8.3.3**                                                                                          | **Kibana 8.12.1**                                                                                       |
 |-------------------------|----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
@@ -29,9 +28,7 @@
 |                         |                                                                                                          | - Prevenção da exclusão de políticas de agentes com agentes inativos a partir da interface do usuário.  |
 
 
-## Modelo 
-
-## ** Baixando o binário da instalação kibana**
+## 10.4 ** Baixando o binário da instalação kibana**
 
 ![image](https://github.com/user-attachments/assets/f357d40b-46de-4f5b-aa19-54b609d6941a)
 
@@ -51,11 +48,11 @@ Nosso laboratório está sendo executado a partir da perspectiva de trabalho do 
 
 ![image](https://github.com/user-attachments/assets/8a163dab-b7d3-4432-b917-8a6077a1afae)
 
-Preparando o laboratório
+## 10.5 Preparando o laboratório
 
 Antes de executarmos os passos da laboratório, vamos dar uma olhada na nossa infra estrutura. Demos ter em mente que o domínio da nossa infra estrutura é fundamental para o controle das atividades que estão sendo realizadas. Dessa forma teremos certeza de ao executarmos um comando, estamos cientes da sua aplicabilidade. 
 
-Memória: 
+## 10.5.1 Memória: 
 
 O Elasticsearch trabalha com os arquivos de configuração de onde são retiradas instruções que viabilizam a sua execução. Vamos dar uma olhada no contexto do arquivo elasticsearcy.yml 
 
@@ -104,7 +101,7 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-l
 wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz
 ```
 
-Tabela de resumo
+## 10.5.2 Tabela de resumo
                                                           |
 | **Número do Passo** | **Comando**                                                                                          | **Explicação do Comando**                                                                                                                                          |
 |----------------------|-----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -157,7 +154,7 @@ pkill -9 pid < número do processo >
 
 ```
 
-Pare a instancia 1
+-- Pare a instancia 1
 
 ```bash
 pkill -F pid
@@ -188,7 +185,7 @@ cp -ra data ../elastic-instancia1.8.15
 
 ```
 ** Passo: 11** 
-Copiando a pasta config
+-- Copiando a pasta config
 
 ```bash
 cp -ra config ../elastic-instancia1.8.15
