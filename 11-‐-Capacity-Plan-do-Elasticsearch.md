@@ -191,7 +191,7 @@ Monitoramento Contínuo:
 Use ferramentas como Elastic Stack Monitoring para ajustar o Capacity Plan com base no uso real.
 Essa abordagem garante que o Elasticsearch atenda às demandas de ingestão diária, mantendo desempenho e resiliência.
 
-## 11.5.2 Outro exemplo de cenário: 
+## 11.5.2 Cenário: 
 
 Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-requisitos da base de cálculo 
 
