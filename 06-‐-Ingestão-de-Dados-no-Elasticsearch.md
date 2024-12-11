@@ -142,6 +142,13 @@ tail -f 100 /var/log/sys
 
 ```
 
+- Verificando log: Syslog
+
+```bash
+tail -f 1000 /var/log/syslog | grep elastic
+
+```
+
 ## 6.2.2 Download do Kibana-8.15.1
 
 ```bash
