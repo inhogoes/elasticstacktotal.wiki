@@ -62,15 +62,27 @@ Nosso objetivo no laboratório a partir desse ponto será entender as funcionali
 
 - Faça o Download no diretório /tmp
 
+- Utilizando curl
    ```bash
    curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb
-   sudo dpkg -i filebeat-8.12.1-amd64.deb
+   sudo dpkg -i filebeat-8.15.1-amd64.deb
    ```
+- Utilizando    
+
+````bash
+  wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb
+  sudo dpkg -i filebeat-8.15.1-amd64.deb
+```
 
 2. **Instale o Metricbeat:**
 
    ```bash
    curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb
+   sudo dpkg -i metricbeat-8.15.1-amd64.deb
+   ```
+
+ ```bash
+   wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb
    sudo dpkg -i metricbeat-8.15.1-amd64.deb
    ```
 
