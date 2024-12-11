@@ -48,7 +48,7 @@ Logstash é uma ferramenta robusta de ingestão de dados que pode coletar, trans
 
 | **Software**    | **Comando para Download**                                                                                           | **Comando para Instalação**                        | **Versão do Linux**                           |
 |------------------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|-----------------------------------------------|
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz               | tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz | Linux genérico (Tarball)                     |
+| Elasticsearch    | wget https://artifacts.elastic.co/downloads<br>/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz               | tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz | Linux genérico (Tarball)                     |
 | Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-x86_64.rpm                        | sudo rpm -ivh elasticsearch-8.15.1-x86_64.rpm     | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
 | Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb                         | sudo dpkg -i elasticsearch-8.15.1-amd64.deb       | Debian/Ubuntu (DEB)                          |
 | Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz                             | tar -xzf kibana-8.15.1-linux-x86_64.tar.gz        | Linux genérico (Tarball)                     |
