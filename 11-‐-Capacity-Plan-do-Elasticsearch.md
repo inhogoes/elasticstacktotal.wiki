@@ -233,3 +233,57 @@ Vamos considerar que tenhamos uma quantidade de dados em GBs de ingestão diári
 
 ![image](https://github.com/user-attachments/assets/554dd949-0791-40ee-956e-41c23d7688de)
 
+Entendimento dos Parâmetros
+
+ngestão diária: 
+
+Passo 01:
+
+100 GB de dados ingeridos por dia. Representa o volume bruto de dados armazenado e gerenciado diariamente
+
+Passo 02:
+
+Dias de retenção: 10 dias 
+
+Total de dados armazenados: 100 GB x 10 dias = 1000GB. 
+
+Passo 03: Ratio: 16,32,64,128,256
+
+Fato que multiplica o volume de dados considerando réplicas e overhead
+
+Passo 04: 
+
+Memória RAM: 1 GB Gerencia 16 GB de ados. Necessita de RAM calcula com base no volume ajustado e capacidade de gerenciamento
+
+Cálculo para cada Ratio
+
+Passo 05: 
+
+Volume Ajustado ( GB ) 
+- Multiplica o total de dados ( 1000 GB ) pelo ratio. 
+- EXEMPLO (Ratio 16): 1000 X 016 = 16000 GB
+
+Passo 06: 
+
+**Interpretação dos dados: **
+
+Memória necessária (GB): 
+
+- Divide o volume ajustado pelo fator de Gerenciamento de RAM (16 GB/ dado por 1 GB de RAM)
+- Exemplo ( Ratio 16): 16000 / 16 = 1000 GB. 
+
+Volume Ajustado:
+
+Conforme o ratio aumenta, o volume total de dados gerenciados cresce, o que reflete em mais espaço para réplicas, índices derivados ou dados de backup.
+Memória Necessária:
+
+A quantidade de RAM necessária cresce proporcionalmente ao ratio e ao volume ajustado. Essa memória é essencial para manter o desempenho do cluster no tier HOT.
+Implicação na Infraestrutura:
+
+Ratios mais altos indicam maior necessidade de armazenamento e RAM, impactando diretamente os custos e a escalabilidade.
+A escolha do ratio deve considerar as demandas de desempenho, redundância, e tolerância a falhas.
+
+
+
+
+
