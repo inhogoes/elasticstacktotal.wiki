@@ -284,6 +284,13 @@ Implicação na Infraestrutura:
 Ratios mais altos indicam maior necessidade de armazenamento e RAM, impactando diretamente os custos e a escalabilidade.
 A escolha do ratio deve considerar as demandas de desempenho, redundância, e tolerância a falhas.
 
+| **Ratio** | **Volume Ajustado (GB)**      | **Cálculo do Volume**         | **Memória Necessária (GB)**      | **Cálculo da Memória**           | **Camada Aplicável** |
+|-----------|-------------------------------|--------------------------------|-----------------------------------|----------------------------------|----------------------|
+| **16**    | 16,000                        | \( 1000 \times 16 = 16,000 \)  | 1,000                            | \( \frac{16,000}{16} = 1,000 \)  | HOT                  |
+| **32**    | 32,000                        | \( 1000 \times 32 = 32,000 \)  | 2,000                            | \( \frac{32,000}{16} = 2,000 \)  | WARM                 |
+| **64**    | 64,000                        | \( 1000 \times 64 = 64,000 \)  | 4,000                            | \( \frac{64,000}{16} = 4,000 \)  | WARM                 |
+| **128**   | 128,000                       | \( 1000 \times 128 = 128,000 \)| 8,000                            | \( \frac{128,000}{16} = 8,000 \) | FROZEN               |
+| **256**   | 256,000                       | \( 1000 \times 256 = 256,000 \)| 16,000                           | \( \frac{256,000}{16} = 16,000 \)| FROZEN               |
 
 
 
