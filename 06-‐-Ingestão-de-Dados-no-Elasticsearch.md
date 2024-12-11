@@ -58,6 +58,8 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
 
 1. **Instale o Filebeat:**
 
+- Faça o Download no diretório /tmp
+
    ```bash
    curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.12.1-amd64.deb
    sudo dpkg -i filebeat-8.12.1-amd64.deb
