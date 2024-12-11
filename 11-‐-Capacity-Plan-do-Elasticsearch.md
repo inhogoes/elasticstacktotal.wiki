@@ -51,8 +51,6 @@ O planejamento da capacidade deve ser revisado periodicamente e ajustado com bas
 | **Escalabilidade**         | Capacidade de adicionar mais nós para atender ao aumento de dados ou carga de trabalho.                            | Evita gargalos no crescimento.     |
 | **Custo**                  | Planejamento do custo de hardware, cloud e manutenção para balancear orçamento e necessidades.                     | Garante viabilidade econômica.     |
 
-![image](https://github.com/user-attachments/assets/ab26b983-72c6-4603-b94f-0326252c84d8)
-
 
 Raiz: Elasticsearch
 O núcleo do sistema, representado na raiz da árvore, é o Elasticsearch, que fornece a base para todas as funcionalidades de ingestão, armazenamento, consulta e análise de dados.
@@ -103,4 +101,66 @@ Consultas (Full-Text ou Estruturadas).
 Análises Avançadas, como agregações.
 Visualizações em dashboards.
 Monitoramento do desempenho do cluster.
+
+Conceitos: Capacity Plan Elasticsearch
+
+Entendendo a fórmula: 
+
+A fórmula básica para planejar a capacidade (Capacity Plan) de um nó no Elasticsearch, considerando a demanda de carga de ingestão diária, deve levar em conta os seguintes fatores:
+
+Fórmula Básica:
+
+![image](https://github.com/user-attachments/assets/66542472-301b-4625-bf55-adece571ae13)
+Onde:
+
+C = Número estimado de nós necessários.
+D = Tamanho diário dos dados ingeridos (em GB ou TB).
+O = Overhead adicional (gerado por réplicas, metadados e overhead de armazenamento, geralmente de 10% a 20%).
+S = Capacidade de armazenamento efetiva por nó (em GB ou TB, considerando o espaço usado para shards primários e réplicas).
+R = Fator de replicação (quantidade de réplicas configuradas no cluster, por exemplo, 1 para uma réplica, 2 para duas réplicas).
+
+Passos para Aplicar a Fórmula:
+Determinar o Volume Diário de Dados (D):
+
+Estime a quantidade de dados ingeridos no Elasticsearch diariamente, incluindo índices e logs.
+Exemplo: 500 GB/dia.
+Incluir o Overhead (O):
+
+Considere os metadados, o overhead do Elasticsearch, e o espaço reservado para operações internas.
+Exemplo: 20% → 𝑂 = 0.2 
+
+Calcular a Capacidade de Armazenamento por Nó (S):
+
+Estime o espaço disponível em cada nó, descontando o sistema operacional e os limites de utilização.
+Exemplo: 2 TB disponíveis por nó.
+
+Definir o Fator de Replicação (R):
+
+Inclua o número de réplicas para redundância e disponibilidade.
+Exemplo: Uma réplica →  𝑅 = 2
+R=2 (shard primário + 1 réplica).
+Aplicar a Fórmula:
+
+Substitua os valores na fórmula para estimar 
+𝐶 C, o número de nós necessários.
+
+Exemplo
+
+![image](https://github.com/user-attachments/assets/55722b1e-1cc3-4d91-923c-5768e3319a64)
+
+Nesse caso, a ingestão diária pode ser atendida com um nó, mas seria necessário planejar para picos de carga e crescimento futuro.
+
+Considerações Adicionais:
+Capacidade de CPU e Memória:
+
+Além do armazenamento, avalie a carga de processamento (consultas por segundo, agregações) e o uso de memória por nó.
+Configure 50% da RAM para a JVM heap e o restante para operações do sistema.
+Escalabilidade Horizontal:
+
+Caso a carga aumente, escale horizontalmente adicionando mais nós ao cluster.
+Monitoramento Contínuo:
+
+Use ferramentas como Elastic Stack Monitoring para ajustar o Capacity Plan com base no uso real.
+Essa abordagem garante que o Elasticsearch atenda às demandas de ingestão diária, mantendo desempenho e resiliência.
+
 
