@@ -311,15 +311,35 @@ Dados de simulação:
 |                      | 3. Use os resultados para dimensionar infraestrutura e planejar a escalabilidade.                                                                                        |
 | **Bloco 4: Exemplos**| **Cenário 1:**                                                                                                                                                            |
 |                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 16.                                                                                                              |
-|                      | - Volume Ajustado: \( 100 \times 10 \times 16 = 16,000 \, \text{GB} \); Memória Necessária: \( \frac{16,000}{16} = 1,000 \, \text{GB} \); Camada Aplicável: **HOT**.       |
+|                      | - Volume Ajustado: 100 × 10 × 16 = 16,000 GB.                                                                                                                            |
+|                      | - Memória Necessária: 16,000 ÷ 16 = 1,000 GB.                                                                                                                            |
+|                      | - Camada Aplicável: **HOT**.                                                                                                                                            |
 |                      | **Cenário 2:**                                                                                                                                                            |
-|                      | - Ingestão diária: 200 GB; Dias de retenção: 30; Ratio: 64.                                                                                                              |
-|                      | - Volume Ajustado: \( 200 \times 30 \times 64 = 384,000 \, \text{GB} \); Memória Necessária: \( \frac{384,000}{16} = 24,000 \, \text{GB} \); Camada Aplicável: **FROZEN**. |
+|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 32.                                                                                                              |
+|                      | - Volume Ajustado: 100 × 10 × 32 = 32,000 GB.                                                                                                                            |
+|                      | - Memória Necessária: 32,000 ÷ 16 = 2,000 GB.                                                                                                                            |
+|                      | - Camada Aplicável: **WARM**.                                                                                                                                            |
+|                      | **Cenário 3:**                                                                                                                                                            |
+|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 64.                                                                                                              |
+|                      | - Volume Ajustado: 100 × 10 × 64 = 64,000 GB.                                                                                                                            |
+|                      | - Memória Necessária: 64,000 ÷ 16 = 4,000 GB.                                                                                                                            |
+|                      | - Camada Aplicável: **WARM**.                                                                                                                                            |
+|                      | **Cenário 4:**                                                                                                                                                            |
+|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 128.                                                                                                             |
+|                      | - Volume Ajustado: 100 × 10 × 128 = 128,000 GB.                                                                                                                          |
+|                      | - Memória Necessária: 128,000 ÷ 16 = 8,000 GB.                                                                                                                           |
+|                      | - Camada Aplicável: **FROZEN**.                                                                                                                                          |
+|                      | **Cenário 5:**                                                                                                                                                            |
+|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 256.                                                                                                             |
+|                      | - Volume Ajustado: 100 × 10 × 256 = 256,000 GB.                                                                                                                          |
+|                      | - Memória Necessária: 256,000 ÷ 16 = 16,000 GB.                                                                                                                          |
+|                      | - Camada Aplicável: **FROZEN**.                                                                                                                                          |
 | **Bloco 5: Benefícios**| 1. **Precisão nos cálculos**: Resultados detalhados para o planejamento.                                                                                                |
 |                      | 2. **Facilidade de uso**: Automatiza cálculos e classificação.                                                                                                           |
 |                      | 3. **Otimização de recursos**: Melhora a alocação de infraestrutura.                                                                                                     |
 |                      | 4. **Planejamento escalável**: Base para decisões estratégicas.                                                                                                          |
 | **Bloco 6: Considerações Finais** | A planilha **calculaCamada** é essencial para o gerenciamento de dados no Elasticsearch, otimizando custos e garantindo eficiência na operação do cluster.      |
+    |
 
 
 
