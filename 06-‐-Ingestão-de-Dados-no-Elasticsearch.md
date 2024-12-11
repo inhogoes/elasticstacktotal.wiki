@@ -60,15 +60,16 @@ Nosso objetivo no laboratório a partir desse ponto será entender as funcionali
 
 ```bash
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb
+sudo dpkg -i elasticsearch-8.15.1-amd64.deb
 ```
 
 ## 6.2.2 Download do Kibana-8.15.1
 
 ```bash
 wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb
+sudo dpkg -i kibana-8.15.1-amd64.deb
 
 ```
-
 
 ## 6.2.2 Instalação dos Beats
 
