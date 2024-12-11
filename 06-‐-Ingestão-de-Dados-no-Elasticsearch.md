@@ -56,11 +56,19 @@ Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebea
 
 Nosso objetivo no laboratório a partir desse ponto será entender as funcionalidades das outras ferramentas. Estaremos trabalhando apenas com uma instância do elasticsearch e do kibana.
 
-## 6.2.1 Instalação do Elasticsearch-8.15.1
+## 6.2.1 Download do Elasticsearch-8.15.1
 
 ```bash
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb
 ```
+
+## 6.2.2 Download do Kibana-8.15.1
+
+```bash
+wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb
+
+```
+
 
 ## 6.2.2 Instalação dos Beats
 
@@ -92,7 +100,7 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-a
    sudo dpkg -i metricbeat-8.15.1-amd64.deb
    ```
 
-## 6.2.2 Configuração dos Beats
+## 6.2.3 Configuração dos Beats
 
 1. **Crie e configure o Keystore para o Filebeat:**
 
