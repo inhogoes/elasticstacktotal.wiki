@@ -116,6 +116,32 @@ systemctl status elasticsearch
  
 ![image](https://github.com/user-attachments/assets/bfcdec2f-427a-41c9-a255-05de3ffa7507)
 
+- Verificando se o serviço está no ar: 
+
+```bash
+ss -lntp | grep 9200
+
+```
+O resultado deverá ser as informações de que a porta 9200 está escutando
+
+![image](https://github.com/user-attachments/assets/f3544230-57b3-49cf-8161-b423401f3538)
+
+
+- Verificação do log
+
+Caso tenhamos alguma intercorrência uma das formas de verificação das informações referente a saúde do serviço será através do log
+
+```bash
+tail -f 100 /var/log/elasticsearch/cluster-nome_do_cluster
+
+```
+
+- Verificação do log: syslog
+```bash
+tail -f 100 /var/log/sys
+
+```
+
 ## 6.2.2 Download do Kibana-8.15.1
 
 ```bash
