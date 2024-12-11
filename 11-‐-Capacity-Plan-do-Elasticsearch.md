@@ -164,4 +164,12 @@ Monitoramento Contínuo:
 Use ferramentas como Elastic Stack Monitoring para ajustar o Capacity Plan com base no uso real.
 Essa abordagem garante que o Elasticsearch atenda às demandas de ingestão diária, mantendo desempenho e resiliência.
 
+Outro exemplo de cenário: 
 
+Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-requisitos da base de cálculo 
+
+- Volume diário de dados ingeridos (D) - Quantidade de dados (em GB ou TB) que serão ingeridos no Elasticsearch por dia.
+- Overhead adicional (O) - Percentual de overhead (como 10%, 20%) causado por réplicas, metadados e shards.
+- Capacidade de armazenamento por nó (S) - Espaço utilizável em cada nó (em GB ou TB).
+- Fator de replicação (R) - Número de réplicas para alta disponibilidade.
+- Requisitos de performance (opcional) - Consultas por segundo ou operações esperadas por dia.
