@@ -113,8 +113,8 @@ Formas de verificação de a instancia está no ar:
 systemctl status elasticsearch
 
 ```
-![image](https://github.com/user-attachments/assets/707f8f3b-c239-43b8-9912-7a951b7cb799)
-
+ 
+![image](https://github.com/user-attachments/assets/bfcdec2f-427a-41c9-a255-05de3ffa7507)
 
 ## 6.2.2 Download do Kibana-8.15.1
 
