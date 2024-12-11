@@ -341,9 +341,7 @@ Dados de simulação:
 | **Bloco 6: Considerações Finais** | A planilha **calculaCamada** é essencial para o gerenciamento de dados no Elasticsearch, otimizando custos e garantindo eficiência na operação do cluster.      |
     |
 
+Visão Gráfica da tabela
 
-
-
-
-
+![image](https://github.com/user-attachments/assets/2f057275-694f-4cea-ac08-ace711d0f9d7)
 
