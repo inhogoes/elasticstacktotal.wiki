@@ -65,7 +65,6 @@ A tabela abaixo foi incluída com o proposito de demonstrar as possibilidade de 
 | 11             | `wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-x86_64.rpm`                                   | `sudo rpm -ivh metricbeat-8.15.1-x86_64.rpm` <br> **Red Hat/CentOS/Fedora/Oracle Linux (RPM)**                                                                                                                   |
 | 12             | `wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb`                                                         | `sudo dpkg -i metricbeat-8.15.1-amd64.deb` <br> **Debian/Ubuntu (DEB)**                                                                                                                                         |
 
-
 Possíveis arquiteturas: 
 
 <img src="https://www.elastic.co/guide/en/logstash/current/static/images/deploy1.png" alt="drawing" width="600"/>
@@ -84,6 +83,38 @@ Nosso objetivo no laboratório a partir desse ponto será entender as funcionali
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb
 sudo dpkg -i elasticsearch-8.15.1-amd64.deb
 ```
+
+- Onde está instalado o elasticsearch
+
+Quando da instalação do Elasticsearch via pacote deb. O mesmo é instalado no diretório: 
+
+/etc/elasticsearch
+
+A estrutura de diretórios já é conhecida
+
+![image](https://github.com/user-attachments/assets/a9cbc386-e769-42cc-9944-f93c005dd9c1)
+
+Serão alterados os arquivos: 
+
+- elasticsearch.yml
+
+- jvm.options
+
+Após as devidas configurações o Elasticsearch deverá ser inicializado através dos comandos: 
+
+```bash
+systemctl start elasticsearch
+
+```
+
+Formas de verificação de a instancia está no ar: 
+
+```bash
+systemctl status elasticsearch
+
+```
+![image](https://github.com/user-attachments/assets/707f8f3b-c239-43b8-9912-7a951b7cb799)
+
 
 ## 6.2.2 Download do Kibana-8.15.1
 
