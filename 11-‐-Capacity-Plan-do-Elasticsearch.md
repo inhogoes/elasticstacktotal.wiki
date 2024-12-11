@@ -284,13 +284,45 @@ Implicação na Infraestrutura:
 Ratios mais altos indicam maior necessidade de armazenamento e RAM, impactando diretamente os custos e a escalabilidade.
 A escolha do ratio deve considerar as demandas de desempenho, redundância, e tolerância a falhas.
 
-| **Ratio** | **Volume Ajustado (GB)**      | **Cálculo do Volume**         | **Memória Necessária (GB)**      | **Cálculo da Memória**           | **Camada Aplicável** |
-|-----------|-------------------------------|--------------------------------|-----------------------------------|----------------------------------|----------------------|
-| **16**    | 16,000                        | \( 1000 \times 16 = 16,000 \)  | 1,000                            | \( \frac{16,000}{16} = 1,000 \)  | HOT                  |
-| **32**    | 32,000                        | \( 1000 \times 32 = 32,000 \)  | 2,000                            | \( \frac{32,000}{16} = 2,000 \)  | WARM                 |
-| **64**    | 64,000                        | \( 1000 \times 64 = 64,000 \)  | 4,000                            | \( \frac{64,000}{16} = 4,000 \)  | WARM                 |
-| **128**   | 128,000                       | \( 1000 \times 128 = 128,000 \)| 8,000                            | \( \frac{128,000}{16} = 8,000 \) | FROZEN               |
-| **256**   | 256,000                       | \( 1000 \times 256 = 256,000 \)| 16,000                           | \( \frac{256,000}{16} = 16,000 \)| FROZEN               |
+![image](https://github.com/user-attachments/assets/fa6cee1e-9ec2-4fb6-98d6-152d85bd3ec0)
+
+Planilha de Cálculo baseado em Volumetria baseado em retenção
+
+Para que tenhamos uma experiência com a base de cálculo de cenário de arquitetura Hot/Warm/Cold estaremos disponibilizado a base de cálculo para que você tenha uma experiência real 
+
+https://docs.google.com/spreadsheets/d/1wbGfkkABkfpdU2rcKkNY3BwiJtq1FPEzPEcrM-YV5Yo/edit?pli=1&gid=0#gid=0
+
+Dados de simulação: 
+
+| **Bloco**           | **Descrição**                                                                                                                                                              |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Bloco 1: Objetivo** | A planilha foi desenvolvida para auxiliar no planejamento de capacidade do Elasticsearch, fornecendo:                                                                   |
+|                      | - **Cálculos detalhados** do volume ajustado de dados em função do ratio.                                                                                                |
+|                      | - **Memória necessária** para gerenciar o volume ajustado.                                                                                                               |
+|                      | - **Classificação das camadas de armazenamento** (HOT, WARM, FROZEN) com base no volume de dados gerenciado.                                                              |
+| **Bloco 2: Estrutura**| Estrutura da planilha:                                                                                                                                                   |
+|                      | - **Ratio**: Representa o multiplicador aplicado ao volume base de dados (valores comuns: 16, 32, 64, 128, 256).                                                         |
+|                      | - **Volume Ajustado (GB)**: Calcula o volume total de dados multiplicando o volume diário pelo número de dias de retenção e pelo ratio.                                   |
+|                      | - **Memória Necessária (GB)**: Indica a RAM necessária para gerenciar o volume ajustado no tier HOT, com regra de 1 GB RAM para 16 GB de dados.                          |
+|                      | - **Camada Aplicável**: Classifica os dados como HOT, WARM ou FROZEN.                                                                                                     |
+| **Bloco 3: Uso**     | Passo a passo para utilização:                                                                                                                                           |
+|                      | 1. Informe os dados de **ingestão diária**, **dias de retenção** e **ratios** a serem analisados.                                                                         |
+|                      | 2. A planilha calcula automaticamente o volume ajustado, memória necessária e a camada aplicável.                                                                        |
+|                      | 3. Use os resultados para dimensionar infraestrutura e planejar a escalabilidade.                                                                                        |
+| **Bloco 4: Exemplos**| **Cenário 1:**                                                                                                                                                            |
+|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 16.                                                                                                              |
+|                      | - Volume Ajustado: \( 100 \times 10 \times 16 = 16,000 \, \text{GB} \); Memória Necessária: \( \frac{16,000}{16} = 1,000 \, \text{GB} \); Camada Aplicável: **HOT**.       |
+|                      | **Cenário 2:**                                                                                                                                                            |
+|                      | - Ingestão diária: 200 GB; Dias de retenção: 30; Ratio: 64.                                                                                                              |
+|                      | - Volume Ajustado: \( 200 \times 30 \times 64 = 384,000 \, \text{GB} \); Memória Necessária: \( \frac{384,000}{16} = 24,000 \, \text{GB} \); Camada Aplicável: **FROZEN**. |
+| **Bloco 5: Benefícios**| 1. **Precisão nos cálculos**: Resultados detalhados para o planejamento.                                                                                                |
+|                      | 2. **Facilidade de uso**: Automatiza cálculos e classificação.                                                                                                           |
+|                      | 3. **Otimização de recursos**: Melhora a alocação de infraestrutura.                                                                                                     |
+|                      | 4. **Planejamento escalável**: Base para decisões estratégicas.                                                                                                          |
+| **Bloco 6: Considerações Finais** | A planilha **calculaCamada** é essencial para o gerenciamento de dados no Elasticsearch, otimizando custos e garantindo eficiência na operação do cluster.      |
+
+
+
 
 
 
