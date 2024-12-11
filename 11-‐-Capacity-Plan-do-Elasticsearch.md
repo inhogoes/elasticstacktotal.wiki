@@ -111,6 +111,7 @@ A fórmula básica para planejar a capacidade (Capacity Plan) de um nó no Elast
 Fórmula Básica:
 
 ![image](https://github.com/user-attachments/assets/66542472-301b-4625-bf55-adece571ae13)
+
 Onde:
 
 C = Número estimado de nós necessários.
