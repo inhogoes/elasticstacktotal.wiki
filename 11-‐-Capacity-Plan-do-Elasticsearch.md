@@ -174,12 +174,6 @@ Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-req
 - Fator de replicação (R) - Número de réplicas para alta disponibilidade.
 - Requisitos de performance (opcional) - Consultas por segundo ou operações esperadas por dia.
 
-Caso de uso: 
-
-Vamos considerar que tenhamos uma quantidade de dados em GBs de ingestão diária x dias de retenção, para  100GB/dia * retenção igual a 10 dias, o Ratio pode ser de 16,32,64,128 e 256 apresente os dados em bloco para os 5 tipos de ratio, considerando que para cada 1GB RAM são gerenciados 16GB de dados - HOT
-
-![image](https://github.com/user-attachments/assets/554dd949-0791-40ee-956e-41c23d7688de)
-
 O ratio no contexto de planejamento de capacidade do Elasticsearch refere-se ao fator de multiplicação que determina o impacto da replicação de dados, alocação de shards e requisitos de recursos (como RAM e armazenamento). Compreender como o ratio afeta a escalabilidade é crucial para equilibrar desempenho, armazenamento e custos do sistema.
 
 Impacto do Ratio na Escalabilidade
@@ -230,4 +224,12 @@ Utilize ratios baixos em cenários sensíveis a custos, onde armazenamento e mem
 Monitore regularmente métricas do sistema (como uso de armazenamento e latências de consulta) para ajustar os ratios à medida que o volume de dados e a carga de trabalho evoluem.
 
 Em última análise, a escolha do ratio impacta não apenas a escalabilidade, mas também o equilíbrio geral entre desempenho, disponibilidade e custo em clusters Elasticsearch.
+
+Para que tenhamos o conceito bem consolidado, vamos dar mais uma olhada nos parâmetros: 
+
+Caso de uso: 
+
+Vamos considerar que tenhamos uma quantidade de dados em GBs de ingestão diária x dias de retenção, para  100GB/dia * retenção igual a 10 dias, o Ratio pode ser de 16,32,64,128 e 256 apresente os dados em bloco para os 5 tipos de ratio, considerando que para cada 1GB RAM são gerenciados 16GB de dados - HOT
+
+![image](https://github.com/user-attachments/assets/554dd949-0791-40ee-956e-41c23d7688de)
 
