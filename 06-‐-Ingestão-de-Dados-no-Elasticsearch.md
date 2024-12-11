@@ -46,56 +46,11 @@ Logstash é uma ferramenta robusta de ingestão de dados que pode coletar, trans
 
 - A título de complemento da abrangência das possibilidades de instalação do nosso pacote de serviços. Estamos disponibilizando uma tabela com as referências de instalação para as principais versões do Linux e seus comandos:
 
-| **Software**    | **Comando para Download**                                                                                           | **Comando para Instalação**                        | **Versão do Linux**                           |
-|------------------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|-----------------------------------------------|
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads<br>/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz               | tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz | Linux genérico (Tarball)                     |
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-x86_64.rpm                        | sudo rpm -ivh elasticsearch-8.15.1-x86_64.rpm     | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb                         | sudo dpkg -i elasticsearch-8.15.1-amd64.deb       | Debian/Ubuntu (DEB)                          |
-| Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz                             | tar -xzf kibana-8.15.1-linux-x86_64.tar.gz        | Linux genérico (Tarball)                     |
-| Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-x86_64.rpm                                      | sudo rpm -ivh kibana-8.15.1-x86_64.rpm            | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb                                       | sudo dpkg -i kibana-8.15.1-amd64.deb              | Debian/Ubuntu (DEB)                          |
-| Filebeat         | wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-linux-x86_64.tar.gz                   | tar -xzf filebeat-8.15.1-linux-x86_64.tar.gz      | Linux genérico (Tarball)                     |
-| Filebeat         | wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-x86_64.rpm                            | sudo rpm -ivh filebeat-8.15.1-x86_64.rpm          | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Filebeat         | wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb                             | sudo dpkg -i filebeat-8.15.1-amd64.deb            | Debian/Ubuntu (DEB)                          |
-| Metricbeat       | wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-linux-x86_64.tar.gz               | tar -xzf metricbeat-8.15.1-linux-x86_64.tar.gz    | Linux genérico (Tarball)                     |
-| Metricbeat       | wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-x86_64.rpm                        | sudo rpm -ivh metricbeat-8.15.1-x86_64.rpm        | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Metricbeat       | wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb                         | sudo dpkg -i metricbeat-8.15.1-amd64.deb          | Debian/Ubuntu (DEB)                          |
+Resumo descritivo: 
 
-Diminuindo tamanho da fonte
-<small>
-| **Software**    | **Comando para Download**                                                                                           | **Comando para Instalação**                        | **Versão do Linux**                           |
-|------------------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|-----------------------------------------------|
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz               | tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz | Linux genérico (Tarball)                     |
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-x86_64.rpm                        | sudo rpm -ivh elasticsearch-8.15.1-x86_64.rpm     | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Elasticsearch    | wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb                         | sudo dpkg -i elasticsearch-8.15.1-amd64.deb       | Debian/Ubuntu (DEB)                          |
-| Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz                             | tar -xzf kibana-8.15.1-linux-x86_64.tar.gz        | Linux genérico (Tarball)                     |
-| Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-x86_64.rpm                                      | sudo rpm -ivh kibana-8.15.1-x86_64.rpm            | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Kibana           | wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb                                       | sudo dpkg -i kibana-8.15.1-amd64.deb              | Debian/Ubuntu (DEB)                          |
-| Filebeat         | wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-linux-x86_64.tar.gz                   | tar -xzf filebeat-8.15.1-linux-x86_64.tar.gz      | Linux genérico (Tarball)                     |
-| Filebeat         | wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-x86_64.rpm                            | sudo rpm -ivh filebeat-8.15.1-x86_64.rpm          | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Filebeat         | wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb                             | sudo dpkg -i filebeat-8.15.1-amd64.deb            | Debian/Ubuntu (DEB)                          |
-| Metricbeat       | wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-linux-x86_64.tar.gz               | tar -xzf metricbeat-8.15.1-linux-x86_64.tar.gz    | Linux genérico (Tarball)                     |
-| Metricbeat       | wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-x86_64.rpm                        | sudo rpm -ivh metricbeat-8.15.1-x86_64.rpm        | Red Hat/CentOS/Fedora/Oracle Linux (RPM)     |
-| Metricbeat       | wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb                         | sudo dpkg -i metricbeat-8.15.1-amd64.deb          | Debian/Ubuntu (DEB)                          |
-</small>
-   
+A tabela abaixo foi incluída com o proposito de demonstrar as possibilidade de instalação, considerando as várias versões do Linux onde pode ser instalado o pacote de serviços da Elasticsearch: 
 
-Tipo 3
-
-| **Software**    | **Comando para Download**                                                                                           | **Comando para Instalação**                        | **Versão do Linux**                           |
-|------------------|--------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|-----------------------------------------------|
-| Elasticsearch    | <small>wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz</small> | <small>tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz</small> | <small>Linux genérico (Tarball)</small> |
-| Elasticsearch    | <small>wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-x86_64.rpm</small>          | <small>sudo rpm -ivh elasticsearch-8.15.1-x86_64.rpm</small>     | <small>Red Hat/CentOS/Fedora/Oracle Linux (RPM)</small> |
-| Elasticsearch    | <small>wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb</small>           | <small>sudo dpkg -i elasticsearch-8.15.1-amd64.deb</small>       | <small>Debian/Ubuntu (DEB)</small> |
-| Kibana           | <small>wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz</small>               | <small>tar -xzf kibana-8.15.1-linux-x86_64.tar.gz</small>        | <small>Linux genérico (Tarball)</small> |
-| Kibana           | <small>wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-x86_64.rpm</small>                        | <small>sudo rpm -ivh kibana-8.15.1-x86_64.rpm</small>            | <small>Red Hat/CentOS/Fedora/Oracle Linux (RPM)</small> |
-| Kibana           | <small>wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb</small>                         | <small>sudo dpkg -i kibana-8.15.1-amd64.deb</small>              | <small>Debian/Ubuntu (DEB)</small> |
-| Filebeat         | <small>wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-linux-x86_64.tar.gz</small>     | <small>tar -xzf filebeat-8.15.1-linux-x86_64.tar.gz</small>      | <small>Linux genérico (Tarball)</small> |
-| Filebeat         | <small>wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-x86_64.rpm</small>              | <small>sudo rpm -ivh filebeat-8.15.1-x86_64.rpm</small>          | <small>Red Hat/CentOS/Fedora/Oracle Linux (RPM)</small> |
-| Filebeat         | <small>wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb</small>               | <small>sudo dpkg -i filebeat-8.15.1-amd64.deb</small>            | <small>Debian/Ubuntu (DEB)</small> |
-| Metricbeat       | <small>wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-linux-x86_64.tar.gz</small> | <small>tar -xzf metricbeat-8.15.1-linux-x86_64.tar.gz</small>    | <small>Linux genérico (Tarball)</small> |
-| Metricbeat       | <small>wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-x86_64.rpm</small>          | <small>sudo rpm -ivh metricbeat-8.15.1-x86_64.rpm</small>        | <small>Red Hat/CentOS/Fedora/Oracle Linux (RPM)</small> |
-| Metricbeat       | <small>wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb</small>           | <small>sudo dpkg -i metricbeat-8.15.1-amd64.deb</small>          | <small>Debian/Ubuntu (DEB)</small> |
+![image](https://github.com/user-attachments/assets/e5f8aa22-416a-4aad-bc40-3ad9efd3ff4a)
 
 
 Possíveis arquiteturas: 
