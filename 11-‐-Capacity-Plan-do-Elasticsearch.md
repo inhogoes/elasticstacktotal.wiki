@@ -1,4 +1,3 @@
-
 ## 11.1 Capacity Plan no ELasticsearch
 
 O Capacity Plan no Elasticsearch refere-se ao planejamento e gerenciamento da capacidade do cluster para garantir que ele atenda às necessidades de desempenho, armazenamento e escalabilidade da aplicação, mesmo com o aumento de dados e consultas ao longo do tempo. Ele é essencial para evitar gargalos e interrupções no serviço.
@@ -51,45 +50,70 @@ O planejamento da capacidade deve ser revisado periodicamente e ajustado com bas
 | **Escalabilidade**         | Capacidade de adicionar mais nós para atender ao aumento de dados ou carga de trabalho.                            | Evita gargalos no crescimento.     |
 | **Custo**                  | Planejamento do custo de hardware, cloud e manutenção para balancear orçamento e necessidades.                     | Garante viabilidade econômica.     |
 
+## 11.3 Arquitetura
 
 Raiz: Elasticsearch
 O núcleo do sistema, representado na raiz da árvore, é o Elasticsearch, que fornece a base para todas as funcionalidades de ingestão, armazenamento, consulta e análise de dados.
 
 Primeira Divisão: Ingestão de Dados e Utilização de Dados
-Ingestão de Dados:
+
+## 11.3.1 Ingestão de Dados:
 
 Esse ramo representa como os dados entram no sistema.
-Conexões iniciais se dividem em:
-Logstash: Ferramenta de ETL (Extração, Transformação e Carregamento) que processa e transforma dados antes de enviá-los ao Elasticsearch.
+
+## 11.3.2 Conexões iniciais se dividem em:
+
+- Logstash:
+
+Ferramenta de ETL (Extração, Transformação e Carregamento) que processa e transforma dados antes de enviá-los ao Elasticsearch.
 Beats: Agentes leves usados para coletar e enviar dados de log, métricas ou outros tipos diretamente para o Elasticsearch ou via Logstash.
-APIs: Permitem que os desenvolvedores enviem dados diretamente por meio de chamadas REST, com controle detalhado sobre o formato e as configurações.
+
+- APIs: 
+Permitem que os desenvolvedores enviem dados diretamente por meio de chamadas REST, com controle detalhado sobre o formato e as configurações.
+
 Utilização de Dados:
 
 Este ramo abrange como os dados processados são acessados e utilizados.
-Conexões principais incluem:
-Busca (Search): Funcionalidade principal de pesquisa.
-Análise (Analytics): Processamento de agregações e métricas.
-Monitoramento (Monitoring): Ferramentas para monitorar a saúde e o desempenho do cluster.
-Subdivisões do Ramo de Ingestão de Dados
-Cada método de ingestão (Logstash, Beats, APIs) se ramifica em:
 
-Parsing de Dados: Identificação e segmentação das informações importantes dentro dos dados brutos.
-Transformação: Ajuste dos dados para um formato uniforme, aplicação de filtros ou enriquecimento com metadados.
-Indexação: Gravação final no Elasticsearch em índices bem estruturados.
+**Conexões principais incluem:**
+
+- Busca (Search): Funcionalidade principal de pesquisa.
+- Análise (Analytics): Processamento de agregações e métricas.
+- Monitoramento (Monitoring): Ferramentas para monitorar a saúde e o desempenho do cluster.
+- Subdivisões do Ramo de Ingestão de Dados
+- Cada método de ingestão (Logstash, Beats, APIs) se ramifica em:
+
+- Parsing de Dados:
+Identificação e segmentação das informações importantes dentro dos dados brutos.
+
+- Transformação:
+Ajuste dos dados para um formato uniforme, aplicação de filtros ou enriquecimento com metadados.
+
+- Indexação:
+Gravação final no Elasticsearch em índices bem estruturados.
 Subdivisões do Ramo de Utilização de Dados
 Cada funcionalidade de utilização se detalha ainda mais:
 
-Busca (Search):
+## 11.3.3 Busca (Search):
 
-Busca Full-Text: Pesquisa em textos completos, essencial para grandes volumes de dados não estruturados, como artigos ou logs.
-Busca Estruturada: Consultas em dados bem definidos, como números ou categorias.
-Análise (Analytics):
+- Busca Full-Text:
+Pesquisa em textos completos, essencial para grandes volumes de dados não estruturados, como artigos ou logs.
 
-Agregações: Agrupamento e análise dos dados em diferentes dimensões, como somatórios, médias ou contagens.
+- Busca Estruturada:
+
+Consultas em dados bem definidos, como números ou categorias.
+
+## 11.3.4 Análise (Analytics):
+
+- Agregações:
+
+Agrupamento e análise dos dados em diferentes dimensões, como somatórios, médias ou contagens.
 Visualização com Kibana: Ferramenta de visualização para criar dashboards e relatórios dinâmicos.
 Monitoramento (Monitoring):
 
-Saúde do Cluster: Verifica o status dos nós, shards e réplicas.
+- Saúde do Cluster:
+
+Verifica o status dos nós, shards e réplicas.
 Métricas de Desempenho: Analisa o tempo de resposta, throughput e uso de recursos.
 Sequência Lógica
 
@@ -97,18 +121,18 @@ Os dados são enviados ao Elasticsearch por meio de um dos métodos de Ingestão
 Após o processamento, os dados são indexados no cluster, onde estão organizados em shards e réplicas.
 Os dados podem ser acessados para diferentes propósitos:
 
-Consultas (Full-Text ou Estruturadas).
-Análises Avançadas, como agregações.
-Visualizações em dashboards.
-Monitoramento do desempenho do cluster.
+- Consultas (Full-Text ou Estruturadas).
+- Análises Avançadas, como agregações.
+- Visualizações em dashboards.
+- Monitoramento do desempenho do cluster.
 
-Conceitos: Capacity Plan Elasticsearch
+11.4 Conceitos: Capacity Plan Elasticsearch
 
-Entendendo a fórmula: 
+11.4.1 Entendendo a fórmula: 
 
 A fórmula básica para planejar a capacidade (Capacity Plan) de um nó no Elasticsearch, considerando a demanda de carga de ingestão diária, deve levar em conta os seguintes fatores:
 
-Fórmula Básica:
+## 11.4.2 Fórmula Básica:
 
 ![image](https://github.com/user-attachments/assets/66542472-301b-4625-bf55-adece571ae13)
 
@@ -120,7 +144,8 @@ O = Overhead adicional (gerado por réplicas, metadados e overhead de armazename
 S = Capacidade de armazenamento efetiva por nó (em GB ou TB, considerando o espaço usado para shards primários e réplicas).
 R = Fator de replicação (quantidade de réplicas configuradas no cluster, por exemplo, 1 para uma réplica, 2 para duas réplicas).
 
-Passos para Aplicar a Fórmula:
+## 11.4.3 Passos para Aplicar a Fórmula:
+
 Determinar o Volume Diário de Dados (D):
 
 Estime a quantidade de dados ingeridos no Elasticsearch diariamente, incluindo índices e logs.
@@ -130,16 +155,17 @@ Incluir o Overhead (O):
 Considere os metadados, o overhead do Elasticsearch, e o espaço reservado para operações internas.
 Exemplo: 20% → 𝑂 = 0.2 
 
-Calcular a Capacidade de Armazenamento por Nó (S):
+## 11.4.4 Calcular a Capacidade de Armazenamento por Nó (S):
 
 Estime o espaço disponível em cada nó, descontando o sistema operacional e os limites de utilização.
 Exemplo: 2 TB disponíveis por nó.
 
-Definir o Fator de Replicação (R):
+## 11.4.5 Definir o Fator de Replicação (R):
 
 Inclua o número de réplicas para redundância e disponibilidade.
 Exemplo: Uma réplica →  𝑅 = 2
 R=2 (shard primário + 1 réplica).
+
 Aplicar a Fórmula:
 
 Substitua os valores na fórmula para estimar 
@@ -151,8 +177,9 @@ Exemplo
 
 Nesse caso, a ingestão diária pode ser atendida com um nó, mas seria necessário planejar para picos de carga e crescimento futuro.
 
-Considerações Adicionais:
-Capacidade de CPU e Memória:
+## 11.5 Considerações Adicionais
+
+## 11.5.1 Capacidade de CPU e Memória:
 
 Além do armazenamento, avalie a carga de processamento (consultas por segundo, agregações) e o uso de memória por nó.
 Configure 50% da RAM para a JVM heap e o restante para operações do sistema.
@@ -164,7 +191,7 @@ Monitoramento Contínuo:
 Use ferramentas como Elastic Stack Monitoring para ajustar o Capacity Plan com base no uso real.
 Essa abordagem garante que o Elasticsearch atenda às demandas de ingestão diária, mantendo desempenho e resiliência.
 
-Outro exemplo de cenário: 
+## 11.5.2 Outro exemplo de cenário: 
 
 Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-requisitos da base de cálculo 
 
@@ -176,46 +203,20 @@ Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-req
 
 O ratio no contexto de planejamento de capacidade do Elasticsearch refere-se ao fator de multiplicação que determina o impacto da replicação de dados, alocação de shards e requisitos de recursos (como RAM e armazenamento). Compreender como o ratio afeta a escalabilidade é crucial para equilibrar desempenho, armazenamento e custos do sistema.
 
-Impacto do Ratio na Escalabilidade
+## 11.5.3 Impacto do Ratio na Escalabilidade
+
 Volume de Dados e Requisitos de Armazenamento:
 
-Ratios Altos:
-Aumentam significativamente o tamanho total dos dados (dados brutos multiplicados pelo ratio).
-Exigem maior capacidade de armazenamento para lidar com réplicas ou índices derivados (como agregações e transformações).
-Ratios Baixos:
-Reduzem as necessidades de armazenamento, mas podem comprometer a tolerância a falhas ou o desempenho das consultas.
-Impacto na Escalabilidade: Ratios altos demandam mais espaço em disco e nós adicionais para escalar horizontalmente, enquanto ratios baixos tornam a escalabilidade vertical (melhor CPU ou RAM por nó) mais prática.
-Utilização de Memória (RAM):
+| **Aspecto**                          | **Ratios Altos**                                                                 | **Ratios Baixos**                                                              | **Impacto na Escalabilidade**                                                        |
+|--------------------------------------|----------------------------------------------------------------------------------|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **Tamanho Total de Dados**           | Aumentam significativamente o tamanho total dos dados.                          | Reduzem o tamanho total de dados a ser gerenciado.                            | Demandam mais espaço em disco e nós adicionais para escalar horizontalmente.        |
+| **Capacidade de Armazenamento**      | Exigem maior capacidade para réplicas e índices derivados.                      | Menor necessidade de armazenamento, mas menos tolerância a falhas.            | Necessitam de infraestrutura mais robusta para suportar réplicas.                  |
+| **Utilização de Memória (RAM)**      | Necessitam de mais RAM devido ao conjunto maior de dados.                       | RAM reduzida, pois o volume de dados é menor.                                 | Mais nós ou maior RAM para manter desempenho durante ingestão e consultas.         |
+| **Desempenho e Throughput de Consultas** | Podem impactar latência e throughput devido ao volume maior.                    | Menor tempo de processamento devido ao menor volume.                          | Requerem mais recursos computacionais para lidar com cargas maiores.               |
+| **Redundância e Tolerância a Falhas** | Maior número de réplicas, garantindo alta disponibilidade.                      | Redundância limitada, maior risco de perda de dados.                          | Aumentam a resiliência, mas impactam os custos de escalabilidade.                  |
+| **Implicações de Custo**             | Demandam mais nós, armazenamento e memória, resultando em custos altos.         | Reduzem custos, mas podem comprometer desempenho e disponibilidade.           | Devem ser equilibrados com necessidades de desempenho e custo.                     |
 
-O Elasticsearch requer memória suficiente para gerenciar os dados de forma eficiente no cluster.
-Ratios Altos:
-Requerem mais RAM, pois o gerenciamento e as operações de consulta envolvem um conjunto de dados maior.
-Regra prática: 1 GB de RAM para cada 16 GB de dados no tier HOT.
-Impacto na Escalabilidade: Ratios altos necessitam de mais nós ou maior capacidade de RAM para manter o desempenho durante a ingestão e consultas de dados.
-Desempenho e Throughput de Consultas:
 
-Ratios Altos:
-Aumentam o tamanho do conjunto de dados, potencialmente impactando as latências e o throughput das consultas devido ao maior volume de dados sendo indexado e pesquisado.
-Ratios Baixos:
-Reduzem o tempo de processamento das consultas, já que menos dados são indexados e pesquisados.
-Impacto na Escalabilidade: Ratios altos exigem mais recursos computacionais para lidar com cargas maiores de consulta, escalando horizontalmente para manter o throughput.
-Redundância e Tolerância a Falhas:
-
-Ratios Altos:
-Geralmente associados a um maior número de réplicas, melhorando a redundância de dados e a tolerância a falhas.
-Mais cópias dos dados garantem alta disponibilidade mesmo em falhas de nós.
-Ratios Baixos:
-Oferecem redundância limitada, aumentando o risco de perda de dados em caso de falhas.
-Impacto na Escalabilidade: Ratios altos aumentam a resiliência do sistema, mas exigem mais infraestrutura, impactando o custo da escalabilidade.
-Implicações de Custo:
-
-Ratios Altos:
-Demandam mais nós, armazenamento e memória, resultando em custos mais altos de infraestrutura e operação.
-
-Ratios Baixos:
-Reduzem os custos, mas podem comprometer o desempenho ou a disponibilidade.
-Impacto na Escalabilidade: Equilibrar os ratios com as necessidades de desempenho e tolerância a falhas ajuda a otimizar a escalabilidade de maneira economicamente viável.
-Otimização da Escalabilidade com Ratios
 
 Para garantir uma escalabilidade eficaz:
 
