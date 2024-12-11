@@ -50,9 +50,6 @@ Resumo descritivo:
 
 A tabela abaixo foi incluída com o proposito de demonstrar as possibilidade de instalação, considerando as várias versões do Linux onde pode ser instalado o pacote de serviços da Elasticsearch: 
 
-![image](https://github.com/user-attachments/assets/e5f8aa22-416a-4aad-bc40-3ad9efd3ff4a)
-
-
 | **Referência** | **Comando para Download e Versão do Linux**                                                                                                                                     | **Comando para Instalação e Versão do Linux**                                                                                                                                                                     |
 |----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 1              | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz`                                           | `tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz` <br> **Linux genérico (Tarball)**                                                                                                                             |
