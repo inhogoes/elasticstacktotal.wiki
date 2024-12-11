@@ -217,8 +217,7 @@ Volume de Dados e Requisitos de Armazenamento:
 | **Implicações de Custo**             | Demandam mais nós, armazenamento e memória, resultando em custos altos.         | Reduzem custos, mas podem comprometer desempenho e disponibilidade.           | Devem ser equilibrados com necessidades de desempenho e custo.                     |
 
 
-
-Para garantir uma escalabilidade eficaz:
+## 14.5.4 Para garantir uma escalabilidade eficaz:
 
 Utilize ratios altos em sistemas que exigem alta tolerância a falhas, disponibilidade e cargas intensivas de consultas.
 Utilize ratios baixos em cenários sensíveis a custos, onde armazenamento e memória são as principais preocupações.
@@ -228,7 +227,7 @@ Em última análise, a escolha do ratio impacta não apenas a escalabilidade, ma
 
 Para que tenhamos o conceito bem consolidado, vamos dar mais uma olhada nos parâmetros: 
 
-Caso de uso: 
+## 14.5.5 Caso de uso: 
 
 Vamos considerar que tenhamos uma quantidade de dados em GBs de ingestão diária x dias de retenção, para  100GB/dia * retenção igual a 10 dias, o Ratio pode ser de 16,32,64,128 e 256 apresente os dados em bloco para os 5 tipos de ratio, considerando que para cada 1GB RAM são gerenciados 16GB de dados - HOT
 
@@ -238,55 +237,56 @@ Entendimento dos Parâmetros
 
 ngestão diária: 
 
-Passo 01:
+**Passo 01:**
 
 100 GB de dados ingeridos por dia. Representa o volume bruto de dados armazenado e gerenciado diariamente
 
-Passo 02:
+**Passo 02:**
 
 Dias de retenção: 10 dias 
 
 Total de dados armazenados: 100 GB x 10 dias = 1000GB. 
 
-Passo 03: Ratio: 16,32,64,128,256
+**Passo 03: Ratio: 16,32,64,128,256**
 
 Fato que multiplica o volume de dados considerando réplicas e overhead
 
-Passo 04: 
+**Passo 04:**
 
 Memória RAM: 1 GB Gerencia 16 GB de ados. Necessita de RAM calcula com base no volume ajustado e capacidade de gerenciamento
 
-Cálculo para cada Ratio
+- Cálculo para cada Ratio
 
-Passo 05: 
+**Passo 05:**
 
 Volume Ajustado ( GB ) 
 - Multiplica o total de dados ( 1000 GB ) pelo ratio. 
 - EXEMPLO (Ratio 16): 1000 X 016 = 16000 GB
 
-Passo 06: 
+**Passo 06:** 
 
-**Interpretação dos dados: **
+## 14.5.6 **Interpretação dos dados: **
 
-Memória necessária (GB): 
+**Memória necessária (GB):**
 
 - Divide o volume ajustado pelo fator de Gerenciamento de RAM (16 GB/ dado por 1 GB de RAM)
 - Exemplo ( Ratio 16): 16000 / 16 = 1000 GB. 
 
-Volume Ajustado:
+**Volume Ajustado:**
 
 Conforme o ratio aumenta, o volume total de dados gerenciados cresce, o que reflete em mais espaço para réplicas, índices derivados ou dados de backup.
 Memória Necessária:
 
 A quantidade de RAM necessária cresce proporcionalmente ao ratio e ao volume ajustado. Essa memória é essencial para manter o desempenho do cluster no tier HOT.
-Implicação na Infraestrutura:
+
+**Implicação na Infraestrutura:**
 
 Ratios mais altos indicam maior necessidade de armazenamento e RAM, impactando diretamente os custos e a escalabilidade.
 A escolha do ratio deve considerar as demandas de desempenho, redundância, e tolerância a falhas.
 
 ![image](https://github.com/user-attachments/assets/fa6cee1e-9ec2-4fb6-98d6-152d85bd3ec0)
 
-Planilha de Cálculo baseado em Volumetria baseado em retenção
+## 14.6 Planilha de Cálculo baseado em Volumetria baseado em retenção
 
 Para que tenhamos uma experiência com a base de cálculo de cenário de arquitetura Hot/Warm/Cold estaremos disponibilizado a base de cálculo para que você tenha uma experiência real 
 
@@ -340,7 +340,7 @@ Dados de simulação:
 |                      | 4. **Planejamento escalável**: Base para decisões estratégicas.                                                                                                          |
 | **Bloco 6: Considerações Finais** | A planilha **calculaCamada** é essencial para o gerenciamento de dados no Elasticsearch, otimizando custos e garantindo eficiência na operação do cluster.      |
 
-Visão Gráfica da tabela
+## 4.7 Visão Gráfica da tabela
 
 ![image](https://github.com/user-attachments/assets/2f057275-694f-4cea-ac08-ace711d0f9d7)
 
