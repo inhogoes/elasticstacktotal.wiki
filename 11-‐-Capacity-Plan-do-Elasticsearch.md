@@ -173,3 +173,61 @@ Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-req
 - Capacidade de armazenamento por nó (S) - Espaço utilizável em cada nó (em GB ou TB).
 - Fator de replicação (R) - Número de réplicas para alta disponibilidade.
 - Requisitos de performance (opcional) - Consultas por segundo ou operações esperadas por dia.
+
+Caso de uso: 
+
+Vamos considerar que tenhamos uma quantidade de dados em GBs de ingestão diária x dias de retenção, para  100GB/dia * retenção igual a 10 dias, o Ratio pode ser de 16,32,64,128 e 256 apresente os dados em bloco para os 5 tipos de ratio, considerando que para cada 1GB RAM são gerenciados 16GB de dados - HOT
+
+![image](https://github.com/user-attachments/assets/554dd949-0791-40ee-956e-41c23d7688de)
+
+O ratio no contexto de planejamento de capacidade do Elasticsearch refere-se ao fator de multiplicação que determina o impacto da replicação de dados, alocação de shards e requisitos de recursos (como RAM e armazenamento). Compreender como o ratio afeta a escalabilidade é crucial para equilibrar desempenho, armazenamento e custos do sistema.
+
+Impacto do Ratio na Escalabilidade
+Volume de Dados e Requisitos de Armazenamento:
+
+Ratios Altos:
+Aumentam significativamente o tamanho total dos dados (dados brutos multiplicados pelo ratio).
+Exigem maior capacidade de armazenamento para lidar com réplicas ou índices derivados (como agregações e transformações).
+Ratios Baixos:
+Reduzem as necessidades de armazenamento, mas podem comprometer a tolerância a falhas ou o desempenho das consultas.
+Impacto na Escalabilidade: Ratios altos demandam mais espaço em disco e nós adicionais para escalar horizontalmente, enquanto ratios baixos tornam a escalabilidade vertical (melhor CPU ou RAM por nó) mais prática.
+Utilização de Memória (RAM):
+
+O Elasticsearch requer memória suficiente para gerenciar os dados de forma eficiente no cluster.
+Ratios Altos:
+Requerem mais RAM, pois o gerenciamento e as operações de consulta envolvem um conjunto de dados maior.
+Regra prática: 1 GB de RAM para cada 16 GB de dados no tier HOT.
+Impacto na Escalabilidade: Ratios altos necessitam de mais nós ou maior capacidade de RAM para manter o desempenho durante a ingestão e consultas de dados.
+Desempenho e Throughput de Consultas:
+
+Ratios Altos:
+Aumentam o tamanho do conjunto de dados, potencialmente impactando as latências e o throughput das consultas devido ao maior volume de dados sendo indexado e pesquisado.
+Ratios Baixos:
+Reduzem o tempo de processamento das consultas, já que menos dados são indexados e pesquisados.
+Impacto na Escalabilidade: Ratios altos exigem mais recursos computacionais para lidar com cargas maiores de consulta, escalando horizontalmente para manter o throughput.
+Redundância e Tolerância a Falhas:
+
+Ratios Altos:
+Geralmente associados a um maior número de réplicas, melhorando a redundância de dados e a tolerância a falhas.
+Mais cópias dos dados garantem alta disponibilidade mesmo em falhas de nós.
+Ratios Baixos:
+Oferecem redundância limitada, aumentando o risco de perda de dados em caso de falhas.
+Impacto na Escalabilidade: Ratios altos aumentam a resiliência do sistema, mas exigem mais infraestrutura, impactando o custo da escalabilidade.
+Implicações de Custo:
+
+Ratios Altos:
+Demandam mais nós, armazenamento e memória, resultando em custos mais altos de infraestrutura e operação.
+
+Ratios Baixos:
+Reduzem os custos, mas podem comprometer o desempenho ou a disponibilidade.
+Impacto na Escalabilidade: Equilibrar os ratios com as necessidades de desempenho e tolerância a falhas ajuda a otimizar a escalabilidade de maneira economicamente viável.
+Otimização da Escalabilidade com Ratios
+
+Para garantir uma escalabilidade eficaz:
+
+Utilize ratios altos em sistemas que exigem alta tolerância a falhas, disponibilidade e cargas intensivas de consultas.
+Utilize ratios baixos em cenários sensíveis a custos, onde armazenamento e memória são as principais preocupações.
+Monitore regularmente métricas do sistema (como uso de armazenamento e latências de consulta) para ajustar os ratios à medida que o volume de dados e a carga de trabalho evoluem.
+
+Em última análise, a escolha do ratio impacta não apenas a escalabilidade, mas também o equilíbrio geral entre desempenho, disponibilidade e custo em clusters Elasticsearch.
+
