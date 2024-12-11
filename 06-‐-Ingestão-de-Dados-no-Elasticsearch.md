@@ -67,9 +67,9 @@ Nosso objetivo no laboratório a partir desse ponto será entender as funcionali
    curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb
    sudo dpkg -i filebeat-8.15.1-amd64.deb
    ```
-- Utilizando    
+- Utilizando wget   
 
-````bash
+```bash
   wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb
   sudo dpkg -i filebeat-8.15.1-amd64.deb
 ```
