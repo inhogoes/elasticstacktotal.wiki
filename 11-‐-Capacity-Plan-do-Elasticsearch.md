@@ -339,7 +339,6 @@ Dados de simulação:
 |                      | 3. **Otimização de recursos**: Melhora a alocação de infraestrutura.                                                                                                     |
 |                      | 4. **Planejamento escalável**: Base para decisões estratégicas.                                                                                                          |
 | **Bloco 6: Considerações Finais** | A planilha **calculaCamada** é essencial para o gerenciamento de dados no Elasticsearch, otimizando custos e garantindo eficiência na operação do cluster.      |
-    |
 
 Visão Gráfica da tabela
 
