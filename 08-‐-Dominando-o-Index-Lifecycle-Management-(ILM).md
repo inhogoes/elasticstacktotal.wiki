@@ -37,7 +37,7 @@ PUT _ilm/policy/matriz-ilm
         }
       },
       "delete": {
-        "min_age": "5m",
+        "min_age": "1m",
         "actions": {
           "delete": {}
         }
@@ -212,7 +212,7 @@ PUT _ilm/policy/matriz-ilm
         }
       },
       "delete": {
-        "min_age": "5m",
+        "min_age": "1m",
         "actions": {
           "delete": {}
         }
