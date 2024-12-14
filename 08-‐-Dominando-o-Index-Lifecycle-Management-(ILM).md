@@ -197,10 +197,10 @@ Agora, além de gerenciar um ciclo de vida de índice, vamos configurar o **Inde
 
 #### 8.3.1 Criar a política de ILM para o datastream
 
-O processo de criação da política ILM para um datastream é o mesmo utilizado para um índice. Vamos reutilizar a política `matriz-ilm` criada anteriormente:
+O processo de criação da política ILM para um datastream é o mesmo utilizado para um índice. Vamos reutilizar a política `matriz-ds-ilm` criada anteriormente:
 
 ```bash
-PUT _ilm/policy/matriz-ilm
+PUT _ilm/policy/matriz-ds-ilm
 {
   "policy": {
     "phases": {
