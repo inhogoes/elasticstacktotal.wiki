@@ -224,16 +224,16 @@ PUT _ilm/policy/matriz-ilm
 
 #### 8.3.2 Criar o template de datastream `matriz-template`
 
-O template para um datastream também define os campos do índice e associa o datastream à política de ILM `matriz-ilm`.
+O template para um datastream também define os campos do índice e associa o datastream à política de ILM `matriz-ds-ilm`.
 
 ```bash
-PUT _index_template/matriz-template
+PUT _index_template/matriz-ds-template
 {
-  "index_patterns": ["matriz-*"],
+  "index_patterns": ["matriz-ds-*"],
   "data_stream": {},
   "template": {
     "settings": {
-      "index.lifecycle.name": "matriz-ilm"
+      "index.lifecycle.name": "matriz-ds-ilm"
     },
     "mappings": {
       "properties": {
@@ -251,7 +251,7 @@ PUT _index_template/matriz-template
 Agora, vamos criar o **datastream** que usará o template e a política ILM configurada:
 
 ```bash
-PUT /_data_stream/matriz-datastream
+PUT /_data_stream/matriz-ds-teste
 ```
 
 #### 8.3.4 Inserir documentos no datastream
@@ -259,51 +259,49 @@ PUT /_data_stream/matriz-datastream
 Agora, podemos inserir documentos no datastream da mesma forma que fizemos com os índices. A inserção de documentos causará o rollover automaticamente após o quinto documento:
 
 ```bash
-POST /matriz-datastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "João Silva",
   "codigo": "001",
   "endereco": "Rua A, 123"
 }
 
-POST /matriz-d
-
-atastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "Maria Souza",
   "codigo": "002",
   "endereco": "Rua B, 456"
 }
 
-POST /matriz-datastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "Carlos Alberto",
   "codigo": "003",
   "endereco": "Rua C, 789"
 }
 
-POST /matriz-datastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "Ana Paula",
   "codigo": "004",
   "endereco": "Rua D, 101"
 }
 
-POST /matriz-datastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "José Pereira",
   "codigo": "005",
   "endereco": "Rua E, 202"
 }
 
-POST /matriz-datastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "Pedro Santos",
   "codigo": "006",
   "endereco": "Rua F, 303"
 }
 
-POST /matriz-datastream/_doc/
+POST /matriz-ds-teste/_doc/
 {
   "nome": "Roberta Lima",
   "codigo": "007",
@@ -312,6 +310,10 @@ POST /matriz-datastream/_doc/
 ```
 
 Assim como no índice, após o quinto documento o datastream será rotacionado.
+
+```bash
+GET matriz-ds-teste/_ilm/explain
+```
 
 #### 8.3.5 Monitorar o estágio do datastream com ILM
 
