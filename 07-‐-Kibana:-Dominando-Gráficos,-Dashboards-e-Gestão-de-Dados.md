@@ -594,7 +594,7 @@ Caso a importação tenha ocorrido com sucesso podemos verificar os dados de imp
 
 ![image](https://github.com/user-attachments/assets/b327dc3e-5348-48ea-818c-f0337d158dc1)
 
-
+Nota: É possível excluir o ( DataView )  para a criação de um outro ( DataView ) de forma individualizada, ou seja, a exclusão do DataView não impacta o Índice. 
 
 ## 7.8.1.9 **Verificar o índice**:
 
