@@ -570,6 +570,19 @@ O importante é que tenhamos uma visão Geral da nossa base após a importação
 ![image](https://github.com/user-attachments/assets/fb934a5d-9ccc-4f13-8285-a8b950e26b02)
 
 
+# ⚠️ **Nota Importante**
+
+> **Por favor, leia com atenção:**
+
+📌 **Pontos-chave:**
+
+1. Os ajustes necessários para visualização do Timestamp serão apresentados durante o curso
+2. Sobre o DataView, é possível que o mesmo seja excluindo sem interferir na estrutura de Índices que já foram criados
+
+🔗 **Recursos adicionais:**
+- [Documentação Oficial](Documentação do Elastic: Criação de Índices)
+- [Guia de Configuração](Documentação do Kibana: Data Views)
+
 
 ## 7.8.1.7. **Configurar o índice**:
 
