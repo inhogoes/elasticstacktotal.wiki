@@ -466,6 +466,32 @@ Aprendizado: Cursos introdutórios gratuitos sobre ciência de dados, aprendizad
 
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
 
+Vamos dar uma olhada na estruturação dos dados: 
+
+O Brazil Conflict Tracker (2018-2023) é um conjunto de dados disponível no Kaggle que documenta eventos de conflitos no Brasil entre 1º de janeiro de 2018 e 20 de janeiro de 2023. Compilado por Justin2028, o dataset utiliza informações do Armed Conflict Location & Event Data Project (ACLED), uma organização especializada em dados desagregados de conflitos e mapeamento de crises. 
+KAGGLE
+
+-Principais características do dataset:
+
+Período Abrangido: 1º de janeiro de 2018 a 20 de janeiro de 2023.
+
+Fontes de Dados: Dados oficiais do ACLED, que coleta informações de conflitos a partir de fontes locais, regionais, nacionais e internacionais.
+
+Conteúdo: Inclui eventos violentos e não violentos, como protestos, confrontos e outras formas de conflito.
+
+Variáveis Incluídas:
+
+- Data do Evento (EVENT_DATE): Data específica do ocorrido.
+- Tipo de Evento (EVENT_TYPE): Classificação geral do conflito.
+- Subtipo de Evento (SUB_EVENT_TYPE): Detalhamento específico do tipo de conflito.
+- Ator 1 (ACTOR1): Principal participante envolvido.
+- Ator 2 (ACTOR2): Outro participante associado ao evento.
+- Localização (LOCATION): Local exato do evento.
+- Latitude e Longitude: Coordenadas geográficas do local.
+- Número de Fatalidades (FATALITIES): Total de mortes reportadas no evento.
+
+Este dataset é valioso para análises de segurança pública, estudos de ciência política e pesquisas sobre a dinâmica de conflitos no Brasil. A inspiração para sua criação veio após a invasão ao Congresso Nacional em 8 de janeiro de 2023, destacando a importância de monitorar e analisar eventos de conflito no país
+
 ## 7.8.1 Download do dataset
 
 Primeiro, precisamos baixar o dataset que será usado para criar os gráficos. Siga os passos abaixo:
