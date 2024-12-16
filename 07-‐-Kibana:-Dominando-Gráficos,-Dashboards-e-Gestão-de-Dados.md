@@ -568,6 +568,12 @@ Será necessário que façamos algumas alterações para que não haja conflitos
 
 ![image](https://github.com/user-attachments/assets/2ebbb1d4-6f51-4584-a7cf-6499581f2a8e)
 
+
+Visão geral do Create data view
+
+![image](https://github.com/user-attachments/assets/7e3f250a-df1b-4940-889b-1efcb6d52a4b)
+
+
 ## 7.8.1.9 **Verificar o índice**:
 
    - Após a importação, vá até o **Managemento>Index Management** no Kibana e verifique se o índice **brasil-eventos** foi criado.
