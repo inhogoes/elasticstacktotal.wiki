@@ -528,8 +528,6 @@ Machine Learning (ML) é um ramo da inteligência artificial que utiliza algorit
 ![image](https://github.com/user-attachments/assets/5469871f-3dda-488d-9965-105c80e96dd1)
    - Clique no botão **** e selecione o arquivo **Brazil Political Violence and Protests Dataset.csv** que foi extraído do arquivo zip.
 
-![image](https://github.com/user-attachments/assets/b4bc52e3-b94e-451b-be99-6bb23c4532e6)
-
 
 ## 7.8.1.6 **Visualizar os dados**:
 
