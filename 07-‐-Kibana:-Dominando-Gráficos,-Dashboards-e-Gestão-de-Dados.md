@@ -580,8 +580,8 @@ O importante é que tenhamos uma visão Geral da nossa base após a importação
 2. Sobre o DataView, é possível que o mesmo seja excluindo sem interferir na estrutura de Índices que já foram criados
 
 🔗 **Recursos adicionais:**
-- [Documentação Oficial](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-create-index.html)
-- [Guia de Configuração](https://www.elastic.co/guide/en/kibana/current/data-views.html)
+- [Documentação Oficial: Criação de índices](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-create-index.html)
+- [Guia de Configuração: DataView](https://www.elastic.co/guide/en/kibana/current/data-views.html)
 
 
 ## 7.8.1.7. **Configurar o índice**:
