@@ -521,7 +521,7 @@ Machine Learning (ML) é um ramo da inteligência artificial que utiliza algorit
 
    - Dentro da seção de **Machine Learning**, clique em **File** em Data Visualizer.
 
-![image](https://github.com/user-attachments/assets/d85e945f-755a-4158-9aef-ceda16a1951e)
+![image](https://github.com/user-attachments/assets/8c890846-307d-4a66-8b39-e5b6e9650a8b)
 
    - Selecione a opção **Importar dados de um arquivo**.
 
