@@ -692,7 +692,7 @@ Create Visualization (Criar Visualização):
 - É uma maneira rápida de reutilizar visualizações sem precisar recriá-las.
 - Ideal para manter consistência e poupar tempo ao construir Dashboards.
 
-# 7.9.2.4Controls (Controles):
+## 7.9.2.4 Controls (Controles):
 
 - Adiciona elementos interativos, como filtros e menus suspensos, ao Dashboard.
 Permite que os usuários ajustem dinamicamente os dados exibidos nos painéis (ex.: selecionar intervalos de tempo, aplicar filtros de campos específicos, etc.).
@@ -703,6 +703,9 @@ Essas opções tornam os Dashboards do Kibana altamente personalizáveis, permit
 
 ![image](https://github.com/user-attachments/assets/af0e60eb-bbe4-47a8-b954-0d59b2c5194f)
 
+## 7.9.2.5 Tela principais do Lens
+
+![image](https://github.com/user-attachments/assets/c7e22871-889f-474f-82e9-df7459c6e998)
 
 
 
