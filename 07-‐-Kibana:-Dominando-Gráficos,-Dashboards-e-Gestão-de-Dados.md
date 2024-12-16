@@ -510,7 +510,9 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
 
 ## 7.8.1.4. **Acesse o Kibana**:
    - No painel do Kibana, acesse o menu lateral esquerdo e clique em **Machine Learning**.
-![image](https://github.com/user-attachments/assets/f51f7197-0cdd-476c-859c-d8fd6317dc5a)
+
+![image](https://github.com/user-attachments/assets/dcb1fdbd-aece-4f22-9d47-c4f53f98174e)
+
 
 ## 7.8.1.5 **Abrir o Data Visualizer**:
 
