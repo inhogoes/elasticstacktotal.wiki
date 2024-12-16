@@ -545,6 +545,14 @@ Para nosso laboratório estaremos dando tratamento para atributos específicos, 
 - Longitude; 
 - EVENT_DATE
 
+Selecione a opção de importação dos dados: 
+
+![image](https://github.com/user-attachments/assets/1cd69c99-553e-41a9-a319-2048fd7115ea)
+
+Será necessário que façamos algumas alterações para que não haja conflitos em relação ao nome das variáveis/atributos
+
+![image](https://github.com/user-attachments/assets/0b19d6b6-191d-4b79-a55d-9ea70c5bc234)
+
 
 ## 7.8.1.7. **Configurar o índice**:
 
