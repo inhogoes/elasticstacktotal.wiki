@@ -534,7 +534,17 @@ Machine Learning (ML) é um ramo da inteligência artificial que utiliza algorit
 
    - Após o upload, o Data Visualizer irá analisar o CSV e mostrar uma prévia dos dados. Verifique se os dados foram carregados corretamente. Você verá as colunas do CSV como `ACTOR1`, `ACTOR2`, `COUNTRY`, `EVENT_DATE`,`FATALITIES`, etc.
    - O Kibana detecta automaticamente os tipos de dados para cada coluna, como datas, números e strings.
-![image](https://github.com/user-attachments/assets/745fd8b7-0c5f-4102-bda7-98c67875a03c)
+
+![image](https://github.com/user-attachments/assets/670cf3d1-93aa-42f0-86a6-b9ecfe35c90a)
+
+Importante: 
+
+Para nosso laboratório estaremos dando tratamento para atributos específicos, são elas: 
+
+- Latitude;
+- Longitude; 
+- EVENT_DATE
+
 
 ## 7.8.1.7. **Configurar o índice**:
 
