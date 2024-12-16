@@ -563,6 +563,8 @@ Durante a importação dos dados teremos acesso a barra de progressão da instal
 ![image](https://github.com/user-attachments/assets/8c20f7cc-2ab6-4257-911b-0877ed2cd1a7)
 
 
+Nota: Os ajustes necessários para visualização do Timestamp será demonstrado em durante o curso.
+
 ## 7.8.1.7. **Configurar o índice**:
 
    - Selecione a aba **Advanced** e escolha o nome do índice no campo **Index name**. Por exemplo, insira **brasil-eventos** como o nome do índice.
