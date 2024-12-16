@@ -582,6 +582,11 @@ Visão geral do Create data view
 
 ![image](https://github.com/user-attachments/assets/7e3f250a-df1b-4940-889b-1efcb6d52a4b)
 
+Caso a importação tenha ocorrido com sucesso podemos verificar os dados de importação através do Discovery
+
+![image](https://github.com/user-attachments/assets/b327dc3e-5348-48ea-818c-f0337d158dc1)
+
+
 
 ## 7.8.1.9 **Verificar o índice**:
 
