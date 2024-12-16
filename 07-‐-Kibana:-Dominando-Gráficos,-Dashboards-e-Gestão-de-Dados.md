@@ -672,7 +672,38 @@ Os Dashboards no Kibana são ferramentas interativas que permitem visualizar e m
 
 ## 7.9.2 Criando Dashboard vazio
 
-![image](https://github.com/user-attachments/assets/90686a09-ef78-422d-962e-eecd4f2f1b17)
+## 7.9.2.1 Opções do Kibana Dashboards:
+
+Create Visualization (Criar Visualização):
+
+- Permite criar novas visualizações de dados a partir de índices no Elasticsearch.
+- Você pode escolher o tipo de gráfico (barra, linha, pizza, tabelas, mapas, etc.) e configurar como os dados serão agregados e exibidos.
+- Essas visualizações podem ser salvas para uso posterior em Dashboards ou como análises independentes.
+- Add Panel (Adicionar Painel):
+
+## 7.9.2.2 Adiciona um novo painel ao Dashboard.
+
+- O painel pode ser uma nova visualização criada no momento ou um painel existente.
+- Os painéis são as peças que compõem o Dashboard, permitindo agrupar diferentes tipos de visualizações em uma única interface.
+
+## 7.9.2.3 Add from Library (Adicionar da Biblioteca):
+
+- Insere uma visualização já existente, previamente salva na biblioteca do Kibana.
+- É uma maneira rápida de reutilizar visualizações sem precisar recriá-las.
+- Ideal para manter consistência e poupar tempo ao construir Dashboards.
+
+# 7.9.2.4Controls (Controles):
+
+- Adiciona elementos interativos, como filtros e menus suspensos, ao Dashboard.
+Permite que os usuários ajustem dinamicamente os dados exibidos nos painéis (ex.: selecionar intervalos de tempo, aplicar filtros de campos específicos, etc.).
+- Torna o Dashboard mais dinâmico e focado nas necessidades do usuário final.
+
+Essas opções tornam os Dashboards do Kibana altamente personalizáveis, permitindo que você combine visualizações, reutilize componentes e forneça interatividade para uma análise de dados eficiente.
+
+
+![image](https://github.com/user-attachments/assets/af0e60eb-bbe4-47a8-b954-0d59b2c5194f)
+
+
 
 
 
