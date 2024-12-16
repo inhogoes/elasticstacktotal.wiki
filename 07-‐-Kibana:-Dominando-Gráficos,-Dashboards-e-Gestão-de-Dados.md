@@ -513,6 +513,10 @@ O Kibana possui uma ferramenta chamada **Data Visualizer**, que facilita a impor
 
 ![image](https://github.com/user-attachments/assets/dcb1fdbd-aece-4f22-9d47-c4f53f98174e)
 
+Vamos dar uma olhada na terminologia de Machine Learning (ML)
+
+
+Machine Learning (ML) é um ramo da inteligência artificial que utiliza algoritmos e modelos matemáticos para que sistemas possam aprender padrões e tomar decisões a partir de dados, sem serem explicitamente programados para isso. Ele capacita máquinas a melhorar seu desempenho em tarefas específicas à medida que recebem mais dados, dividindo-se em categorias principais como aprendizado supervisionado (quando os dados possuem rótulos), não supervisionado (sem rótulos) e por reforço (baseado em interações e recompensas). ML é amplamente utilizado em aplicações como reconhecimento de imagem, previsão de tendências, processamento de linguagem natural e sistemas de recomendação.
 
 ## 7.8.1.5 **Abrir o Data Visualizer**:
 
