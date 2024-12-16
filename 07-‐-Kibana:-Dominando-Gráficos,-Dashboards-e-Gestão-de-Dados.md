@@ -656,6 +656,23 @@ Interpretação para os Top 10:
 Os dados apresentam uma grande disparidade entre os primeiros colocados e os últimos, com valores do topo muito mais elevados em comparação com os demais.
 Pode ser indicativo de um efeito de concentração, onde os maiores valores são dominantes (por exemplo, um ou dois elementos superam significativamente os outros).
 
-## 7.9 Próximos Passos
+## 7.9 Construção de Dashboards
 
-Agora que o dataset foi importado com sucesso para o Elasticsearch, você está pronto para configurar o Data View para permitir a criação de Dashboards e Gráficos no Lens. No próximo laboratório, vamos explorar como configurar um **Data View** para permitir a análise dos conflitos no Brasil ao longo do tempo.
+Os Dashboards no Kibana são ferramentas interativas que permitem visualizar e monitorar dados armazenados no Elasticsearch de forma gráfica e intuitiva. Eles são compostos por uma coleção de visualizações, como gráficos, tabelas, mapas e métricas, organizadas em uma única interface. Os Dashboards são usados para:
+
+- Explorar Dados: Identificar tendências, padrões e anomalias nos dados em tempo real.
+- Monitorar Sistemas: Criar painéis para acompanhar métricas de desempenho, logs ou eventos específicos.
+- Personalização: Podem ser configurados para atender a diferentes necessidades de negócios, com filtros, intervalos de tempo e visualizações ajustáveis.
+- Compartilhamento: Dashboards podem ser compartilhados com equipes ou integrados a outras ferramentas.
+
+
+## 7.9.1 Criando Dashboard
+
+![image](https://github.com/user-attachments/assets/419af2f5-626f-44b1-ad1d-1cac0ad371ad)
+
+## 7.9.2 Criando Dashboard vazio
+
+![image](https://github.com/user-attachments/assets/90686a09-ef78-422d-962e-eecd4f2f1b17)
+
+
+
