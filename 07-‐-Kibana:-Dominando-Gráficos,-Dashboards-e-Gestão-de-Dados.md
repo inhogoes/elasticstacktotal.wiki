@@ -554,6 +554,15 @@ Será necessário que façamos algumas alterações para que não haja conflitos
 ![image](https://github.com/user-attachments/assets/0b19d6b6-191d-4b79-a55d-9ea70c5bc234)
 
 
+Uma outra alteração necessária será a inclusão do bloco "EVENT_DATE" para formatação de processor da data no momento da importação dos dados. 
+
+![image](https://github.com/user-attachments/assets/c88a6a32-7c9d-4414-9e55-1c1f2d2ef52e)
+
+Durante a importação dos dados teremos acesso a barra de progressão da instalação 
+
+![image](https://github.com/user-attachments/assets/8c20f7cc-2ab6-4257-911b-0877ed2cd1a7)
+
+
 ## 7.8.1.7. **Configurar o índice**:
 
    - Selecione a aba **Advanced** e escolha o nome do índice no campo **Index name**. Por exemplo, insira **brasil-eventos** como o nome do índice.
