@@ -708,5 +708,9 @@ Essas opções tornam os Dashboards do Kibana altamente personalizáveis, permit
 ![image](https://github.com/user-attachments/assets/c7e22871-889f-474f-82e9-df7459c6e998)
 
 
+## 7.10 Nossa primeira KPI
+
+Uma KPI (Key Performance Indicator) é um indicador-chave de desempenho utilizado para medir o progresso em relação a objetivos estratégicos. Ele é uma métrica específica, quantificável e relevante, que ajuda a monitorar o desempenho de uma atividade, processo ou organização, permitindo identificar se as metas estão sendo atingidas. Exemplos incluem taxa de conversão, receita mensal ou número de clientes atendidos.
+
 
 
