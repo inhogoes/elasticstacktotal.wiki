@@ -502,7 +502,7 @@ Primeiro, precisamos baixar o dataset que será usado para criar os gráficos. S
 
 ## 7.8.1.2 Download: brazil_conflict.zip
 
-aixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
+Baixe o arquivo **brazil_conflict.zip** e descompacte o conteúdo para obter o arquivo CSV que será importado para o Kibana.
 
 ## 7.8.1.3  Importar o dataset no Kibana usando o Data Visualizer
 
@@ -525,7 +525,8 @@ Machine Learning (ML) é um ramo da inteligência artificial que utiliza algorit
 
    - Selecione a opção **Importar dados de um arquivo**.
 
-![image](https://github.com/user-attachments/assets/5469871f-3dda-488d-9965-105c80e96dd1)
+![image](https://github.com/user-attachments/assets/ff20e36a-8ce8-4236-adfe-23db1f15f367)
+
    - Clique no botão **** e selecione o arquivo **Brazil Political Violence and Protests Dataset.csv** que foi extraído do arquivo zip.
 
 
@@ -539,12 +540,14 @@ Machine Learning (ML) é um ramo da inteligência artificial que utiliza algorit
 
    - Selecione a aba **Advanced** e escolha o nome do índice no campo **Index name**. Por exemplo, insira **brasil-eventos** como o nome do índice.
    - Verifique as configurações automáticas de mapeamento que o Kibana sugeriu. Vamos ajustar o mapeamento e Ingest Pipeline conforme a figura abaixo substituindo o nome "location" para geo_location e altere o type dos campos ACTOR1 e ACTOR2 no mapeamento para "Keyword", também acrescente o DATA_EVENTO no mapeamento e acrescente no Pipeline de ingestão o processor date para converter o campo EVENT_DATE para data como o Target DATA_EVENTO conforme exmplo da figura abaixo.
+
 ![image](https://github.com/user-attachments/assets/79418a1d-841f-4e87-81cd-618f578d7ff2)
 
 ## 7.8.1.8. **Iniciar a importação**:
 
    - Clique em **Importar** para começar a importação dos dados. O Kibana criará um índice no Elasticsearch e carregará os dados nele.
    - Se tudo correr bem, você verá a seguinte tela de sucesso:
+
 ![image](https://github.com/user-attachments/assets/2ebbb1d4-6f51-4584-a7cf-6499581f2a8e)
 
 ## 7.8.1.9 **Verificar o índice**:
