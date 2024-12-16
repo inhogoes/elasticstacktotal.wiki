@@ -448,6 +448,22 @@ Facilitar entendimento para novos usuários: Indica como o campo deve ser interp
 
 ## 7.8 Laboratório : Criando Gráficos no Lens
 
+Antes de iniciarmos nossas atividades, vamos dar uma olhada no repositório de onde estaremos buscando dados para nossos laboratórios a Kaggle
+
+Referência: https://www.kaggle.com/
+
+O Kaggle é uma plataforma online voltada para cientistas de dados e entusiastas de machine learning. Ele oferece ferramentas e recursos para aprender, praticar e competir em projetos de análise e modelagem de dados. Alguns dos principais recursos incluem:
+
+Competições: Desafios de machine learning com prêmios, onde os participantes resolvem problemas reais usando conjuntos de dados fornecidos.
+Kernels: Ambientes de notebooks baseados em Python ou R, executados na nuvem, para explorar e analisar dados diretamente na plataforma.
+Datasets: Repositório com milhares de conjuntos de dados públicos gratuitos, cobrindo diversas áreas como saúde, finanças e esportes.
+Comunidade: Fóruns, tutoriais e uma rede global de cientistas de dados para troca de conhecimentos e boas práticas.
+Aprendizado: Cursos introdutórios gratuitos sobre ciência de dados, aprendizado de máquina e Python.
+É amplamente utilizado para aprendizado, networking e solução de problemas reais no campo da ciência de dados
+
+![image](https://github.com/user-attachments/assets/2c80d897-426a-43b3-9850-93de7cf097bb)
+
+
 Neste laboratório, vamos criar gráficos no Kibana utilizando o **Lens** e um dataset real. O dataset que utilizaremos é sobre **conflitos no Brasil**, e vamos mostrar como importá-lo no Kibana e usá-lo para criar visualizações.
 
 ## 7.8.1 Download do dataset
