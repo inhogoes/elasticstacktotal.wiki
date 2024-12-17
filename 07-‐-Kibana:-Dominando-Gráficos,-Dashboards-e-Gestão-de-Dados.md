@@ -866,5 +866,12 @@ Executaremos a mesma operação de "Arrastar e soltar"
 
 ![image](https://github.com/user-attachments/assets/03c97f11-6f4e-45d6-a565-f79048361fe9)
 
+## 7.10.7 Editando o Card alterando a aparência - KPI02
+
+![image](https://github.com/user-attachments/assets/d99cfbd9-e0bb-462d-a95c-a3e703c35a50)
+
+
+
+
 
 
