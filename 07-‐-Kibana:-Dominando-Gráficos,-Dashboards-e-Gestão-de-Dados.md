@@ -960,5 +960,14 @@ Ajuste tamanhos, cores, fontes, sombras, etc.
 Interatividade:
 Utilize filtros para permitir interação com os dados diretamente no painel.
 
+Nosso laboratório tem como objetivo produzir uma visão gráfica com aspecto de infográficos. 
+
+My Workpads
+
+![image](https://github.com/user-attachments/assets/63d6f33b-e5f8-494a-af9c-4c91232358c2)
+
+Templates
+
+![image](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
 
 
