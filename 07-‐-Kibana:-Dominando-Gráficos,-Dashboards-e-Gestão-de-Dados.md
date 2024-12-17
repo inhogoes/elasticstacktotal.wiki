@@ -862,3 +862,9 @@ Executaremos a mesma operação de "Arrastar e soltar"
 
 ![image](https://github.com/user-attachments/assets/1ca92a37-8776-44e2-8200-7fc4c8166086)
 
+## 7.10.6 Total de Fatalidades
+
+![image](https://github.com/user-attachments/assets/03c97f11-6f4e-45d6-a565-f79048361fe9)
+
+
+
