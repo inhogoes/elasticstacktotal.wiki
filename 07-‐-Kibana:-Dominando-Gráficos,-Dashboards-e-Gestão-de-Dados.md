@@ -970,4 +970,14 @@ Templates
 
 ![image](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
 
+## 7.11.1 Criando Workpad
+
+a ) Selecione a opção "Create Workpad"
+
+Você terá acesso a área de trabalho DO My Canvas Workpad
+
+![image](https://github.com/user-attachments/assets/6545d793-a3ef-4f39-817c-c0bd3bc4286c)
+
+
+
 
