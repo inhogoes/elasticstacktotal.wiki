@@ -840,8 +840,17 @@ Além das métricas básicas, o Kibana oferece funcionalidades mais avançadas, 
 
 ## 7.10.4 Duplicando nossa KPI
 
-![image](https://github.com/user-attachments/assets/02dd2ae5-e0ef-4b00-b692-818f047d364c)
+![image](https://github.com/user-attachments/assets/50f9a3a0-3b37-4b43-b62e-9b750bf22178)
 
+## 7.10.5 Editando Leans
 
+![image](https://github.com/user-attachments/assets/0e472100-99ca-4d73-9fcd-4e375feb2785)
 
+## 7.10.5 Trocando de Legancy Metric para Métrica
+
+![image](https://github.com/user-attachments/assets/22454c52-dc57-425e-a04b-396cd1a78bb5)
+
+## 7.10.5 Deletando Primary Metric
+
+![image](https://github.com/user-attachments/assets/4e7af347-88c4-421e-9a79-d4f8c90dba2f)
 
