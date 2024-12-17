@@ -854,3 +854,7 @@ Além das métricas básicas, o Kibana oferece funcionalidades mais avançadas, 
 
 ![image](https://github.com/user-attachments/assets/4e7af347-88c4-421e-9a79-d4f8c90dba2f)
 
+Assim que excluída nossa métrica termos acesso a página de "Drop some fields here to start" para executarmos a mesma função de "Drag and Drop"
+
+![image](https://github.com/user-attachments/assets/ffab1cd0-b358-47ec-b7f9-0938b5c65719)
+
