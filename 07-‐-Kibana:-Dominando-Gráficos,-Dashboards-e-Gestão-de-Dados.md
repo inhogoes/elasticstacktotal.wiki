@@ -972,12 +972,24 @@ Templates
 
 ## 7.11.1 Criando Workpad
 
-a ) Selecione a opção "Create Workpad"
+1 ) Selecione a opção "Create Workpad"
 
 Você terá acesso a área de trabalho DO My Canvas Workpad
 
 ![image](https://github.com/user-attachments/assets/6545d793-a3ef-4f39-817c-c0bd3bc4286c)
 
+2 ) Altere o Name em Workspad Settings 
 
+Inclua em Name o seguinte valor: 
+
+![image](https://github.com/user-attachments/assets/4c7ef032-098a-4c62-86c1-58cbfd025e1b)
+
+3 ) Inclusão de Texto 
+
+Conforme seleção selecione a opção conforme opção de seleção 
+
+![image](https://github.com/user-attachments/assets/02961aba-8bf9-4f05-9d21-0b36561e20a3)
+
+4 ) Editando área de texto do Markdown content
 
 
