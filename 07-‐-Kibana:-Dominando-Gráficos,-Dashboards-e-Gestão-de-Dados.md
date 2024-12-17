@@ -778,5 +778,10 @@ O objetivo desta análise foi identificar e visualizar a distribuição espacial
 |     10 | 30/10/2019 | Batalhas         | C. Armado  | Forças Militares of Brazil  | FDN: Família do Norte        | Manaus                      |            17 |
 |        |            |                  |            | (2019-2022) Military Police |                              |                             |               |
             
+## 7.10.2 1ª kPI-01: Valor
+
+- Quantidade de conflitos no período de análise: 
+
+Uma das particularidades do kibana está relacionada com a sua capacidade de dinamicamente interpretar os movimentos que são executados durante a produção das informações de análise. 
 
 
