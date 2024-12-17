@@ -756,26 +756,27 @@ O objetivo desta análise foi identificar e visualizar a distribuição espacial
 
 É muito importante que tenhamos em mente que manipular dados está associando diretamente a nossa capacidade de interpretação dos antes, mesmo antes que eles sejam produzidos, pois informações são produzidas a partir da nossa necessidade. 
 
-|   ÍNDICE | DATA_DO_EVENTO   | TIPO_DE_EVENTO   | SUBTIPO_DO_EVENTO   | ATOR1                       | ATOR2                        | LOCALIZACAO                 |   FATALIDADES |
-|---------:|:-----------------|:-----------------|:--------------------|:----------------------------|:-----------------------------|:----------------------------|--------------:|
-|        1 | 29/07/2019       | Batalhas         | C. Armado           | CCA: Class A Comando        | CV: Red Comando              | Altamira                    |            58 |
-|        2 | 02/05/2018       | Violência contra | Ataque              | Unidentified Gangue and/or  | Civis (Brazil)               | Belem                       |            46 |
-|          |                  | Civis            |                     | Police Milícia              |                              |                             |               |
-|        3 | 27/05/2019       | Batalhas         | C. Armado           | Pure FDN: Pure Família do   | FDN: Família do Norte        | Manaus                      |            40 |
-|          |                  |                  |                     | Norte                       |                              |                             |               |
-|        4 | 06/05/2021       | Batalhas         | C. Armado           | Forças Policiais of Brazil  | CV: Red Comando              | Rio de Janeiro - North Zone |            29 |
-|          |                  |                  |                     | (2019-2022) Civil Police    |                              |                             |               |
-|        5 | 31/10/2021       | Batalhas         | C. Armado           | Forças Militares of Brazil  | Unidentified Gangue (Brazil) | Varginha                    |            26 |
-|          |                  |                  |                     | (2019-2022) Military Police |                              |                             |               |
-|        6 | 24/05/2022       | Batalhas         | C. Armado           | CV: Red Comando             | Forças Militares of Brazil   | Rio de Janeiro - North Zone |            26 |
-|          |                  |                  |                     |                             | (2019-2022) Military Police  |                             |               |
-|        7 | 10/04/2018       | Batalhas         | C. Armado           | Forças Militares of Brazil  | Unidentified Gangue and/or   | Santa Izabel do Para        |            22 |
-|          |                  |                  |                     | (2016-2018) Military Police | Police Milícia               |                             |               |
-|        8 | 21/07/2022       | Batalhas         | C. Armado           | CV: Red Comando             | Forças Militares of Brazil   | Rio de Janeiro - North Zone |            19 |
-|          |                  |                  |                     |                             | (2019-2022) Military Police  |                             |               |
-|        9 | 01/05/2018       | Violência contra | Ataque              | Unidentified Gangue and/or  | Civis (Brazil)               | Belem                       |            17 |
-|          |                  | Civis            |                     | Police Milícia              |                              |                             |               |
-|       10 | 30/10/2019       | Batalhas         | C. Armado           | Forças Militares of Brazil  | FDN: Família do Norte        | Manaus                      |            17 |
-|          |                  |                  |                     | (2019-2022) Military Police |                              |                             |               |
+|   Ref. | DATA       | TIPO             | SUB TIPO   | ATOR1                       | ATOR2                        | LOCAL                       |   FATALIDADES |
+|-------:|:-----------|:-----------------|:-----------|:----------------------------|:-----------------------------|:----------------------------|--------------:|
+|      1 | 29/07/2019 | Batalhas         | C. Armado  | CCA: Class A Comando        | CV: Red Comando              | Altamira                    |            58 |
+|      2 | 02/05/2018 | Violência contra | Ataque     | Unidentified Gangue and/or  | Civis (Brazil)               | Belem                       |            46 |
+|        |            | Civis            |            | Police Milícia              |                              |                             |               |
+|      3 | 27/05/2019 | Batalhas         | C. Armado  | Pure FDN: Pure Família do   | FDN: Família do Norte        | Manaus                      |            40 |
+|        |            |                  |            | Norte                       |                              |                             |               |
+|      4 | 06/05/2021 | Batalhas         | C. Armado  | Forças Policiais of Brazil  | CV: Red Comando              | Rio de Janeiro - North Zone |            29 |
+|        |            |                  |            | (2019-2022) Civil Police    |                              |                             |               |
+|      5 | 31/10/2021 | Batalhas         | C. Armado  | Forças Militares of Brazil  | Unidentified Gangue (Brazil) | Varginha                    |            26 |
+|        |            |                  |            | (2019-2022) Military Police |                              |                             |               |
+|      6 | 24/05/2022 | Batalhas         | C. Armado  | CV: Red Comando             | Forças Militares of Brazil   | Rio de Janeiro - North Zone |            26 |
+|        |            |                  |            |                             | (2019-2022) Military Police  |                             |               |
+|      7 | 10/04/2018 | Batalhas         | C. Armado  | Forças Militares of Brazil  | Unidentified Gangue and/or   | Santa Izabel do Para        |            22 |
+|        |            |                  |            | (2016-2018) Military Police | Police Milícia               |                             |               |
+|      8 | 21/07/2022 | Batalhas         | C. Armado  | CV: Red Comando             | Forças Militares of Brazil   | Rio de Janeiro - North Zone |            19 |
+|        |            |                  |            |                             | (2019-2022) Military Police  |                             |               |
+|      9 | 01/05/2018 | Violência contra | Ataque     | Unidentified Gangue and/or  | Civis (Brazil)               | Belem                       |            17 |
+|        |            | Civis            |            | Police Milícia              |                              |                             |               |
+|     10 | 30/10/2019 | Batalhas         | C. Armado  | Forças Militares of Brazil  | FDN: Família do Norte        | Manaus                      |            17 |
+|        |            |                  |            | (2019-2022) Military Police |                              |                             |               |
+                           |               |
 
 
