@@ -833,6 +833,15 @@ Além das métricas básicas, o Kibana oferece funcionalidades mais avançadas, 
 - Exemplo: Criar uma métrica de "Fatalidades por Evento" dividindo fatalidades pela contagem de ocorrências.
 - Análises Baseadas em Campos Derivados: Permite a criação de campos calculados para métricas mais específicas.
 
+## 7.10.3 Salvando KPI - Total de Ocorrências. 
+
+![image](https://github.com/user-attachments/assets/5f1b3672-0e74-4094-ac73-c684af208075)
+
+
+## 7.10.4 Duplicando nossa KPI
+
+![image](https://github.com/user-attachments/assets/02dd2ae5-e0ef-4b00-b692-818f047d364c)
+
 
 
 
