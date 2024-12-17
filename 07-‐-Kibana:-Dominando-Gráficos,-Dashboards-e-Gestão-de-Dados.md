@@ -884,6 +884,17 @@ Veja como fica a criação do sub valor da métrica
 
 ![image](https://github.com/user-attachments/assets/fc5856e8-df28-4fc5-8cf5-4023374ace3a)
 
+## 7.11 Criando nova Visualização 
+
+![image](https://github.com/user-attachments/assets/3fa5c422-ccdb-455f-b121-d67e64375273)
+
+Considerando o fato de que estamos lidando com categoria. Nós podemos trabalhar com um visão de donuts. Uma visão de circunferência 
+
+![image](https://github.com/user-attachments/assets/b4bcf11a-2fec-4bf5-849e-8d1b7069721e)
+
+
+
+
 
 
 
