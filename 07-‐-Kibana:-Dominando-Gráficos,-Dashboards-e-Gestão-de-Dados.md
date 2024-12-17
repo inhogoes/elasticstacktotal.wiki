@@ -712,5 +712,60 @@ Essas opções tornam os Dashboards do Kibana altamente personalizáveis, permit
 
 Uma KPI (Key Performance Indicator) é um indicador-chave de desempenho utilizado para medir o progresso em relação a objetivos estratégicos. Ele é uma métrica específica, quantificável e relevante, que ajuda a monitorar o desempenho de uma atividade, processo ou organização, permitindo identificar se as metas estão sendo atingidas. Exemplos incluem taxa de conversão, receita mensal ou número de clientes atendidos.
 
+Para que tenhamos uma visão real sobre os dados do nosso laboratório. Vamos fazer algumas considerações. 
 
+- Nosso objetivo é ter uma visão Geoespacial de Eventos no Brasil ( Estaremos utilizando marcadores em vermelho ) .
+
+![image](https://github.com/user-attachments/assets/5ee15983-59c4-4075-a0bf-01917b68df1c)
+
+## 7.10.1 Análise Geoespacial
+
+A presente análise utiliza dados de eventos violentos e políticos ocorridos no Brasil, conforme registrados no conjunto de dados "Brazil Political Violence and Protests Dataset". A análise foi focada nos seguintes aspectos:
+
+a) - Distribuição Geoespacial dos Eventos 
+
+Foi gerado um mapa de dispersão com a latitude e longitude fornecidas no conjunto de dados. Cada ponto vermelho no mapa representa um evento registrado, indicando a localização geográfica exata onde ocorreu.
+
+b) Foco nos Eventos Violentos
+
+- Batalhas (Battles): Conflitos armados entre grupos.
+- Violência contra civis (Violence against civilians): Ataques diretos a civis.
+- Explosões/Violência remota (Explosions/Remote violence): Eventos com uso de explosivos ou violência à distância.
+
+Essas categorias foram escolhidas por representarem os tipos mais severos de violência dentro do conjunto de dados.
+
+c) Identificação dos Top 10 Eventos mais violentos
+
+Os 10 eventos com maior número de fatalidades foram destacados, mostrando:
+
+- Data do Evento
+- Tipo e Subtipo do Evento
+- Atores envolvidos (Ex: grupos armados, gangues, policiais, civis)
+- Localização (com coordenadas geográficas)
+- Número de Fatalidades
+
+Esses eventos fornecem uma visão crítica sobre os incidentes mais graves ocorridos no período analisado.
+
+d)  Objetivo da Análise
+
+O objetivo desta análise foi identificar e visualizar a distribuição espacial e a intensidade dos eventos violentos no Brasil. Esse tipo de estudo pode ser útil para:
+
+- Compreender padrões de violência em diferentes regiões.
+- Identificar áreas mais afetadas por conflitos e violência.
+- Auxiliar na formulação de políticas públicas e estratégias de segurança.
+
+É muito importante que tenhamos em mente que manipular dados está associando diretamente a nossa capacidade de interpretação dos antes, mesmo antes que eles sejam produzidos, pois informações são produzidas a partir da nossa necessidade. 
+
+| DATA_DO_EVENTO   | TIPO_DE_EVENTO             | SUBTIPO_DO_EVENTO   | ATOR1                                                  | ATOR2                                                  | LOCALIZACAO                 |   FATALIDADES |
+|:-----------------|:---------------------------|:--------------------|:-------------------------------------------------------|:-------------------------------------------------------|:----------------------------|--------------:|
+| 29-July-2019     | Batalhas                   | Conflito armado     | CCA: Class A Comando                                   | CV: Comando Vermelho                                  | Altamira                    |            58 |
+| 02-May-2018      | Violência contra civis     | Ataque              | Grupo Armado Não Identificado e/ou Polícia Milícia    | Civis (Brasil)                                        | Belém                       |            46 |
+| 27-May-2019      | Batalhas                   | Conflito armado     | Pure FDN: Família Pura do Norte                       | FDN: Família do Norte                                 | Manaus                      |            40 |
+| 06-May-2021      | Batalhas                   | Conflito armado     | Forças Policiais do Brasil (2019-2022) Polícia Civil  | CV: Comando Vermelho                                  | Rio de Janeiro - North Zone |            29 |
+| 31-October-2021  | Batalhas                   | Conflito armado     | Forças Militares do Brasil (2019-2022) Polícia Militar| Grupo Armado Não Identificado                         | Varginha                    |            26 |
+| 24-May-2022      | Batalhas                   | Conflito armado     | CV: Comando Vermelho                                  | Forças Militares do Brasil (2019-2022) Polícia Militar| Rio de Janeiro - North Zone |            26 |
+| 10-April-2018    | Batalhas                   | Conflito armado     | Forças Militares do Brasil (2016-2018) Polícia Militar| Grupo Armado Não Identificado e/ou Polícia Milícia    | Santa Izabel do Pará        |            22 |
+| 21-July-2022     | Batalhas                   | Conflito armado     | CV: Comando Vermelho                                  | Forças Militares do Brasil (2019-2022) Polícia Militar| Rio de Janeiro - North Zone |            19 |
+| 01-May-2018      | Violência contra civis     | Ataque              | Grupo Armado Não Identificado e/ou Polícia Milícia    | Civis (Brasil)                                        | Belém                       |            17 |
+| 30-October-2019  | Batalhas                   | Conflito armado     | Forças Militares do Brasil (2019-2022) Polícia Militar| FDN: Família do Norte                                 | Manaus                      |            17 |
 
