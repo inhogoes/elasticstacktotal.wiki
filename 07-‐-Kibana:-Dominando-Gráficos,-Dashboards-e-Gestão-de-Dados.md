@@ -858,3 +858,7 @@ Assim que excluída nossa métrica termos acesso a página de "Drop some fields 
 
 ![image](https://github.com/user-attachments/assets/ffab1cd0-b358-47ec-b7f9-0938b5c65719)
 
+Executaremos a mesma operação de "Arrastar e soltar" 
+
+![image](https://github.com/user-attachments/assets/1ca92a37-8776-44e2-8200-7fc4c8166086)
+
