@@ -778,10 +778,27 @@ O objetivo desta análise foi identificar e visualizar a distribuição espacial
 |     10 | 30/10/2019 | Batalhas         | C. Armado  | Forças Militares of Brazil  | FDN: Família do Norte        | Manaus                      |            17 |
 |        |            |                  |            | (2019-2022) Military Police |                              |                             |               |
             
-## 7.10.2 1ª kPI-01: Valor
+## 7.10.2 kPI-01: Valor
 
 - Quantidade de conflitos no período de análise: 
 
-Uma das particularidades do kibana está relacionada com a sua capacidade de dinamicamente interpretar os movimentos que são executados durante a produção das informações de análise. 
+Uma das particularidades do kibana está relacionada com a sua capacidade de dinamicamente interpretar os movimentos que são executados durante a produção das informações de análise. No kibana estaremos montando nossos gráficos a partir de um "drag and drop" (Arrastar e soltar) uma vez que estamos utilizando interface gráfica para construção dos nossos painéis. 
+
+![image](https://github.com/user-attachments/assets/5147f904-13ce-4752-851e-1e1207178417)
+
+Importante: Quando você arrasta um determinado tipo de campo através do lens, principalmente do tipo data, ele tem uma tendência a realização de uma predição, considerando a apresentação dos dados com base em um determinado período. 
+
+
+![image](https://github.com/user-attachments/assets/c5648006-ff74-4c35-a522-be15e3caa311)
+
+Para nossa primeira KPI estaremos utilizando a opção de "Cards", ou seja, contando o número de ocorrências. 
+
+![image](https://github.com/user-attachments/assets/beb9110c-f8b4-4ae5-9d99-def802d01b7b)
+
+Identificando a métrica: 
+
+![image](https://github.com/user-attachments/assets/42266eb4-5f25-4009-8225-77a99d45cd90)
+
+
 
 
