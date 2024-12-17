@@ -902,11 +902,63 @@ Ao final da aulas teremos produzido o seguinte Painel
 
 ## 7.12 CANVAS
 
+O Canvas no Kibana é uma ferramenta poderosa que permite criar painéis visuais personalizados e altamente interativos, com base em dados dinâmicos. Ele é ideal para apresentações, relatórios detalhados e visualizações em tempo real.
 
+O que é o Canvas no Kibana?
 
+O Canvas é um espaço de trabalho livre onde você pode criar layouts personalizados utilizando gráficos, texto, imagens e dados dinâmicos diretamente do Elasticsearch. Diferente dos Dashboards tradicionais do Kibana, o Canvas oferece maior flexibilidade de design, permitindo resultados visualmente mais impactantes
 
+Principais Características do Canvas
+Liberdade de Design:
 
+Permite posicionar elementos visualmente em qualquer lugar da área de trabalho (arrastar e soltar).
+Mais flexível do que os painéis fixos do Dashboard.
+Dados Dinâmicos:
 
+Os elementos no Canvas são conectados ao Elasticsearch e podem exibir dados em tempo real.
+Elementos Suportados:
+
+Gráficos: Linhas, barras, pie charts, tabelas.
+Texto: Pode ser estático ou dinâmico usando expressões.
+Imagens: Logos, ícones e elementos gráficos.
+Formas: Retângulos, círculos e outros elementos visuais.
+Expressões Poderosas:
+
+O Canvas utiliza o "Canvas Expression Language", permitindo consultas e formatação avançada dos dados.
+Exemplos: Filtrar dados, calcular valores agregados, ajustar formatação e estilo dos resultados.
+Estilização Personalizada:
+
+Controle completo sobre fontes, cores, bordas e estilo geral do painel.
+Quando Usar o Canvas?
+
+Apresentações Interativas:
+Criar relatórios visuais que se destacam em reuniões ou apresentações.
+
+Painéis Dinâmicos:
+Exibir dados em tempo real com layouts personalizados.
+
+Relatórios de Marketing e Vendas:
+Criar visualizações de KPIs com design otimizado.
+
+Monitoração Detalhada:
+Apresentar dados complexos de forma simplificada e esteticamente agradável.
+Principais Funcionalidades
+
+Elementos:
+Adicione gráficos, texto, imagens e formas.
+
+Workpads:
+Cada "Canvas" é chamado de workpad, onde você organiza os elementos.
+Pode conter várias páginas.
+
+Dados Dinâmicos:
+Use consultas Elasticsearch (ES|QL ou JSON) ou agregações para extrair dados.
+
+Estilização:
+Ajuste tamanhos, cores, fontes, sombras, etc.
+
+Interatividade:
+Utilize filtros para permitir interação com os dados diretamente no painel.
 
 
 
