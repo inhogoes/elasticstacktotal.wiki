@@ -799,6 +799,25 @@ Identificando a métrica:
 
 ![image](https://github.com/user-attachments/assets/42266eb4-5f25-4009-8225-77a99d45cd90)
 
+Funções de métricas do Kibana
 
+![image](https://github.com/user-attachments/assets/b8798f03-717a-4588-b352-cff15ae5ee8b)
+
+| **Função**           | **Descrição**                                                                 | **Exemplo de Aplicação**                                | **Aplicação**                       |
+|-----------------------|------------------------------------------------------------------------------|--------------------------------------------------------|-------------------------------------|
+| **Average (Média)**   | Calcula o valor médio de um campo numérico.                                  | Média de fatalidades por evento.                       | Análise de tendências gerais.       |
+| **Count (Contagem)**  | Retorna o total de documentos no índice.                                     | Total de ocorrências: **62.861 registros**.            | Volume geral de dados.              |
+| **Last Value**        | Retorna o valor mais recente em um campo.                                    | Última data registrada em eventos.                     | Monitoramento em tempo real.        |
+| **Maximum (Máximo)**  | Retorna o maior valor encontrado em um campo.                                | Máximo de fatalidades em um evento: **58 fatalidades**.| Identificação de picos extremos.    |
+| **Median (Mediana)**  | Identifica o valor central dos dados ordenados.                              | Mediana das fatalidades por evento.                    | Reduz impacto de outliers.          |
+| **Minimum (Mínimo)**  | Retorna o menor valor encontrado em um campo.                                | Mínimo de fatalidades: **0 fatalidades**.              | Valores inferiores observados.      |
+| **Percentile**        | Calcula o valor abaixo de uma porcentagem específica dos dados.              | Percentil 95 das fatalidades.                          | Distribuições superiores/inferiores.|
+| **Percentile Rank**   | Mostra a porcentagem de dados abaixo de um valor específico.                 | Percentual de eventos com até 10 fatalidades.          | Classificação de valores.           |
+| **Standard Deviation**| Mede a dispersão dos valores em relação à média.                             | Desvio padrão das fatalidades.                         | Variabilidade dos dados.            |
+| **Sum (Soma)**        | Retorna a soma total de valores numéricos.                                   | Soma total das fatalidades: **28.736 fatalidades**.    | Valores acumulados.                 |
+| **Unique Count**      | Calcula o número de valores distintos em um campo.                           | Localidades únicas onde ocorreram eventos.             | Identificação de valores únicos.    |
+| **Buckets** *(Avançado)*| Agrupa métricas em buckets (agregações), como por hora, localização, etc.   | Total de fatalidades por **tipo de evento**.           | Análises segmentadas.               |
+| **Scripts (Avançado)**| Permite criar cálculos personalizados usando scripts (Painless).             | Criar métrica: fatalidades / total de eventos.         | Métricas derivadas.                 |
+| **Campos Derivados** *(Avançado)* | Criação de campos calculados para novas métricas.                 | Campo "Fatalidades por Hora" usando data e soma.       | Personalização e cálculos avançados.|
 
 
