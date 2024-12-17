@@ -900,6 +900,8 @@ Ao final da aulas teremos produzido o seguinte Painel
 
 ![image](https://github.com/user-attachments/assets/f16210c4-aeb9-4c55-b4c4-6de2e41e7828)
 
+## 7.12 CANVAS
+
 
 
 
