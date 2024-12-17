@@ -892,6 +892,11 @@ Considerando o fato de que estamos lidando com categoria. Nós podemos trabalhar
 
 ![image](https://github.com/user-attachments/assets/b4bcf11a-2fec-4bf5-849e-8d1b7069721e)
 
+Após salvamos nosso painel teremos essa visão: 
+
+![image](https://github.com/user-attachments/assets/49389b69-5dbb-47ff-afd5-20d0f5ad1ca7)
+
+
 
 
 
