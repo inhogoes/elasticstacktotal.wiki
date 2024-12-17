@@ -876,6 +876,13 @@ Lembrando que todo o processo de alteração do componente passa pela seguintes 
 
 ![image](https://github.com/user-attachments/assets/1d8c84bf-3e1f-493e-8e12-0ed9372d59f7)
 
+Nota:
+
+A criação de um subtítulo ( Sub-valor da métrica )  do "Card" será apresentando durante a aula. 
+
+Veja como fica a criação do sub valor da métrica
+
+![image](https://github.com/user-attachments/assets/fc5856e8-df28-4fc5-8cf5-4023374ace3a)
 
 
 
