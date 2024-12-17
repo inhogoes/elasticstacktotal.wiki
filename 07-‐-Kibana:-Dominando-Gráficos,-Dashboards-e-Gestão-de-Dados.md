@@ -870,6 +870,13 @@ Executaremos a mesma operação de "Arrastar e soltar"
 
 ![image](https://github.com/user-attachments/assets/d99cfbd9-e0bb-462d-a95c-a3e703c35a50)
 
+## 7.10.8 Incluindo sub valor da métrica
+
+Lembrando que todo o processo de alteração do componente passa pela seguintes fases:
+
+![image](https://github.com/user-attachments/assets/1d8c84bf-3e1f-493e-8e12-0ed9372d59f7)
+
+
 
 
 
