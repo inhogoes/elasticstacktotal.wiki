@@ -777,6 +777,6 @@ O objetivo desta análise foi identificar e visualizar a distribuição espacial
 |        |            | Civis            |            | Police Milícia              |                              |                             |               |
 |     10 | 30/10/2019 | Batalhas         | C. Armado  | Forças Militares of Brazil  | FDN: Família do Norte        | Manaus                      |            17 |
 |        |            |                  |            | (2019-2022) Military Police |                              |                             |               |
-                           |               |
+            
 
 
