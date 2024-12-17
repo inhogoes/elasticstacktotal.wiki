@@ -896,6 +896,9 @@ Após salvamos nosso painel teremos essa visão:
 
 ![image](https://github.com/user-attachments/assets/49389b69-5dbb-47ff-afd5-20d0f5ad1ca7)
 
+Ao final da aulas teremos produzido o seguinte Painel
+
+![image](https://github.com/user-attachments/assets/f16210c4-aeb9-4c55-b4c4-6de2e41e7828)
 
 
 
