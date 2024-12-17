@@ -820,4 +820,19 @@ Funções de métricas do Kibana
 | **Scripts (Avançado)**| Permite criar cálculos personalizados usando scripts (Painless).             | Criar métrica: fatalidades / total de eventos.         | Métricas derivadas.                 |
 | **Campos Derivados** *(Avançado)* | Criação de campos calculados para novas métricas.                 | Campo "Fatalidades por Hora" usando data e soma.       | Personalização e cálculos avançados.|
 
+Advanced 
+
+Através do Advanced é possível que a grandeza da análise possa ser normatizada. Vamos dar uma olhada nas suas principais funcionalidades: 
+
+Opções Avançadas
+
+Além das métricas básicas, o Kibana oferece funcionalidades mais avançadas, como:
+
+- Buckets (Agrupamentos): Métricas podem ser aplicadas em bucket aggregations (ex: agregações por hora, localização ou tipos de eventos).
+- Scripts Personalizados: É possível usar Painless Scripts para criar métricas calculadas.
+- Exemplo: Criar uma métrica de "Fatalidades por Evento" dividindo fatalidades pela contagem de ocorrências.
+- Análises Baseadas em Campos Derivados: Permite a criação de campos calculados para métricas mais específicas.
+
+
+
 
