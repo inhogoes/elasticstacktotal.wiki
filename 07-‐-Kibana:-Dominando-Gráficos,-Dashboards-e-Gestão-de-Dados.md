@@ -1250,6 +1250,13 @@ Vamos olhar do ponto de vista de interpretação dos dados e de todas as informa
 
 ![image](https://github.com/user-attachments/assets/6f3ed222-65b4-4e55-92ac-1a6145225dc0)
 
+## 7.15 Expandindo as correlações
+
+O Graph permite que todas as relações possam ser expandidas a partir de um determinado nó. Para isso precisamos apenas acrescentar essa perspectiva de relação através da opção "Expand Selection"
+
+Vamos dar uma olhada a partir das perspectivas de buscar relações considerando violências graves contra civis
+
+![image](https://github.com/user-attachments/assets/03c4c252-cb7f-428a-a55a-1d2821da1e32)
 
 
 
