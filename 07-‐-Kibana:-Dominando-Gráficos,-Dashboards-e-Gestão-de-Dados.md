@@ -970,7 +970,7 @@ Templates
 
 ![image](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
 
-## 7.11.1 Criando Workpad
+## 7.12.1 Criando Workpad
 
 1 ) Selecione a opção "Create Workpad"
 
@@ -1137,9 +1137,4 @@ Nota:
 Uma informação importante sobre o processo de construção do Canvas é o fato de que tudo que você configura para o Canvas, está disponível no Expression Editor. Podeno ser inclusive alterado a medida que você vai aprimorando a visualização do seu Canvas
 
 ![image](https://github.com/user-attachments/assets/de674660-6fda-4e35-b6c1-ab2b3a469d41)
-
-
-
-
-
 
