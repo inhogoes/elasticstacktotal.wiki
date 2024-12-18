@@ -1228,7 +1228,7 @@ Para nossa análise estaremos analisando as seguintes variáveis:
 
 Configurando as variáveis para estabelecer os critérios das nossas relações entre as variáveis de análise
 
-![image](https://github.com/user-attachments/assets/61d82fe6-17fa-4f81-a216-64375bceb7f0)
+![image](https://github.com/user-attachments/assets/abb14f9d-53f6-41fb-8689-6c47cca20c87)
 
 Gerando nosso Gráfico: 
 
