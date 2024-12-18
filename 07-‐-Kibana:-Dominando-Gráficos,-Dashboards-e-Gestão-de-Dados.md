@@ -1240,9 +1240,16 @@ Descrição Geral:
 
 Estão sendo relacionadas três variáveis: EVENT_TYPE, FATALITIES, LOCATION. Para interpretação da nossa árvore binária, temos que fazer a relação com a legenda das cores durante a inclusão dos campos, ou seja, Temos o nó das fatalidades, o nó  da localização e o nó do Evento. 
 
-No nosso exemplo podemos ver uma quantidade de relações entre a Cidade de São Paulo por exemplo e o desenvolvimento estratégico
+No nosso exemplo podemos ver uma quantidade de relações entre a Cidade de Manaus por exemplo e o desenvolvimento estratégico
+
+Visão primária dos dados
 
 ![image](https://github.com/user-attachments/assets/363f936e-8073-43a6-b102-72e00384f569)
+
+Vamos olhar do ponto de vista de interpretação dos dados e de todas as informações possíveis: 
+
+![image](https://github.com/user-attachments/assets/6f3ed222-65b4-4e55-92ac-1a6145225dc0)
+
 
 
 
