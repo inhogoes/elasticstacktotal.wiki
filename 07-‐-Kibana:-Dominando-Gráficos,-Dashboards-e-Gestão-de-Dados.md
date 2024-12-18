@@ -1012,6 +1012,30 @@ Para voltar a tela de edição do Workpad digite ( Alt + F )
 
 ![image](https://github.com/user-attachments/assets/7fb95953-e854-47cb-81cf-1080258eb89e)
 
+7 ) Acessando os elementos do Data
+
+![image](https://github.com/user-attachments/assets/55b6bdbb-723d-47ce-abe5-aa0885346dbc)
+
+Nota: Estaremos utilizando o Elasticsearch SQL 
+
+8 ) Criando Query: Learn ES SQL query syntax
+
+O Elasticsearch permite que façamos Query's através do ELasticsearch SQL. Segue abaixo a descrição do nosso Select. 
+
+![image](https://github.com/user-attachments/assets/9fb6a893-75df-4fc8-8437-e68f75698e70)
+
+```Query
+
+SELECT DATA_EVENTO, count(*) FROM "brasil-conflito"
+group by DATA_EVENTO
+
+```
+Preview do Nosso Select: 
+
+![image](https://github.com/user-attachments/assets/4c15a665-577b-4781-a9bd-d160d99bb5f9)
+
+9 )
+
 
 
 
