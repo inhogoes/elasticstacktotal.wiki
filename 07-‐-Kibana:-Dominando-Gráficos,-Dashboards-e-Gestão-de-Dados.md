@@ -1266,7 +1266,39 @@ Para o nosso laboratório você pode selecionar quaisquer nós, buscando correla
 
 ![image](https://github.com/user-attachments/assets/5348ac6d-b281-4c74-b178-020d2feb4a40)
 
+Podemos concluir que os gráficos de relação contribui de forma significativa para compreender comportamentos que normalmente não são possíveis a partir de uma simples pesquisa. O Graph utiliza um conceito conhecido como Distância Euclidiana.
 
+** Distância Euclidiana
+
+A distância euclidiana é uma métrica fundamental na geometria, usada para medir a distância mais curta (linha reta) entre dois pontos em um espaço cartesiano. É amplamente utilizada em diversas áreas, como estatística, aprendizado de máquina, ciência de dados e física.
+
+Aplicações Práticas:
+
+Ciência de Dados e Aprendizado de Máquina:
+
+- K-Means Clustering: Usada para medir a proximidade entre pontos (amostras) e centros de cluster.
+- K-Nearest Neighbors (KNN): Avalia a similaridade entre pontos para classificação ou regressão.
+- Redução de Dimensionalidade: Avaliação de distâncias no espaço original ou transformado.
+- Estatística e Análise Multivariada:
+
+- Medidas de Similaridade: Determina quão semelhantes ou diferentes são dois vetores de atributos.
+- Análise de Componentes Principais (PCA): Mede distâncias para agrupar dados em componentes principais.
+- Visão Computacional e Processamento de Imagens:
+
+- Determina similaridade entre pixels ou características de imagens.
+- Usada em algoritmos de correspondência de padrões, como reconhecimento facial.
+- Robótica e Planejamento de Trajetória:
+
+Calculo de caminhos mais curtos entre dois pontos em um espaço físico.
+
+Física e Engenharia:
+
+- Mede deslocamentos em sistemas físicos.
+- Utilizada em modelagem de sistemas baseados em coordenadas.
+
+Análise Geoespacial:
+
+- Mede distâncias entre pontos geográficos em coordenadas cartesianas (aproximando a superfície da Terra como plana em pequenas áreas).
 
 
 
