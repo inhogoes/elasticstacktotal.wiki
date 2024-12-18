@@ -1202,4 +1202,17 @@ Você deverá seguir os seguintes passos:
 
 ![image](https://github.com/user-attachments/assets/d51e7ab2-1928-46b1-9a45-09fee2fca7e9)
 
+## 7.14 - Iniciando com Graph
+
+O objetivo do Graph é montar uma visão de relacionamento de dados, através de proporcionalidade entre as variáveis que estou analisando
+ 
+![image](https://github.com/user-attachments/assets/006a5b81-488e-4102-97e0-5596fe56cf01)
+
+## 7.14.1 Criando nosso primeiro gráfico
+
+Selecione a opção Select data source
+
+![image](https://github.com/user-attachments/assets/c1590ec7-fd55-4df8-8eb2-4184309092b8)
+
+
 
