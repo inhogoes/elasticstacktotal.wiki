@@ -1138,3 +1138,68 @@ Uma informação importante sobre o processo de construção do Canvas é o fato
 
 ![image](https://github.com/user-attachments/assets/de674660-6fda-4e35-b6c1-ab2b3a469d41)
 
+## 7.13 Implementando Graph
+
+Para implementação do Graph utilizando o Kibana. Precisamos entender seu principal conceito.
+
+O Graph no Kibana é uma funcionalidade avançada que permite a análise de conexões e relações entre dados armazenados no Elasticsearch. É especialmente útil em cenários de Analytics, onde identificar padrões, conexões e influências entre os dados pode gerar insights valiosos.
+
+Principais Características do Graph no Kibana:
+- Análise Baseada em Relações:
+
+O Graph permite visualizar como diferentes campos de documentos no Elasticsearch estão relacionados.
+
+Ele usa métricas como frequência e coocorrência para determinar e exibir conexões significativas entre os dados.
+
+- Visualização Interativa:
+
+Cria grafos que mostram nós (elementos de dados) e arestas (conexões) entre eles.
+A interface é altamente interativa, permitindo explorar conexões, ajustar filtros e expandir relações diretamente no gráfico.
+
+- Casos de Uso em Analytics:
+
+Detecção de Fraudes: Identificar conexões entre transações, usuários e dispositivos.
+Recomendações: Explorar relações entre produtos ou conteúdos para sistemas de recomendação.
+Análise de Redes Sociais: Mapear influências e conexões entre pessoas ou organizações.
+Análise de Logística: Identificar relacionamentos entre rotas, fornecedores e entregas.
+
+- Integração com Elasticsearch:
+
+Baseia-se em consultas no Elasticsearch para encontrar conexões. Campos analisados (como IDs, categorias ou palavras-chave) são configurados para determinar como os dados serão conectados.
+
+- Configuração de Relevância:
+
+Permite ajustar o peso das conexões com base na importância de campos ou na frequência de termos.
+Usa algoritmos como TF/IDF (Term Frequency-Inverse Document Frequency) para priorizar as relações mais significativas.
+
+- Facilidade de Uso:
+
+Configuração simples para definir quais campos ou índices serão analisados.
+Filtros dinâmicos para refinar os resultados do gráfico.
+
+- Exportação e Integração:
+
+Os grafos gerados podem ser exportados ou integrados a Dashboards para análise contínua junto com outras visualizações.
+
+- Vantagens para Analytics:
+
+Simplifica a identificação de padrões complexos que não seriam facilmente detectáveis em tabelas ou gráficos tradicionais.
+
+Ajuda a tomar decisões baseadas em conexões reais e dados tangíveis.
+Aumenta a eficiência ao reduzir a necessidade de consultas manuais para identificar relacionamentos.
+O Graph no Kibana é uma poderosa ferramenta para análises baseadas em relações, proporcionando uma visão clara de como os elementos nos dados estão conectados, o que é essencial em diversos cenários de Analytics.
+
+## 7.13.1 Ativando a licença Trial
+
+Vamos considerar o fato de que no nosso laboratório, não tenhamos ativado a opção de Graph no kibana. A nossa licença terá um período de acesso liberado para 30 ( trinta ) dias. 
+
+Você deverá seguir os seguintes passos: 
+
+1 ) Em Management do menu selecione a opção: Stack Management
+2 ) Em Stack selecione a opção:  License Management
+3 ) Em Start a 30-Day trial selecione: Start trial
+4 ) Em Start your free 30-day trial selecione:  Start my trial  
+
+![image](https://github.com/user-attachments/assets/d51e7ab2-1928-46b1-9a45-09fee2fca7e9)
+
+
