@@ -1042,7 +1042,74 @@ Resultado esperado:
 
 ![image](https://github.com/user-attachments/assets/cf5a19d9-77b8-4511-a978-176d379dbbdb)
 
+10 ) Configuração dos elementos do Gráficos
 
+Resumo dos Elementos de Configuração do Canvas no Kibana:
+
+10.1. X-Axis e Y-Axis (Eixos X e Y):
+
+![image](https://github.com/user-attachments/assets/c65b6dc5-cdf5-4382-a443-1f8790c0b2c1)
+
+Configuração dos eixos em gráficos:
+
+X-Axis:
+- Define a métrica ou categoria para o eixo horizontal.
+
+Opções de configuração incluem:
+- Rotulação: Define como os valores são exibidos no eixo.
+- Escala: Escolher entre linear, logarítmica ou personalizada.
+- Intervalo: Ajustar o espaçamento entre os rótulos.
+
+Y-Axis:
+- Define a métrica ou valor numérico para o eixo vertical.
+
+- Opções de configuração incluem:
+- Unidades: Define a unidade dos valores (ex.: porcentagem, números absolutos).
+- Escala: Configurações semelhantes ao eixo X.
+- Título: Permite adicionar ou ocultar títulos aos eixos.
+
+
+10.2. Chart Style (Estilo do Gráfico):
+
+
+![image](https://github.com/user-attachments/assets/e292a7f3-a779-4fd9-9502-b5f51d227d54)
+
+Personaliza o estilo visual do gráfico:
+- Cores: Define cores primárias e de destaque para séries de dados.
+- Borda e Fundo: Permite ajustar as cores e larguras das bordas.
+- Transparência: Configura o nível de opacidade dos elementos do gráfico.
+- Tamanho da fonte: Ajusta a escala das legendas e rótulos no gráfico.
+
+
+10.3. Text Settings (Configurações de Texto):
+
+![image](https://github.com/user-attachments/assets/01df3ce7-8a38-4e3e-84ba-e77f0905017e)
+
+Opções para customizar textos em elementos:
+Fonte: Escolha de tipos de fontes e estilos (negrito, itálico).
+
+- Tamanho: Ajusta o tamanho do texto.
+- Alinhamento: Define o posicionamento (centralizado, à esquerda, à direita).
+- Cores do texto: Define a cor das legendas, títulos ou outros textos no gráfico.
+
+10.4. Default Style (Estilo Padrão):
+
+![image](https://github.com/user-attachments/assets/eded2972-c2a0-4193-ae39-89f8e561df12)
+
+- Configuração de estilos aplicados a todos os gráficos ou elementos no Workpad:
+- Fundo e Bordas: Define padrões de fundo e bordas para novos gráficos.
+- Tamanho da fonte e Cores: Define padrões para textos e visualizações.
+- Espaçamento e Layout: Controla margens e espaçamento padrão entre elementos.
+
+10.5. Element Style (Estilo do Elemento):
+
+![image](https://github.com/user-attachments/assets/8e5f86a9-9508-4189-8ab4-fc226d135cc8)
+
+- Estilos específicos aplicados ao elemento selecionado:
+- Borda: Personaliza a largura, estilo (sólido, pontilhado) e cor.
+- Sombra: Permite adicionar ou remover sombras nos elementos.
+- Posicionamento: Ajusta margens, alinhamento e dimensões específicas do elemento.
+- Transparência: Configura o nível de opacidade para cada elemento.
 
 
 
