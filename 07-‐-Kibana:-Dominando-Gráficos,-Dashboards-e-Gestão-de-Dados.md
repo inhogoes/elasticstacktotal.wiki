@@ -974,7 +974,7 @@ Templates
 
 1 ) Selecione a opção "Create Workpad"
 
-Você terá acesso a área de trabalho DO My Canvas Workpad
+Você terá acesso a área de trabalho do My Canvas Workpad
 
 ![image](https://github.com/user-attachments/assets/6545d793-a3ef-4f39-817c-c0bd3bc4286c)
 
@@ -992,4 +992,5 @@ Conforme seleção selecione a opção conforme opção de seleção
 
 4 ) Editando área de texto do Markdown content
 
+![image](https://github.com/user-attachments/assets/59179be2-a53c-46b0-ba9e-9a93cbe1fe34)
 
