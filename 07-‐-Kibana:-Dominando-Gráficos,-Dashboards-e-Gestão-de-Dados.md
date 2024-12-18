@@ -1026,7 +1026,7 @@ O Elasticsearch permite que façamos Query's através do ELasticsearch SQL. Segu
 
 ```Query
 
-SELECT DATA_EVENTO, count(*) FROM "brasil-conflito"
+SELECT DATA_EVENTO, count(*) AS TOTAL FROM "brasil-conflito"
 group by DATA_EVENTO
 
 ```
