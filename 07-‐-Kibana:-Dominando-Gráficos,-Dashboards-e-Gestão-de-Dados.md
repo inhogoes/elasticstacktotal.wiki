@@ -1300,6 +1300,13 @@ Análise Geoespacial:
 
 - Mede distâncias entre pontos geográficos em coordenadas cartesianas (aproximando a superfície da Terra como plana em pequenas áreas).
 
+## 7.16 Definição dos Níveis de Segurança - Kibana
+
+Como foi habilitada a versão trial, temos acesso as configurações de segurança habilitada que nos permitira configurar colunas e filtros específicos para um determinado usuário. 
+
+Estaremos criando uma ( Role ) 
+
+
 
 
 
