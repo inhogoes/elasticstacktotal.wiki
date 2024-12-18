@@ -1242,8 +1242,8 @@ Estão sendo relacionadas três variáveis: EVENT_TYPE, FATALITIES, LOCATION. Pa
 
 No nosso exemplo podemos ver uma quantidade de relações entre a Cidade de São Paulo por exemplo e o desenvolvimento estratégico
 
+![image](https://github.com/user-attachments/assets/363f936e-8073-43a6-b102-72e00384f569)
 
-![image](https://github.com/user-attachments/assets/2762d94a-dc28-4c34-8b58-6dcc7083bdef)
 
 
 
