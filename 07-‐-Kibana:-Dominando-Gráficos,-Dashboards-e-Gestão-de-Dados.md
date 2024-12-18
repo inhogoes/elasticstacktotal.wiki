@@ -994,3 +994,17 @@ Conforme seleção selecione a opção conforme opção de seleção
 
 ![image](https://github.com/user-attachments/assets/59179be2-a53c-46b0-ba9e-9a93cbe1fe34)
 
+5 ) Resultado das configurações. 
+
+Após termos realizado as configurações podemos verificar o resultado da nossa págin. 
+
+![image](https://github.com/user-attachments/assets/06dbd2ab-88cd-4193-8aec-a3f0fb69f950)
+
+
+Resultado: 
+
+![image](https://github.com/user-attachments/assets/de918972-5049-4d63-aad5-90b9b9f2b501)
+
+Nota:
+Para voltar a tela de edição do Workpad digite ( Alt + F ) 
+
