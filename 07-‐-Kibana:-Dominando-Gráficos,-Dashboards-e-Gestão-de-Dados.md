@@ -1129,6 +1129,14 @@ ORDER BY TOTAL DESC
 LIMIT 5
 
 ```
+Após a formatação do nosso gráfico de Pizza, o mesmo deve ter uma visão aproximada como essa: 
+
+![image](https://github.com/user-attachments/assets/1fc5a960-b1f5-433c-8a45-1f9f7e4766ac)
+
+Nota: 
+Uma informação importante sobre o processo de construção do Canvas é o fato de que tudo que você configura para o Canvas, está disponível no Expression Editor. Podeno ser inclusive alterado a medida que você vai aprimorando a visualização do seu Canvas
+
+![image](https://github.com/user-attachments/assets/de674660-6fda-4e35-b6c1-ab2b3a469d41)
 
 
 
