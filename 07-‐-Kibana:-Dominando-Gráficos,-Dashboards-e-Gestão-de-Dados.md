@@ -1226,6 +1226,26 @@ Para nossa análise estaremos analisando as seguintes variáveis:
 
 ![image](https://github.com/user-attachments/assets/9a4fdada-c467-4b17-af91-c00ebacfa40e)
 
+Configurando as variáveis para estabelecer os critérios das nossas relações entre as variáveis de análise
+
+![image](https://github.com/user-attachments/assets/61d82fe6-17fa-4f81-a216-64375bceb7f0)
+
+Gerando nosso Gráfico: 
+
+![image](https://github.com/user-attachments/assets/31650e23-3c46-48fa-89bd-0d32d72df5c7)
+
+Gráfico das relações: Variáveis de análise 
+
+Descrição Geral: 
+
+Estão sendo relacionadas três variáveis: EVENT_TYPE, FATALITIES, LOCATION. Para interpretação da nossa árvore binária, temos que fazer a relação com a legenda das cores durante a inclusão dos campos, ou seja, Temos o nó das fatalidades, o nó  da localização e o nó do Evento. 
+
+No nosso exemplo podemos ver uma quantidade de relações entre a Cidade de São Paulo por exemplo e o desenvolvimento estratégico
+
+
+![image](https://github.com/user-attachments/assets/2762d94a-dc28-4c34-8b58-6dcc7083bdef)
+
+
 
 
 
