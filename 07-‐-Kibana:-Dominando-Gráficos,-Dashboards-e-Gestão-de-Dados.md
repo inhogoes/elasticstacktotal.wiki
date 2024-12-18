@@ -1008,3 +1008,11 @@ Resultado:
 Nota:
 Para voltar a tela de edição do Workpad digite ( Alt + F ) 
 
+6 ) Inserindo Gráfico de linha: 
+
+![image](https://github.com/user-attachments/assets/7fb95953-e854-47cb-81cf-1080258eb89e)
+
+
+
+
+
