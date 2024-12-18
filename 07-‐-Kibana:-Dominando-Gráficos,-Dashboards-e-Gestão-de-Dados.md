@@ -1034,7 +1034,14 @@ Preview do Nosso Select:
 
 ![image](https://github.com/user-attachments/assets/4c15a665-577b-4781-a9bd-d160d99bb5f9)
 
-9 )
+9 ) Salvando o Gráfico: 
+
+Após você salvar o gráfico, a área de transferência do Gráfico não estará mais disponível da área de trabalho. Não se preocupe ! A partir do menu de Dimensions & Measures os eixos serão devidamente configurados. 
+
+Resultado esperado: 
+
+![image](https://github.com/user-attachments/assets/cf5a19d9-77b8-4511-a978-176d379dbbdb)
+
 
 
 
