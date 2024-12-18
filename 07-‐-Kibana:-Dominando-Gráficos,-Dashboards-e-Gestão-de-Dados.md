@@ -1259,6 +1259,12 @@ Vamos dar uma olhada a partir das perspectivas de buscar relações considerando
 ![image](https://github.com/user-attachments/assets/03c4c252-cb7f-428a-a55a-1d2821da1e32)
 
 
+7.15.1 Acrescentando um SUB_EVENT_TYPE
+
+
+Para o nosso laboratório você pode selecionar quaisquer nós, buscando correlação. No nosso caso a partir do SUB_EVENT_TYPE ,  foi selecionada a cidade de Pacaraima, a fim de verificar quais a relações com a Violência a Civis que estejam que tenham produzidas informações a partir da relação de violência com Manaus. 
+
+![image](https://github.com/user-attachments/assets/5348ac6d-b281-4c74-b178-020d2feb4a40)
 
 
 
