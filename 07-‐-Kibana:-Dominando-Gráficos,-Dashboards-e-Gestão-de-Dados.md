@@ -1214,5 +1214,20 @@ Selecione a opção Select data source
 
 ![image](https://github.com/user-attachments/assets/c1590ec7-fd55-4df8-8eb2-4184309092b8)
 
+Nosso Data Source é o : Brasil-conflito
+
+![image](https://github.com/user-attachments/assets/a1c6ed3b-6788-4bcb-9fa7-594e26192bf3)
+
+Para nossa análise estaremos analisando as seguintes variáveis:
+
+- EVENT_TYPE
+- FATALITIES
+- LOCATION
+
+![image](https://github.com/user-attachments/assets/9a4fdada-c467-4b17-af91-c00ebacfa40e)
+
+
+
+
 
 
