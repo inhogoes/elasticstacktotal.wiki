@@ -982,7 +982,7 @@ Você terá acesso a área de trabalho do My Canvas Workpad
 
 Inclua em Name o seguinte valor: 
 
-![image](https://github.com/user-attachments/assets/4c7ef032-098a-4c62-86c1-58cbfd025e1b)
+![image](https://github.com/user-attachments/assets/9cec3df1-c9d4-47dc-89f1-4f1b67953e84)
 
 3 ) Inclusão de Texto 
 
