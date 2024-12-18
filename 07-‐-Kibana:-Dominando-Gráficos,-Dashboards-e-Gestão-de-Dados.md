@@ -1111,6 +1111,27 @@ Fonte: Escolha de tipos de fontes e estilos (negrito, itálico).
 - Posicionamento: Ajusta margens, alinhamento e dimensões específicas do elemento.
 - Transparência: Configura o nível de opacidade para cada elemento.
 
+10.6 . Inserindo gráfico de Pizza no nosso Canvas
+
+Opção: 01
+
+```Query
+SELECT LOCATION, count(*) AS TOTAL FROM "brasil-conflito"
+GROUP BY LOCATION LIMIT 10
+```
+
+Opção: 02
+```Query
+
+SELECT LOCATION, count(*) AS TOTAL FROM "brasil-conflito"
+GROUP BY LOCATION
+ORDER BY TOTAL DESC
+LIMIT 5
+
+```
+
+
+
 
 
 
