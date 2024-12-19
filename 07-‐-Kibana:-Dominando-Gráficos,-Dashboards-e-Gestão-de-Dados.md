@@ -1340,6 +1340,8 @@ Nota:
 Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os usuários reservados
 
 
+![image](https://github.com/user-attachments/assets/90f36d99-11c6-4a51-94ef-607f3b657007)
+
 
 
 
