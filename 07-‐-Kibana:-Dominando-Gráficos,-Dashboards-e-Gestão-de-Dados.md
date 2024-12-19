@@ -1304,7 +1304,40 @@ Análise Geoespacial:
 
 Como foi habilitada a versão trial, temos acesso as configurações de segurança habilitada que nos permitira configurar colunas e filtros específicos para um determinado usuário. 
 
-Estaremos criando uma ( Role ) 
+7.16.1 Criando uma ( Role ) 
+
+Para criação da nossa Role, vamos seguir os seguintes passos: 
+
+- Selecione Stack Managemet; 
+- Selecione Roles; 
+- Selecione Create Role.
+
+Nesta fase do processo estaremos definindo o que o usuário poderá acessar dentro do Kibana e dentro do Elasticsearch. O Elasticsearch implementa um mecanismo de segurança já conhecido. Na versão Basic o Elasticsearch está apto a visualizar apenas o índice. A versão Enterprise permite que sejam implementados níveis de segurança a partir da coluna e a partir de filtros definidos que especifica o que o usuário pode visualizar ou não. Estaremos criando uma Role (grupo), estaremos associando usuário a este determinado grupo, esse grupo terá a permissão de visualizar determinados tipos de dados. determinadas colunas e determinados índice. 
+
+![image](https://github.com/user-attachments/assets/cc593cc2-de1a-4de6-be55-da85d6db4b6f)
+
+7.16.2 Iniciando nossas configurações: 
+
+![image](https://github.com/user-attachments/assets/6b21cef3-076c-4f6b-9acb-7fc4040fac4e)
+
+7.16.3 Concedendo privilégios para campos específicos
+
+Por padrão o kibana libera a visualização de todos os campos. Dessa forma estaremos configurando o Denied Fields, ou seja, estaremos determinando quais os campo deverão ser restritos aos usuários. Neste caso estaremos construindo uma função de pesquisa para que sejam retornado apenas dados específico
+
+
+![image](https://github.com/user-attachments/assets/85584aec-6dc8-41fa-afb7-ab802bcf58cd)
+
+
+Nota: 
+
+Na página principal de Create role podemos omitir a visualização das Roles reservadas. 
+
+
+![image](https://github.com/user-attachments/assets/0cdc8046-54dc-4926-8943-e0429c754036)
+
+
+
+
 
 
 
