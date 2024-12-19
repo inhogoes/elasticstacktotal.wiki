@@ -1362,10 +1362,10 @@ Para que a Space do usuário user-go tenha acesso ao Data View, será necessári
 
  A partir deste ponto precisaremos apenas fazer a referência para do Select spaces 
 
-![image](https://github.com/user-attachments/assets/325a95ab-5963-4252-8680-01b4b6b335b5)
+![image](https://github.com/user-attachments/assets/0da761a6-f1d4-4b13-a793-bbd8130f36f5)
 
 
-Privilégios da Space GO dentro do Kibana
+** Privilégios da Space GO dentro do Kibana** 
 
 
 ![image](https://github.com/user-attachments/assets/8c462e82-f1f2-4c15-bedb-3d6483f15f7c)
