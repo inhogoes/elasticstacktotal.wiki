@@ -1350,6 +1350,22 @@ Estaremos criando uma Space que vai limitar o acesso do usuário a determinadas 
  
 ![image](https://github.com/user-attachments/assets/4d3dda1d-966b-4f01-bc93-f9481910e8bd)
 
+Ajuste do Space
+
+Para que a Space do usuário user-go tenha acesso ao Data View, será necessário que façamos as seguintes configurações: 
+
+- Selecione Saved Objects na opção de menu do Kibana;
+- Teremos acesso a lista de Objetos, para nosso propósito estaremos utilizando [Menu Painel] Análise de Eventos de Protestos e Conflitos; 
+- Nas opções de configuração do Objeto selecione Copy to spaces; 
+
+![image](https://github.com/user-attachments/assets/440f60b9-4601-44a3-b3f1-d0688ff08f50)
+
+ A partir deste ponto precisaremos apenas fazer a referência para do Select spaces 
+
+![image](https://github.com/user-attachments/assets/325a95ab-5963-4252-8680-01b4b6b335b5)
+
+
+
 
 
 
