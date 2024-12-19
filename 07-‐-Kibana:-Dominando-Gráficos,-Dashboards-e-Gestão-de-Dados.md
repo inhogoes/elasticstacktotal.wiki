@@ -1343,6 +1343,16 @@ Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os 
 ![image](https://github.com/user-attachments/assets/90f36d99-11c6-4a51-94ef-607f3b657007)
 
 
+Criando Spaces 
+
+Estaremos criando uma Space que vai limitar o acesso do usuário a determinadas funções do Kibana. Nosso caso nosso usuário estará tendo acesso ao Painel e o Discovery. 
+
+ 
+![image](https://github.com/user-attachments/assets/4d3dda1d-966b-4f01-bc93-f9481910e8bd)
+
+
+
+
 
 
 
