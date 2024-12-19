@@ -850,7 +850,7 @@ Além das métricas básicas, o Kibana oferece funcionalidades mais avançadas, 
 
 ![image](https://github.com/user-attachments/assets/22454c52-dc57-425e-a04b-396cd1a78bb5)
 
-## 7.10.5 Deletando Primary Metric
+## 7.10.6 Deletando Primary Metric
 
 ![image](https://github.com/user-attachments/assets/4e7af347-88c4-421e-9a79-d4f8c90dba2f)
 
@@ -862,15 +862,15 @@ Executaremos a mesma operação de "Arrastar e soltar"
 
 ![image](https://github.com/user-attachments/assets/1ca92a37-8776-44e2-8200-7fc4c8166086)
 
-## 7.10.6 Total de Fatalidades
+## 7.10.7 Total de Fatalidades
 
 ![image](https://github.com/user-attachments/assets/03c97f11-6f4e-45d6-a565-f79048361fe9)
 
-## 7.10.7 Editando o Card alterando a aparência - KPI02
+## 7.10.8 Editando o Card alterando a aparência - KPI02
 
 ![image](https://github.com/user-attachments/assets/d99cfbd9-e0bb-462d-a95c-a3e703c35a50)
 
-## 7.10.8 Incluindo sub valor da métrica
+## 7.10.9 Incluindo sub valor da métrica
 
 Lembrando que todo o processo de alteração do componente passa pela seguintes fases:
 
@@ -884,7 +884,7 @@ Veja como fica a criação do sub valor da métrica
 
 ![image](https://github.com/user-attachments/assets/fc5856e8-df28-4fc5-8cf5-4023374ace3a)
 
-## 7.11 Criando nova Visualização 
+## 7.10 Criando nova Visualização 
 
 ![image](https://github.com/user-attachments/assets/3fa5c422-ccdb-455f-b121-d67e64375273)
 
@@ -900,7 +900,7 @@ Ao final da aulas teremos produzido o seguinte Painel
 
 ![image](https://github.com/user-attachments/assets/f16210c4-aeb9-4c55-b4c4-6de2e41e7828)
 
-## 7.12 CANVAS
+## 7.11 CANVAS
 
 O Canvas no Kibana é uma ferramenta poderosa que permite criar painéis visuais personalizados e altamente interativos, com base em dados dinâmicos. Ele é ideal para apresentações, relatórios detalhados e visualizações em tempo real.
 
@@ -970,7 +970,7 @@ Templates
 
 ![image](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
 
-## 7.12.1 Criando Workpad
+## 7.11.1 Criando Workpad
 
 1 ) Selecione a opção "Create Workpad"
 
@@ -1138,7 +1138,7 @@ Uma informação importante sobre o processo de construção do Canvas é o fato
 
 ![image](https://github.com/user-attachments/assets/de674660-6fda-4e35-b6c1-ab2b3a469d41)
 
-## 7.13 Implementando Graph
+## 7.12 Implementando Graph
 
 Para implementação do Graph utilizando o Kibana. Precisamos entender seu principal conceito.
 
@@ -1189,7 +1189,7 @@ Ajuda a tomar decisões baseadas em conexões reais e dados tangíveis.
 Aumenta a eficiência ao reduzir a necessidade de consultas manuais para identificar relacionamentos.
 O Graph no Kibana é uma poderosa ferramenta para análises baseadas em relações, proporcionando uma visão clara de como os elementos nos dados estão conectados, o que é essencial em diversos cenários de Analytics.
 
-## 7.13.1 Ativando a licença Trial
+## 7.12.1 Ativando a licença Trial
 
 Vamos considerar o fato de que no nosso laboratório, não tenhamos ativado a opção de Graph no kibana. A nossa licença terá um período de acesso liberado para 30 ( trinta ) dias. 
 
@@ -1202,13 +1202,13 @@ Você deverá seguir os seguintes passos:
 
 ![image](https://github.com/user-attachments/assets/d51e7ab2-1928-46b1-9a45-09fee2fca7e9)
 
-## 7.14 - Iniciando com Graph
+## 7.13 - Iniciando com Graph
 
 O objetivo do Graph é montar uma visão de relacionamento de dados, através de proporcionalidade entre as variáveis que estou analisando
  
 ![image](https://github.com/user-attachments/assets/006a5b81-488e-4102-97e0-5596fe56cf01)
 
-## 7.14.1 Criando nosso primeiro gráfico
+## 7.13.1 Criando nosso primeiro gráfico
 
 Selecione a opção Select data source
 
@@ -1250,7 +1250,7 @@ Vamos olhar do ponto de vista de interpretação dos dados e de todas as informa
 
 ![image](https://github.com/user-attachments/assets/6f3ed222-65b4-4e55-92ac-1a6145225dc0)
 
-## 7.15 Expandindo as correlações
+## 7.14 Expandindo as correlações
 
 O Graph permite que todas as relações possam ser expandidas a partir de um determinado nó. Para isso precisamos apenas acrescentar essa perspectiva de relação através da opção "Expand Selection"
 
@@ -1259,7 +1259,7 @@ Vamos dar uma olhada a partir das perspectivas de buscar relações considerando
 ![image](https://github.com/user-attachments/assets/03c4c252-cb7f-428a-a55a-1d2821da1e32)
 
 
-7.15.1 Acrescentando um SUB_EVENT_TYPE
+7.14.1 Acrescentando um SUB_EVENT_TYPE
 
 
 Para o nosso laboratório você pode selecionar quaisquer nós, buscando correlação. No nosso caso a partir do SUB_EVENT_TYPE ,  foi selecionada a cidade de Pacaraima, a fim de verificar quais a relações com a Violência a Civis que estejam que tenham produzidas informações a partir da relação de violência com Manaus. 
@@ -1300,11 +1300,11 @@ Análise Geoespacial:
 
 - Mede distâncias entre pontos geográficos em coordenadas cartesianas (aproximando a superfície da Terra como plana em pequenas áreas).
 
-## 7.16 Definição dos Níveis de Segurança - Kibana
+## 7.15 Definição dos Níveis de Segurança - Kibana
 
 Como foi habilitada a versão trial, temos acesso as configurações de segurança habilitada que nos permitira configurar colunas e filtros específicos para um determinado usuário. 
 
-7.16.1 Criando uma ( Role ) 
+7.15.1 Criando uma ( Role ) 
 
 Para criação da nossa Role, vamos seguir os seguintes passos: 
 
@@ -1316,17 +1316,16 @@ Nesta fase do processo estaremos definindo o que o usuário poderá acessar dent
 
 ![image](https://github.com/user-attachments/assets/cc593cc2-de1a-4de6-be55-da85d6db4b6f)
 
-7.16.2 Iniciando nossas configurações: 
+7.15.2 Iniciando nossas configurações: 
 
 ![image](https://github.com/user-attachments/assets/6b21cef3-076c-4f6b-9acb-7fc4040fac4e)
 
-7.16.3 Concedendo privilégios para campos específicos
+7.15.3 Concedendo privilégios para campos específicos
 
 Por padrão o kibana libera a visualização de todos os campos. Dessa forma estaremos configurando o Denied Fields, ou seja, estaremos determinando quais os campo deverão ser restritos aos usuários. Neste caso estaremos construindo uma função de pesquisa para que sejam retornado apenas dados específico
 
 
 ![image](https://github.com/user-attachments/assets/85584aec-6dc8-41fa-afb7-ab802bcf58cd)
-
 
 Nota: 
 
