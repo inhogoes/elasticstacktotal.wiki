@@ -1425,16 +1425,13 @@ Por padrão o kibana libera a visualização de todos os campos. Dessa forma est
 
 ![image](https://github.com/user-attachments/assets/85584aec-6dc8-41fa-afb7-ab802bcf58cd)
 
-Nota: 
 
-Na página principal de Create role podemos omitir a visualização das Roles reservadas. 
+** Na página principal de Create role podemos omitir a visualização das Roles reservadas ** 
 
 
 ![image](https://github.com/user-attachments/assets/0cdc8046-54dc-4926-8943-e0429c754036)
 
-Nota:
-
-Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os usuários reservados
+** Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os usuários reservados **
 
 
 ![image](https://github.com/user-attachments/assets/90f36d99-11c6-4a51-94ef-607f3b657007)
@@ -1443,7 +1440,6 @@ Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os 
 ## 7.15.4 Criando Spaces 
 
 Estaremos criando uma Space que vai limitar o acesso do usuário a determinadas funções do Kibana. Nosso caso nosso usuário estará tendo acesso ao Painel e o Discovery. 
-
  
 ![image](https://github.com/user-attachments/assets/4d3dda1d-966b-4f01-bc93-f9481910e8bd)
 
@@ -1460,7 +1456,6 @@ Para que a Space do usuário user-go tenha acesso ao Data View, será necessári
  A partir deste ponto precisaremos apenas fazer a referência para do Select spaces 
 
 ![image](https://github.com/user-attachments/assets/0da761a6-f1d4-4b13-a793-bbd8130f36f5)
-
 
 ## 7.15.6 Privilégios da Space GO dentro do Kibana 
 
@@ -1511,7 +1506,7 @@ Permita ou restrinja o acesso do papel a outras Spaces ou funcionalidades globai
 Salve o papel ao finalizar a configuração.
 
 4. Atribuir a Role ao Usuário
-4.1 Vá para Management > Users.
+4.1 Vá para Management, Users.
 4.2 Localize o usuário e clique no nome dele.
 4.3 Adicione o papel que contém os privilégios configurados para a Space.
 4.4 Salve as alterações.
