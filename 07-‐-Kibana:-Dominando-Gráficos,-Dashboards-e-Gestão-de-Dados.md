@@ -1335,6 +1335,10 @@ Na página principal de Create role podemos omitir a visualização das Roles re
 
 ![image](https://github.com/user-attachments/assets/0cdc8046-54dc-4926-8943-e0429c754036)
 
+Nota:
+
+Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os usuários reservados
+
 
 
 
