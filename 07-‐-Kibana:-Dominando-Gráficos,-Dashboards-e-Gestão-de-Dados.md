@@ -195,7 +195,7 @@ A ferramenta Machine Learning Data Visualizer ajuda você a entender seus dados,
 
 ![image](https://github.com/user-attachments/assets/f949f3ba-f363-4760-afb1-5e51ec1a3df9)
 
-## Select or drag and drop
+- Select or drag and drop
 
 -  Utilize o "Select or drag and drop a file" para iniciarmos a importação dos dados
 
@@ -241,7 +241,6 @@ Se dermos uma olhada na opção "Advanced" serão apresentada algumas opções t
 Para nosso laboratório deverão ser importados, um total de 600.000 registros aproximadamente
 
 ![image](https://github.com/user-attachments/assets/f4d5923f-14c1-4fe6-85dc-6eb87f1d2463)
-
 
 ## 7.7.11  Descrição
 
@@ -1005,11 +1004,11 @@ Utilize filtros para permitir interação com os dados diretamente no painel.
 
 Nosso laboratório tem como objetivo produzir uma visão gráfica com aspecto de infográficos. 
 
-_ My Workpads
+- My Workpads
 
 ![image](https://github.com/user-attachments/assets/63d6f33b-e5f8-494a-af9c-4c91232358c2)
 
-Templates
+- Templates
 
 ![image](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
 
@@ -1073,7 +1072,6 @@ SELECT DATA_EVENTO, count(*) AS TOTAL FROM "brasil-conflito"
 group by DATA_EVENTO
 
 ```
-
 Preview do Nosso Select: 
 
 ![image](https://github.com/user-attachments/assets/4c15a665-577b-4781-a9bd-d160d99bb5f9)
@@ -1113,7 +1111,6 @@ Y-Axis:
 - Título: Permite adicionar ou ocultar títulos aos eixos.
 
 10.2. Chart Style (Estilo do Gráfico):
-
 
 ![image](https://github.com/user-attachments/assets/e292a7f3-a779-4fd9-9502-b5f51d227d54)
 
@@ -1304,14 +1301,13 @@ Vamos dar uma olhada a partir das perspectivas de buscar relações considerando
 
 7.14.1 Acrescentando um SUB_EVENT_TYPE
 
-
 Para o nosso laboratório você pode selecionar quaisquer nós, buscando correlação. No nosso caso a partir do SUB_EVENT_TYPE ,  foi selecionada a cidade de Pacaraima, a fim de verificar quais a relações com a Violência a Civis que estejam que tenham produzidas informações a partir da relação de violência com Manaus. 
 
 ![image](https://github.com/user-attachments/assets/5348ac6d-b281-4c74-b178-020d2feb4a40)
 
 Podemos concluir que os gráficos de relação contribui de forma significativa para compreender comportamentos que normalmente não são possíveis a partir de uma simples pesquisa. O Graph utiliza um conceito conhecido como Distância Euclidiana.
 
-** Distância Euclidiana
+- Distância Euclidiana
 
 A distância euclidiana é uma métrica fundamental na geometria, usada para medir a distância mais curta (linha reta) entre dois pontos em um espaço cartesiano. É amplamente utilizada em diversas áreas, como estatística, aprendizado de máquina, ciência de dados e física.
 
@@ -1347,7 +1343,63 @@ Análise Geoespacial:
 
 Como foi habilitada a versão trial, temos acesso as configurações de segurança habilitada que nos permitira configurar colunas e filtros específicos para um determinado usuário. 
 
-7.15.1 Criando uma ( Role ) 
+Passos para Incluir um Usuário no Kibana em uma Nova Space
+A seguir, apresento o guia passo a passo para configurar uma nova Space, criar um usuário e atribuir as permissões necessárias no Kibana.
+
+1. Criar uma Role para a Nova Space
+
+1.1 Acesse o Kibana com um usuário administrador.
+1.2 No menu principal, vá para Management > Roles.
+1.3 Clique em Create role.
+1.4 Preencha as informações para configurar as permissões:
+
+Role name: Insira um nome para o papel (ex.: "Analista_Financeiro").
+
+Kibana:
+
+Na seção Spaces, selecione a Space que será criada nos passos seguintes ou marque "All Spaces" se ainda não tiver criado.
+Configure as permissões específicas para essa Space (ex.: leitura, escrita, gerenciamento).
+
+Elasticsearch Indices:
+Adicione os índices que o papel poderá acessar.
+Defina permissões como leitura, escrita ou gerenciamento, conforme necessário.
+Salve o papel ao concluir.
+
+2. Criar uma Nova Space
+2.1 No menu principal do Kibana, vá para Management > Spaces.
+2.2 Clique em Create a space.
+Configure as informações da Space:
+Name: Nome da Space (ex.: "Análise Financeira").
+- Description (opcional): Insira uma descrição breve.
+- Initials: Informe uma abreviação que será exibida no ícone.
+- Color: Escolha uma cor que represente a Space.
+- Features: Ative ou desative funcionalidades específicas, como Dashboards, Discover, Visualize, etc.
+
+Clique em Save para salvar a Space.
+
+3. Criar um Novo Usuário
+3.1 No menu principal, vá para Management > Users.
+3.2 Clique em Create user.
+3.3 Preencha os detalhes do novo usuário:
+- Username: Defina o identificador único do usuário.
+- Password: Insira uma senha segura.
+- Full Name (opcional): Insira o nome completo.
+- Email (opcional): Adicione o endereço de e-mail.
+- Clique em Create para salvar o usuário.
+
+4. Atribuir a Role ao Usuário
+4.1 Retorne a Management > Users.
+4.2 Localize o usuário criado e clique no nome dele.
+4.3 Em Roles, atribua o papel configurado no passo 1.
+4.4 Salve as alterações.
+
+5. Testar o Acesso do Usuário
+5.1 Faça login com o novo usuário para verificar a configuração.
+5.2 Certifique-se de que ele tem acesso apenas à Space criada e às permissões definidas no papel.
+5.3 Teste o uso de Dashboards, Discover ou outras funcionalidades habilitadas.
+
+
+## 7.15.1 Criando uma ( Role ) 
 
 Para criação da nossa Role, vamos seguir os seguintes passos: 
 
@@ -1359,11 +1411,11 @@ Nesta fase do processo estaremos definindo o que o usuário poderá acessar dent
 
 ![image](https://github.com/user-attachments/assets/cc593cc2-de1a-4de6-be55-da85d6db4b6f)
 
-7.15.2 Iniciando nossas configurações: 
+## 7.15.2 Iniciando nossas configurações: 
 
 ![image](https://github.com/user-attachments/assets/6b21cef3-076c-4f6b-9acb-7fc4040fac4e)
 
-7.15.3 Concedendo privilégios para campos específicos
+## 7.15.3 Concedendo privilégios para campos específicos
 
 Por padrão o kibana libera a visualização de todos os campos. Dessa forma estaremos configurando o Denied Fields, ou seja, estaremos determinando quais os campo deverão ser restritos aos usuários. Neste caso estaremos construindo uma função de pesquisa para que sejam retornado apenas dados específico
 
@@ -1385,14 +1437,14 @@ Assim como na tela de Roles (Grupo) também existe a possibilidade de omitir os 
 ![image](https://github.com/user-attachments/assets/90f36d99-11c6-4a51-94ef-607f3b657007)
 
 
-Criando Spaces 
+## 7.15.4 Criando Spaces 
 
 Estaremos criando uma Space que vai limitar o acesso do usuário a determinadas funções do Kibana. Nosso caso nosso usuário estará tendo acesso ao Painel e o Discovery. 
 
  
 ![image](https://github.com/user-attachments/assets/4d3dda1d-966b-4f01-bc93-f9481910e8bd)
 
-Ajuste do Space
+## 7.15.5 Ajuste do Space
 
 Para que a Space do usuário user-go tenha acesso ao Data View, será necessário que façamos as seguintes configurações: 
 
@@ -1407,7 +1459,7 @@ Para que a Space do usuário user-go tenha acesso ao Data View, será necessári
 ![image](https://github.com/user-attachments/assets/0da761a6-f1d4-4b13-a793-bbd8130f36f5)
 
 
-** Privilégios da Space GO dentro do Kibana** 
+## 7.15.6 Privilégios da Space GO dentro do Kibana 
 
 
 ![image](https://github.com/user-attachments/assets/8c462e82-f1f2-4c15-bedb-3d6483f15f7c)
@@ -1416,16 +1468,4 @@ Para que a Space do usuário user-go tenha acesso ao Data View, será necessári
 Acessando Kibana: user-go
 
 ![image](https://github.com/user-attachments/assets/ce381887-b7b7-49b8-b261-d1b5da100904)
-
-
-
-
-
-
-
-
-
-
-
-
 
