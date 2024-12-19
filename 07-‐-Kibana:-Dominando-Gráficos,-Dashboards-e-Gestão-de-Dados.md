@@ -1346,12 +1346,11 @@ Como foi habilitada a versão trial, temos acesso as configurações de seguran�
 Passos para Incluir um Usuário no Kibana em uma Nova Space
 A seguir, apresento o guia passo a passo para configurar uma nova Space, criar um usuário e atribuir as permissões necessárias no Kibana.
 
-1. Criar uma Role para a Nova Space\
-
-1.1 Acesse o Kibana com um usuário administrador\
-1.2 No menu principal, vá para Management > Roles\
-1.3 Clique em Create role\
-1.4 Preencha as informações para configurar as permissões\
+1. Criar uma Role para a Nova Space
+1.1 Acesse o Kibana com um usuário administrador
+1.2 No menu principal, vá para Management, Roles
+1.3 Clique em Create role
+1.4 Preencha as informações para configurar as permissões
 
 Role name: Insira um nome para o papel (ex.: "grupo-go").
 
