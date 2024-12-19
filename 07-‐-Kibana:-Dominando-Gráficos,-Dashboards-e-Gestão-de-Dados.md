@@ -1364,9 +1364,14 @@ Para que a Space do usuário user-go tenha acesso ao Data View, será necessári
 
 ![image](https://github.com/user-attachments/assets/325a95ab-5963-4252-8680-01b4b6b335b5)
 
+
 Privilégios da Space GO dentro do Kibana
 
-![image](https://github.com/user-attachments/assets/e3f74a45-456b-464f-a0fa-793d67e05097)
+
+![image](https://github.com/user-attachments/assets/8c462e82-f1f2-4c15-bedb-3d6483f15f7c)
+
+
+
 
 
 
