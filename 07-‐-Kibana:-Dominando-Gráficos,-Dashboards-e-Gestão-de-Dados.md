@@ -1348,12 +1348,12 @@ A seguir, apresento o guia passo a passo para configurar uma nova Space, criar u
 
 1. Criar uma Role para a Nova Space
 
-1.1 Acesse o Kibana com um usuário administrador.
+1.1 Acesse o Kibana com um usuário administrador
 1.2 No menu principal, vá para Management > Roles.
 1.3 Clique em Create role.
 1.4 Preencha as informações para configurar as permissões:
 
-Role name: Insira um nome para o papel (ex.: "Analista_Financeiro").
+Role name: Insira um nome para o papel (ex.: "grupo-go").
 
 Kibana:
 
@@ -1366,10 +1366,12 @@ Defina permissões como leitura, escrita ou gerenciamento, conforme necessário.
 Salve o papel ao concluir.
 
 2. Criar uma Nova Space
-2.1 No menu principal do Kibana, vá para Management > Spaces.
-2.2 Clique em Create a space.
+2.1 No menu principal do Kibana, vá para Management > Spaces
+2.2 Clique em Create a space
+
 Configure as informações da Space:
-Name: Nome da Space (ex.: "Análise Financeira").
+Name: Nome da Space (ex.: "grupo-go").
+
 - Description (opcional): Insira uma descrição breve.
 - Initials: Informe uma abreviação que será exibida no ícone.
 - Color: Escolha uma cor que represente a Space.
@@ -1378,25 +1380,26 @@ Name: Nome da Space (ex.: "Análise Financeira").
 Clique em Save para salvar a Space.
 
 3. Criar um Novo Usuário
-3.1 No menu principal, vá para Management > Users.
-3.2 Clique em Create user.
+3.1 No menu principal, vá para Management > Users
+3.2 Clique em Create user
 3.3 Preencha os detalhes do novo usuário:
-- Username: Defina o identificador único do usuário.
-- Password: Insira uma senha segura.
-- Full Name (opcional): Insira o nome completo.
-- Email (opcional): Adicione o endereço de e-mail.
-- Clique em Create para salvar o usuário.
+
+- Username: Defina o identificador único do usuário
+- Password: Insira uma senha segura
+- Full Name (opcional): Insira o nome completo
+- Email (opcional): Adicione o endereço de e-mail
+- Clique em Create para salvar o usuário
 
 4. Atribuir a Role ao Usuário
 4.1 Retorne a Management > Users.
-4.2 Localize o usuário criado e clique no nome dele.
-4.3 Em Roles, atribua o papel configurado no passo 1.
-4.4 Salve as alterações.
+4.2 Localize o usuário criado e clique no nome dele
+4.3 Em Roles, atribua o papel configurado no passo 1
+4.4 Salve as alterações
 
 5. Testar o Acesso do Usuário
-5.1 Faça login com o novo usuário para verificar a configuração.
-5.2 Certifique-se de que ele tem acesso apenas à Space criada e às permissões definidas no papel.
-5.3 Teste o uso de Dashboards, Discover ou outras funcionalidades habilitadas.
+5.1 Faça login com o novo usuário para verificar a configuração
+5.2 Certifique-se de que ele tem acesso apenas à Space criada e às permissões definidas no papel
+5.3 Teste o uso de Dashboards, Discover ou outras funcionalidades habilitadas
 
 
 ## 7.15.1 Criando uma ( Role ) 
