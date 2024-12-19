@@ -1349,11 +1349,8 @@ A seguir, apresento o guia passo a passo para configurar uma nova Space, criar u
 1. Criar uma Role para a Nova Space
 
 1.1 Acesse o Kibana com um usuário administrador
-
 1.2 No menu principal, vá para Management, Roles
-
 1.3 Clique em Create role
-
 1.4 Preencha as informações para configurar as permissões
 
 Role name: Insira um nome para o papel (ex.: "grupo-go").
