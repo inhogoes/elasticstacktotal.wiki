@@ -846,7 +846,41 @@ Além das métricas básicas, o Kibana oferece funcionalidades mais avançadas, 
 
 ![image](https://github.com/user-attachments/assets/0e472100-99ca-4d73-9fcd-4e375feb2785)
 
-## 7.10.5 Trocando de Legancy Metric para Métrica
+7.10.5.1 Trocando de Legancy Metric para Métrica
+
+No Kibana, o painel Legacy Metric é uma visualização que oferece uma forma simplificada de exibir métricas numéricas em painéis (dashboards). Ele é frequentemente usado para destacar valores principais ou KPIs em um formato visual limpo e fácil de interpretar.
+
+Opções principais do Legacy Metric no Kibana
+Field (Campo):
+
+Permite selecionar o campo do índice que será usado para calcular a métrica. Esse campo deve conter valores numéricos (por exemplo, contagens, médias ou somas).
+Aggregation (Agregação):
+
+Define como o valor será calculado. Algumas das agregações mais comuns incluem:
+
+- Count: Conta o número de documentos no índice.
+- Sum: Soma os valores do campo selecionado.
+- Average: Calcula a média dos valores no campo selecionado.
+- Max/Min: Obtém o valor máximo ou mínimo do campo.
+- Unique Count: Conta o número de valores únicos.
+
+Filters (Filtros):
+
+Permite aplicar filtros específicos para restringir quais documentos serão considerados no cálculo da métrica. Isso pode ser útil para comparar valores ou focar em subconjuntos de dados.
+
+Color rules (Regras de cor):
+
+Configura as condições para alterar a cor da métrica com base no valor. Por exemplo, valores acima de um determinado limite podem ser destacados em verde, enquanto valores abaixo podem ser destacados em vermelho.
+Font size (Tamanho da fonte):
+
+Ajusta o tamanho do texto exibido para a métrica, permitindo personalização para destacar valores mais importantes.
+Custom labels (Rótulos personalizados):
+
+Define um rótulo descritivo para a métrica, ajudando na identificação rápida do que o valor representa.
+Time filter (Filtro de tempo):
+
+Restringe os dados exibidos a um intervalo de tempo específico, respeitando o filtro global do painel.
+O Legacy Metric é útil quando você quer exibir informações de forma simples, como o total de eventos, a média de latência ou qualquer outra métrica agregada que seja fácil de entender. Contudo, ele está sendo gradualmente substituído por recursos mais modernos, como o Lens, que oferece mais flexibilidade e opções visuais
 
 ![image](https://github.com/user-attachments/assets/22454c52-dc57-425e-a04b-396cd1a78bb5)
 
@@ -904,24 +938,28 @@ Ao final da aulas teremos produzido o seguinte Painel
 
 O Canvas no Kibana é uma ferramenta poderosa que permite criar painéis visuais personalizados e altamente interativos, com base em dados dinâmicos. Ele é ideal para apresentações, relatórios detalhados e visualizações em tempo real.
 
-O que é o Canvas no Kibana?
+## 7.11.1 O que é o Canvas no Kibana?
 
 O Canvas é um espaço de trabalho livre onde você pode criar layouts personalizados utilizando gráficos, texto, imagens e dados dinâmicos diretamente do Elasticsearch. Diferente dos Dashboards tradicionais do Kibana, o Canvas oferece maior flexibilidade de design, permitindo resultados visualmente mais impactantes
 
-Principais Características do Canvas
+- Principais Características do Canvas
+
 Liberdade de Design:
 
 Permite posicionar elementos visualmente em qualquer lugar da área de trabalho (arrastar e soltar).
 Mais flexível do que os painéis fixos do Dashboard.
+
 Dados Dinâmicos:
 
 Os elementos no Canvas são conectados ao Elasticsearch e podem exibir dados em tempo real.
 Elementos Suportados:
 
-Gráficos: Linhas, barras, pie charts, tabelas.
-Texto: Pode ser estático ou dinâmico usando expressões.
-Imagens: Logos, ícones e elementos gráficos.
-Formas: Retângulos, círculos e outros elementos visuais.
+## 7.11.2 Gráficos: Linhas, barras, pie charts, tabelas.
+
+- Texto: Pode ser estático ou dinâmico usando expressões.
+- Imagens: Logos, ícones e elementos gráficos.
+- Formas: Retângulos, círculos e outros elementos visuais.
+
 Expressões Poderosas:
 
 O Canvas utiliza o "Canvas Expression Language", permitindo consultas e formatação avançada dos dados.
@@ -929,25 +967,30 @@ Exemplos: Filtrar dados, calcular valores agregados, ajustar formatação e esti
 Estilização Personalizada:
 
 Controle completo sobre fontes, cores, bordas e estilo geral do painel.
+
 Quando Usar o Canvas?
 
 Apresentações Interativas:
 Criar relatórios visuais que se destacam em reuniões ou apresentações.
 
 Painéis Dinâmicos:
+
 Exibir dados em tempo real com layouts personalizados.
 
 Relatórios de Marketing e Vendas:
 Criar visualizações de KPIs com design otimizado.
 
 Monitoração Detalhada:
+
 Apresentar dados complexos de forma simplificada e esteticamente agradável.
+
 Principais Funcionalidades
 
 Elementos:
 Adicione gráficos, texto, imagens e formas.
 
-Workpads:
+## 7.11.3 Workpads
+
 Cada "Canvas" é chamado de workpad, onde você organiza os elementos.
 Pode conter várias páginas.
 
@@ -962,7 +1005,7 @@ Utilize filtros para permitir interação com os dados diretamente no painel.
 
 Nosso laboratório tem como objetivo produzir uma visão gráfica com aspecto de infográficos. 
 
-My Workpads
+_ My Workpads
 
 ![image](https://github.com/user-attachments/assets/63d6f33b-e5f8-494a-af9c-4c91232358c2)
 
@@ -970,7 +1013,7 @@ Templates
 
 ![image](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
 
-## 7.11.1 Criando Workpad
+## 7.11.4 Criando Workpad
 
 1 ) Selecione a opção "Create Workpad"
 
@@ -1030,6 +1073,7 @@ SELECT DATA_EVENTO, count(*) AS TOTAL FROM "brasil-conflito"
 group by DATA_EVENTO
 
 ```
+
 Preview do Nosso Select: 
 
 ![image](https://github.com/user-attachments/assets/4c15a665-577b-4781-a9bd-d160d99bb5f9)
@@ -1067,7 +1111,6 @@ Y-Axis:
 - Unidades: Define a unidade dos valores (ex.: porcentagem, números absolutos).
 - Escala: Configurações semelhantes ao eixo X.
 - Título: Permite adicionar ou ocultar títulos aos eixos.
-
 
 10.2. Chart Style (Estilo do Gráfico):
 
