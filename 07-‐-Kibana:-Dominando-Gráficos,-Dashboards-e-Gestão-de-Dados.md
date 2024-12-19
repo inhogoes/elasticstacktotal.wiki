@@ -1464,6 +1464,63 @@ Para que a Space do usuário user-go tenha acesso ao Data View, será necessári
 
 ## 7.15.6 Privilégios da Space GO dentro do Kibana 
 
+Como Configurar os Privilégios de uma Space no Kibana
+Configurar os privilégios de uma Space no Kibana envolve definir as permissões que diferentes papéis de usuários terão dentro dessa Space. Isso garante que o acesso seja controlado de acordo com as necessidades de segurança e funcionalidade.
+
+1. Acesse a Configuração de Spaces
+No menu principal do Kibana, vá para Management > Spaces.
+Clique na Space que você deseja configurar ou crie uma nova Space clicando em Create a space.
+
+2. Configuração Geral da Space
+Ao criar ou editar uma Space, você pode ajustar:
+
+Features:
+
+Ative ou desative recursos específicos como Dashboards, Visualize, Discover, Dev Tools, entre outros.
+Exemplo: Você pode desativar o acesso a "Dev Tools" para evitar que usuários acessem a API de Elasticsearch diretamente.
+
+Description e Avatar (opcional):
+Personalize a Space para facilitar sua identificação.
+Clique em Save para salvar as configurações gerais da Space.
+
+3. Definir Privilégios de Acesso
+
+Acesse Management > Roles.
+
+Clique em Create role ou edite um papel existente.
+
+Na seção Kibana, configure os privilégios para a Space:
+
+- Spaces:
+
+Selecione a Space para a qual deseja configurar os privilégios.
+Escolha entre as seguintes opções de permissões:
+
+- All: Acesso total a todos os recursos da Space.
+- Read: Apenas acesso de leitura.
+- Custom: Configure permissões específicas.
+- Features (ao selecionar Custom):
+
+Defina o nível de acesso para cada funcionalidade habilitada na Space:
+
+Exemplo: Permitir leitura de Dashboards e Visualize, mas restringir o Discover.
+
+- Global Permissions (opcional):
+
+Permita ou restrinja o acesso do papel a outras Spaces ou funcionalidades globais do Kibana.
+Salve o papel ao finalizar a configuração.
+
+4. Atribuir a Role ao Usuário
+4.1 Vá para Management > Users.
+4.2 Localize o usuário e clique no nome dele.
+4.3 Adicione o papel que contém os privilégios configurados para a Space.
+4.4 Salve as alterações.
+
+5. Testar os Privilégios
+5.1 Faça login com um usuário que tenha o papel configurado.
+5.2 Verifique se ele consegue acessar apenas a Space e os recursos para os quais possui permissão.
+5.3 Tente acessar funcionalidades ou dados fora do escopo das permissões configuradas, garantindo que o acesso seja negado.
+
 
 ![image](https://github.com/user-attachments/assets/8c462e82-f1f2-4c15-bedb-3d6483f15f7c)
 
