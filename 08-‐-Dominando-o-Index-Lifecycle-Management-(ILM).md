@@ -10,7 +10,7 @@ As principais fases do ILM incluem:
 
 ![image](https://github.com/user-attachments/assets/bc473fd1-d355-46ea-bf35-d98922a6ec53)
 
-#### 8.2 Funcionalidades do ILM
+## 8.1.1 Funcionalidades do ILM
 O ILM permite definir políticas que especificam quando um índice deve ser **rotacionado** (rollover), movido entre fases ou excluído. Isso pode ser feito com base em critérios como:
 - **Número de documentos**.
 - **Tamanho do índice**.
@@ -18,11 +18,37 @@ O ILM permite definir políticas que especificam quando um índice deve ser **ro
 
 Com essas políticas, o ILM automatiza a manutenção de índices, mantendo dados críticos disponíveis e controlando o custo de armazenamento com a exclusão de dados antigos ou irrelevantes.
 
-### 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
+Antes de darmos início ao nosso laboratório vamos dar uma olhada no que significa Rollover
 
+Rollover no Elasticsearch é uma funcionalidade usada para gerenciar a criação de novos índices automaticamente quando determinados critérios são atendidos. Ele é especialmente útil para lidar com dados que crescem rapidamente, como logs ou métricas, garantindo que os índices não fiquem grandes demais ou ineficientes para consultas.
+
+## 8.1.1.1 Como Funciona o Rollover
+
+Rollover Alias:
+
+Um alias (um nome lógico) é atribuído ao índice. Esse alias é usado para rotear gravações e leituras para o índice atual.
+O Rollover mantém o alias sempre apontando para o índice mais recente.
+
+Critérios para o Rollover:
+
+Você define condições que, quando atendidas, disparam a criação de um novo índice.
+
+Os critérios comuns incluem:
+
+- Tamanho Máximo do Índice: Por exemplo, 50GB.
+- Número Máximo de Documentos: Por exemplo, 100 milhões de documentos.
+- Idade Máxima do Índice: Por exemplo, 30 dias.
+
+Novo Índice:
+
+Quando as condições são atendidas, o Elasticsearch cria automaticamente um novo índice com base em um padrão de nomenclatura especificado.
+O alias é atualizado para apontar para o novo índice, e o índice antigo permanece disponível para leitura (mas não para gravação, dependendo da configuração).
+
+
+
+## 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
 
 ![image](https://github.com/user-attachments/assets/39727fce-a7c2-4d7e-9d21-6586db6cfc54)
-
 
 
 #### 8.2.1 Criar a política de ILM chamada `matriz-ilm`
