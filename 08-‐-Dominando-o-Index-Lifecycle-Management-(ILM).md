@@ -59,7 +59,7 @@ Para a criação do nosso Template estaremos realizando 2 ( duas ) configuraçõ
 
 - Name: 
 
-O nome do nosso template
+## 8.2.1.1 Identificando o Template
 
 - Index patterns
 
@@ -68,6 +68,8 @@ matriz-* - Todo índice que inicializar com matriz-* o template será aplicado.
 Não estaremos utilizando associação de componente
 
 ![image](https://github.com/user-attachments/assets/63923813-e54d-4b07-862b-7aa42fe1ea98)
+
+## 8.2.1.1 Configurando settings
 
 No index settings utilizar 0 para "number_of_replicas"
 
@@ -84,9 +86,14 @@ No index settings utilizar 0 para "number_of_replicas"
 
 ![image](https://github.com/user-attachments/assets/d65f89a6-8889-4c7a-8a9e-469d62610f94)
 
-Nota: Não estaremos trabalhando com Álias
 
-- Revisando nosso Template
+## 8.2.1.4 Aliases
+
+ Não estaremos trabalhando com Álias
+
+
+
+## 8.2.1.5 Revisando nosso Template
 
 ![image](https://github.com/user-attachments/assets/c5c0b9b0-542b-4e1b-9f7c-f80917490d9e)
 
@@ -94,18 +101,9 @@ Nota: Não estaremos trabalhando com Álias
 
 ![image](https://github.com/user-attachments/assets/a33a38b5-7a02-435e-80fb-c45f19a289e6)
 
-- Identificando nosso template
+## 8.2.1.6 Identificando nosso template
 
 ![image](https://github.com/user-attachments/assets/fb2b0f3e-3d48-4bdc-b4a7-b4d3eb0c404f)
-
-- Criando nosso Índice 
-
-
-
-
-
-
-
 
 #### 8.2.1 Criar a política de ILM chamada `matriz-ilm`
 
