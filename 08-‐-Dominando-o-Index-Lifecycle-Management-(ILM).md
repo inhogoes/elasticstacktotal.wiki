@@ -1,4 +1,4 @@
-### Introdução ao ILM
+## 8.1 Introdução ao ILM
 
 O **Index Lifecycle Management (ILM)** no Elasticsearch é uma funcionalidade que automatiza o gerenciamento de índices ao longo de seu ciclo de vida. Ele é projetado para lidar com grandes volumes de dados, distribuindo os índices por fases, como **hot**, **warm**, **cold**, e **delete**, de acordo com a sua relevância e frequência de uso. Essa automação otimiza o armazenamento e o desempenho ao mover os dados entre camadas ou fases com base em políticas configuradas. O ILM facilita a rotação, arquivamento e exclusão automática de índices, liberando espaço de armazenamento e garantindo a eficiência de performance.
 
@@ -10,9 +10,7 @@ As principais fases do ILM incluem:
 
 ![image](https://github.com/user-attachments/assets/bc473fd1-d355-46ea-bf35-d98922a6ec53)
 
-
-
-#### 8.1 Funcionalidades do ILM
+#### 8.2 Funcionalidades do ILM
 O ILM permite definir políticas que especificam quando um índice deve ser **rotacionado** (rollover), movido entre fases ou excluído. Isso pode ser feito com base em critérios como:
 - **Número de documentos**.
 - **Tamanho do índice**.
@@ -21,6 +19,11 @@ O ILM permite definir políticas que especificam quando um índice deve ser **ro
 Com essas políticas, o ILM automatiza a manutenção de índices, mantendo dados críticos disponíveis e controlando o custo de armazenamento com a exclusão de dados antigos ou irrelevantes.
 
 ### 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
+
+
+![image](https://github.com/user-attachments/assets/39727fce-a7c2-4d7e-9d21-6586db6cfc54)
+
+
 
 #### 8.2.1 Criar a política de ILM chamada `matriz-ilm`
 
