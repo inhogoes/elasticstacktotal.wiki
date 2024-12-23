@@ -45,7 +45,6 @@ Quando as condições são atendidas, o Elasticsearch cria automaticamente um no
 O alias é atualizado para apontar para o novo índice, e o índice antigo permanece disponível para leitura (mas não para gravação, dependendo da configuração).
 
 
-
 ## 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
 
 Pequena explicação sobre o Ciclo de vida do índice
@@ -55,7 +54,8 @@ Pequena explicação sobre o Ciclo de vida do índice
 
 ## 8.2.1 Criação do Index Template
 
-![image](https://github.com/user-attachments/assets/50a59cd9-f7f1-4f0e-b324-89cb40deaf43)
+![image](https://github.com/user-attachments/assets/eb81ab01-295e-4610-bbc0-a432cfbff1af)
+
 
 Para a criação do nosso Template estaremos realizando 2 ( duas ) configurações são elas: 
 
@@ -66,6 +66,22 @@ O nome do nosso template
 - Index patterns
 
 matriz-* - Todo índice que inicializar com matriz-* o template será aplicado. 
+
+Não estaremos utilizando associação de componente
+
+![image](https://github.com/user-attachments/assets/63923813-e54d-4b07-862b-7aa42fe1ea98)
+
+No index settings utilizar 0 para "number_of_replicas"
+
+```bash
+{
+ "number_of_replicas": 0
+}
+
+````
+
+![image](https://github.com/user-attachments/assets/575b40fb-bceb-4c39-bbc2-13e61852cfb0)
+
 
 
 
