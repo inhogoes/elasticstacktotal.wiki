@@ -48,7 +48,25 @@ O alias é atualizado para apontar para o novo índice, e o índice antigo perma
 
 ## 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
 
+Pequena explicação sobre o Ciclo de vida do índice
+
 ![image](https://github.com/user-attachments/assets/39727fce-a7c2-4d7e-9d21-6586db6cfc54)
+
+
+## 8.2.1 Criação do Index Template
+
+![image](https://github.com/user-attachments/assets/50a59cd9-f7f1-4f0e-b324-89cb40deaf43)
+
+Para a criação do nosso Template estaremos realizando 2 ( duas ) configurações são elas: 
+
+- Name: 
+
+O nome do nosso template
+
+- Index patterns
+
+matriz-* - Todo índice que inicializar com matriz-* o template será aplicado. 
+
 
 
 
