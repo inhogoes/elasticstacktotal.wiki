@@ -92,7 +92,6 @@ No index settings utilizar 0 para "number_of_replicas"
  Não estaremos trabalhando com Álias
 
 
-
 ## 8.2.1.5 Revisando nosso Template
 
 ![image](https://github.com/user-attachments/assets/c5c0b9b0-542b-4e1b-9f7c-f80917490d9e)
@@ -105,7 +104,17 @@ No index settings utilizar 0 para "number_of_replicas"
 
 ![image](https://github.com/user-attachments/assets/fb2b0f3e-3d48-4bdc-b4a7-b4d3eb0c404f)
 
-#### 8.2.1 Criar a política de ILM chamada `matriz-ilm`
+
+## 8.2.3 
+
+A Elasticsearch iniciou um processo de mudança de rotacioamento de índice. A Elasticsearch utilizava o elastic/curator: Tending your ELasticsearch indices 
+
+Referência: 
+https://github.com/elastic/curator
+
+Projeto utilizado 
+
+## 8.2.1 Criar a política de ILM chamada `matriz-ilm`
 
 Neste exemplo, criaremos uma política chamada `matriz-ilm`, que rotaciona o índice (rollover) após atingir **5 documentos** na camada hot e, em seguida, deleta o índice após **5 minutos**.
 
