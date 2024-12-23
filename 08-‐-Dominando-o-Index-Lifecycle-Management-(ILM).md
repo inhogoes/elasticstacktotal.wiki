@@ -8,6 +8,10 @@ As principais fases do ILM incluem:
 - **Cold**: Dados raramente acessados, porém ainda disponíveis.
 - **Delete**: Dados que chegaram ao fim de seu ciclo de vida e podem ser excluídos.
 
+![image](https://github.com/user-attachments/assets/bc473fd1-d355-46ea-bf35-d98922a6ec53)
+
+
+
 #### 8.1 Funcionalidades do ILM
 O ILM permite definir políticas que especificam quando um índice deve ser **rotacionado** (rollover), movido entre fases ou excluído. Isso pode ser feito com base em critérios como:
 - **Número de documentos**.
