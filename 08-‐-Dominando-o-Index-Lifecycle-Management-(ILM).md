@@ -51,6 +51,8 @@ O alias é atualizado para apontar para o novo índice, e o índice antigo perma
 ![image](https://github.com/user-attachments/assets/39727fce-a7c2-4d7e-9d21-6586db6cfc54)
 
 
+
+
 #### 8.2.1 Criar a política de ILM chamada `matriz-ilm`
 
 Neste exemplo, criaremos uma política chamada `matriz-ilm`, que rotaciona o índice (rollover) após atingir **5 documentos** na camada hot e, em seguida, deleta o índice após **5 minutos**.
