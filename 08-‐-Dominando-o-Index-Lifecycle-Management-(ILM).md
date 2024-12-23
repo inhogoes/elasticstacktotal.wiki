@@ -44,7 +44,6 @@ Novo Índice:
 Quando as condições são atendidas, o Elasticsearch cria automaticamente um novo índice com base em um padrão de nomenclatura especificado.
 O alias é atualizado para apontar para o novo índice, e o índice antigo permanece disponível para leitura (mas não para gravação, dependendo da configuração).
 
-
 ## 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
 
 Pequena explicação sobre o Ciclo de vida do índice
@@ -55,7 +54,6 @@ Pequena explicação sobre o Ciclo de vida do índice
 ## 8.2.1 Criação do Index Template
 
 ![image](https://github.com/user-attachments/assets/eb81ab01-295e-4610-bbc0-a432cfbff1af)
-
 
 Para a criação do nosso Template estaremos realizando 2 ( duas ) configurações são elas: 
 
@@ -82,10 +80,28 @@ No index settings utilizar 0 para "number_of_replicas"
 
 ![image](https://github.com/user-attachments/assets/575b40fb-bceb-4c39-bbc2-13e61852cfb0)
 
-
 - Criando nosso mapeamento: 
 
 ![image](https://github.com/user-attachments/assets/d65f89a6-8889-4c7a-8a9e-469d62610f94)
+
+Nota: Não estaremos trabalhando com Álias
+
+- Revisando nosso Template
+
+![image](https://github.com/user-attachments/assets/c5c0b9b0-542b-4e1b-9f7c-f80917490d9e)
+
+- Finalização da criação do Template
+
+![image](https://github.com/user-attachments/assets/a33a38b5-7a02-435e-80fb-c45f19a289e6)
+
+- Identificando nosso template
+
+![image](https://github.com/user-attachments/assets/fb2b0f3e-3d48-4bdc-b4a7-b4d3eb0c404f)
+
+- Criando nosso Índice 
+
+
+
 
 
 
