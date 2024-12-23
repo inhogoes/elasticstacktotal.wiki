@@ -83,6 +83,10 @@ No index settings utilizar 0 para "number_of_replicas"
 ![image](https://github.com/user-attachments/assets/575b40fb-bceb-4c39-bbc2-13e61852cfb0)
 
 
+- Criando nosso mapeamento: 
+
+![image](https://github.com/user-attachments/assets/d65f89a6-8889-4c7a-8a9e-469d62610f94)
+
 
 
 
