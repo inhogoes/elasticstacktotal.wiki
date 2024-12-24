@@ -261,12 +261,28 @@ Assim que nossa Policy for salva, ela será criada mas não estará associada a 
 
 ![image](https://github.com/user-attachments/assets/9fb2110d-286b-434f-8ab9-65d65ab0446f)
 
+Gerando o índice de Bootsratp 
+
 
 Associando Index template a minha Policy
 
-Tudo ocorre em função do rotacionamento, que será instruído a criar um aliases a partir de um próximo índice. Para nosso exemplo nosso "aliases: matriz". 
+Tudo ocorre em função do rotacionamento, que será instruído a criar um aliases a partir de um próximo índice. Para nosso exemplo nosso "aliases: matriz".  Assim que ocorrer o Rollover, será criado um índice 2, será criado um aliases chamado "matriz", que terá a função de montar o true para o novo índice. 
 
 ![image](https://github.com/user-attachments/assets/6de7110e-4d70-413c-afb6-4baeae3ac97f)
+
+## Criação do índice de Bootstrap
+
+```bash
+PUT matriz-000001
+{
+  "aliases": {
+    "matriz": {
+      "is_write_index": true
+    }
+  }
+  
+}
+```
 
 ## 8.4 Projeto utilizado 
 
