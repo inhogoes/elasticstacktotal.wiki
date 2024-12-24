@@ -115,13 +115,14 @@ Gerenciar Crescimento do Índice:
 Conforme os dados aumentam, os índices podem crescer muito, tornando operações de consulta e gravação mais lentas.
 
 Manutenção e Arquivamento:
+
 Rotacionar facilita o arquivamento de índices antigos ou a exclusão de dados que já não são necessários.
 
 Otimizar Recursos:
 
 - Reduz a carga nos nós do cluster, melhorando o uso de memória, CPU e armazenamento.
 
-8.2.3.3 Estratégias de Rotacionamento
+## 8.2.3.2 Estratégias de Rotacionamento
 
 O rotacionamento pode ser baseado em diferentes critérios:
 
@@ -132,7 +133,7 @@ Tamanho:
 
 Criar um novo índice quando o atual atinge um limite de tamanho especificado, como 50 GB.
 
-## Número de Documentos:
+## 8.2.3.3 Número de Documentos:
 
 - Dividir o índice quando um número máximo de documentos for atingido.
 - Técnicas para Implementar o Rotacionamento
@@ -140,35 +141,39 @@ Criar um novo índice quando o atual atinge um limite de tamanho especificado, c
 
 Cada novo índice recebe um sufixo para diferenciá-lo. Exemplo: meu-indice-1, meu-indice-2.
 
-## Aliases (Apelidos):
+## 8.2.3.4 Aliases (Apelidos):
 
 Utiliza um alias para apontar para o índice ativo. Quando há um novo índice, o alias é atualizado, garantindo que as aplicações continuem funcionando sem alterações.
 
 Exemplo: O alias logs pode apontar para logs-2024-12-24.
 Uso de ILM (Index Lifecycle Management):
 
-## No Elasticsearch, você pode usar o ILM para definir políticas automáticas de rotação e gerenciamento de ciclo de vida. Isso inclui:
+
+## 8.2.3.5 Políticas automáticas do ciclo de vida
+
+No Elasticsearch, você pode usar o ILM para definir políticas automáticas de rotação e gerenciamento de ciclo de vida. Isso inclui:
 
 - Rolar índices para novos automaticamente.
 - Mover índices antigos para camadas de armazenamento mais baratas.
 - Excluir índices antigos após certo tempo.
 - Benefícios do Rotacionamento
 
-## Performance Melhorada:
+## 8.2.3.6 Performance Melhorada:
 
 - Índices menores são mais rápidos para consultar e gerenciar.
 - Facilidade de Gerenciamento:
 - Dados antigos podem ser facilmente arquivados ou excluídos.
 
-## Escalabilidade:
+## 8.2.3.7 Escalabilidade:
 
 Garante que o sistema continue eficiente mesmo com o aumento dos dados.
 
-## Breve explicação da Curator da Elasticsearch
+## 8.2.3.8  Breve explicação da Curator da Elasticsearch
 
 A Elasticsearch iniciou um processo de mudança de rotacioamento de índice. A Elasticsearch utilizava o elastic/curator: Tending your ELasticsearch índices 
 
-## Referência: 
+## 8.2.3.8 Referência: 
+
 https://github.com/elastic/curator
 
 O curator era um projeto idêntico ao logstash. Naquele período a Elasticsearch não tinha  um projeto de rotacionamento de índice. Esse recurso foi utilizado até a versão 7.0 da Elasticsearch.  A Elasticsearch tomo a decisão, após a comprar os direitos da curator, de inicializar o processo de transição do modelo lógico, ou seja, passou a utilizar o conceito de ILM. 
@@ -176,7 +181,9 @@ O curator era um projeto idêntico ao logstash. Naquele período a Elasticsearch
 Para garantir que o IML fizesse o rotacionamento do índice, garantindo que o próximo índice que fosse criado, recebesse o direito da escrita, foi implementado um sequencial de 6 ( seis ) dígitos. Ajustando o aliases, para quem estivesse fazendo a indexação, inicializasse a indexação no próximo índice que tivesse o atributo de aliases de escrita. 
 
 
-Questão de ordem: Porque tenho que criar o índice de bootstratp
+## 8.2.3.9 Criação do índice de bootstrap
+
+Questão de ordem: Porque tenho que criar o índice de bootstrap
 
 O Template e o ILM Policy, não executa nenhuma ação quando tiver uma ação de criação de índice. Nesse contexto será necessário criar o primeiro índice para que ele comece a inicializar o processo de rotacionamento. 
 
@@ -190,35 +197,38 @@ PUT matriz-000001
   }
 }
 ```
-## Método HTTP: PUT
+## 8.2.3.10  Método HTTP: PUT
+
 O método PUT no Elasticsearch é usado para criar ou substituir um índice, documento ou configuração. Neste caso, está criando o índice matriz-000001.
 
-## Nome do Índice: matriz-000001
+- Nome do Índice: matriz-000001
 O nome matriz-000001 segue um padrão comum para rotacionamento de índices, onde:
 
-matriz é o nome base.
+- matriz é o nome base.
 
 000001 indica que este é o primeiro índice da série, sugerindo que pode haver outros índices com nomes incrementados, como matriz-000002.
 
 ## Corpo da Requisição (JSON)
 ##. "aliases": { ... }
+
 O bloco aliases cria um alias chamado matriz para o índice recém-criado (matriz-000001). Um alias é como um "nome amigável" que pode ser usado para referenciar o índice.
 
 ## "matriz": { "is_write_index": true }
 
 matriz: Nome do alias.
+
 "is_write_index": true:
 Indica que o índice matriz-000001 é o índice designado para receber gravações quando o alias matriz for usado.
 Isso é útil em cenários de rotacionamento de índices, onde você pode ter vários índices com o mesmo alias, mas apenas um deles será usado para gravação.
 
-##Cenário de Uso
+## 8.2.3.11 Cenário de Uso
  
 ## Rotacionamento de Índices:
 
 Ao usar índices rotacionados (matriz-000001, matriz-000002, etc.), você pode associar todos a um único alias, como matriz.
 A gravação sempre ocorrerá no índice configurado com "is_write_index": true.
 
-Consultas em Conjunto:
+- Consultas em Conjunto:
 
 Um alias permite consultar dados em todos os índices associados ao mesmo alias, facilitando o acesso aos dados históricos.
 Resultado
@@ -246,7 +256,7 @@ Abaixo temos algumas orientações a respeito do Avanced Settings
 
 ![image](https://github.com/user-attachments/assets/00b9541d-1df6-42d8-b066-459d567959d8)
 
-## Promovendo o índice para que o mesmo possa ser deletado
+## 8.3.1  Promovendo o índice para que o mesmo possa ser deletado
 
 Devemos estar atentos a linha temporal de aptidão do índice estar passível de deleção, nesse contexto a partir de quanto tempo ? Podendo ser deletado a partir do seu primeiro Rollover. 
 
@@ -255,7 +265,7 @@ Devemos estar atentos a linha temporal de aptidão do índice estar passível de
 -  Após o 5 ( cinco ) minutos; 
 - Deleção do índice. 
 
-Adicionando policy "matriz" to index template
+## 8.3.2 Adicionando policy "matriz" to index template
 
 Assim que nossa Policy for salva, ela será criada mas não estará associada a nenhum index template. É necessário que seja feita essa associação para que no momento em que o índice for criado, o template passa a escrever juntamente com a apólice que será aplicada no índice.
 
@@ -263,14 +273,13 @@ Assim que nossa Policy for salva, ela será criada mas não estará associada a 
 
 Gerando o índice de Bootsratp 
 
-
-Associando Index template a minha Policy
+## 8.3.3 Associando Index template a minha Policy
 
 Tudo ocorre em função do rotacionamento, que será instruído a criar um aliases a partir de um próximo índice. Para nosso exemplo nosso "aliases: matriz".  Assim que ocorrer o Rollover, será criado um índice 2, será criado um aliases chamado "matriz", que terá a função de montar o true para o novo índice. 
 
 ![image](https://github.com/user-attachments/assets/6de7110e-4d70-413c-afb6-4baeae3ac97f)
 
-## Criação do índice de Bootstrap
+## 8.3.4 Criação do índice de Bootstrap
 
 ```bash
 PUT matriz-000001
@@ -287,7 +296,6 @@ Resultado esperado:
 
 ![image](https://github.com/user-attachments/assets/ea60ffc1-dab7-4ebc-9724-95c9b075a662)
 
-
 Observando a estrutura do índice:
 
 ![image](https://github.com/user-attachments/assets/24e848fc-4dd6-4a24-9542-429a74a79118)
@@ -296,7 +304,7 @@ Visão da entrada para o Template e Política de ILM ao template e não diretame
 
 ![image](https://github.com/user-attachments/assets/b7f5c572-1d44-4885-930c-223c67083de9)
 
-Forçando um Rollover
+## 8.3.5 Forçando um Rollover
 
 Neste contexto estamos propondo que o índice seja depreciado e o IML crie o segundo Índice
 
@@ -320,7 +328,7 @@ Resultado esperado:
 
 ![image](https://github.com/user-attachments/assets/ef99463b-b988-4400-ba18-807494f719d8)
 
-## Inspecionando o IML - Estatística
+## 8.3.6 Inspecionando o IML - Estatística
 
 Esta é uma previsão do que irá acontecer com o índice a partir do motor do ILM
 
@@ -330,7 +338,6 @@ GET matriz-000001/_iml/explain
 ```
 
 ![image](https://github.com/user-attachments/assets/fcbfb1c4-0c9f-4bfd-9328-00db1e59fb7a)
-
 
 ## 8.4 Projeto utilizado 
 
