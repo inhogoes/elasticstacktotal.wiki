@@ -518,7 +518,7 @@ Isso fornecerá uma visão abrangente dos índices e suas fases, ações e passo
 
 Agora, além de gerenciar um ciclo de vida de índice, vamos configurar o **Index Lifecycle Management (ILM)** para um **datastream**. Datastreams são utilizados para armazenar grandes volumes de dados de forma eficiente, especialmente para dados de séries temporais.
 
-#### 8.3.1 Criar a política de ILM para o datastream
+## 8.4.7 Criar a política de ILM para o datastream
 
 O processo de criação da política ILM para um datastream é o mesmo utilizado para um índice. Vamos reutilizar a política `matriz-ds-ilm` criada anteriormente:
 
@@ -545,7 +545,7 @@ PUT _ilm/policy/matriz-ds-ilm
 }
 ```
 
-## 8.4.7 Criar o template de datastream `matriz-template`
+## 8.4.8 Criar o template de datastream `matriz-template`
 
 O template para um datastream também define os campos do índice e associa o datastream à política de ILM `matriz-ds-ilm`.
 
@@ -569,7 +569,7 @@ PUT _index_template/matriz-ds-template
 }
 ```
 
-## 8.4.8 Criar o datastream
+## 8.4.9 Criar o datastream
 
 Agora, vamos criar o **datastream** que usará o template e a política ILM configurada:
 
@@ -577,7 +577,7 @@ Agora, vamos criar o **datastream** que usará o template e a política ILM conf
 PUT /_data_stream/matriz-ds-teste
 ```
 
-## 8.4.9 Inserir documentos no datastream
+## 8.4.10 Inserir documentos no datastream
 
 Agora, podemos inserir documentos no datastream da mesma forma que fizemos com os índices. A inserção de documentos causará o rollover automaticamente após o quinto documento:
 
@@ -638,7 +638,7 @@ Assim como no índice, após o quinto documento o datastream será rotacionado.
 GET matriz-ds-teste/_ilm/explain
 ```
 
-## 8.4.10 Monitorar o estágio do datastream com ILM
+## 8.4.11 Monitorar o estágio do datastream com ILM
 
 Para monitorar o ciclo de vida do datastream, você pode utilizar o mesmo comando utilizado para os índices:
 
