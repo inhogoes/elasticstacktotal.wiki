@@ -363,7 +363,7 @@ PUT _ilm/policy/matriz-ilm
 }
 ```
 
-#### 8.2.2 Criar o template de índice `matriz-template`
+## 8.4.2 Criar o template de índice `matriz-template`
 
 Agora, criaremos o template de índice para o padrão de índices `matriz-*`. Ele define três campos principais: `nome`, `codigo` e `endereco`. Esse template associa o índice à política de ILM `matriz-ilm` criada anteriormente.
 
@@ -387,7 +387,7 @@ PUT _index_template/matriz-template
 }
 ```
 
-#### 8.2.3 Criar o índice de bootstrap
+## 8.4.3 Criar o índice de bootstrap
 
 Agora vamos criar o **índice de bootstrap**, que será o primeiro índice a ser gerado antes do ILM aplicar o rollover.
 
@@ -405,7 +405,7 @@ PUT matriz-alias-000001
 - **`matriz-alias-000001`**: Esse é o primeiro índice criado.
 - **`matriz-alias`**: Alias que será usado para escrever dados e que será rotacionado automaticamente pelo ILM.
 
-#### 8.4.4 Inserir documentos no índice de bootstrap
+## 8.4.4 Inserir documentos no índice de bootstrap
 
 Agora vamos inserir **7 documentos** no índice de bootstrap. Após o quinto documento, o rollover ocorrerá automaticamente, criando o próximo índice (`matriz-alias-000002`).
 
@@ -462,7 +462,7 @@ POST matriz-alias/_doc
 
 Os cinco primeiros documentos serão inseridos no índice `matriz-alias-000001`, enquanto os dois últimos documentos serão inseridos automaticamente no novo índice `matriz-alias-000002`, após o rollover.
 
-#### 8.2.5 Monitorar o estágio do índice com ILM
+## 8.4.5 Monitorar o estágio do índice com ILM
 
 Para monitorar o estágio atual do ciclo de vida do índice, você pode utilizar a seguinte API:
 
@@ -507,7 +507,7 @@ GET _ilm/explain
 
 Isso fornecerá uma visão abrangente dos índices e suas fases, ações e passos em curso no ciclo de vida.
 
-### 8.3 Configurando um ciclo de vida de datastream com ILM
+## 8.4.6 Configurando um ciclo de vida de datastream com ILM
 
 Agora, além de gerenciar um ciclo de vida de índice, vamos configurar o **Index Lifecycle Management (ILM)** para um **datastream**. Datastreams são utilizados para armazenar grandes volumes de dados de forma eficiente, especialmente para dados de séries temporais.
 
@@ -538,7 +538,7 @@ PUT _ilm/policy/matriz-ds-ilm
 }
 ```
 
-#### 8.3.2 Criar o template de datastream `matriz-template`
+## 8.4.7 Criar o template de datastream `matriz-template`
 
 O template para um datastream também define os campos do índice e associa o datastream à política de ILM `matriz-ds-ilm`.
 
@@ -562,7 +562,7 @@ PUT _index_template/matriz-ds-template
 }
 ```
 
-#### 8.3.3 Criar o datastream
+## 8.4.8 Criar o datastream
 
 Agora, vamos criar o **datastream** que usará o template e a política ILM configurada:
 
@@ -570,7 +570,7 @@ Agora, vamos criar o **datastream** que usará o template e a política ILM conf
 PUT /_data_stream/matriz-ds-teste
 ```
 
-#### 8.3.4 Inserir documentos no datastream
+## 8.4.9 Inserir documentos no datastream
 
 Agora, podemos inserir documentos no datastream da mesma forma que fizemos com os índices. A inserção de documentos causará o rollover automaticamente após o quinto documento:
 
@@ -631,7 +631,7 @@ Assim como no índice, após o quinto documento o datastream será rotacionado.
 GET matriz-ds-teste/_ilm/explain
 ```
 
-#### 8.3.5 Monitorar o estágio do datastream com ILM
+## 8.4.10 Monitorar o estágio do datastream com ILM
 
 Para monitorar o ciclo de vida do datastream, você pode utilizar o mesmo comando utilizado para os índices:
 
@@ -641,6 +641,6 @@ GET /_ilm/explain
 
 Esse comando fornecerá o status do ciclo de vida do datastream, informando se ele foi rotacionado ou está aguardando a exclusão.
 
-### Conclusão
+## 8.5 Conclusão
 
 O **Index Lifecycle Management (ILM)** é uma funcionalidade poderosa para automatizar o gerenciamento de dados, seja em índices ou datastreams. Através de políticas bem definidas, como as criadas neste exemplo, é possível garantir a rotação automática dos índices e a exclusão de dados desnecessários, mantendo um armazenamento eficiente. Além disso, ao aplicar ILM em **datastreams**, você gerencia séries temporais com facilidade e otimiza recursos de armazenamento no Elasticsearch.
