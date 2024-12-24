@@ -256,10 +256,15 @@ Devemos estar atentos a linha temporal de aptidão do índice estar passível de
 -  Após o 5 ( cinco ) minutos; 
 - Deleção do índice. 
 
+Adicionando policy "matriz" to index template
+
+Assim que nossa Policy for salva, ela será criada mas não estará associada a nenhum index template. É necessário que seja feita essa associação para que no momento em que o índice for criado, o template passa a escrever juntamente com a apólice que será aplicada no índice.
+
+![image](https://github.com/user-attachments/assets/9fb2110d-286b-434f-8ab9-65d65ab0446f)
 
 ## 8.4 Projeto utilizado 
 
-## 8.2.1 Criar a política de ILM chamada `matriz-ilm`
+## 8.4.1 Criar a política de ILM chamada `matriz-ilm`
 
 Neste exemplo, criaremos uma política chamada `matriz-ilm`, que rotaciona o índice (rollover) após atingir **5 documentos** na camada hot e, em seguida, deleta o índice após **5 minutos**.
 
@@ -330,7 +335,7 @@ PUT matriz-alias-000001
 - **`matriz-alias-000001`**: Esse é o primeiro índice criado.
 - **`matriz-alias`**: Alias que será usado para escrever dados e que será rotacionado automaticamente pelo ILM.
 
-#### 8.2.4 Inserir documentos no índice de bootstrap
+#### 8.4.4 Inserir documentos no índice de bootstrap
 
 Agora vamos inserir **7 documentos** no índice de bootstrap. Após o quinto documento, o rollover ocorrerá automaticamente, criando o próximo índice (`matriz-alias-000002`).
 
