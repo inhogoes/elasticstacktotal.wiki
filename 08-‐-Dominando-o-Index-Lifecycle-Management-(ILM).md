@@ -105,12 +105,128 @@ No index settings utilizar 0 para "number_of_replicas"
 ![image](https://github.com/user-attachments/assets/fb2b0f3e-3d48-4bdc-b4a7-b4d3eb0c404f)
 
 
-## 8.2.3 
+## 8.2.3 Rotacionamento de Índice
 
-A Elasticsearch iniciou um processo de mudança de rotacioamento de índice. A Elasticsearch utilizava o elastic/curator: Tending your ELasticsearch indices 
+O rotacionamento de índices (ou index rotation) é uma prática comum em sistemas de armazenamento e consulta de dados, como o Elasticsearch, para gerenciar o crescimento contínuo de índices e melhorar a performance e a manutenção do cluster.
 
-Referência: 
+## 8.2.3.1 Objetivos do Rotacionamento
+
+Gerenciar Crescimento do Índice:
+Conforme os dados aumentam, os índices podem crescer muito, tornando operações de consulta e gravação mais lentas.
+
+Manutenção e Arquivamento:
+Rotacionar facilita o arquivamento de índices antigos ou a exclusão de dados que já não são necessários.
+
+Otimizar Recursos:
+
+- Reduz a carga nos nós do cluster, melhorando o uso de memória, CPU e armazenamento.
+
+8.2.3.3 Estratégias de Rotacionamento
+
+O rotacionamento pode ser baseado em diferentes critérios:
+
+## Tempo:
+
+Rotacionar os índices por dia, semana ou mês. Exemplo: criar um novo índice para logs diários (logs-2024-12-24).
+Tamanho:
+
+Criar um novo índice quando o atual atinge um limite de tamanho especificado, como 50 GB.
+
+## Número de Documentos:
+
+- Dividir o índice quando um número máximo de documentos for atingido.
+- Técnicas para Implementar o Rotacionamento
+- Índices com Sufixos:
+
+Cada novo índice recebe um sufixo para diferenciá-lo. Exemplo: meu-indice-1, meu-indice-2.
+
+## Aliases (Apelidos):
+
+Utiliza um alias para apontar para o índice ativo. Quando há um novo índice, o alias é atualizado, garantindo que as aplicações continuem funcionando sem alterações.
+
+Exemplo: O alias logs pode apontar para logs-2024-12-24.
+Uso de ILM (Index Lifecycle Management):
+
+## No Elasticsearch, você pode usar o ILM para definir políticas automáticas de rotação e gerenciamento de ciclo de vida. Isso inclui:
+
+- Rolar índices para novos automaticamente.
+- Mover índices antigos para camadas de armazenamento mais baratas.
+- Excluir índices antigos após certo tempo.
+- Benefícios do Rotacionamento
+
+## Performance Melhorada:
+
+- Índices menores são mais rápidos para consultar e gerenciar.
+- Facilidade de Gerenciamento:
+- Dados antigos podem ser facilmente arquivados ou excluídos.
+
+## Escalabilidade:
+
+Garante que o sistema continue eficiente mesmo com o aumento dos dados.
+
+## Breve explicação da Curator da Elasticsearch
+
+A Elasticsearch iniciou um processo de mudança de rotacioamento de índice. A Elasticsearch utilizava o elastic/curator: Tending your ELasticsearch índices 
+
+## Referência: 
 https://github.com/elastic/curator
+
+O curator era um projeto idêntico ao logstash. Naquele período a Elasticsearch não tinha  um projeto de rotacionamento de índice. Esse recurso foi utilizado até a versão 7.0 da Elasticsearch.  A Elasticsearch tomo a decisão, após a comprar os direitos da curator, de inicializar o processo de transição do modelo lógico, ou seja, passou a utilizar o conceito de ILM. 
+
+Para garantir que o IML fizesse o rotacionamento do índice, garantindo que o próximo índice que fosse criado, recebesse o direito da escrita, foi implementado um sequencial de 6 ( seis ) dígitos. Ajustando o aliases, para quem estivesse fazendo a indexação, inicializasse a indexação no próximo índice que tivesse o atributo de aliases de escrita. 
+
+
+```bash
+PUT matriz-000001
+
+
+{
+   "aliases": {
+       "matriz": {
+         "is_write_index": true
+    }
+  }
+}
+```
+
+## Método HTTP: PUT
+O método PUT no Elasticsearch é usado para criar ou substituir um índice, documento ou configuração. Neste caso, está criando o índice matriz-000001.
+
+## Nome do Índice: matriz-000001
+O nome matriz-000001 segue um padrão comum para rotacionamento de índices, onde:
+
+matriz é o nome base.
+
+000001 indica que este é o primeiro índice da série, sugerindo que pode haver outros índices com nomes incrementados, como matriz-000002.
+
+## Corpo da Requisição (JSON)
+##. "aliases": { ... }
+O bloco aliases cria um alias chamado matriz para o índice recém-criado (matriz-000001). Um alias é como um "nome amigável" que pode ser usado para referenciar o índice.
+
+## "matriz": { "is_write_index": true }
+
+matriz: Nome do alias.
+"is_write_index": true:
+Indica que o índice matriz-000001 é o índice designado para receber gravações quando o alias matriz for usado.
+Isso é útil em cenários de rotacionamento de índices, onde você pode ter vários índices com o mesmo alias, mas apenas um deles será usado para gravação.
+
+##Cenário de Uso
+ 
+## Rotacionamento de Índices:
+
+Ao usar índices rotacionados (matriz-000001, matriz-000002, etc.), você pode associar todos a um único alias, como matriz.
+A gravação sempre ocorrerá no índice configurado com "is_write_index": true.
+
+Consultas em Conjunto:
+
+Um alias permite consultar dados em todos os índices associados ao mesmo alias, facilitando o acesso aos dados históricos.
+Resultado
+
+Após executar este código:
+
+O índice matriz-000001 será criado.
+O alias matriz será associado ao índice.
+O índice matriz-000001 será o único índice que receberá novas gravações ao usar o alias matriz.
 
 Projeto utilizado 
 
