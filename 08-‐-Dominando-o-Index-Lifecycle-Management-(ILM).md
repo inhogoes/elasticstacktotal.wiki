@@ -296,6 +296,29 @@ Visão da entrada para o Template e Política de ILM ao template e não diretame
 
 ![image](https://github.com/user-attachments/assets/b7f5c572-1d44-4885-930c-223c67083de9)
 
+Forçando um Rollover
+
+Neste contexto estamos propondo que o índice seja depreciado e o IML crie o segundo Índice
+
+```bash
+POST matriz/_rollover
+
+```
+
+Resultado esperado: 
+
+{
+  "acknowledged": true,
+  "shards_acknowledged": true,
+  "old_index": "matriz-000001",
+  "new_index": "matriz-000002",
+  "rolled_over": true,
+  "dry_run": false,
+  "lazy": false,
+  "conditions": {}
+}
+
+![image](https://github.com/user-attachments/assets/ef99463b-b988-4400-ba18-807494f719d8)
 
 ## 8.4 Projeto utilizado 
 
