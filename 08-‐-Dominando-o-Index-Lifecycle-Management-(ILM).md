@@ -320,6 +320,18 @@ Resultado esperado:
 
 ![image](https://github.com/user-attachments/assets/ef99463b-b988-4400-ba18-807494f719d8)
 
+## Inspecionando o IML - Estatística
+
+Esta é uma previsão do que irá acontecer com o índice a partir do motor do ILM
+
+```bash
+GET matriz-000001/_iml/explain
+
+```
+
+![image](https://github.com/user-attachments/assets/fcbfb1c4-0c9f-4bfd-9328-00db1e59fb7a)
+
+
 ## 8.4 Projeto utilizado 
 
 ## 8.4.1 Criar a política de ILM chamada `matriz-ilm`
