@@ -247,6 +247,15 @@ Abaixo temos algumas orientações a respeito do Avanced Settings
 
 ![image](https://github.com/user-attachments/assets/00b9541d-1df6-42d8-b066-459d567959d8)
 
+## Promovendo o índice para que o mesmo possa ser deletado
+
+Devemos estar atentos a linha temporal de aptidão do índice estar passível de deleção, nesse contexto a partir de quanto tempo ? Podendo ser deletado a partir do seu primeiro Rollover. 
+
+- Evento do Rollover; 
+- índice apto para ser movido para a fase de deleção;
+-  Após o 5 ( cinco ) minutos; 
+- Deleção do índice. 
+
 
 ## 8.4 Projeto utilizado 
 
