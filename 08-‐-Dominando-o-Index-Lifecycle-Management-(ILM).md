@@ -264,9 +264,9 @@ Assim que nossa Policy for salva, ela será criada mas não estará associada a 
 
 Associando Index template a minha Policy
 
-![image](https://github.com/user-attachments/assets/4f42bf8c-af80-4c06-be1b-36547e4804de)
+Tudo ocorre em função do rotacionamento, que será instruído a criar um aliases a partir de um próximo índice. Para nosso exemplo nosso "aliases: matriz". 
 
-
+![image](https://github.com/user-attachments/assets/6de7110e-4d70-413c-afb6-4baeae3ac97f)
 
 ## 8.4 Projeto utilizado 
 
