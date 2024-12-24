@@ -245,9 +245,10 @@ Estaremos configurando nossa Policy direto para Deleção conforme já explicado
 
 Abaixo temos algumas orientações a respeito do Avanced Settings 
 
-![image](https://github.com/user-attachments/assets/dd07bfb2-a1d6-4248-90e5-98bb7dc3fe09)
+![image](https://github.com/user-attachments/assets/00b9541d-1df6-42d8-b066-459d567959d8)
 
-## 8.3 Projeto utilizado 
+
+## 8.4 Projeto utilizado 
 
 ## 8.2.1 Criar a política de ILM chamada `matriz-ilm`
 
