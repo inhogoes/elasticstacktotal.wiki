@@ -229,7 +229,24 @@ O índice matriz-000001 será criado.
 O alias matriz será associado ao índice.
 O índice matriz-000001 será o único índice que receberá novas gravações ao usar o alias matriz.
 
-Projeto utilizado 
+
+## 8.3 Criando Policy
+
+![image](https://github.com/user-attachments/assets/01a3de7b-0965-44dc-9320-379254a413ab)
+
+
+Nosso objetivo é criar uma Policy considerando a perspectiva de que este dado tenha um ciclo de vida, ou seja, até um determinado período. Considerando este contexto será necessário configurar o ciclo de manutenção do dado de infinito para que o mesmo seja excluído. 
+
+![image](https://github.com/user-attachments/assets/af1f4767-6008-4d03-8704-107e12be1cb3)
+
+
+Estaremos configurando nossa Policy direto para Deleção conforme já explicado. 
+
+![image](https://github.com/user-attachments/assets/dddcd810-1240-4dd2-94df-2748e2d7db4b)
+
+
+
+## 8.3 Projeto utilizado 
 
 ## 8.2.1 Criar a política de ILM chamada `matriz-ilm`
 
