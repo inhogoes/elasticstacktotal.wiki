@@ -176,10 +176,12 @@ O curator era um projeto idêntico ao logstash. Naquele período a Elasticsearch
 Para garantir que o IML fizesse o rotacionamento do índice, garantindo que o próximo índice que fosse criado, recebesse o direito da escrita, foi implementado um sequencial de 6 ( seis ) dígitos. Ajustando o aliases, para quem estivesse fazendo a indexação, inicializasse a indexação no próximo índice que tivesse o atributo de aliases de escrita. 
 
 
+Questão de ordem: Porque tenho que criar o índice de bootstratp
+
+O Template e o ILM Policy, não executa nenhuma ação quando tiver uma ação de criação de índice. Nesse contexto será necessário criar o primeiro índice para que ele comece a inicializar o processo de rotacionamento. 
+
 ```bash
 PUT matriz-000001
-
-
 {
    "aliases": {
        "matriz": {
@@ -188,7 +190,6 @@ PUT matriz-000001
   }
 }
 ```
-
 ## Método HTTP: PUT
 O método PUT no Elasticsearch é usado para criar ou substituir um índice, documento ou configuração. Neste caso, está criando o índice matriz-000001.
 
