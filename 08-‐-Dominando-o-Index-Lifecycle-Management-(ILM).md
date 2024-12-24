@@ -283,6 +283,19 @@ PUT matriz-000001
   
 }
 ```
+Resultado esperado:
+
+![image](https://github.com/user-attachments/assets/ea60ffc1-dab7-4ebc-9724-95c9b075a662)
+
+
+Observando a estrutura do índice:
+
+![image](https://github.com/user-attachments/assets/24e848fc-4dd6-4a24-9542-429a74a79118)
+
+Visão da entrada para o Template e Política de ILM ao template e não diretamente ao índice
+
+![image](https://github.com/user-attachments/assets/b7f5c572-1d44-4885-930c-223c67083de9)
+
 
 ## 8.4 Projeto utilizado 
 
