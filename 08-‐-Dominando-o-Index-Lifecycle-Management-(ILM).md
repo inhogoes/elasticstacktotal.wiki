@@ -243,7 +243,9 @@ Estaremos configurando nossa Policy direto para Deleção conforme já explicado
 
 ![image](https://github.com/user-attachments/assets/dddcd810-1240-4dd2-94df-2748e2d7db4b)
 
+Abaixo temos algumas orientações a respeito do Avanced Settings 
 
+![image](https://github.com/user-attachments/assets/dd07bfb2-a1d6-4248-90e5-98bb7dc3fe09)
 
 ## 8.3 Projeto utilizado 
 
