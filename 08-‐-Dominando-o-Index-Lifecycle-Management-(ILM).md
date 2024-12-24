@@ -229,7 +229,6 @@ O índice matriz-000001 será criado.
 O alias matriz será associado ao índice.
 O índice matriz-000001 será o único índice que receberá novas gravações ao usar o alias matriz.
 
-
 ## 8.3 Criando Policy
 
 ![image](https://github.com/user-attachments/assets/01a3de7b-0965-44dc-9320-379254a413ab)
@@ -261,6 +260,13 @@ Adicionando policy "matriz" to index template
 Assim que nossa Policy for salva, ela será criada mas não estará associada a nenhum index template. É necessário que seja feita essa associação para que no momento em que o índice for criado, o template passa a escrever juntamente com a apólice que será aplicada no índice.
 
 ![image](https://github.com/user-attachments/assets/9fb2110d-286b-434f-8ab9-65d65ab0446f)
+
+
+Associando Index template a minha Policy
+
+![image](https://github.com/user-attachments/assets/4f42bf8c-af80-4c06-be1b-36547e4804de)
+
+
 
 ## 8.4 Projeto utilizado 
 
