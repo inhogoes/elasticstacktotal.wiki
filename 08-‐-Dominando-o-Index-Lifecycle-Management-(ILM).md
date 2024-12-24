@@ -237,8 +237,7 @@ O índice matriz-000001 será o único índice que receberá novas gravações a
 
 Nosso objetivo é criar uma Policy considerando a perspectiva de que este dado tenha um ciclo de vida, ou seja, até um determinado período. Considerando este contexto será necessário configurar o ciclo de manutenção do dado de infinito para que o mesmo seja excluído. 
 
-![image](https://github.com/user-attachments/assets/af1f4767-6008-4d03-8704-107e12be1cb3)
-
+![image](https://github.com/user-attachments/assets/7beb4477-518c-4f66-a9ea-e56ba2e848c0)
 
 Estaremos configurando nossa Policy direto para Deleção conforme já explicado. 
 
