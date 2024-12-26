@@ -14,6 +14,34 @@ O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticse
 | **Foco**              | Detecção de padrões irregulares.                     | Processamento e análise eficiente de tabelas de dados. |
 
 
+## Visão Geral sobre Natural Language Processin - NLP
+
+| **Aspecto**               | **Descrição**                                                                                 |
+|---------------------------|-----------------------------------------------------------------------------------------------|
+| **Definição**             | Campo da IA que capacita máquinas a entender, interpretar, processar e gerar linguagem humana.|
+| **Objetivo**              | Facilitar a interação entre humanos e computadores usando linguagem natural.                  |
+| **Tarefas Principais**    | - **Análise de Sentimentos:** Identificar emoções e opiniões em textos.                       |
+|                           | - **Reconhecimento de Entidades Nomeadas (NER):** Extrair nomes, lugares e organizações.     |
+|                           | - **Tradução Automática:** Converter texto entre diferentes idiomas.                         |
+|                           | - **Resumo Automático:** Gerar resumos concisos de textos longos.                            |
+|                           | - **Classificação de Texto:** Categorizar texto (e.g., spam/não spam).                       |
+|                           | - **Geração de Texto:** Criar conteúdo original ou assistido.                                |
+|                           | - **Análise Sintática e Semântica:** Entender estrutura gramatical e significado.             |
+|                           | - **Reconhecimento de Fala:** Converter áudio em texto.                                      |
+| **Ferramentas Comuns**    | - **NLTK:** Biblioteca para tarefas básicas de NLP.                                          |
+|                           | - **spaCy:** Processamento eficiente de linguagem natural.                                   |
+|                           | - **Hugging Face Transformers:** Modelos avançados como BERT e GPT.                          |
+|                           | - **Google Cloud Natural Language API:** Serviço para análise e extração de texto.           |
+|                           | - **OpenAI GPT:** Modelos avançados para geração e compreensão de linguagem.                 |
+| **Aplicações**            | - **Assistentes Virtuais:** Alexa, Siri, Google Assistant.                                   |
+|                           | - **Chatbots:** Atendimento automatizado em sites e aplicativos.                            |
+|                           | - **Análise de Redes Sociais:** Monitorar opiniões e tendências.                             |
+|                           | - **Motores de Busca:** Sistemas de recomendação e recuperação de informações.               |
+|                           | - **Educação:** Correção automática e tradução assistida.                                    |
+| **Desafios**              | - **Ambiguidade Linguística:** Interpretação errada devido à natureza ambígua do idioma.     |
+|                           | - **Dados de Treinamento:** Necessidade de grandes volumes de dados rotulados.               |
+|                           | - **Contexto e Semântica:** Difícil captar significados em textos complexos.                 |
+|                           | - **Linguagens Menos Representadas:** Falta de modelos para idiomas de menor uso.            |
 
 
 #### 9.1 Funcionalidades do Elastic Machine Learning
