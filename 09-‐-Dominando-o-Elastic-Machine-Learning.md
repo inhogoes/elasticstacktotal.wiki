@@ -1,7 +1,7 @@
-## Introdução
+## 9.1 Introdução
 O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticsearch que permite analisar e detectar padrões em grandes volumes de dados de maneira automatizada. Ele utiliza modelos estatísticos e técnicas de machine learning para oferecer funcionalidades como **Anomaly Detection**, **Data Frame Analytics** e a **importação de modelos de NLP** (Natural Language Processing). 
 
-## Visão Geral da Anomaly Detection
+## 9.2 Visão Geral da Anomaly Detection
 
 | Aspecto                | Anomaly Detection                                    | Data Frame Analytics                             |
 |------------------------|-----------------------------------------------------|------------------------------------------------|
@@ -14,7 +14,7 @@ O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticse
 | **Foco**              | Detecção de padrões irregulares.                     | Processamento e análise eficiente de tabelas de dados. |
 
 
-## Visão Geral sobre Natural Language Processin - NLP
+## 9.3 Visão Geral sobre Natural Language Processin - NLP
 
 | **Aspecto**               | **Descrição**                                                                                 |
 |---------------------------|-----------------------------------------------------------------------------------------------|
@@ -43,7 +43,7 @@ O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticse
 |                           | - **Contexto e Semântica:** Difícil captar significados em textos complexos.                 |
 |                           | - **Linguagens Menos Representadas:** Falta de modelos para idiomas de menor uso.            |
 
-## Conceitos importantes para o aprendizado de Machine Learning
+## 9.4 Conceitos importantes para o aprendizado de Machine Learning
 
 Uma série temporal é uma sequência de observações ou dados coletados e registrados em intervalos de tempo regulares. A característica essencial de uma série temporal é que os dados são dependentes do tempo, e o objetivo é analisar, modelar e prever os padrões e comportamentos futuros com base em dados históricos.
 
@@ -69,11 +69,11 @@ Uma série temporal é uma sequência de observações ou dados coletados e regi
 | Prophet                             | Modelo para previsão de séries temporais desenvolvido pelo Facebook.                                      |
 | Visualizações                       | Gráficos de linha, decomposição da série temporal para separar os componentes.                            |
 
-## Busca Semântica
+## 9.5 Busca Semântica
 
 A busca semântica é um processo de recuperação de informações que utiliza o significado e o contexto das palavras para entender a intenção do usuário, em vez de apenas combinar palavras-chave literalmente. Esse tipo de busca é mais inteligente e sofisticado, pois tenta capturar o significado por trás de uma consulta, mesmo quando as palavras exatas não estão presentes nos dados
 
-## Visão Geral da Busca Semântica
+## 9.6 Visão Geral da Busca Semântica
 
 | **Etapa**                     | **Descrição**                                                                                             |
 |-------------------------------|---------------------------------------------------------------------------------------------------------|
@@ -102,7 +102,7 @@ A busca semântica é um processo de recuperação de informações que utiliza 
 | **Bases de Conhecimento**        | Knowledge Graphs para capturar relações complexas entre conceitos.                                   |
 | **Infraestrutura Avançada**      | GPUs e sistemas distribuídos para gerenciar grandes volumes de dados e cálculos vetoriais.           |
 
-## Embedding
+## 9.7 Embedding
 
 Embeddings de palavras são representações vetoriais de palavras em um espaço de múltiplas dimensões. Eles permitem que computadores entendam o significado das palavras com base em seus contextos e relações, capturando semelhanças e diferenças semânticas de maneira matemática.
 
@@ -112,9 +112,9 @@ Vamos dar um  exemplo: Partindo do princípio de que faço um questionamento e/o
 
 ![image](https://github.com/user-attachments/assets/4848e84a-62de-453c-96c4-8a3e5fc7beed)
 
-Componentes do Fluxo
+- Componentes do Fluxo
 
-## Transform into Embedding
+## 9.7.1 Transform into Embedding
 
 Descrição:
 Este componente representa o processo de conversão dos dados originais (como textos ou palavras) em embeddings, que são representações vetoriais densas em um espaço de alta dimensionalidade.
@@ -125,7 +125,7 @@ Capturar o significado semântico dos dados para que relações entre elementos 
 Exemplo:
 Converter a frase "gato preto" em um vetor como [0.15, 0.89, 0.43, ...].
 
-## Query Transform into Embedding
+## 9.7.2 Query Transform into Embedding
 
 Descrição:
 Similar ao processo anterior, mas aplicado à consulta do usuário. A consulta é transformada em um vetor de embedding usando o mesmo modelo ou método aplicado aos dados armazenados.
@@ -136,7 +136,7 @@ Garantir que a representação da consulta seja compatível com os dados já emb
 Exemplo:
 Para a consulta "animal de quatro patas", gera-se um vetor que captura o significado semântico da frase.
 
-## Vector Representation
+## 9.7.3 Vector Representation
 
 Descrição:
 Espaço onde os embeddings são armazenados. Cada ponto no espaço vetorial representa um elemento (como palavras, documentos ou consultas).
@@ -147,7 +147,7 @@ Permitir comparação direta entre os elementos com base em proximidade vetorial
 Exemplo:
 No espaço vetorial, "gato" e "cachorro" estão mais próximos entre si do que "gato" e "carro".
 
-## Nearest Neighbor
+## 9.7.4 Nearest Neighbor
 
 Descrição:
 O processo de localizar o vetor mais próximo da consulta no espaço vetorial. Isso é feito com métricas de similaridade, como distância euclidiana ou similaridade do cosseno.
@@ -158,7 +158,7 @@ Encontrar o elemento mais relevante com base na similaridade semântica.
 Exemplo:
 Se a consulta for "felino", o sistema pode retornar "gato" como o elemento mais próximo.
 
-## Result
+## 9.7.5 Result
 
 Descrição:
 O resultado final da busca semântica, apresentado ao usuário. Pode incluir um único elemento ou uma lista de elementos ordenados por relevância.
@@ -172,8 +172,10 @@ Para a consulta "animal de estimação", os resultados podem incluir "gato" e "c
 Referência: 
 https://www.elastic.co/pt/what-is/word-embedding
 
+## 9.8 
 
-## 9.1 Funcionalidades do Elastic Machine Learning
+
+## 9.X Funcionalidades do Elastic Machine Learning
 As principais funcionalidades do Elastic Machine Learning incluem:
 
 - **Detecção de Anomalias (Anomaly Detection)**: Ferramenta poderosa para monitorar e identificar padrões incomuns ou inesperados em seus dados, essencial para alertar sobre possíveis problemas em tempo real.
