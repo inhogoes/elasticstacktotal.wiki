@@ -192,6 +192,19 @@ https://www.elastic.co/pt/what-is/word-embedding
 | **Data Visualizer**   | Ferramentas para transformar dados brutos em representações visuais como gráficos e mapas.        | Facilitar a compreensão, interpretação e comunicação de insights.                        | Criar gráficos de barras ou mapas de calor para visualizar desempenho por região.       | Criar dashboards interativos para comparar KPIs em tempo real.                          |
 
 
+## 9.8.2 Criando nosso Time Range
+
+![image](https://github.com/user-attachments/assets/7341d000-8f5a-4597-8000-b9788033e48e)
+
+## 9.8.3 Inserindo campo de análise de métrica
+
+Neste primeiro momento estaremos analisando o Event Count. Quantidade de evento em um determinado período.
+
+
+
+
+
+
 
 
 ## 9.X Funcionalidades do Elastic Machine Learning
