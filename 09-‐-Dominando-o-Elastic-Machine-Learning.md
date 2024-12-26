@@ -1,6 +1,21 @@
 ### Introdução
 O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticsearch que permite analisar e detectar padrões em grandes volumes de dados de maneira automatizada. Ele utiliza modelos estatísticos e técnicas de machine learning para oferecer funcionalidades como **Anomaly Detection**, **Data Frame Analytics** e a **importação de modelos de NLP** (Natural Language Processing). 
 
+## Visão Geral da Anomaly Detection
+
+| Aspecto                | Anomaly Detection                                    | Data Frame Analytics                             |
+|------------------------|-----------------------------------------------------|------------------------------------------------|
+| **Definição**          | Identificação de padrões que desviam do comportamento normal. | Análise e manipulação de dados tabulares para insights. |
+| **Objetivo**           | Detectar eventos raros ou comportamentos anormais. | Explorar, transformar e modelar dados estruturados. |
+| **Técnicas Comuns**    | Estatísticas, Machine Learning (K-Means, Isolation Forest), séries temporais. | Resumo estatístico, transformações, visualização, aprendizado de máquina. |
+| **Exemplo de Uso**     | Identificar transações fraudulentas em um banco.     | Aplicar regressão linear em um conjunto de dados tabulares. |
+| **Ferramentas Comuns** | TensorFlow, Scikit-learn, Elastic Stack, PyOD.       | Pandas, PySpark, Elastic Data Frame Analytics.  |
+| **Áreas de Aplicação** | Cibersegurança, manutenção preditiva, saúde.         | Análise de grandes volumes de dados, pipelines de ML. |
+| **Foco**              | Detecção de padrões irregulares.                     | Processamento e análise eficiente de tabelas de dados. |
+
+
+
+
 #### 9.1 Funcionalidades do Elastic Machine Learning
 As principais funcionalidades do Elastic Machine Learning incluem:
 
