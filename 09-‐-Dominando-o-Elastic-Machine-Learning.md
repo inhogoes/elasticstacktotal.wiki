@@ -198,9 +198,16 @@ https://www.elastic.co/pt/what-is/word-embedding
 
 ## 9.8.3 Inserindo campo de análise de métrica
 
-Neste primeiro momento estaremos analisando o Event Count. Quantidade de evento em um determinado período.
+Neste primeiro momento estaremos analisando o Event Count. Quantidade de evento em um determinado período. 
+
+- Bucket span
+
+Uma informação de grande relevância, são as configurações de Backet Span. Para o algoritmo o intervalo de tempo deve ser considerado em função das alterações de comportamento na linha do tempo. 
 
 
+
+
+![image](https://github.com/user-attachments/assets/238020a4-11ed-4795-b7e3-5c5d065e7b63)
 
 
 
