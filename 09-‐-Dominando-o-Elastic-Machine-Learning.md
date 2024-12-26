@@ -102,6 +102,76 @@ A busca semântica é um processo de recuperação de informações que utiliza 
 | **Bases de Conhecimento**        | Knowledge Graphs para capturar relações complexas entre conceitos.                                   |
 | **Infraestrutura Avançada**      | GPUs e sistemas distribuídos para gerenciar grandes volumes de dados e cálculos vetoriais.           |
 
+## Embedding
+
+Embeddings de palavras são representações vetoriais de palavras em um espaço de múltiplas dimensões. Eles permitem que computadores entendam o significado das palavras com base em seus contextos e relações, capturando semelhanças e diferenças semânticas de maneira matemática.
+
+São utilizadas técnicas de busca de texto através do uso de algoritmos de tokenização e identificação de palavras, o resultado é convertido em vetores/matriz, ou seja, em número em várias dimensões, o elasticsearch trabalha com aproximadamente 512 dimensões. Os dados são armazenados servindo de referência para consultas específicas. 
+
+Vamos dar um  exemplo: Partindo do princípio de que faço um questionamento e/ou uma pergunta, essa por sua vez é vetorizada e também transformada em matriz, neste momento o elasticsearch realiza a comparação dos vetores através de cálculo da distância entre os vetores, retornando é claro o grou de proximidade entre dados armazenados e a minha pergunta. 
+
+![image](https://github.com/user-attachments/assets/4848e84a-62de-453c-96c4-8a3e5fc7beed)
+
+Componentes do Fluxo
+
+## Transform into Embedding
+
+Descrição:
+Este componente representa o processo de conversão dos dados originais (como textos ou palavras) em embeddings, que são representações vetoriais densas em um espaço de alta dimensionalidade.
+
+Objetivo:
+Capturar o significado semântico dos dados para que relações entre elementos possam ser medidas de forma matemática.
+
+Exemplo:
+Converter a frase "gato preto" em um vetor como [0.15, 0.89, 0.43, ...].
+
+## Query Transform into Embedding
+
+Descrição:
+Similar ao processo anterior, mas aplicado à consulta do usuário. A consulta é transformada em um vetor de embedding usando o mesmo modelo ou método aplicado aos dados armazenados.
+
+Objetivo:
+Garantir que a representação da consulta seja compatível com os dados já embutidos.
+
+Exemplo:
+Para a consulta "animal de quatro patas", gera-se um vetor que captura o significado semântico da frase.
+
+## Vector Representation
+
+Descrição:
+Espaço onde os embeddings são armazenados. Cada ponto no espaço vetorial representa um elemento (como palavras, documentos ou consultas).
+
+Objetivo:
+Permitir comparação direta entre os elementos com base em proximidade vetorial.
+
+Exemplo:
+No espaço vetorial, "gato" e "cachorro" estão mais próximos entre si do que "gato" e "carro".
+
+## Nearest Neighbor
+
+Descrição:
+O processo de localizar o vetor mais próximo da consulta no espaço vetorial. Isso é feito com métricas de similaridade, como distância euclidiana ou similaridade do cosseno.
+
+Objetivo:
+Encontrar o elemento mais relevante com base na similaridade semântica.
+
+Exemplo:
+Se a consulta for "felino", o sistema pode retornar "gato" como o elemento mais próximo.
+
+## Result
+
+Descrição:
+O resultado final da busca semântica, apresentado ao usuário. Pode incluir um único elemento ou uma lista de elementos ordenados por relevância.
+
+Objetivo:
+Fornecer informações que atendam à intenção do usuário.
+
+Exemplo:
+Para a consulta "animal de estimação", os resultados podem incluir "gato" e "cachorro" como os mais relevantes.
+
+Referência: 
+https://www.elastic.co/pt/what-is/word-embedding
+
 
 ## 9.1 Funcionalidades do Elastic Machine Learning
 As principais funcionalidades do Elastic Machine Learning incluem:
