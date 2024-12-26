@@ -178,6 +178,8 @@ https://www.elastic.co/pt/what-is/word-embedding
 
 ![image](https://github.com/user-attachments/assets/c32bc099-d294-4b44-ac98-401ae9982859)
 
+## 9.8.1 Detalhamento das opções de Create Job com base no Data View,
+
 | **Tópico**           | **Definição**                                                                                     | **Objetivo**                                                                              | **Exemplo Prático**                                                                      | **Exemplo Adicional**                                                                   |
 |-----------------------|---------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
 | **Single Metric**     | Análise ou monitoramento de uma única métrica ao longo do tempo.                                  | Identificar padrões, tendências e anomalias de uma métrica específica.                   | Monitorar vendas diárias de um produto específico em uma loja.                          | Monitorar a temperatura média diária de uma cidade ao longo de um mês.                  |
@@ -188,6 +190,7 @@ https://www.elastic.co/pt/what-is/word-embedding
 | **Rare**              | Identificação de eventos ou padrões incomuns ou raros.                                           | Detectar anomalias ou exceções que podem indicar problemas ou oportunidades.              | Detectar transações financeiras fraudulentas devido à sua baixa frequência.             | Identificar falhas raras em equipamentos industriais com base em sinais de sensores.    |
 | **Geo**               | Análise de dados com dimensão geográfica, representando informações por localização.              | Identificar padrões e tendências regionais ou locais.                                    | Analisar o volume de vendas em diferentes estados ou cidades usando mapas interativos.  | Monitorar a distribuição de doenças em diferentes regiões geográficas.                  |
 | **Data Visualizer**   | Ferramentas para transformar dados brutos em representações visuais como gráficos e mapas.        | Facilitar a compreensão, interpretação e comunicação de insights.                        | Criar gráficos de barras ou mapas de calor para visualizar desempenho por região.       | Criar dashboards interativos para comparar KPIs em tempo real.                          |
+
 
 
 
