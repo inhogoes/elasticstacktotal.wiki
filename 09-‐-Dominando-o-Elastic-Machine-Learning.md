@@ -172,7 +172,15 @@ Para a consulta "animal de estimação", os resultados podem incluir "gato" e "c
 Referência: 
 https://www.elastic.co/pt/what-is/word-embedding
 
-## 9.8 
+## 9.8 Criação do JOB Anomaly Detection
+
+- Visão Geral
+
+![image](https://github.com/user-attachments/assets/c32bc099-d294-4b44-ac98-401ae9982859)
+
+
+
+
 
 
 ## 9.X Funcionalidades do Elastic Machine Learning
