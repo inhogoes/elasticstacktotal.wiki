@@ -73,6 +73,34 @@ Uma série temporal é uma sequência de observações ou dados coletados e regi
 
 A busca semântica é um processo de recuperação de informações que utiliza o significado e o contexto das palavras para entender a intenção do usuário, em vez de apenas combinar palavras-chave literalmente. Esse tipo de busca é mais inteligente e sofisticado, pois tenta capturar o significado por trás de uma consulta, mesmo quando as palavras exatas não estão presentes nos dados
 
+## Visão Geral da Busca Semântica
+
+| **Etapa**                     | **Descrição**                                                                                             |
+|-------------------------------|---------------------------------------------------------------------------------------------------------|
+| **Compreensão da Consulta**   | Usa Processamento de Linguagem Natural (NLP) para interpretar a consulta e analisar o contexto e significado. |
+| **Desambiguação**             | Resolve múltiplos significados para palavras ambíguas com base no contexto.                            |
+| **Representação Vetorial**    | Converte palavras e documentos em representações matemáticas (vetores) usando modelos como Word2Vec ou BERT. |
+| **Indexação Semântica**       | Armazena os dados em índices preparados para correspondência semântica.                                 |
+| **Correspondência de Consulta** | Combina a consulta com documentos relevantes no espaço vetorial baseado na similaridade semântica.        |
+| **Rankeamento dos Resultados** | Ordena os resultados com base na relevância usando medidas como similaridade vetorial.                   |
+
+---
+
+| **Vantagens da Busca Semântica** | **Descrição**                                                                                         |
+|----------------------------------|-------------------------------------------------------------------------------------------------------|
+| **Entendimento do Contexto**     | Reconhece sinônimos e palavras relacionadas, melhorando a precisão mesmo sem palavras exatas.         |
+| **Consultas Naturais**           | Aceita linguagem natural, tornando a interação mais intuitiva para os usuários.                      |
+| **Personalização**               | Ajusta os resultados com base no histórico e preferências do usuário.                                |
+| **Resultados Precisos**          | Reduz a exibição de informações irrelevantes, fornecendo resultados mais alinhados ao objetivo.      |
+
+---
+
+| **Tecnologias Usadas**           | **Descrição**                                                                                         |
+|----------------------------------|-------------------------------------------------------------------------------------------------------|
+| **Modelos de Linguagem**         | Word2Vec, GloVe, BERT, GPT para compreender o significado semântico e contextual das palavras.         |
+| **Motores de Busca**             | ElasticSearch, Solr, e soluções personalizadas com redes neurais.                                    |
+| **Bases de Conhecimento**        | Knowledge Graphs para capturar relações complexas entre conceitos.                                   |
+| **Infraestrutura Avançada**      | GPUs e sistemas distribuídos para gerenciar grandes volumes de dados e cálculos vetoriais.           |
 
 
 ## 9.1 Funcionalidades do Elastic Machine Learning
