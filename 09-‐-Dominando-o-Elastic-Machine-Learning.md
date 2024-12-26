@@ -1,4 +1,4 @@
-### Introdução
+## Introdução
 O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticsearch que permite analisar e detectar padrões em grandes volumes de dados de maneira automatizada. Ele utiliza modelos estatísticos e técnicas de machine learning para oferecer funcionalidades como **Anomaly Detection**, **Data Frame Analytics** e a **importação de modelos de NLP** (Natural Language Processing). 
 
 ## Visão Geral da Anomaly Detection
@@ -43,8 +43,39 @@ O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticse
 |                           | - **Contexto e Semântica:** Difícil captar significados em textos complexos.                 |
 |                           | - **Linguagens Menos Representadas:** Falta de modelos para idiomas de menor uso.            |
 
+## Conceitos importantes para o aprendizado de Machine Learning
 
-#### 9.1 Funcionalidades do Elastic Machine Learning
+Uma série temporal é uma sequência de observações ou dados coletados e registrados em intervalos de tempo regulares. A característica essencial de uma série temporal é que os dados são dependentes do tempo, e o objetivo é analisar, modelar e prever os padrões e comportamentos futuros com base em dados históricos.
+
+| **Categoria**                       | **Exemplos ou Descrição**                                                                                  |
+|-------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| **Exemplos de Séries Temporais**    |                                                                                                           |
+| Financeiras                         | Preços de ações, taxas de câmbio.                                                                         |
+| Econômicas                          | PIB trimestral, taxas de desemprego.                                                                      |
+| Climáticas                          | Temperatura diária, níveis de chuva.                                                                      |
+| Demográficas                        | População ao longo de anos.                                                                               |
+| Operacionais                        | Vendas diárias, tráfego de internet.                                                                      |
+| **Tarefas Comuns em Séries Temporais** |                                                                                                           |
+| Análise                             | Identificar padrões e componentes (tendência, sazonalidade).                                              |
+| Modelagem                           | Ajustar modelos para explicar o comportamento dos dados.                                                  |
+| Previsão (Forecasting)              | Estimar valores futuros com base no histórico.                                                            |
+| Detecção de Anomalias               | Identificar pontos fora do padrão esperado.                                                               |
+| **Métodos de Análise de Séries Temporais** |                                                                                                           |
+| Modelos Estatísticos                |                                                                                                           |
+| ARIMA                               | Combina autoregressão e médias móveis para modelar séries estacionárias.                                  |
+| ETS                                 | Suavização exponencial para modelar tendência e sazonalidade.                                             |
+| Modelos de Machine Learning         |                                                                                                           |
+| LSTM                                | Rede neural recorrente para capturar dependências de longo prazo.                                         |
+| Prophet                             | Modelo para previsão de séries temporais desenvolvido pelo Facebook.                                      |
+| Visualizações                       | Gráficos de linha, decomposição da série temporal para separar os componentes.                            |
+
+## Busca Semântica
+
+A busca semântica é um processo de recuperação de informações que utiliza o significado e o contexto das palavras para entender a intenção do usuário, em vez de apenas combinar palavras-chave literalmente. Esse tipo de busca é mais inteligente e sofisticado, pois tenta capturar o significado por trás de uma consulta, mesmo quando as palavras exatas não estão presentes nos dados
+
+
+
+## 9.1 Funcionalidades do Elastic Machine Learning
 As principais funcionalidades do Elastic Machine Learning incluem:
 
 - **Detecção de Anomalias (Anomaly Detection)**: Ferramenta poderosa para monitorar e identificar padrões incomuns ou inesperados em seus dados, essencial para alertar sobre possíveis problemas em tempo real.
