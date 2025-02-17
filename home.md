@@ -3,6 +3,7 @@
 
 ![Domine o Elastic Stack Total Ambientação - Apresentação do Treinamento](https://github.com/user-attachments/assets/8b07467b-a0ee-4943-8859-af9d6b9598a4)
 
+Nota: Para que você possa navegar no nosso Mapa Mental. Você deve fazer o download do arquivo, podendo dessa forma movimentar-se dentro da estrutura do arquivo.
 
 ## 1.1 Visão Geral
 
