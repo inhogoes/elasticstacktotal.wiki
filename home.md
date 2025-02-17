@@ -6,8 +6,7 @@
 
 ## 1.1 Visão Geral
 
-![Elastic_Stack_Total_ Ementa_Treinamento_1 1](https://github.com/user-attachments/assets/30e82712-f6e5-46ad-8a2a-1ecbae7ce579)
-
+![Elastic_Stack_Total_ Ementa_Treinamento](https://github.com/user-attachments/assets/5fe2aee9-21bb-4b10-a080-020073317f8c)
 
 ## 2 - Preparando o ambiente
 
