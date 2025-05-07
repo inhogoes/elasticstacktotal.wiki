@@ -214,17 +214,6 @@ mkdir elastic-instancia1/config/certs
 
 ```
 
-**Passo: 07**
-```bash
-mv elasticsearch-8.12.1 elastic-instancia1
-
-```
-**Passo: 08**
-```bash
-mkdir elastic-instancia1/config/certs
-
-```
-
 Após a execução do passo 07 nós teremos a seguinte estrutura: 
 ![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
 
