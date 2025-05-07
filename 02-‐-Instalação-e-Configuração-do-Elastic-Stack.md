@@ -214,7 +214,7 @@ mkdir elastic-instancia1/config/certs
 
 ```
 
-Após a execução do passo 07 nós teremos a seguinte estrutura: 
+Após a execução do passo 06 nós teremos a seguinte estrutura: 
 ![image](https://github.com/user-attachments/assets/a00108dc-ae7a-4c30-8628-a7a80fc8c0fc)
 
 ## **2.2.13 Configurando o Elasticsearch em modo automático**
