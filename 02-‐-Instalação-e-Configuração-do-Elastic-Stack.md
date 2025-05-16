@@ -90,7 +90,7 @@ Exemplo:
 Comando:  
 
 ```Comando
-cat/etc/passwd
+cat /etc/passwd
 
 ```
 
@@ -198,7 +198,7 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.12.1-l
 
 **Passo: 04**
 ```bash
-tar zxfv elasticsearch-8.12.1-linux-x86_64.tar
+tar zxfv elasticsearch-8.12.1-linux-x86_64.tar.gz
 
 ```
 
@@ -809,17 +809,30 @@ O arquivo kibana.yml estará disponível dentro do config.
 
 ```bash
 vi /opt/elastic/kibana/config/kibana.yml
+```
 
+Adicione ou edite a seguinte linha para permitir conexões de qualquer endereço IP:
+
+```yaml
 server.host: "0.0.0.0"
+```
 
-Resultado esperado: 
-Resultado esperado: 
+**Resultado esperado:**
+
 ![image](https://github.com/user-attachments/assets/af842a0d-5219-44f1-8983-381107d08a2c)
 
-- Uma outra alteração que será realizada é na estrutura de System: Loggin: Estaremos alterando o nível de log de debug para info 
-- E o diretório onde serão registrados os logs da aplicação 
+Além disso, será realizada uma alteração na estrutura de `logging` para:
 
-## **2.4.2 Configurando o nível de log e sua saida
+- Alterar o nível de log de `debug` para `info`
+- Definir o diretório onde os logs da aplicação serão registrados
+
+---
+
+## **2.4.2 Configurando o nível de log e sua saída**
+
+Adicione ou descomente as seguintes linhas no arquivo `kibana.yml`:
+
+```yaml
 logging.root.level: info
 logging.appenders.default:
   type: file
@@ -827,6 +840,9 @@ logging.appenders.default:
   layout:
     type: json
 ```
+
+**Resultado esperado:**
+
 ![image](https://github.com/user-attachments/assets/d138ad6b-19d9-4668-b178-bf9f99e469cc)
 
 ## **2.4.3 Gerando o token para configuração do Kibana**
