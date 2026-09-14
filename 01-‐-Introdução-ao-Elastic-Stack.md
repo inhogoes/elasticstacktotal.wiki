@@ -27,8 +27,7 @@ flowchart LR
     B --> C["2010<br/>Elasticsearch<br/>público"]
     C --> D["2012<br/>Fundação<br/>da empresa"]
 ```
-
-A história da aplicação de receitas é anterior ao lançamento do Elasticsearch. [Relato de Shay Banon](https://www.elastic.co/blog/licensing-change) e [linha do tempo oficial](https://www.elastic.co/celebrating-lucene/).
+[Relato de Shay Banon](https://www.elastic.co/blog/licensing-change) e [linha do tempo oficial](https://www.elastic.co/celebrating-lucene/).
 
 ## **1.1.5 Fatores de Sucesso:**
 
