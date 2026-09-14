@@ -1,6 +1,5 @@
 ## **1.1 - História, evolução e futuro**
 
-**Versão do laboratório: Elastic Stack 9.5.3.**
 
 O Elastic Stack, anteriormente conhecido como ELK Stack, é uma coleção de produtos da Elastic, empresa com origem nos Estados Unidos e nos Países Baixos, que oferece software autogerenciado e serviços gerenciados em nuvem (SaaS). Os componentes têm condições de licenciamento próprias, detalhadas na seção 1.4. Ele utiliza pesquisa, fontes de dados, registros, padrões de observação e análises de desempenho que, juntos, formam uma solução poderosa para busca e análise de dados. A evolução do Elastic Stack tem sido notável, com a adição de novos produtos e recursos ao longo dos anos. O futuro do Elastic Stack é promissor, com a Elastic continuamente inovando e expandindo suas ofertas de produtos.
 
