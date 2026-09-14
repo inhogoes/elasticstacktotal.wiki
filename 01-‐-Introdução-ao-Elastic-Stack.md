@@ -1,7 +1,5 @@
 # 1 — Introdução ao Elastic Stack
 
-Versão de referência: **9.5.3**. Revisão documental: **14/09/2026**.
-
 ## 1.1 Objetivos da aula
 
 Ao final deste módulo, você deverá conseguir explicar o papel dos principais componentes do Elastic Stack, distinguir indexação de pesquisa e identificar os serviços que instalaremos no laboratório.
