@@ -7,7 +7,7 @@ Um sistema ou programa de computador atende aos critérios de utilização distr
 O Elasticsearch permite realizar buscas complexas em diversas fontes de dados e oferece recursos analíticos poderosos em tempo real, essenciais para a integração de grandes volumes de dados.
 
 - **Distribuído por Natureza:** \
-Projetado para operar em um ambiente distribuído, o Elasticsearch oferece alta disponibilidade e capacidade de escalonamento horizontal. Esse escalonamento pode ser compreendido a partir da sua estrutura distribuída, que promove o aumento da eficiência do sistema operacional ao ajustar-se à crescente quantidade de dados e tráfego, sempre entregando o melhor resultado.
+Projetado para operar em um ambiente distribuído, o Elasticsearch oferece alta disponibilidade e capacidade de escalonamento horizontal. Esse escalonamento pode ser compreendido a partir da sua estrutura distribuída, que distribui o trabalho entre nós para acomodar o crescimento dos dados e das requisições. O ganho depende do dimensionamento, da distribuição dos shards e da carga; não é automático em qualquer cenário.
 - **Mapping dinâmico:** \
 Utiliza documentos JSON e mappings. O mapping dinâmico pode inferir tipos, mas o Elasticsearch não é “sem esquema”: mappings explícitos são recomendáveis para controlar campos como datas, números, `text` e `keyword`.
 
@@ -20,7 +20,7 @@ A arquitetura do Elasticsearch é projetada para ser altamente escalável e resi
 Neste curso, um nó é um processo Elasticsearch. Vários processos podem executar no mesmo servidor; um cluster é o conjunto de nós associados, não um sinônimo de servidores físicos.
 
 ## **2.2.1. Cluster**
-- **Definição:** Um cluster é uma coleção de um ou mais nodes (servidores) que juntos armazenam seus dados e fornecem recursos de indexação e pesquisa.
+- **Definição:** Um cluster é uma coleção de um ou mais nodes (processos Elasticsearch) que juntos armazenam seus dados e fornecem recursos de indexação e pesquisa.
 - **Identificação:** `cluster.name` é o nome configurado; `cluster_uuid` é o identificador do cluster. Nomes iguais não bastam para associar nós: descoberta, conectividade e segurança também precisam estar corretas.
 
 ## **2.2.2. Node**
@@ -36,6 +36,17 @@ Neste curso, um nó é um processo Elasticsearch. Vários processos podem execut
 - **Funcionalidade:** O índice é a unidade de armazenamento e pesquisa no Elasticsearch.
 
 ## **2.2.4. Shards e Réplicas**
+
+**Exemplo visual: um índice com 1 shard primário e 1 réplica tem duas cópias, mesmo num cluster de três nós.**
+
+| Nó | Cópia desse índice | Papel |
+|---|---|---|
+| node1 | P0 | Shard primário 0 |
+| node2 | R0 | Réplica do shard 0 |
+| node3 | Nenhuma neste exemplo | Pode atender outras tarefas ou armazenar outros shards |
+
+Os nomes dos nós são ilustrativos: a alocação real pode variar. Primário e sua réplica não ficam no mesmo nó. A eleição de master é independente de qual nó armazena o primário.
+
 - **Shard:**
   - **Definição:** Um shard é uma subdivisão de um índice. Cada índice pode ser dividido em múltiplos shards.
   - **Propósito:** Isso permite a distribuição de dados e a realização de operações de forma paralela em diferentes nodes, melhorando o desempenho e a escalabilidade.
@@ -49,7 +60,7 @@ Neste curso, um nó é um processo Elasticsearch. Vários processos podem execut
 
 ## **2.2.6. Escalabilidade e Desempenho**
 - **Escalabilidade Horizontal:** Adicionar mais nodes ao cluster permite que o Elasticsearch redistribua automaticamente shards e réplicas, aumentando a capacidade e o desempenho.
-- **Pesquisa Distribuída:** As consultas são executadas em paralelo nos shards relevantes, resultando em respostas rápidas, mesmo com grandes volumes de dados.
+- **Pesquisa Distribuída:** As consultas podem ser executadas em paralelo nos shards relevantes. O tempo de resposta depende da consulta, dos dados, da distribuição dos shards e dos recursos disponíveis.
 
 ## **2.2.7. Analogia de um Índice Elasticsearch e Banco de Dados Relacional**
 
@@ -62,9 +73,33 @@ Neste curso, um nó é um processo Elasticsearch. Vários processos podem execut
 - **Linha vs Documento:** um documento contém campos e valores.
 - **Coluna vs Campo:** um campo possui tipo definido ou inferido pelo mapping.
 
-A imagem da seção anterior é histórica e pode apresentar a analogia antiga. O texto acima é a referência desta edição.
+No modelo antigo existiam tipos de mapping dentro de um índice. Para o Elasticsearch 9.5.3, utilize a relação índice/documento/campo apresentada acima; tipos de mapping não fazem parte do modelo atual.
 
 ## **2.2.9. Instalação e Configuração do Elasticsearch**
+
+**Topologia que será construída — todos os serviços abaixo executam na mesma VM:**
+
+```mermaid
+flowchart TB
+    B["Navegador do aluno"] -->|"Acesso web"| K
+    subgraph VM["Uma VM Linux - laboratório"]
+        K["Kibana<br/>5601"] -->|"HTTPS - API"| N1
+        N1["node1<br/>HTTP 9200 / transport 9300"] <-->|"Transport TLS"| N2["node2<br/>HTTP 9201 / transport 9301"]
+        N2 <-->|"Transport TLS"| N3["node3<br/>HTTP 9203 / transport 9303"]
+        N3 <-->|"Transport TLS"| N1
+    end
+```
+
+Kibana conecta-se inicialmente ao endereço configurado pelo enrollment; node1 não precisa ser o master eleito. O acesso web começará conforme a seção 2.4 e ganhará HTTPS nas seções de certificados.
+
+| Serviço | Diretório de trabalho | Heap do Elasticsearch |
+|---|---|---|
+| node1 | `/opt/elastic/elastic-instancia1` | 2 GB |
+| node2 | `/opt/elastic/elastic-instancia2` | 2 GB |
+| node3 | `/opt/elastic/elastic-instancia3` | 2 GB |
+| Kibana | `/opt/elastic/kibana` | Processo separado; fora da soma de 6 GB |
+
+Neste laboratório, node3 utiliza as portas 9203 e 9303. Mantenha esses números consistentes nas configurações e nos comandos de diagnóstico.
 
 O objetivo do ambiente de configuração é rodar o Elasticsearch, ou "levantar uma aplicação", o que se refere ao processo de iniciar a aplicação para que ela esteja em funcionamento. Iremos colocar três instâncias no ar, simulando três nós. Embora estejamos utilizando apenas uma máquina, devemos entender o conceito como se estivéssemos trabalhando em máquinas diferentes. Não se preocupe, essa definição será consolidada aos poucos.
 
@@ -77,6 +112,18 @@ O Elasticsearch pode dimensionar a heap automaticamente. Neste laboratório com 
 Vamos então iniciar a configuração da nossa instancia. 
 
 ## **2.2.10 Ajustando o sistema operacional**
+
+**Onde executar cada tipo de instrução:**
+
+| Contexto | Identidade | Exemplos |
+|---|---|---|
+| Terminal Linux: preparação | root, ou `sudo -i` a partir de um usuário autorizado | Pacotes, usuário, limites do sistema |
+| Terminal Linux: serviços | Usuário Linux `elastic` | Download, edição de configuração, início dos processos |
+| API Elasticsearch | Usuário Elasticsearch `elastic` nesta aula | Senha solicitada pelo `curl -u elastic` |
+| Navegador / Kibana | Login Elasticsearch | Enrollment, login e acesso ao Dev Tools |
+| Console do Dev Tools | Sessão autenticada no Kibana | Requisições `GET`, `PUT` e corpos JSON |
+
+O usuário Linux e o usuário do Elasticsearch são identidades distintas. Os blocos `yaml` e `text` indicam conteúdo de arquivo, não comandos para colar no shell.
 
 Ao acessar seu ambiente Linux, você estará no terminal de trabalho. Note que estamos logados como o usuário root, com todos os privilégios necessários para manipulação do Sistema Operacional. 
 
@@ -93,18 +140,18 @@ cat /etc/passwd
 
 ```
 
-Lista de todos os usuários do sistema operacional
+Lista as contas locais registradas em `/etc/passwd`; diretórios de identidade externos podem conter outras contas.
 
 Comando: 
 ``` Comando
-id elastic || useradd -d /opt/elastic -m -s /bin/bash elastic
+id elastic || useradd -U -d /opt/elastic -m -s /bin/bash elastic
 
 ```
 criação do usuário elastic e diretório dentro da pasta: /opt/elastic. 
 
 Comando: 
 ``` Comando
-ls /opt/elastic -lf 
+ls -la /opt/elastic 
 
 ```
 Você verá que a pasta elastic já está disponível com os dados já disponíveis
@@ -117,7 +164,7 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 
 | Passo          | Sintaxe do comando       | Resultado esperado    |
 |----------------|--------------------------|-----------------------|
-| 01             |id elastic &#124;&#124; useradd -d /opt/elastic -m -s /bin/bash elastic   | Criação do diretório <elastic> e usuário elastic dentro da pasta /opt/elastic              | 
+| 01             |id elastic &#124;&#124; useradd -U -d /opt/elastic -m -s /bin/bash elastic   | Criação do diretório <elastic> e usuário elastic dentro da pasta /opt/elastic              | 
 | 02    | chown -R elastic:elastic /opt/elastic  | Mudar o permissionamento da pasta no sentido de quem é do e quem é o grupo dono da pasta.     |
 | 03    | echo "elastic - nofile 65536" >> /etc/security/limits.conf    | Configurando limite de arquivos abertos para o usuário elastic.   |
 | 04    | echo "vm.swappiness = 1" >> /etc/sysctl.conf   | Reduzindo a preferência por swap; este ajuste não desativa swap    |
@@ -125,29 +172,29 @@ Você verá que a pasta elastic já está disponível com os dados já disponív
 | 06    | sysctl -p    | Aplicando as configurações que foram realizadas.    |
 | 07    | swapoff -a   | Desligando a swap.   |
 
-** Passo: 01**
+**Passo: 01**
 ```bash
-chown -R elastic:elastic /opt/elastic
+id elastic || useradd -U -d /opt/elastic -m -s /bin/bash elastic
 
 ```
-** Passo: 02**
+**Passo: 02**
 ```bash
 chown -R elastic:elastic /opt/elastic
 ```
 
-** Passo: 03**
+**Passo: 03**
 ```bash
 echo "elastic - nofile 65536" >> /etc/security/limits.conf
 
 ```
 
-** Passo: 04**
+**Passo: 04**
 
 ```bash
 echo "vm.swappiness = 1" >> /etc/sysctl.conf
 
 ```
-** Passo: 05**
+**Passo: 05**
 ```bash
 echo "vm.max_map_count = 1048576" >> /etc/sysctl.conf
 
@@ -178,6 +225,16 @@ ulimit -u
 
 Espere pelo menos 65535 arquivos e 4096 threads. Nos passos seguintes, `su - elastic` só é necessário se você ainda estiver no usuário administrativo.
 
+**Antes do download**, confira também arquitetura e recursos:
+
+```bash
+uname -m
+free -h
+df -h /opt/elastic
+```
+
+Os artefatos abaixo exigem `x86_64`. Confirme que `/opt/elastic` é o diretório do usuário do laboratório e que os diretórios de instalação ainda não existem. Em outra arquitetura, não use esses mesmos pacotes.
+
 ## **2.2.12 Baixando o binário da instalação do Elasticsearch**
 
 A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estar realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
@@ -185,7 +242,7 @@ A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário
 | Passo       | Sintaxe do comando       | Resultado esperado      |
 |----------------|----------------|----------------|
 | 01   | su - elastic    | Mudando para o usuário elastic   |
-| 02    | pwd     | Mostra o diretório corrente.    |
+| 02    | cd /opt/elastic && pwd | Define e confere o diretório de download. |
 | 03    |wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.5.3-linux-x86_64.tar.gz   | Download da versão de trabalho do elasticsearch    |
 | 04   | tar zxfv elasticsearch-9.5.3-linux-x86_64.tar.gz    | Descompactando o arquivo binário do elasticsearch    |
 | 05    | mv elasticsearch-9.5.3 elastic-instancia1    |Renomeando o diretório elasticsearch-9.5.3 para elastic-instancia1  |
@@ -200,6 +257,7 @@ su - elastic
 
 **Passo: 02**
 ```bash
+cd /opt/elastic
 pwd
 
 ```
@@ -281,7 +339,6 @@ transport.port: 9300
 
 ![image](https://github.com/user-attachments/assets/cc7648b0-cd22-427c-ae99-d60adaa5bbe6)
 
-
 Atenção: \
 Utilize `cluster-tornis` em todos os nós ou substitua por outro nome em todos os exemplos. Cada nó deve ter um `node.name` diferente. Nome igual não garante associação: os próximos passos usam enrollment para estabelecer a confiança no cluster.
 
@@ -307,13 +364,13 @@ vi config/jvm.options.d/lab.options
 O arquivo lab.options terá no seu conteúdo 2(duas) linhas, conforme detalhamento da alteração.
 
 Detalhamento da alteração:
-```bash
+```text
 -Xms2g
 -Xmx2g
 
 ```
 Nota: 
-A JVM que foi criada para esta instância será de 2g. O tamanho deverá ser igual para os dois parâmetros. 
+A heap da JVM desta instância será de 2 GB; o processo também consome memória fora da heap. O tamanho deverá ser igual para os dois parâmetros. 
 
 ## **2.2.16 Iniciando a instancia Elasticsearch**
 
@@ -356,11 +413,11 @@ A autoconfiguração se aplica à primeira inicialização de uma instalação e
 | Certificado transport | `certs/transport.p12` | Keystore/truststore da camada transport |
 | CA HTTP | `config/certs/http_ca.crt` | CA para validar o servidor com curl |
 
-Inspecione `config/elasticsearch.yml` e preserve as configurações geradas. Guarde a senha em local privado; as senhas e tokens das imagens são apenas exemplos antigos.
+Inspecione `config/elasticsearch.yml` e preserve as configurações geradas. Guarde a senha em local privado e use somente as credenciais geradas no seu ambiente.
 
 `http.host: 0.0.0.0` permite escutar em todas as interfaces. Restrinja as portas do laboratório à rede autorizada. O curso usa três processos no mesmo host; acesso entre máquinas exige ajustes adicionais.
 
-`cluster.initial_master_nodes` é usado apenas para formar um cluster novo; a seção 2.3.9 explica a revisão necessária para os reinícios. Os caminhos deste laboratório são de tar.gz. Instalações DEB/RPM têm caminhos e procedimentos próprios.
+`cluster.initial_master_nodes` é usado apenas para formar um cluster novo; a seção 2.3.9 explica a configuração necessária para os reinícios. Os caminhos deste laboratório são de tar.gz. Instalações DEB/RPM têm caminhos e procedimentos próprios.
 
 ![image](https://github.com/user-attachments/assets/56f99dc7-33f2-44b2-8bb5-33494ac77989)
 ![image](https://github.com/user-attachments/assets/fc8d624b-5e8a-403e-9e6e-dca7e5d518b5)
@@ -384,7 +441,7 @@ Nesse ponto da configuração do Elasticsearch, utilizaremos as referências do 
 
 ## **2.2.19 Alterando senha do Elasticsearch**
 
-Conforme já mencionamos, nossa primeira interação após a inicialização do Elasticsearch será a alteração da senha do Elastic. No exemplo abaixo estaremos executando o Passo 03
+A alteração da senha é opcional se você já registrou a senha individual gerada no primeiro início. Vamos demonstrar como redefini-la com a instância em execução. No exemplo abaixo estaremos executando o Passo 03
 
 ```shell
 cd /opt/elastic/elastic-instancia1
@@ -438,7 +495,12 @@ Talvez você sem lembre que nós fizemos o download do arquivo binário do Elast
 Note que a instancia1 foi criada a partir do arquivo binário após ter sido descompactado, o mesmo foi renomeado com o propósito de identificar a instância de trabalho. 
 Caso você tenha excluído o arquivo e/ou ainda não tenha executado o download você pode utilizar o seguinte comando: 
 
-https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.5.3-linux-x86_64.tar.gz
+```bash
+cd /opt/elastic
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.5.3-linux-x86_64.tar.gz
+```
+
+Valide novamente o checksum, conforme 2.2.12, antes de extrair um pacote baixado outra vez.
 
 ## **2.3 Instalando a Instância 2 do Elastisearch**
 
@@ -470,14 +532,13 @@ Resultado Experado: Token
 
 | Token gerado pela Instância 1 para a Instância 2              |
 |---------------------------------------------------------------|
-| Token individual gerado pelo seu cluster; não copie tokens das capturas. |
+| Token individual gerado pelo seu cluster. |
 
 Importante: Guarde este token para ser utilizado na Instância 2. O token terá validade de 30 minutos, após este período será necessário gerar um outro token. 
 
 Momento Linux !
 
 ![image](https://github.com/user-attachments/assets/6a61dbcb-a224-491d-8482-7f6202bffed1)
-
 
 ```bash
 cd /opt/elastic
@@ -547,7 +608,7 @@ vi config/jvm.options.d/lab.options
 ```
 
 Insira os dados
-```bash
+```text
 -Xms2g
 -Xmx2g
 ```
@@ -558,7 +619,7 @@ Salve o arquivo e vamos iniciar a nossa instância 2.
 
 ## **2.3.4 Iniciando a Instância 2 do Elastisearch**
 
-Gere um token novo com `./bin/elasticsearch-create-enrollment-token -s node` no diretório da instância 1. O token vale por 30 minutos. No terminal da instância 2, execute:
+Use o token gerado para este nó no passo anterior. Caso tenha expirado, gere outro com `./bin/elasticsearch-create-enrollment-token -s node` na instância 1. O token vale por 30 minutos. No terminal da instância 2, execute:
 
 ```bash
 cd /opt/elastic/elastic-instancia2
@@ -586,9 +647,10 @@ cd /opt/elastic/elastic-instancia1
 ./bin/elasticsearch-create-enrollment-token -s node
 ```
 Resultado esperado: 
+
 | Token gerado pela Instância 1 para a Instância 3              |
 |---------------------------------------------------------------|
-| Token individual gerado pelo seu cluster; não copie tokens das capturas. |
+| Token individual gerado pelo seu cluster. |
 
 Nota: Este token tem validade de 30 minutos
 
@@ -631,7 +693,6 @@ Alterando as portas:
 
 ![image](https://github.com/user-attachments/assets/e8f77fd1-44f4-4f7c-903a-49df2206a548)
 
-
 ## **2.3.7 Configurando Heap da Instância 3 do Elastisearch**
 
 Crie o arquivo lab.options e adicione os valores de Xmx e Xms conforme exemplo abaixo: 
@@ -644,7 +705,7 @@ vi config/jvm.options.d/lab.options
 ```
 
 Altere o arquivo
-```bash
+```text
 -Xms2g
 -Xmx2g
 ```
@@ -652,7 +713,7 @@ Salve o arquivo e vamos iniciar a nossa instância 3.
 
 ## **2.3.8 Iniciando a Instância 3 do Elastisearch**
 
-Gere um token novo com `./bin/elasticsearch-create-enrollment-token -s node` no diretório da instância 1. O token vale por 30 minutos. No terminal da instância 3, execute:
+Use o token gerado para este nó no passo anterior. Caso tenha expirado, gere outro com `./bin/elasticsearch-create-enrollment-token -s node` na instância 1. O token vale por 30 minutos. No terminal da instância 3, execute:
 
 ```bash
 cd /opt/elastic/elastic-instancia3
@@ -669,7 +730,6 @@ Confira os logs da instância e a lista de nós antes de continuar. Nos reiníci
 Em qualquer instancia execute o comando abaixo:
 
 ![image](https://github.com/user-attachments/assets/f09ac329-6951-4236-9096-570cf509b1f3)
-
 
 ```bash
 curl --fail --cacert /opt/elastic/elastic-instancia1/config/certs/http_ca.crt -u elastic 'https://localhost:9200/_cat/nodes?v&h=name,node.role,master,version' 
@@ -694,6 +754,43 @@ discovery.seed_hosts: ["127.0.0.1:9300", "127.0.0.1:9301", "127.0.0.1:9303"]
 ```
 
 O bootstrap é exclusivo da formação inicial. [Formação do cluster](https://www.elastic.co/docs/deploy-manage/distributed-architecture/discovery-cluster-formation/modules-discovery-bootstrap-cluster).
+
+**Checkpoint antes do Kibana:**
+
+| Verificação | Resultado esperado |
+|---|---|
+| `number_of_nodes` | 3 |
+| Coluna `version` | 9.5.3 nos três nós |
+| Coluna `master` | Um único `*` |
+| `cluster.initial_master_nodes` | Removido após o bootstrap |
+| `discovery.seed_hosts` | Portas de transporte 9300, 9301 e 9303 |
+
+<details>
+<summary>Prática complementar: encerrar e reiniciar um nó</summary>
+
+Execute como usuário Linux `elastic`, para **um nó por vez**. Exemplo para node2:
+
+```bash
+cd /opt/elastic/elastic-instancia2
+ES_PID=$(cat pid)
+ps -p "$ES_PID" -o pid,args
+```
+
+Confira que o PID corresponde ao processo desta instância. Então:
+
+```bash
+kill -TERM "$ES_PID"
+```
+
+Aguarde a saída; confira com `ps -p "$ES_PID"`. Somente depois de o processo terminar, reinicie:
+
+```bash
+./bin/elasticsearch -p pid -d
+```
+
+Confira novamente a lista de nós e a saúde, aguardando a recuperação antes de testar outro nó. Para node1 em primeiro plano, `Ctrl+C` encerra o processo. Não reutilize tokens de enrollment nem apague `data` em reinícios.
+
+</details>
 
 Antes de darmos continuidade ao nosso laboratório. É necessário que tenhamos em mente que estamos trabalhando com uma rotina, que produz uma quantidade de informações consideráveis, neste contexto é importante que comecemos a nos familiarizar com os logs de sistema, pois eles nos ajudam a identificar cenários que, ora nos ajudam na solução de problemas, ora na continuidade da execução de atividades específicas. 
 
@@ -735,7 +832,6 @@ Agora que estamos familiarizados com as atividades de instalação e configuraç
 | 04    |  tar zxfv kibana-9.5.3-linux-x86_64.tar.gz |descompactando kibana no diretório opt  |
 | 05    |  mv kibana-9.5.3-linux-x86_64 kibana   | Renomeando o diretório extraído do Kibana |
 | 06    |  cd kibana   | Acessando o diretório do kibana |
-
 
 ## **2.4 Instalando o Kibana**
 
@@ -782,7 +878,6 @@ cd kibana
 Já foi a referência para a extensão dos arquivos que estamos trabalhando, assim como no elastic o Kibana também trabalha com extensão "yml". 
 O arquivo kibana.yml estará disponível dentro do config.
 
-
 ## **2.4.1 Configurando o Kibana**
 
 ```bash
@@ -803,7 +898,7 @@ server.host: "0.0.0.0"
 
 Além disso, será realizada uma alteração na estrutura de `logging` para:
 
-- Alterar o nível de log de `debug` para `info`
+- Manter o nível padrão `info`, ou substituir `debug` caso ele tenha sido configurado antes
 - Definir o diretório onde os logs da aplicação serão registrados
 
 ---
@@ -840,6 +935,17 @@ Vamos gerar um novo token para que a kibana possa conectar no cluster. Para isso
 
 O token de Kibana permite obter a configuração de conexão e confiança com o Elasticsearch. Não aponta obrigatoriamente para o master eleito. Não configure o superusuário `elastic` como identidade de serviço no `kibana.yml`; o enrollment configura a identidade apropriada.
 
+**Não confunda as credenciais:**
+
+| Informação | Origem | Onde usar |
+|---|---|---|
+| Token `-s node` | Elasticsearch | Primeiro ingresso de um novo nó |
+| Token `-s kibana` | Elasticsearch | Configuração inicial do Kibana |
+| Código de verificação | Console do processo Kibana | Confirmação na interface, quando solicitada |
+| Senha do usuário `elastic` | Primeiro início ou reset-password | Login humano e chamadas de API da aula |
+
+O código curto de verificação do Kibana não é um segundo token de enrollment.
+
 | Passo | Sintaxe do comando       | Resultado esperado |
 |------ |--------------------------|--------------------|
 | 01    |  su - elastic     | Acessando o usuário elastic |
@@ -868,9 +974,10 @@ Momento Linux !
 Você percebeu a única diferença na geração do token ? A diferença é que não estamos gerando o token para o << node >> mas sim para o kibana. 
 
 Resultado esperado: 
+
 | Token gerado pela Instância 1 para o kibana              |
 |---------------------------------------------------------------------------------------|
-| Token individual gerado pelo seu cluster; não copie tokens das capturas. |
+| Token individual gerado pelo seu cluster. |
 
 Nota: Este token tem validade de 30 minutos
 
@@ -904,7 +1011,6 @@ cd /opt/elastic/kibana
 ./bin/kibana
 ```
 
-
 Se tudo der certo ! Uffa.. Tenho certeza que dará certo.  Seguiu todos os passos ... Então vai dar certo. O kibana vai emitir a seguinte mensagem: 
 
 ![image](https://github.com/user-attachments/assets/91afeaf3-10dd-4d66-87b0-d50d682a7b86)
@@ -912,20 +1018,19 @@ Se tudo der certo ! Uffa.. Tenho certeza que dará certo.  Seguiu todos os passo
 Observação: No console o Kibana exibirá uma url. Abra seu navegador e acessa a url informada conforme exemplo abaixo: 
 ![](https://github.com/tornis/elastic-observability/blob/main/kibana_token.png)
 
-
 ## **2.4.5 Inserindo token no Kibana**
 
-A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o ingresso do kibana conforme exemplo e depois clique no botão "Configure Elastic". Agora o Kibana solicita um token de validação para que a configuração possa iniciar. Esse token está na tela de start do Kibana
+A seguinte tela é exibida. Informe o token fornecido pelo elasticsearch para o ingresso do kibana conforme exemplo e depois clique no botão "Configure Elastic". Se o Kibana solicitar um código de verificação, use o código exibido no terminal em que ele foi iniciado.
 
 ![](https://github.com/tornis/elastic-observability/blob/main/kibana_token2.png)
 
-Observação: Algumas instalações podem solicitar um novo token pós fornecimento do token. Esse token de 6 caracteres está localizado no console quando vc iniciou o Kibana  
+Observação: o código de verificação de seis dígitos é diferente do token de enrollment. Consulte o terminal do Kibana para obtê-lo, se solicitado.  
 
 **Após o enrollment:** entre no Kibana com o usuário `elastic` e a senha definida na seção 2.2.19. Antes de iniciar em background, encerre a instância em primeiro plano com `Ctrl+C` e espere a saída; não execute dois Kibanas na mesma porta.
 
 ## **2.4.6 Iniciando o Kibana em background**
 
-Inicializar o Kibana em background significa iniciar o processo do Kibana como um processo que continua a ser executado no sistema, mesmo que você saia do terminal ou do ambiente onde ele foi iniciado. Isso é útil quando você deseja que o Elasticsearch funcione continuamente como um serviço, sem depender de sua interação direta para inicialização do serviço.
+Inicializar o Kibana em background significa iniciar o processo do Kibana como um processo que continua a ser executado no sistema, mesmo que você saia do terminal ou do ambiente onde ele foi iniciado. Neste roteiro, `nohup` e o redirecionamento de saída permitem manter o Kibana após fechar a sessão. Isso não configura inicialização automática após reboot nem recuperação automática de falhas.
 
 ```bash
 su - elastic
@@ -980,31 +1085,42 @@ Para o certificado de laboratório ser confiável, instale apenas o certificado 
 
 O Elasticsearch oferece várias ferramentas de linha de comando que auxiliam na gestão, manutenção e interação com o cluster. Aqui estão alguns dos principais scripts de linha de comando e suas respectivas funções:
 
-_Observação: Todos os scripts citados estão dentro de do diretório padrão do Elasticsearch em $ES_PATH/bin_ 
+_Observação: os utilitários disponíveis ficam em `$ES_HOME/bin`, onde `$ES_HOME` representa o diretório da instalação, por exemplo `/opt/elastic/elastic-instancia1`. Alguns utilitários são específicos de versões ou tipos de instalação. Confira os arquivos disponíveis no diretório `bin` e a documentação de cada ferramenta antes de utilizá-la._ 
 
 ### **2.4.11 Configurando Certificados no Kibana**
+
+**Visão das conexões ao concluir o laboratório de HTTPS:**
+
+```mermaid
+flowchart TB
+    B["Navegador"] -->|"HTTPS 5601"| K["Kibana"]
+    K -->|"HTTPS 9200"| E["Elasticsearch<br/>node1"]
+    E <-->|"Transport TLS<br/>9300 / 9301 / 9303"| N["Outros nós"]
+    C1["CA do laboratório<br/>config/ca/ca.crt"] -.->|"Confiança no cliente web"| B
+    C2["CA HTTP do Elasticsearch<br/>http_ca.crt"] -.->|"Confiança via enrollment"| K
+```
+
+Há certificados e relações de confiança diferentes em cada enlace. A CA criada para o navegador não substitui os certificados da camada de transporte entre nós.
 
 Para configurar o Kibana com certificados autoassinados, você precisa gerar os certificados usando as ferramentas fornecidas pelo Elasticsearch e, em seguida, configurar o Kibana para usá-los. Abaixo está um guia passo a passo sobre como realizar esse processo.
 
 **Pré-Requisitos**
-Como root instalar o Unzip
+Como administrador, instale o Unzip se ainda não tiver sido instalado na preparação:
 
 ```shell
-   su - root 
+   sudo -i 
 ```
 
 ```shell
    apt install unzip
 ```
 
-
 ### **2.4.12 Gerar Certificados Autoassinados**
 
-O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar um certificado autoassinado que será utilizado pelo Kibana.
+O Elasticsearch fornece uma ferramenta chamada `elasticsearch-certutil` para gerar certificados. Você usará esta ferramenta para criar uma CA autoassinada e, em seguida, um certificado de servidor Kibana assinado por essa CA.
 
 a. Abra o terminal no servidor onde o Elasticsearch está instalado.
 b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
-
 
 ```shell
    su - elastic 
@@ -1026,7 +1142,6 @@ b. Execute o seguinte comando para gerar uma chave de CA e seu certificado:
 
 ```
    O arquivo `/opt/elastic/kibana/config/ca.zip` contém `ca/ca.crt` e `ca/ca.key`. A chave privada da CA deve ficar restrita ao instrutor; compartilhe apenas `ca.crt` quando necessário.
-
 
 **Laboratório de CA:** a CA desta seção assina o certificado web do Kibana. Ela não substitui a CA HTTP já gerada pelo Elasticsearch nem deve sobrescrever a confiança configurada pelo enrollment.
 
@@ -1092,7 +1207,7 @@ Reinicie conforme 2.4.7–2.4.8. No servidor, valide com `curl --cacert /opt/ela
 
 #### e. `elasticsearch-setup-passwords`
 
-- **Descrição**: Ferramenta depreciada desde 8.0. Para esta aula, utilize `elasticsearch-reset-password`; não a apresente como removida em 8.0. [Referência oficial](https://www.elastic.co/docs/reference/elasticsearch/command-line-tools/setup-passwords).
+- **Descrição**: Ferramenta depreciada desde 8.0. Para esta aula, utilize `elasticsearch-reset-password`. Depreciação significa que seu uso é desencorajado em favor da alternativa indicada. [Referência oficial](https://www.elastic.co/docs/reference/elasticsearch/command-line-tools/setup-passwords).
 - **Função**: Configurar senhas de usuários internos de forma interativa ou automática.
 
 #### f. `elasticsearch-shard`
@@ -1112,7 +1227,7 @@ Reinicie conforme 2.4.7–2.4.8. No servidor, valide com `curl --cacert /opt/ela
 
 #### i. `elasticsearch-migrate`
 
-- **Descrição**: Não utilize esse nome como ferramenta genérica de migração entre versões. O procedimento desta edição é o descrito no [guia oficial de upgrade](https://www.elastic.co/docs/deploy-manage/upgrade); este comando não faz parte do laboratório.
+- **Descrição**: Não utilize esse nome como ferramenta genérica de migração entre versões. Para atualizar o cluster, siga o [guia oficial de upgrade](https://www.elastic.co/docs/deploy-manage/upgrade); este comando não faz parte do laboratório.
 - **Função**: Não usar como procedimento de atualização 8.x → 9.x; consultar o guia de upgrade.
 
 #### 1. `elasticsearch-reset-password`
@@ -1123,6 +1238,16 @@ Reinicie conforme 2.4.7–2.4.8. No servidor, valide com `curl --cacert /opt/ela
 Essas ferramentas de linha de comando são essenciais para a administração e operação eficaz de clusters Elasticsearch, proporcionando uma variedade de funcionalidades para gerenciamento, segurança, manutenção e interação com os dados. 
 
 ### 2.6 - API _CAT - Visualizando o Monitoramento e Saúde do Cluster
+
+**Onde executar:** as chamadas `GET` desta seção são para **Kibana → Dev Tools → Console**. Não cole essas linhas diretamente no Bash. As APIs CAT priorizam leitura humana; para automação, prefira as APIs estruturadas correspondentes. [APIs CAT](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat).
+
+| Estado | Interpretação | Próximo passo |
+|---|---|---|
+| 🟢 `green` | Primários e réplicas alocados | Conferir também ingestão, busca e acesso ao Kibana |
+| 🟡 `yellow` | Todos os primários alocados, mas falta alguma réplica | Investigar alocação; não equivale automaticamente a perda de dados |
+| 🔴 `red` | Pelo menos um primário não alocado | Investigar indisponibilidade dos dados afetados |
+
+A cor descreve alocação de shards, não a integridade de todas as funcionalidades do ambiente.
 
 A API _CAT do Elasticsearch é uma API concisa voltada para a monitorização e obtenção de informações sobre o estado do cluster Elasticsearch de maneira legível para humanos. Ela fornece uma visão geral rápida do desempenho, saúde e estatísticas do cluster, facilitando a identificação de problemas e o monitoramento do estado geral do sistema.
 
@@ -1143,7 +1268,48 @@ Aqui estão as funções da API _CAT do Elasticsearch apresentadas em formato de
 
 Cada uma dessas funções da API _CAT oferece uma maneira eficiente de monitorar e gerenciar o Elasticsearch, proporcionando insights rápidos sobre diversos aspectos do cluster.
 
+**Teste funcional curto — indexar e recuperar um documento:**
 
-**Conferência final da aula:** três nós com `version=9.5.3`, mesmo cluster, autenticação e TLS verificados; Kibana com login funcionando e Console acessível. No Console, execute `GET /`, `GET _cat/nodes?v` e `GET _cluster/health`. Em caso de falha, verifique os logs do processo correspondente antes de repetir a instalação.
+Execute no Console. Use o nome abaixo somente se ele ainda não existir; se já existir, escolha outro nome e mantenha-o nas quatro chamadas. O exercício não apaga dados.
 
-**Referências de instalação:** [Elasticsearch tar.gz](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-from-archive-on-linux-macos), [Kibana tar.gz](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-kibana-from-archive-on-linux-macos).
+```http
+PUT treinamento-aula02-validacao
+{
+  "settings": { "number_of_shards": 1, "number_of_replicas": 1 },
+  "mappings": {
+    "properties": {
+      "mensagem": { "type": "text" },
+      "curso": { "type": "keyword" }
+    }
+  }
+}
+
+PUT treinamento-aula02-validacao/_doc/1?refresh=wait_for
+{
+  "mensagem": "Primeiro documento da turma",
+  "curso": "elastic-stack-total"
+}
+
+GET treinamento-aula02-validacao/_search
+{
+  "query": { "match": { "mensagem": "primeiro documento" } }
+}
+
+GET _cat/shards/treinamento-aula02-validacao?v
+```
+
+**Resultado esperado:** a pesquisa encontra `_id: 1`; a listagem mostra o primário e a réplica desse índice em nós distintos. `refresh=wait_for` aguarda a visibilidade na pesquisa. Esse teste complementa a saúde do cluster: verifica escrita e leitura. [Refresh](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search).
+
+**Diagnóstico rápido:**
+
+| Sintoma | Verificar primeiro |
+|---|---|
+| `Connection refused` | Processo ativo, endereço e porta |
+| HTTP 401 | Credenciais do Elasticsearch, não a senha Linux |
+| Erro de certificado | CA utilizada e nome/IP presente no certificado |
+| Nó ausente | Logs da instância, nome do cluster e portas de transporte |
+| Token rejeitado | Tipo do token, prazo e conectividade ao nó que o gerou |
+| Kibana indisponível | `logs/console.log`, `logs/kibana.log` e conexão com Elasticsearch |
+| Processo terminou inesperadamente | Memória disponível e logs do sistema/serviço |
+
+Para investigar um shard não alocado, use `GET _cluster/allocation/explain`. Se não houver shards não alocados, a chamada sem corpo pode retornar erro por não ter uma alocação pendente a explicar.
