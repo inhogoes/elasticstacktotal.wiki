@@ -1,9 +1,3 @@
-> **Edição 9.5.3 — 14/09/2026.** Mantidos o template Tornis, a sequência, as imagens e os diretórios `elastic-instancia1/2/3`. As capturas são históricas; prevalecem os comandos em texto desta revisão.
->
-> **Ambiente:** instalação nova em Linux x86_64, com três processos na mesma VM; referência didática de 8 vCPUs, 16 GB de RAM e 100 GB de disco. Confira o sistema na [matriz de suporte](https://www.elastic.co/support/matrix). Use uma VM compatível, como Ubuntu 24.04 LTS, e o JDK incluído no pacote.
->
-> **Validação:** revisão documental e verificações estáticas; a execução completa no ambiente da turma permanece pendente. Não execute sobre diretórios de uma instalação existente. Atualização de 8.12.x para 9.5.3 exige passagem por 8.19.x e planejamento próprio. [Guia oficial](https://www.elastic.co/docs/deploy-manage/upgrade).
-
 ## 2.1. Introdução ao Elasticsearch
 
 Um sistema ou programa de computador atende aos critérios de utilização distribuída quando é estruturado como uma coleção de programas descentralizados. Essa característica mantém a integridade do compartilhamento de recursos computacionais em diferentes pontos, visando alcançar um objetivo comum. Nesse contexto, o Elasticsearch é um motor de busca e análise distribuído baseado no Apache Lucene — uma biblioteca desenvolvida em Java sob licença de código aberto. Ele é projetado para lidar com uma grande variedade de tipos de dados e formatos e é considerado o componente central do Elastic Stack, atuando como a espinha dorsal para armazenamento, pesquisa e análise de dados
