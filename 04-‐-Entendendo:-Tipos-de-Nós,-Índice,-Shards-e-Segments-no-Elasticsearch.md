@@ -1,18 +1,11 @@
+
+Use os três nós configurados na seção 2. As requisições HTTP são executadas no Console do Kibana; comandos Bash, no terminal como usuário Linux `elastic`.
+
 ## 4.0 - Arquitetura e Tipos de Nós 
 
-Dentro de um cluster de Elastic, você tem o próprio Elastic. Existe uma relação de interação com as pilhas de software de código aberto que trabalham junto com o Elasticsearch, são eles: 
+O cluster reúne os nós do **Elasticsearch**. Kibana, Logstash, Beats e Elastic Agent são componentes que se conectam a ele, mas não são nós desse cluster.
 
-O próprio Elasticsearch, logstash, Beats e o Kibana 
-
-Como funciona uma arquitetura tradicional de envio de log.
-
-- Temos os Beats e o elastic agent que envia os dados para o elastic, podendo enviar inclusive para o Logstash, o logstash recebe as informações, podendo enriquecer as informações, ou tratá-las. Porém o Elasticsearch sempre será o orquestrador das informações de log.
-
-- Cabe ressaltar que o logstash possui algumas capacidades além do elastic agent, permitindo por exemplo que sejam feitas leituras de outros Data sources, ficando Beats para objetivos bem específicos, como por exemplo leitura de arquivos, log. Temos o métricas para podermos trabalhar com métrica, Window para podermos buscar eventos do Windows e assim por diante. 
-
-O Logstash consegue buscar gados de smtnp, banco de dados, rede sociais, sensor, tudo por API, incluindo o enriquecimento dos dados. 
-
-Vamos dar uma olhada na arquitetura.
+Na coleta de logs, Beats ou Elastic Agent podem enviar eventos diretamente ao Elasticsearch ou passar pelo Logstash para processamento adicional. As fontes e transformações disponíveis dependem das integrações e dos plugins utilizados. O Elasticsearch indexa e consulta os eventos; não é o orquestrador de todos esses componentes.
 
 ![image](https://github.com/user-attachments/assets/6fe5fcd8-68c1-46f0-977e-425237dde7ff)
 
@@ -32,24 +25,14 @@ Modularidade: Cada Beat tem uma função específica.
 
 ## 4.2.2 Principais tipos de Beats:
 
-Filebeat:
-
-Coleta e encaminha logs de arquivos, como logs de aplicativos, sistemas ou servidores.
-Metricbeat:
-
-Coleta métricas de sistema e de serviços como CPU, memória, e uso de disco.
-
-Packetbeat:
-Monitora tráfego de rede e coleta informações sobre pacotes e protocolos.
-
-Winlogbeat:
-Coleta logs de eventos do Windows.
-
-Auditbeat:
-Coleta informações de auditoria de segurança.
-
-Heartbeat:
-Monitora a disponibilidade de serviços usando verificações de ping ou HTTP.
+| Beat | Função principal |
+|---|---|
+| Filebeat | Coleta logs de arquivos e outras fontes suportadas. |
+| Metricbeat | Coleta métricas de sistemas e serviços. |
+| Packetbeat | Analisa tráfego dos protocolos suportados. |
+| Winlogbeat | Coleta eventos do Windows. |
+| Auditbeat | Coleta dados de auditoria e integridade de arquivos. |
+| Heartbeat | Verifica disponibilidade por HTTP, TCP e ICMP. |
 
 ## 4.3 Logstash
 
@@ -88,51 +71,26 @@ Os dados recebidos são armazenados como documentos JSON, permitindo consultas r
 Utiliza uma poderosa engine de busca baseada em Apache Lucene para análises complexas.
 
 - Agregações:
-Permite calcular métricas, identificar tendências e criar visualizações.
+Calcula métricas e agrupamentos que podem alimentar visualizações no Kibana.
 
 - Uso com Logstash e Beats:
 Recebe dados brutos ou processados do Logstash ou diretamente dos Beats.
 É a principal ferramenta para armazenar e buscar informações.
 
 ## 4.4.1 Como Funciona a Arquitetura Juntos
-- Beats:
 
-Coleta dados na borda (hosts, dispositivos, servidores) e os envia para o Logstash ou diretamente para o Elasticsearch.
-Exemplo: Filebeat coleta logs de um servidor de aplicação.
+| Etapa | Componente | Exemplo |
+|---|---|---|
+| Coleta | Beats ou Elastic Agent | Ler logs da aplicação. |
+| Processamento opcional | Logstash | Transformar campos e enriquecer eventos. |
+| Indexação e consulta | Elasticsearch | Armazenar documentos e executar buscas. |
+| Exploração | Kibana | Consultar e visualizar os resultados. |
 
--  Logstash:
-
-Recebe dados do Beats, transforma e enriquece as informações.
-Exemplo: Logstash adiciona geolocalização com base em endereços IP nos dados recebidos do Filebeat.
-
--  Elasticsearch:
-
-Armazena os dados processados pelo Logstash ou recebidos diretamente dos Beats.
-Permite buscas e análises rápidas usando APIs ou ferramentas como Kibana.
-Fluxo de Dados Simplificado
-plaintext
-
-Beats: Coleta dados.
-
-Logstash: Transforma dados.
-
-Elasticsearch: Armazena e permite busca nos dados.
-
-Kibana: Visualiza e analisa os dados.
-
-Quando Usar Logstash ou Beats?
-
-- Beats:
-Para coleta de dados simples e eficiente.
-Exemplo: Enviar logs diretamente para o Elasticsearch.
-
-- Logstash:
-Para cenários onde há necessidade de transformar ou enriquecer dados.
-Exemplo: Normalizar logs de sistemas diferentes antes de armazená-los.
+O Elasticsearch também oferece ingest pipelines. Usar Logstash depende das fontes e do processamento necessário, não de uma obrigação da arquitetura.
 
 ## 4.4.2 Fluxo de indexação 
 
-O Elasticsearch recebe dados em formato de documentos, um documento é uma estrutura conhecida e contém todos os elementos que o definem com tal, Exemplo nome, cabeçalho, conteúdo, informações de indexação para recuperação e outras informações. Esses documentos estão no formato JSON e são indexados em cada nó do cluster. O processo de pesquisa também é realizada em formado JSON e o Elasticsearch também responde no formato JASON 
+O Elasticsearch recebe documentos JSON. Cada documento é roteado para um shard primário do índice e replicado para as cópias daquele shard; ele não é gravado automaticamente em todos os nós. As APIs de busca também recebem e retornam estruturas JSON. 
 
 ![image](https://github.com/user-attachments/assets/0253a7e9-51d9-41ad-bbfe-3ca8342e511e)
 
@@ -145,9 +103,11 @@ O Elasticsearch recebe dados em formato de documentos, um documento é uma estru
 | **String**         | Sequência de caracteres entre aspas duplas (`"`). Deve ser UTF-8.                               | `"exemplo de string"`                    |
 | **Número**         | Números inteiros ou decimais. Não há distinção entre inteiros e floats no JSON.                  | `42`, `3.14`                             |
 | **Booleano**       | Representa valores lógicos `true` ou `false`.                                                   | `true`, `false`                          |
-| **Nulo**           | Representa um valor nulo ou vazio.                                                              | `null`                                   |
+| **Nulo**           | Representa ausência de valor; não equivale a uma string vazia.                                                              | `null`                                   |
 | **Chave**          | Identificadores únicos para valores dentro de um objeto. Sempre strings entre aspas duplas.     | `"nome"`, `"idade"`                      |
 | **Valor**          | Dados associados a uma chave. Pode ser de qualquer tipo permitido no JSON.                      | `"João"`, `30`, `true`, `[1, 2, 3]`     |
+
+O JSON permite arrays com valores de tipos diferentes, mas um campo do Elasticsearch exige valores compatíveis com seu mapping.
 
 - Exemplo completo de JSON:
 
@@ -176,7 +136,7 @@ Não engane-se! Conhecer a estrutura JSON, e o formato e os parâmetros de trata
 
 ## 4.4.4 Funcionamento do mecanismo de indexação e Busca 
 
-O processo de busca no Elasticsearch usa o modo de seleção adaptativa de seleção, que consiste em consultar as réplicas que têm um melhor desempenho garantindo performance nas respostas. O nó que rece beru a requisição de consutla direcionna para os data nodes que processam a query e responde ao nó requisitante. Caso haja algum tipo de agregação ou ordenação, o nó requisitante fará o trabalho de consolidação de dados para então enviar ao requisitante. 
+O nó que recebe uma busca atua como coordenador: envia a consulta a uma cópia de cada shard relevante e consolida os resultados. A seleção adaptativa considera informações como tempo de resposta e fila de busca para escolher entre as cópias elegíveis, que podem ser primárias ou réplicas. Agregações e ordenação também exigem consolidação; não há garantia de desempenho apenas por usar esse mecanismo. 
 
 ![image](https://github.com/user-attachments/assets/d70078ee-49f3-426e-87ab-7a201f726293)
 
@@ -192,7 +152,7 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 | Master | O nó mestre é responsável por ações leves em todo o cluster como criar ou excluir um índice, rastrear quais nós fazem parte do cluster e decidir quais shards alocar para quais nós |
 | Data    | O nó armazena e indexa os dados e executa operações, como CRUD, pesquisas e agregações.    |
 | Ingest| Os nós de ingestão podem aplicar um pipeline de ingestão a um documento para transformar e enriquecer o documento antes da indexação  |
-| Coordinating    | Essencialmente, apenas nós coordenados se comportam como balanceadores de cargas ingeligentes. Eles se juntam ao cluster e recebem o estado do cluster, como qualquer outro nó, e usam o estado do cluster para rotear solicitações diretamente para o(s) local(is) apropriados(s)    |
+| Coordinating    | Todo nó pode coordenar requisições. Com `node.roles: []`, o nó fica dedicado à coordenação, sem armazenar shards nem ser elegível a master    |
 | Content         | Os Nós da camanda de conteúdo geralmente são otimizados para desempenho de consulta. Eles priorizam o poder de processamento sobre a taxa de transferência de E/S para que possam processar pesquisas e agregações complexas e retornar resultados rapidamente.              |
 | Transform       | Os nós de transformação executam transformações e tratam de solicitações de API de transformação              |
 | Remote          | Um nó remoto atua como um cliente entre cluster e se conecta a clusters remotos. Uma vez conectado, você pode pesquisar cluster remotos usando a pesquisa entre clusters. Você também pode sincronizar dados entre cluster usando a replicação entre clusters             |
@@ -200,7 +160,7 @@ Especificamente um documento pode ser um valor único, uma linha de log, uma pá
 
 - Master eleito
 
-É muito importante que tenhamos em mente de que todos os nós ( servidores ) possuem perfil de Master, porém no cluster apenas 1 (um ) efetivamente domina o trabalho  de orquestração do elasticsearch. Vamos supor que ocorra algum problema com o Master, os outros 2 (dois) nós entram em um consenso, a fim de que um passe a assumir a orquestração dos dados. Isso garante que o cluster fique com redundância de quem orquestre o cluster. 
+Neste laboratório, os três nós são elegíveis a master porque mantêm o papel `master`. Isso não é obrigatório para todos os nós de um cluster. Há um master eleito, responsável pelo estado do cluster; ele não precisa processar todas as buscas. A eleição e as atualizações do estado dependem de uma maioria da configuração de votação. Com estes três nós votantes, mantenha pelo menos dois disponíveis durante os reinícios. 
 
 ![image](https://github.com/user-attachments/assets/4c000038-dac8-4eba-a518-eb7489bee20f)
 
@@ -209,21 +169,23 @@ No nosso exemplo você deve ter notado que o node.role contém uma sequência al
 | Símbolo | Role                     | Descrição                                                                 |
 |---------|--------------------------|---------------------------------------------------------------------------|
 | c       | **Cold**                 | Armazena dados raramente acessados, otimizando para custo.                |
-| d       | **Data**                 | Nodo principal para armazenar dados no cluster.                          |
+| d       | **Data**                 | Papel genérico de dados; não significa shard primário.                          |
 | f       | **Frozen**               | Armazena dados congelados para economia máxima de armazenamento.         |
 | h       | **Hot**                  | Armazena dados frequentemente acessados e de alto desempenho.            |
 | i       | **Ingest**               | Processa pipelines de ingestão para transformar ou enriquecer dados.     |
 | l       | **ML (Machine Learning)**| Nodo usado para tarefas de aprendizado de máquina.                       |
-| m       | **Master**               | Gerencia o estado do cluster e operações administrativas.                |
+| m       | **Master**               | Elegível a master; a coluna `master` indica qual foi eleito.                |
 | r       | **Remote-Cluster Client**| Realiza conexões com clusters remotos.                                   |
-| s       | **Searchable Snapshot**  | Permite buscar dados armazenados em snapshots.                           |
+| s       | **Content (`data_content`)** | Armazena dados de conteúdo, como catálogos.                           |
 | t       | **Transform**            | Executa transformações de dados.                                         |
 | w       | **Warm**                 | Armazena dados antigos, mas ainda acessíveis ocasionalmente.             |
 
 
+O símbolo `v` identifica `voting_only`, quando configurado junto com `master`: participa da votação, mas não é eleito master. A coluna `node.role` é uma abreviação; a configuração usa `node.roles`. [Papéis dos nós](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/node-settings).
+
 ## 4.5 Arquitetura e Tipos de Nós
 
-A fim de facilitar o entendimento vamos observar de forma macro o papel de cada nó no cluster Elasticsearch. Em linhas gerais um cluster pode conviver apenas com masters e datanodes. 
+Um nó pode acumular papéis ou ser dedicado a uma função. O cluster precisa de nós elegíveis a master e de capacidade de dados (`data` ou os papéis de dados necessários). Recursos como pipelines, transforms e machine learning exigem os papéis correspondentes. 
 
 ![image](https://github.com/user-attachments/assets/8dfec67a-e090-4dd5-b496-d95c563a8acf)
 
@@ -240,12 +202,12 @@ Um índice no Elasticsearch é uma coleção de documentos que possuem caracter�
 
 Para distribuir e escalar dados horizontalmente, o Elasticsearch divide cada índice em partes menores chamadas "shards". Cada shard é, na verdade, um índice Lucene completo e independente. A divisão em shards permite que o Elasticsearch distribua dados e cargas de trabalho em vários nós, possibilitando o processamento paralelo e melhorando o desempenho e a disponibilidade.
 
-- **Primary Shards**: Quando um índice é criado, o número de primary shards é definido e não pode ser alterado após a criação do índice.
+- **Primary Shards**: Quando um índice é criado, o número de primary shards é definido e não pode ser alterado diretamente nesse índice. Para mudar a quantidade, use operações como split, shrink ou reindexação para outro índice, respeitando seus requisitos.
 - **Replica Shards**: Cada primary shard pode ter zero ou mais cópias, chamadas replica shards. Elas servem para proporcionar alta disponibilidade e failover, além de permitir distribuir as cargas de leitura.
 
 ## 4.5.4 Segments
 
-Dentro de cada shard, os dados são armazenados em estruturas chamadas "segments". Um segment é um índice invertido imutável, que é a estrutura de dados central usada pelo Lucene para armazenamento e recuperação de dados. Quando novos documentos são indexados, eles são inicialmente escritos em um buffer na memória e, eventualmente, são escritos em um novo segmento no disco.
+Dentro de cada shard, os dados são armazenados em estruturas chamadas "segments". Um segmento reúne estruturas imutáveis do Lucene, como índices invertidos, valores de campos e dados armazenados; não é apenas uma lista de termos. Quando novos documentos são indexados, eles são inicialmente escritos em um buffer na memória e, eventualmente, são escritos em um novo segmento no disco.
 
 Com o tempo, para otimizar a leitura e economizar espaço, o Elasticsearch mescla periodicamente esses segmentos em segmentos maiores através de um processo chamado "segment merging".
 
@@ -272,7 +234,7 @@ Uma estrutura de dados que mapeia termos das suas ocorrências em um documento o
 Imagine que você tem 3 documentos:
 
 Documento 1: The bright blue butterfly hangs on the breeze. \
-Documento 2: It's best to forget the greate sky and to retire form every wind. \
+Documento 2: It's best to forget the great sky and to retire from every wind. \
 Documento 3: Under blue sky, in bright sunlight one need not search around 
 
 ## 4.7.3 Como o elasticsearch utiliza o índice invertido ?
@@ -282,7 +244,7 @@ Antes de criar o índice, ele divide o texto em tokens.
 
 - Análise de texto:
 
-Remove palavras irrelevantes (stop words), aplica stemmers (reduz palavras ao radical), etc.
+Os filtros dependem do analyzer escolhido. O `standard` converte tokens para minúsculas, mas não remove stopwords nem aplica stemming por padrão. [Standard analyzer](https://www.elastic.co/docs/reference/text-analysis/analysis-standard-analyzer).
 
 Armazena o índice invertido:
 
@@ -290,33 +252,33 @@ Permite localizar documentos rapidamente com base nos termos pesquisados.
 
 Aqui está a tabela do índice invertido gerado com base nos três documentos
 
-| ID  | Termo         | Documentos                  | Documento 1                                     | Documento 2                                           | Documento 3                                 |
-|-----|---------------|-----------------------------|------------------------------------------------|------------------------------------------------------|--------------------------------------------|
-| 1   | ***<u>(The)</u>***           | [1, 2]                      | The bright blue butterfly hangs on the breeze. | It's best to forget the greate sky and to retire... | null                                       |
-| 2   | bright        | [1, 3]                      | The bright blue butterfly hangs on the breeze. | null                                                 | Under blue sky, in bright sunlight one...  |
-| 3   | blue          | [1, 3]                      | The bright blue butterfly hangs on the breeze. | null                                                 | Under blue sky, in bright sunlight one...  |
-| 4   | butterfly     | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
-| 5   | hangs         | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
-| 6   | on            | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
-| 7   | breeze        | [1]                         | The bright blue butterfly hangs on the breeze. | null                                                 | null                                       |
-| 8   | it's          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 9   | best          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 10  | to            | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 11  | forget        | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 12  | greate        | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 13  | sky           | [2, 3]                      | null                                           | It's best to forget the greate sky and to retire... | Under blue sky, in bright sunlight one...  |
-| 14  | and           | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 15  | retire        | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 16  | form          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 17  | every         | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 18  | wind          | [2]                         | null                                           | It's best to forget the greate sky and to retire... | null                                       |
-| 19  | under         | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
-| 20  | sunlight      | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
-| 21  | one           | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
-| 22  | need          | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
-| 23  | not           | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
-| 24  | search        | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
-| 25  | around        | [3]                         | null                                           | null                                                 | Under blue sky, in bright sunlight one...  |
+| ID | Termo | Documentos |
+|---|---|---|
+| 1 | the | [1, 2] |
+| 2 | bright | [1, 3] |
+| 3 | blue | [1, 3] |
+| 4 | butterfly | [1] |
+| 5 | hangs | [1] |
+| 6 | on | [1] |
+| 7 | breeze | [1] |
+| 8 | it's | [2] |
+| 9 | best | [2] |
+| 10 | to | [2] |
+| 11 | forget | [2] |
+| 12 | great | [2] |
+| 13 | sky | [2, 3] |
+| 14 | and | [2] |
+| 15 | retire | [2] |
+| 16 | form | [2] |
+| 17 | every | [2] |
+| 18 | wind | [2] |
+| 19 | under | [3] |
+| 20 | sunlight | [3] |
+| 21 | one | [3] |
+| 22 | need | [3] |
+| 23 | not | [3] |
+| 24 | search | [3] |
+| 25 | around | [3] |
 
 ## 4.8 A arquitetura de Indexação
 
@@ -332,7 +294,7 @@ O Apache Lucene possui em sua implementação o algoritmo de relevância BM25. B
 
 O que o BM25 resolve é: 
 
-Se um documento contiver uma frequência alta do termo o score será equalizado em relação aos demais documentos que têm o mesmo termo. Vamos estudar o seguinte cenário. 
+BM25 combina frequência do termo, raridade no conjunto pesquisado e normalização pelo tamanho do campo. Repetir um termo aumenta sua contribuição com saturação: dez repetições não tornam o documento dez vezes mais relevante. Vamos observar o cenário: 
 
 ![image](https://github.com/user-attachments/assets/0fd581e4-1df8-4e25-8a19-4943ced8a4b1)
 
@@ -342,13 +304,15 @@ Preciso retornar o documento mais relevante com base na minha pergunta ? Do pont
 
 - Quantidade de vezes que o termo aparece;
 - O número de documentos que o termo aparece;
-- A posição que os termos aparecem no documento.
+- O tamanho do campo em relação ao tamanho médio.
+
+Posições são importantes em consultas de frase e proximidade; não são um fator direto da fórmula básica do BM25.
 
 O que é o TF-IDF
 
 O TF-IDF: Frequência do Termo com Inverso das frequências dos Termos que é uma medida estatística que indica a importância de uma palavra em um documento em relação a um conjunto de documentos. 
 
-Vamos das uma olhada nas suas relações
+TF-IDF ajuda a compreender frequência e raridade. O padrão de similaridade para campos `text` é BM25, não o TF-IDF clássico. [Similaridade](https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity).
 
 ![image](https://github.com/user-attachments/assets/c29bec1c-1fed-4505-9cd0-6a21a09d4a7e)
 
@@ -356,19 +320,19 @@ Vamos das uma olhada nas suas relações
 
 No Elasticsearch, um índice é uma estrutura lógica que armazena, organiza e gerencia documentos e suas respectivas informações. Fisicamente, ele é composto por shards, que são as unidades fundamentais de armazenamento e processamento. Aqui está uma explicação de como o índice é estruturado na máquina física:
 
-``` bash
-# Criando um índice chamado meu_indice
-PUT meu_indice
+```http
+# Criando um índice chamado aula04_indice
+PUT aula04_indice
 ```
 
-``` bash
-# Lista as informações sobre o índice chamado meu_indice
-GET _cat/indices/meu_indice?v
+```http
+# Lista as informações sobre o índice chamado aula04_indice
+GET _cat/indices/aula04_indice?v
 ```
 
-``` bash
-# Lista as informações sobre o índice chamado meu_indice
-GET _cat/shards/meu_indice?v
+```http
+# Lista as informações sobre o índice chamado aula04_indice
+GET _cat/shards/aula04_indice?v
 ```
 
 ![image](https://github.com/user-attachments/assets/5cebcb4c-d5eb-4fcb-aee7-1cf9d367a8cb)
@@ -386,13 +350,13 @@ Um índice no Elasticsearch é uma coleção lógica de documentos relacionados,
 Divisão em Shards:
 
 Quando um índice é criado, ele é dividido em partes menores chamadas shards. Essa divisão permite a distribuição de dados entre diferentes nós em um cluster, otimizando a escalabilidade e a performance.
-Cada shard é um segmento de dados que armazena parte dos documentos do índice.
+Cada shard armazena parte dos documentos do índice e contém vários segmentos Lucene. Shard e segmento são níveis diferentes.
 
 ## 4.12 Shards Primários e Réplicas:
 
 Cada índice tem shards primários que contêm os dados originais.
 Shards réplicas são cópias dos shards primários, usadas para garantir alta disponibilidade e tolerância a falhas.
-Por padrão, cada índice tem 1 shard primário e 1 réplica, mas essa configuração pode ser alterada.
+Em um índice comum, sem templates que alterem os padrões, são criados um primário e uma réplica. A quantidade de réplicas é dinâmica; o número de primários não pode ser modificado diretamente.
 
 ![image](https://github.com/user-attachments/assets/641934ef-81c5-449c-8752-efd06b8e14ca)
 
@@ -416,13 +380,13 @@ Dados dos documentos.
 Pontos de verificação para persistência e recuperação de falhas.
 Gerenciamento de Metadados:
 
-O Elasticsearch mantém metadados sobre o índice, incluindo mapeamentos (mappings), configurações e status do shard, armazenados no nó mestre do cluster.
+O master eleito coordena a publicação do estado do cluster, que inclui mappings, configurações e alocação. Esses metadados não existem somente nele: outros nós mantêm o estado necessário e persistem metadados conforme seus papéis.
 
 ![image](https://github.com/user-attachments/assets/bad4e64f-5ef8-4bca-8c6a-0e3acd582f76)
 
 Persistência e Atualização:
 
-Durante operações de escrita, os documentos são armazenados temporariamente na memória (buffer transacional) e depois gravados nos segmentos.
+Durante a escrita, o Lucene usa buffers de indexação e o Elasticsearch registra operações no translog para recuperação. O buffer de indexação e o translog têm funções diferentes.
 Operações de compactação periódica (merge) consolidam segmentos menores em maiores para otimizar o desempenho.
 Essa estrutura combina organização lógica e armazenamento físico eficiente, permitindo ao Elasticsearch lidar com grandes volumes de dados de forma distribuída e rápida.
 
@@ -431,7 +395,15 @@ Essa estrutura combina organização lógica e armazenamento físico eficiente, 
 
 ## 4.15.1 **Escrita**
 
-Quando um documento é indexado, ele é adicionado a um buffer de memória e, em seguida, escrito em um novo segmento no disco. Esse segmento é imutável, o que significa que, para atualizar ou deletar um documento, o Elasticsearch marca o documento antigo como deletado e adiciona uma versão atualizada em um novo segmento.
+A operação passa pelo shard primário e pelas réplicas em sincronia. O Lucene indexa os campos e o translog registra a operação. Atualizar um documento cria uma nova versão e marca a antiga como removida; excluir marca a versão existente, sem criar um documento substituto.
+
+| Processo | Função |
+|---|---|
+| Refresh | Torna alterações recentes visíveis às buscas. Não equivale a um commit durável. |
+| Flush | Executa um commit Lucene e inicia uma nova geração do translog. |
+| Merge | Combina segmentos e recupera espaço de documentos removidos quando possível. |
+
+Com a durabilidade padrão `request`, a confirmação da escrita depende da persistência do translog no primário e nas réplicas alocadas. [Translog](https://www.elastic.co/docs/reference/elasticsearch/index-settings/translog) e [refresh](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search).
 
 ## 4.15.2  **Busca**
 
@@ -490,7 +462,7 @@ Nós "frios" armazenam dados que são raramente acessados, podendo ter discos de
 
 - **Frozen Nodes**
 
-Introduzidos na versão 7.10 com o conceito de "searchable snapshots", os nós "congelados" permitem armazenar dados em sistemas de armazenamento de objetos baratos, como o Amazon S3. Os dados aqui são muito raramente acessados e as buscas são significativamente mais lentas.
+A camada frozen utiliza searchable snapshots parcialmente montados e cache local, buscando dados no repositório de snapshots quando necessário. Exige repositório e licença compatíveis; atribuir `data_frozen` sozinho não cria essa estrutura. [Camadas de dados](https://www.elastic.co/docs/manage-data/lifecycle/data-tiers).
 
 ![Hot-Warm-Cold Architecture](https://lh3.googleusercontent.com/pm7x4Seh65ogp117YbxthNnhpKuroCdFETcovv1ezilHVFdn6Gpl-AB_h7HiLsfYaRzm5FQ8Z6uWWIHX7LXMpiU2Aa-s_QdPD4TMxTa6sL9jacPfB0jXdksSI-FKTfBFA_ncuDAC)
 
@@ -510,35 +482,25 @@ Utilizar essa arquitetura permite que organizações grandes e pequenas gerencie
 
 Este laboratório abordará como ajustar configurações de alocação de shards em vários níveis no Elasticsearch, incluindo a configuração de consciência de alocação de shards no arquivo `elasticsearch.yml`.
 
-Estaremos aprendendo a fazer alocação com base em atributo, que estaremos chamando de tagueamento de máquina. Tem como objetivo principal demonstrar onde a instância está realmente alocada, e/ou hospedada. Por questão de segurança, uma forma de garantir que os shards não fiquem em apenas uma parte do Data Center, essa configuração permite que os Shards sejam distribuídos entre os Data Center's.  Dessa forma é garantida a redundância física da informação. 
+Estaremos aprendendo a fazer alocação com base em atributo, que estaremos chamando de tagueamento de máquina. Tem como objetivo principal demonstrar onde a instância está realmente alocada, e/ou hospedada. Por questão de segurança, uma forma de garantir que os shards não fiquem em apenas uma parte do Data Center, essa configuração permite que os Shards sejam distribuídos entre os Data Center's.  Os atributos devem representar a localização real. Neste laboratório, os três processos compartilham uma VM: os datacenters serão simulados e não oferecem redundância física. 
 
 Tagueamento de máquina refere-se ao processo de atribuir metadados (ou "tags") a informações geradas por sistemas computacionais ou equipamentos, facilitando sua identificação, organização, análise e automação. Esse termo é amplamente utilizado em contextos como:
 
 ## 4.19 Sistemas de Monitoramento e Controle:
 
-Em engenharia e automação industrial, máquinas e dispositivos são monitorados por sensores que geram dados. Cada dado gerado é identificado por um "tag" único, que funciona como um rótulo. Por exemplo, em um sistema SCADA, um sensor de temperatura pode ser identificado como T101, indicando sua localização e função.
+Em sistemas de monitoramento, tags identificam equipamentos e localização. No exercício, aplicaremos essa ideia aos nós com `node.attr.datacenter`, para que o alocador reconheça grupos de nós.
 
 ## 4.20 Elasticsearch e Indexação:
 
-No contexto de big data e análise, como no Elasticsearch, "tagueamento" é usado para associar palavras-chave ou identificadores aos documentos indexados. Isso ajuda a categorizar e facilitar buscas e correlações entre dados armazenados.
-Aprendizado de Máquina (Machine Learning):
-
-Aqui, o "tagueamento" pode se referir à rotulagem de dados de entrada (ex.: imagens, texto ou áudio) para treinar modelos de aprendizado de máquina. Por exemplo, uma imagem pode ser "tagueada" como contendo um carro, para ajudar o modelo a identificar carros automaticamente.
-Documentação Técnica:
-
-Em projetos de engenharia, o tagueamento de máquina é usado para associar equipamentos e dispositivos a códigos únicos em diagramas, como os diagramas P&ID (Process and Instrumentation Diagrams), para garantir a rastreabilidade.
-Benefícios do Tagueamento de Máquina:
-
-- Facilita a organização e o acesso aos dados.
-- Melhora a automação e integração de sistemas.
-- Auxilia na manutenção preditiva e no diagnóstico de falhas.
-- Permite análises e correlações mais precisas.
+Um atributo do nó descreve sua localização ou característica operacional; ele não é um campo dos documentos. O exercício usará dois valores: `datacenter1` para node1 e node2, e `datacenter2` para node3.
 
 ## 4.20.1 Configurações de Alocação de Shards em Nível de Cluster
 
 **Desativar a alocação de shards:**
 
-```json
+Execute somente no cluster de laboratório. Consulte primeiro `GET _cluster/settings`, registre os valores existentes e reative a alocação imediatamente na próxima etapa. Não reinicie nós nem crie índices enquanto estiver em `none`.
+
+```http
 PUT /_cluster/settings
 {
   "persistent": {
@@ -549,13 +511,11 @@ PUT /_cluster/settings
 
 - Descrição
 
-Este JSON desativa a realocação de shards no cluster Elasticsearch ao definir a configuração persistente cluster.routing.allocation.enable como "none". Essa alteração impede que shards sejam movidos automaticamente entre os nós do cluster, o que é especialmente útil durante operações de manutenção, como atualizações ou intervenções planejadas. A configuração é aplicada de forma persistente, permanecendo ativa mesmo após reinicializações do cluster, e deve ser usada com cautela, pois pode impactar a disponibilidade dos dados. Para reverter, é necessário redefinir o valor para "all" ou outra configuração apropriada.
+A opção `none` impede novas alocações; não remove shards existentes nem é um controle geral de rebalanceamento. Há exceção para recuperação local de primários após reinício. O valor é persistente e precisa ser revertido.
 
-Esse comando impede a alocação de novos shards, útil durante a manutenção.
+## 4.20.2 Reativar a alocação de shards:
 
-** 4.20.2 Reativar a alocação de shards:**
-
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
@@ -566,13 +526,13 @@ PUT /_cluster/settings
 
 - Descrição
 
-Este JSON reativa a realocação de shards no cluster Elasticsearch ao definir a configuração persistente cluster.routing.allocation.enable como "all". Isso permite que o Elasticsearch mova shards automaticamente entre os nós do cluster, restaurando o comportamento padrão de balanceamento e alocação. É utilizado normalmente após concluir operações de manutenção, como atualizações ou intervenções planejadas, para garantir que o cluster volte a operar com eficiência e equilíbrio. Essa configuração será mantida mesmo após reinicializações do cluster.
+`all` volta a permitir alocações, respeitando os demais critérios. Se antes havia outro valor, restaure-o ao concluir; `null` remove a sobrescrita persistente.
 
 ## 4.20.3 Configurações de Alocação de Shards Baseadas em Disco
 
 **Ajustar limites de espaço em disco para alocação de shards:**
 
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
@@ -584,26 +544,29 @@ PUT /_cluster/settings
 ```
 
 - Descrição
-Este JSON configura limites de uso de disco no cluster Elasticsearch para controlar a alocação de shards com base na capacidade disponível nos discos. Ele ajusta três níveis de marcos de água (watermarks) persistentes:
 
-cluster.routing.allocation.disk.watermark.low: Define o limite de 85% de uso do disco. Quando esse nível é atingido, o Elasticsearch tenta evitar a alocação de novos shards no nó afetado.
+| Limite | Efeito |
+|---|---|
+| `low: 85%` | Restringe novas alocações; primários de índices recém-criados têm uma exceção. |
+| `high: 90%` | Tenta realocar shards para nós com espaço. |
+| `flood_stage: 95%` | Aplica `read_only_allow_delete` aos índices afetados; permite excluir o índice inteiro. |
 
-cluster.routing.allocation.disk.watermark.high: Define o limite de 90% de uso do disco. Quando esse nível é atingido, o Elasticsearch tenta realocar shards do nó para outros com mais espaço disponível.
+Percentuais representam **espaço utilizado**. O bloqueio de flood stage é removido automaticamente quando o uso cai abaixo do high watermark. Configurar percentuais explicitamente também altera a aplicação dos padrões de `max_headroom`; não copie esses valores para produção sem considerar o tamanho dos discos. [Alocação e disco](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings).
 
-cluster.routing.allocation.disk.watermark.flood_stage: Define o limite crítico de 95% de uso do disco. Quando atingido, o Elasticsearch marca os índices como somente leitura para evitar novos dados, protegendo o sistema de problemas graves.
-Essas configurações ajudam a gerenciar o uso de disco e evitar a degradação do cluster, garantindo que ele opere de forma estável mesmo sob alta carga de dados.
+Na VM compartilhada, mover shards entre processos não cria espaço livre em outro disco. Após observar a configuração, remova as três sobrescritas do exercício (ou restaure os valores registrados):
 
-Essas configurações ajudam a evitar problemas de espaço em disco ao alocar shards:
+```http
+PUT /_cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.disk.watermark.low": null,
+    "cluster.routing.allocation.disk.watermark.high": null,
+    "cluster.routing.allocation.disk.watermark.flood_stage": null
+  }
+}
+```
 
-`cluster.routing.allocation.disk.watermark.low`: O cluster interrompe a alocação de shards nos nós que atingirem essa marca de uso de disco.
-
-`cluster.routing.allocation.disk.watermark.high`: O cluster realoca shards de nós que atingirem essa marca para nós que estejam com menos uso de disco.
-
-`cluster.routing.allocation.disk.watermark.flood_stage`: O cluster interrompe a indexação de dados (limite de indexação e recepção de dados).
-
-É comum alterar essas configurações quando essas porcentagens refletem em mudanças significativas no uso do disco.
-
-## 4.20.3. Consciência de Alocação de Shards
+## 4.20.3.1 Consciência de Alocação de Shards
 
 **Configurar a consciência de alocação no `elasticsearch.yml`:**
 
@@ -615,12 +578,18 @@ node.attr.datacenter: datacenter1
 
 ![image](https://github.com/user-attachments/assets/39e738af-0d6d-498d-999d-eb3d7873d1ec)
 
-> **🚨 IMPORTANTE:** Ajuste o valor (datacenter1, datacenter2, etc.) conforme apropriado para cada nó.
+| Nó | Valor de `node.attr.datacenter` |
+|---|---|
+| node1 | `datacenter1` |
+| node2 | `datacenter1` |
+| node3 | `datacenter2` |
+
+Edite `config/elasticsearch.yml` no diretório de cada instância. Reinicie **um nó por vez**, conforme a seção 2, e aguarde seu retorno ao cluster antes de reiniciar o próximo. Só ative awareness depois de confirmar os atributos nos três nós.
 
 **Verificar os atributos aplicados:**
 
-```json
-GET _cat/nodeattrs
+```http
+GET _cat/nodeattrs?v
 ```
 
 Veja como fica o resultado da consulta que foi feita. 
@@ -632,7 +601,7 @@ Espera-se observar os atributos de datacenter aplicados para os 3 nós.
 
 **Aplicar configurações de consciência de alocação via API:**
 
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
@@ -643,13 +612,11 @@ PUT /_cluster/settings
 
 - Descrição 
 
-Este JSON configura a consciência de alocação (allocation awareness) no Elasticsearch para garantir que os shards sejam distribuídos com base no atributo "datacenter". Isso permite que o cluster aloque shards primários e réplicas em nós localizados em diferentes data centers, promovendo alta disponibilidade e resiliência. Essa configuração é especialmente útil em ambientes distribuídos, pois minimiza o impacto de falhas em um único data center, garantindo que os dados permaneçam acessíveis e protegidos em cenários de recuperação de desastres.
-
-Isso instrui o Elasticsearch a considerar o atributo `datacenter` na alocação de shards. O Elasticsearch irá equilibrar até onde for possível a alocação de shards entre os dois datacenters. Quando não for mais possível garantir a redundância, ele aloca os shards restantes em um dos dois datacenters (mesmo sem redundância).
+O alocador passa a considerar os valores de `datacenter`. Com um primário e uma réplica, busca separar as cópias entre os dois grupos. Se um grupo inteiro desaparecer, awareness comum pode alocar as cópias no grupo restante, desde que haja nós e recursos elegíveis.
 
 **Forçar a consciência de alocação:**
 
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
@@ -658,10 +625,7 @@ PUT /_cluster/settings
 }
 ```
 
-Este JSON configura a consciência de alocação forçada no Elasticsearch, limitando a distribuição de shards exclusivamente entre os data centers "datacenter1" e "datacenter2". Essa configuração garante que shards primários e réplicas sejam alocados apenas em nós pertencentes a esses locais, evitando a alocação fora dos data centers especificados. É uma abordagem essencial para clusters distribuídos em um número controlado de data centers, promovendo alta disponibilidade, recuperação de desastres e consistência na distribuição de dados.
-
-
-Isso garante que os shards sejam equilibrados entre os datacenters especificados. Caso não seja possível equilibrar, o Elastic opta por deixar o shard réplica não alocado em nenhum nó (unassigned).
+Forced awareness considera também os grupos esperados que estejam ausentes. Com dois grupos configurados e uma réplica, a perda de um grupo pode deixar a réplica sem alocação, evitando concentrar as duas cópias no grupo restante. Isso não é uma lista de controle de acesso a datacenters. [Allocation awareness](https://www.elastic.co/docs/deploy-manage/distributed-architecture/shard-allocation-relocation-recovery/shard-allocation-awareness).
 
 ## 4.20.4 Filtragem de Alocação de Shards em Nível de Cluster
 
@@ -669,7 +633,7 @@ Isso garante que os shards sejam equilibrados entre os datacenters especificados
 
 Obs: Desfazer as configurações de awareness antes de executar essa atividade
 
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
@@ -683,46 +647,39 @@ PUT /_cluster/settings
 
 Este JSON remove as configurações de consciência de alocação (allocation awareness) no Elasticsearch, permitindo que os shards sejam alocados em qualquer nó do cluster, sem considerar atributos como data centers ou zonas de falha. A configuração cluster.routing.allocation.awareness.force.datacenter.values é redefinida para null, eliminando restrições de alocação baseadas em valores específicos, enquanto cluster.routing.allocation.awareness.attributes também é desativada, eliminando a lógica de awareness. Isso retorna o cluster ao comportamento padrão, onde a alocação de shards ocorre sem distinção de localização ou atributo, sendo útil em cenários de simplificação ou reconfiguração do ambiente.
 
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
-    "cluster.routing.allocation.exclude._host": "node3",
-    "cluster.routing.allocation.exclude._name": "node3",
-    "cluster.routing.allocation.exclude.datacenter": "datacenter2"
+    "cluster.routing.allocation.exclude._name": "node3"
   }
 }
 ```
 
 - Descrição
 
-Este JSON configura regras de exclusão de alocação no Elasticsearch para evitar que shards sejam alocados em nós ou locais específicos. Ele exclui o nó "node3" com base no nome do host e do nó no cluster, além de impedir a alocação de shards em qualquer nó localizado no data center "datacenter2". Essa configuração é útil durante operações de manutenção, migração de dados ou ao desativar nós ou data centers específicos, garantindo que shards sejam realocados para outros nós do cluster sem interromper o funcionamento ou a disponibilidade dos dados.
+O filtro usa `node.name`, não o hostname do Linux. Neste ambiente, todos os nós estão no mesmo servidor, portanto `_host` não identifica cada instância. A realocação depende de espaço e de destinos elegíveis.
 
 Essas configurações direcionam o cluster para evitar a alocação para o `node3`, como pode ser verificado através do comando abaixo:
 
-```json
+```http
 GET _cat/allocation?v
 ```
 
 Obs.: Desfazer as configurações na sequência:
 
-```json
+```http
 PUT /_cluster/settings
 {
   "persistent": {
-    "cluster.routing.allocation.exclude._host": null,
-    "cluster.routing.allocation.exclude._name": null,
-    "cluster.routing.allocation.exclude.datacenter": null
+    "cluster.routing.allocation.exclude._name": null
   }
 }
 ```
 
 - Descrição 
 
-Este JSON remove as regras de exclusão de alocação no Elasticsearch, permitindo que shards sejam alocados novamente em quaisquer nós ou data centers que estavam previamente restritos. As configurações para excluir hosts, nomes de nós e data centers são redefinidas para null, restaurando o comportamento padrão do cluster. Isso é útil após operações de manutenção ou migração, quando não há mais necessidade de restringir a alocação de shards em determinados locais, garantindo que todos os recursos do cluster estejam disponíveis para uso.
-
-Ao configurar o arquivo `elasticsearch.yml` em cada nó e usar a API do Elasticsearch, você pode controlar de forma granular onde e como os shards são alocados, otimizando o desempenho e a resiliência do cluster.
-
+O valor `null` remove o filtro persistente aplicado neste exercício. Verifique `GET _cat/shards?v` e `GET _cluster/health` antes de continuar.
 
 ## 4.20.5 - Laboratório 2
 
@@ -730,69 +687,94 @@ Configuração da Arquitetura Hot-Warm-Cold no Elasticsearch
 
 Este laboratório detalha a configuração de um cluster Elasticsearch com três nós, denominados `elastic-instancia1`, `elastic-instancia2` e `elastic-instancia3`, respectivamente configurados para as camadas hot, warm e cold. Também são apresentadas as instruções para iniciar e parar cada instância usando comandos específicos.
 
+Nesta simulação há apenas **um nó por camada**. O índice `hot_index` terá zero réplicas para permitir a alocação completa; isso não oferece redundância e não é um modelo de produção. Os três nós continuam com `master` e `data_content` para manter o cluster e os índices de conteúdo.
+
+```mermaid
+flowchart LR
+    H["node1 · hot"] -->|"mudar preferência"| W["node2 · warm"]
+    W -->|"mudar preferência"| C["node3 · cold"]
+```
+
 ## 4.21 Configuração dos Nós
+
+Mantenha as demais configurações, certificados e diretórios de dados. Edite e reinicie um nó por vez, aguardando os três nós retornarem antes de prosseguir. Não volte a definir `cluster.initial_master_nodes`.
 
 ## 4.21.1 **Configurando `elastic-instancia1` como Hot**:
 
    Edite o arquivo `elasticsearch.yml` na `elastic-instancia1`:
 
-   ```yaml
-   node.roles: [master, data_content, ingest, data_hot]
-   ```
+```bash
+cd /opt/elastic/elastic-instancia1
+vi config/elasticsearch.yml
+```
+
+```yaml
+node.roles: [master, data_content, ingest, data_hot]
+```
 
    **Parar a instância**:
 
-   ```bash
-   pkill -F pid
-   ```
+```bash
+pkill -TERM -F pid
+```
 
-   **Iniciar a instância**:
+   **Iniciar a instância** (aguarde o processo anterior encerrar; confira com `ps -p "$(cat pid)"` enquanto o arquivo existir):
 
-   ```bash
-   ./bin/elasticsearch -p pid -d
-   ```
+```bash
+./bin/elasticsearch -p pid -d
+```
 
 ## 4.21.2. **Configurando `elastic-instancia2` como Warm**:
 
    Atualize o `elasticsearch.yml` na `elastic-instancia2`:
 
-   ```yaml
-   node.roles: [master, data_content, ingest, data_warm]
-   ```
+```bash
+cd /opt/elastic/elastic-instancia2
+vi config/elasticsearch.yml
+```
+
+```yaml
+node.roles: [master, data_content, ingest, data_warm]
+```
 
    **Parar a instância**:
 
-   ```bash
-   pkill -F pid
-   ```
+```bash
+pkill -TERM -F pid
+```
 
-   **Iniciar a instância**:
+   **Iniciar a instância** (aguarde o processo anterior encerrar; confira com `ps -p "$(cat pid)"` enquanto o arquivo existir):
 
-   ```bash
-   ./bin/elasticsearch -p pid -d
-   ```
+```bash
+./bin/elasticsearch -p pid -d
+```
 
 ## 4.21.3. **Configurando `elastic-instancia3` como Cold**:
 
    Modifique o `elasticsearch.yml` na `elastic-instancia3`:
 
-   ```yaml
-   node.roles: [master, data_content, ingest, data_cold]
-   ```
+```bash
+cd /opt/elastic/elastic-instancia3
+vi config/elasticsearch.yml
+```
+
+```yaml
+node.roles: [master, data_content, ingest, data_cold]
+```
 
    **Parar a instância**:
 
-   ```bash
-   pkill -F pid
-   ```
+```bash
+pkill -TERM -F pid
+```
 
-   **Iniciar a instância**:
+   **Iniciar a instância** (aguarde o processo anterior encerrar; confira com `ps -p "$(cat pid)"` enquanto o arquivo existir):
 
-   ```bash
-   ./bin/elasticsearch -p pid -d
-   ```
+```bash
+./bin/elasticsearch -p pid -d
+```
 
-Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do Elasticsearch para aplicar as mudanças.
+Depois dos reinícios individuais, confirme os três nós com `GET _cat/nodes?v&h=name,node.role,master` antes de criar o índice de teste.
 
 - Criação de Índices e Alocação Dinâmica
 
@@ -800,35 +782,37 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
 
    Para criar um índice e alocá-lo diretamente no nó hot, utilize:
 
-   ```json
-   PUT /hot_index
-   {
-     "settings": {
-       "index.routing.allocation.include._tier_preference": "data_hot"
-     }
-   }
-   ```
+```http
+PUT /hot_index
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "index.routing.allocation.include._tier_preference": "data_hot"
+  }
+}
+```
 
-   O índice será criado e alocado no nó configurado para a camada hot.
+   O primário deve ficar em node1. Confira `GET _cat/shards/hot_index?v` e espere o estado `STARTED` antes de mudar a preferência.
 
 ## 4.21.5 **Transição de Índice para Warm**:
 
    Para simular a transição de um índice do hot para warm:
 
-   ```json
-   PUT /hot_index/_settings
-   {
-     "settings": {
-       "index.routing.allocation.include._tier_preference": "data_warm"
-     }
-   }
-   ```
+```http
+PUT /hot_index/_settings
+{
+  "settings": {
+    "index.routing.allocation.include._tier_preference": "data_warm"
+  }
+}
+```
   
    Para verificar onde estão os shards desse índice execute o comando: 
    
-   ```json
-   GET _cat/shards/hot_index
-   ```
+```http
+GET _cat/shards/hot_index?v
+```
 
    Isso modificará a preferência de alocação do índice para a camada warm.
 
@@ -836,94 +820,110 @@ Após configurar os arquivos `elasticsearch.yml`, reinicie cada instância do El
 
    De forma semelhante, para mover um índice para a camada cold:
 
-   ```json
-   PUT /hot_index/_settings
-   {
-     "settings": {
-       "index.routing.allocation.include._tier_preference": "data_cold"
-     }
-   }
-   ```
+```http
+PUT /hot_index/_settings
+{
+  "settings": {
+    "index.routing.allocation.include._tier_preference": "data_cold"
+  }
+}
+```
 
    Para verificar onde estão os shards desse índice execute o comando: 
    
-   ```json
-   GET _cat/shards/hot_index
-   ```
+```http
+GET _cat/shards/hot_index?v
+```
 
-   Agora, o índice será realocado para o nó configurado como cold.
+   O alocador tentará mover o primário para node3. Aguarde `STARTED` nesse nó; a realocação não é instantânea. Este exercício é uma mudança manual de preferência, não uma política ILM.
 
 Ao final do laboratório, comentar o parâmetro `node.roles` no arquivo `elasticsearch.yml` das 3 instâncias do cluster, e reiniciá-las.
 
 ## 4.21.7  **Edite o arquivo `elasticsearch.yml` na `elastic-instancia1`:**
   
-   ```bash
-   cd /opt/elastic/elastic-instancia1
-   vi config/elasticsearch.yml
-   ```
+```bash
+cd /opt/elastic/elastic-instancia1
+vi config/elasticsearch.yml
+```
 
-   ```yaml
-   #node.roles: [master, data_content, ingest, data_hot]
-   ```
+```yaml
+#node.roles: [master, data_content, ingest, data_hot]
+```
 
    **Parar a instância**:
 
-   ```bash
-   pkill -F pid
-   ```
+```bash
+pkill -TERM -F pid
+```
 
-   **Iniciar a instância**:
+   **Iniciar a instância** (aguarde o processo anterior encerrar; confira com `ps -p "$(cat pid)"` enquanto o arquivo existir):
 
-   ```bash
-   ./bin/elasticsearch -p pid -d
-   ```
+```bash
+./bin/elasticsearch -p pid -d
+```
 
 ## 4.21.8. **Edite o arquivo `elasticsearch.yml` na `elastic-instancia2`:**
   
-   ```bash
-   cd /opt/elastic/elastic-instancia2
-   vi config/elasticsearch.yml
-   ```
+```bash
+cd /opt/elastic/elastic-instancia2
+vi config/elasticsearch.yml
+```
 
-   ```yaml
-   #node.roles: [master, data_content, ingest, data_warm]
-   ```
+```yaml
+#node.roles: [master, data_content, ingest, data_warm]
+```
 
    **Parar a instância**:
 
-   ```bash
-   pkill -F pid
-   ```
+```bash
+pkill -TERM -F pid
+```
 
-   **Iniciar a instância**:
+   **Iniciar a instância** (aguarde o processo anterior encerrar; confira com `ps -p "$(cat pid)"` enquanto o arquivo existir):
 
-   ```bash
-   ./bin/elasticsearch -p pid -d
-   ```
+```bash
+./bin/elasticsearch -p pid -d
+```
 
 ## 4.21.9. **Edite o arquivo `elasticsearch.yml` na `elastic-instancia3`:**
   
-   ```bash
-   cd /opt/elastic/elastic-instancia3
-   vi config/elasticsearch.yml
-   ```
+```bash
+cd /opt/elastic/elastic-instancia3
+vi config/elasticsearch.yml
+```
 
-   ```yaml
-   #node.roles: [master, data_content, ingest, data_cold]
-   ```
+```yaml
+#node.roles: [master, data_content, ingest, data_cold]
+```
 
    **Parar a instância**:
 
-   ```bash
-   pkill -F pid
-   ```
+```bash
+pkill -TERM -F pid
+```
 
-   **Iniciar a instância**:
+   **Iniciar a instância** (aguarde o processo anterior encerrar; confira com `ps -p "$(cat pid)"` enquanto o arquivo existir):
 
-   ```bash
-   ./bin/elasticsearch -p pid -d
-   ```
+```bash
+./bin/elasticsearch -p pid -d
+```
 
 ## 4.22 Considerações Finais
 
-A utilização do parâmetro `node.role` facilita a configuração de cada nó para um papel específico dentro da arquitetura hot-warm-cold, permitindo uma gestão de dados mais eficaz e otimizada no cluster Elasticsearch.
+`node.roles` define as funções de cada nó; `_tier_preference` orienta onde os shards do índice podem ficar. Réplicas também precisam de nós elegíveis na camada selecionada.
+
+Após restaurar os papéis padrão e confirmar os três nós, devolva uma réplica ao índice do exercício:
+
+```http
+PUT /hot_index/_settings
+{
+  "index.number_of_replicas": 1,
+  "index.routing.allocation.include._tier_preference": "data_content"
+}
+
+GET _cat/nodes?v
+GET _cat/shards/hot_index?v
+GET _cluster/health
+```
+
+Confira primário e réplica em nós distintos, sem realocações pendentes, antes da próxima aula.
