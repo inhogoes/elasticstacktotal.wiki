@@ -1,606 +1,1007 @@
-## 6.1 - Fundamentos da Ingestão de Dados no Elasticsearch 
+## 6.1 - Fundamentos da ingestão de dados no Elasticsearch
 
-A ingestão de dados é um aspecto crucial do uso do Elasticsearch, permitindo que você colete, enriqueça, transforme e indexe seus dados de várias fontes. Várias ferramentas podem ser usadas para esse fim, cada uma com suas particularidades: Ingest Pipelines, Beats, Elastic Agent e Logstash.
+Ingestão é o processo de coletar dados, prepará-los e enviá-los para indexação. A escolha da ferramenta depende da origem, das transformações necessárias e da forma de administrar a coleta.
 
-## 6.1.1 Ingest Pipelines
+### 6.1.1 Ingest Pipelines
 
-<img src="https://cdn.vidyard.com/thumbnails/owVvu8_KQD1sOy2Z-D2KLw/b3192101fc5b4e186425f3.jpg" alt="drawing" width="800"/>
+Um Ingest Pipeline executa uma sequência de **processors** dentro do Elasticsearch, antes da indexação. Podemos extrair campos, converter valores, interpretar datas, remover HTML e enriquecer documentos.
 
-O Ingest Pipeline é um recurso do Elasticsearch que permite definir uma série de processadores que transformam, enriquecem ou manipulam dados antes de serem indexados. Esses pipelines são executados no momento da indexação, diretamente no nó do Elasticsearch, proporcionando uma maneira conveniente e eficiente de pré-processar os dados.
+O cluster precisa ter pelo menos um nó com o papel `ingest`. O pipeline consome recursos desses nós e recebe documentos enviados por clientes: ele não consulta bancos nem acompanha arquivos por conta própria.
 
-- **Funcionalidades**: Pode incluir a remoção de campos desnecessários, conversão de formatos de data, extração de partes de strings, entre outras transformações.
-- **Aplicabilidade**: Ideal para transformações leves e quando não se necessita de um processamento externo complexo.
+### 6.1.2 Beats
 
-## 6.1.2 Beats
+Beats são coletores especializados. Cada um possui configuração e ciclo de execução próprios.
 
-<img src="https://www.elastic.co/guide/en/beats/libbeat/current/images/beats-platform.png" alt="drawing" width="600"/>
+| Beat | Exemplos de coleta |
+|---|---|
+| Filebeat | Logs de arquivos e serviços |
+| Metricbeat | CPU, memória, disco e métricas de aplicações |
+| Packetbeat | Informações sobre protocolos de rede suportados |
+| Auditbeat | Eventos de auditoria e integridade de arquivos |
+| Winlogbeat | Eventos do Windows |
+| Heartbeat | Verificações de disponibilidade |
 
-Beats são agentes leves de envio de dados que são instalados nas máquinas para coletar dados e enviá-los diretamente para o Elasticsearch ou para o Logstash para processamento adicional. Existem vários Beats para diferentes propósitos, como Filebeat para logs, Metricbeat para métricas, Packetbeat para tráfego de rede, etc.
+Filebeat e Metricbeat podem enviar dados diretamente ao Elasticsearch ou utilizar Logstash como etapa intermediária. Módulos fornecem configurações e recursos prontos para fontes conhecidas.
 
-- **Funcionalidades**: Cada Beat é projetado para uma fonte de dados específica, coletando dados e metadados relevantes.
-- **Aplicabilidade**: Útil quando você deseja coletar dados diretamente das fontes sem transformações complexas.
+### 6.1.3 Elastic Agent
 
-## 6.1.3  Elastic Agent
+O Elastic Agent reúne diferentes funções de coleta em uma instalação. Com **Fleet**, administramos políticas, integrações e agentes pelo Kibana. Também existe o modo standalone, com configuração local.
 
-<img src="https://miro.medium.com/v2/resize:fit:2000/1*jlpgBjXK8Yr3pu44J6u2eQ.png" alt="drawing" width="600"/>
+Uma **integration** define a coleta de uma fonte e pode incluir pipelines, templates e dashboards. Uma **agent policy** agrupa as configurações atribuídas a um ou mais agentes.
 
-O Elastic Agent é uma ferramenta mais recente e unificada para observabilidade e segurança, podendo gerenciar vários Beats e integrar-se com o Fleet para gerenciamento centralizado. O Elastic Agent simplifica a coleta, transformação e envio de dados para o cluster do Elasticsearch.
+Ao planejar uma implantação, confira se as integrações atendem à fonte e às funções necessárias. Beats continuam sendo uma opção válida; a escolha não depende apenas da versão do Elasticsearch. [Comparação entre Beats e Elastic Agent](https://www.elastic.co/docs/reference/fleet/beats-agent-comparison).
 
-- **Funcionalidades**: Oferece uma maneira unificada de implantar e gerenciar a coleta de dados em sua infraestrutura, podendo substituir o uso de múltiplos Beats.
-- **Aplicabilidade**: Ideal para cenários onde é necessário uma solução de ingestão e gestão mais holística e integrada.
+### 6.1.4 Logstash
 
-## 6.1.4 Logstash
+Logstash executa pipelines com três estágios:
 
-<img src="https://www.elastic.co/guide/en/logstash/current/static/images/basic_logstash_pipeline.png" alt="drawing" width="600"/>
-
-Logstash é uma ferramenta robusta de ingestão de dados que pode coletar, transformar e enviar dados para o Elasticsearch. Diferentemente dos Beats, o Logstash oferece uma ampla variedade de plugins de entrada, filtros e saídas, permitindo processamentos mais complexos e transformações de dados.
-
-- **Funcionalidades**: Pode filtrar, analisar e transformar dados de diversas formas, com uma vasta gama de plugins disponíveis.
-- **Aplicabilidade**: Recomendado para situações em que é necessário um processamento de dados mais complexo ou quando se trabalha com uma variedade mais ampla de fontes de dados.
-
-## 6.1.5 Relacionamento entre as Ferramentas
-
-- **Beats e Elastic Agent**: Direcionados para a coleta rápida e eficiente de dados de várias fontes, com o Elastic Agent oferecendo uma abordagem mais unificada e gerenciável.
-- **Logstash e Ingest Pipelines**: Enquanto o Logstash é adequado para processamentos mais pesados e complexos, os Ingest Pipelines oferecem uma solução mais leve e direta dentro do próprio Elasticsearch.
-- **Integração**: Todos esses componentes podem ser combinados de várias maneiras, dependendo dos requisitos específicos de ingestão, processamento e análise de dados.
-
-- A título de complemento da abrangência das possibilidades de instalação do nosso pacote de serviços. Estamos disponibilizando uma tabela com as referências de instalação para as principais versões do Linux e seus comandos:
-
-Resumo descritivo: 
-
-A tabela abaixo foi incluída com o proposito de demonstrar as possibilidade de instalação, considerando as várias versões do Linux onde pode ser instalado o pacote de serviços da Elasticsearch: 
-
-| **Referência** | **Comando para Download e Versão do Linux**                                                                                                                                     | **Comando para Instalação e Versão do Linux**                                                                                                                                                                     |
-|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1              | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz`                                           | `tar -xzf elasticsearch-8.15.1-linux-x86_64.tar.gz` <br> **Linux genérico (Tarball)**                                                                                                                             |
-| 2              | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-x86_64.rpm`                                   | `sudo rpm -ivh elasticsearch-8.15.1-x86_64.rpm` <br> **Red Hat/CentOS/Fedora/Oracle Linux (RPM)**                                                                                                                 |
-| 3              | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb`                                                         | `sudo dpkg -i elasticsearch-8.15.1-amd64.deb` <br> **Debian/Ubuntu (DEB)**                                                                                                                                       |
-| 4              | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz`  | `tar -xzf kibana-8.15.1-linux-x86_64.tar.gz`                                                                                                                                    |
-| 5              | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-x86_64.rpm`                                                 | `sudo rpm -ivh kibana-8.15.1-x86_64.rpm` <br> **Red Hat/CentOS/Fedora/Oracle Linux (RPM)**                                                                                                                       |
-| 6              | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb`                                                                       | `sudo dpkg -i kibana-8.15.1-amd64.deb` <br> **Debian/Ubuntu (DEB)**                                                                                                                                             |
-| 7              | `wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-linux-x86_64.tar.gz`                                              | `tar -xzf filebeat-8.15.1-linux-x86_64.tar.gz` <br> **Linux genérico (Tarball)**                                                                                                                                |
-| 8              | `wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-x86_64.rpm`                                       | `sudo rpm -ivh filebeat-8.15.1-x86_64.rpm` <br> **Red Hat/CentOS/Fedora/Oracle Linux (RPM)**                                                                                                                     |
-| 9              | `wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb`                                                             | `sudo dpkg -i filebeat-8.15.1-amd64.deb` <br> **Debian/Ubuntu (DEB)**                                                                                                                                           |
-| 10             | `wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-linux-x86_64.tar.gz`                                          | `tar -xzf metricbeat-8.15.1-linux-x86_64.tar.gz` <br> **Linux genérico (Tarball)**                                                                                                                              |
-| 11             | `wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-x86_64.rpm`                                   | `sudo rpm -ivh metricbeat-8.15.1-x86_64.rpm` <br> **Red Hat/CentOS/Fedora/Oracle Linux (RPM)**                                                                                                                   |
-| 12             | `wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb`                                                         | `sudo dpkg -i metricbeat-8.15.1-amd64.deb` <br> **Debian/Ubuntu (DEB)**                                                                                                                                         |
-
-Possíveis arquiteturas: 
-
-<img src="https://www.elastic.co/guide/en/logstash/current/static/images/deploy1.png" alt="drawing" width="600"/>
-
-<img src="https://www.golinuxcloud.com/wp-content/uploads/2020/01/ELK_Stack_component.jpg" alt="drawing" width="600"/>
-
-## 6.2 - Laboratório 1 - Instalando e Configurando o Filebeat e Metricbeat
-
-Neste laboratório, você aprenderá a instalar, configurar e utilizar o Filebeat e o Metricbeat no Linux Ubuntu, incluindo a configuração para a coleta de logs do sistema e logs do Tomcat, além de métricas do sistema. Também cobriremos o uso do Keystore para proteger informações sensíveis como senhas.
-
-Nosso objetivo no laboratório a partir desse ponto será entender as funcionalidades das outras ferramentas. Estaremos trabalhando apenas com uma instância do elasticsearch e do kibana.
-
-## 6.2.1 Download do Elasticsearch-8.15.1
-
-```bash
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-amd64.deb
-sudo dpkg -i elasticsearch-8.15.1-amd64.deb
+```mermaid
+flowchart LR
+    A["Input<br/>Arquivo, JDBC, Beats"] --> B["Filter<br/>Parsing, conversão, enriquecimento"]
+    B --> C["Output<br/>Elasticsearch ou outro destino"]
 ```
 
-- Onde está instalado o elasticsearch
+É útil para consultas periódicas a bancos, transformações e fluxos que precisam combinar plugins de entrada, processamento e saída. O consumo depende dos plugins, do volume, do tamanho dos eventos e da configuração do pipeline.
 
-Quando da instalação do Elasticsearch via pacote deb. O mesmo é instalado no diretório: 
+### 6.1.5 Relacionamento entre as ferramentas
 
-/etc/elasticsearch
+| Necessidade | Opção a considerar | Onde configurar |
+|---|---|---|
+| Coletar arquivos de log | Filebeat ou uma integração do Elastic Agent | YAML do Beat ou política no Fleet |
+| Coletar métricas do sistema | Metricbeat ou integração System | YAML do Beat ou política no Fleet |
+| Consultar um banco por JDBC | Logstash | Pipeline do Logstash |
+| Transformar documentos antes de indexar | Ingest Pipeline | API do Elasticsearch ou Kibana |
+| Centralizar políticas de coleta | Elastic Agent com Fleet | Kibana/Fleet |
 
-A estrutura de diretórios já é conhecida
+As ferramentas podem trabalhar juntas:
 
-![image](https://github.com/user-attachments/assets/a9cbc386-e769-42cc-9944-f93c005dd9c1)
-
-Serão alterados os arquivos: 
-
-- elasticsearch.yml
-
-- jvm.options
-
-Após as devidas configurações o Elasticsearch deverá ser inicializado através dos comandos: 
-
-```bash
-systemctl start elasticsearch
-
+```mermaid
+flowchart LR
+    A["Logs e métricas"] --> B["Beats ou Elastic Agent"]
+    B --> E["Elasticsearch<br/>Ingest Pipeline → Indexação"]
+    B --> L["Logstash"]
+    D["Banco de dados"] -->|JDBC| L
+    L --> E
+    E --> K["Kibana<br/>Consulta e visualização"]
 ```
 
-Formas de verificação de a instancia está no ar: 
+**Pipeline do Logstash e Ingest Pipeline são recursos diferentes.** O primeiro roda no processo Logstash; o segundo, nos nós ingest do Elasticsearch. Um mesmo fluxo pode utilizar ambos.
 
-```bash
-systemctl status elasticsearch
+## 6.2 - Laboratório 1: Filebeat e Metricbeat
 
-```
- 
-![image](https://github.com/user-attachments/assets/bfcdec2f-427a-41c9-a255-05de3ffa7507)
+Vamos coletar logs do Linux, um arquivo de exemplo do Tomcat e métricas da VM. Instalaremos apenas os coletores.
 
-- Verificando se o serviço está no ar: 
+### 6.2.1 Conferindo o ambiente existente
 
-```bash
-ss -lntp | grep 9200
+| Componente | Endereço usado neste capítulo |
+|---|---|
+| Elasticsearch — instância 1 | `https://localhost:9200` |
+| Elasticsearch — instância 2 | `https://localhost:9201` |
+| Elasticsearch — instância 3 | `https://localhost:9203` |
+| Kibana | `https://localhost:5601` |
 
-```
-O resultado deverá ser as informações de que a porta 9200 está escutando
+No Console do Kibana:
 
-![image](https://github.com/user-attachments/assets/f3544230-57b3-49cf-8161-b423401f3538)
+```http
+GET /_cluster/health
 
-
-- Verificação do log
-
-Caso tenhamos alguma intercorrência uma das formas de verificação das informações referente a saúde do serviço será através do log
-
-```bash
-tail -f 100 /var/log/elasticsearch/cluster-nome_do_cluster
-
+GET /_cat/nodes?v&h=name,version,node.role,master
 ```
 
-- Verificação do log: syslog
-```bash
-tail -f 100 /var/log/sys
+Confirme os três nós na versão `9.5.3`, sem primárias indisponíveis, e pelo menos um nó com o papel `ingest`, representado por `i`. Conclua a restauração dos papéis e da alocação do capítulo 4 antes de prosseguir.
 
-```
-
-- Verificando log: Syslog
+Como usuário Linux `elastic`, teste as conexões locais. O primeiro comando solicita a senha do usuário `elastic` **do Elasticsearch**:
 
 ```bash
-tail -f 1000 /var/log/syslog | grep elastic
+curl --cacert /opt/elastic/elastic-instancia1/config/certs/http_ca.crt \
+  -u elastic https://localhost:9200
 
+curl --cacert /opt/elastic/kibana/config/ca/ca.crt \
+  -I https://localhost:5601
 ```
 
-## 6.2.2 Download do Kibana-8.15.1
+No segundo teste, `302` com redirecionamento para `/login` é uma resposta normal. A CA do Elasticsearch e a CA do Kibana são diferentes neste ambiente.
+
+### 6.2.2 Instalando os Beats
+
+Para instalar pacotes e administrar serviços, entre como `root`. Mantenha esse usuário até concluir a seção 6.3:
 
 ```bash
-wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-amd64.deb
-sudo dpkg -i kibana-8.15.1-amd64.deb
-
+su - root
 ```
 
-## 6.2.2 Instalação dos Beats
-
-1. **Instale o Filebeat:**
-
-- Faça o Download no diretório /tmp
-
-- Utilizando curl
-   ```bash
-   curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb
-   sudo dpkg -i filebeat-8.15.1-amd64.deb
-   ```
-- Utilizando wget   
+Baixe e confira os pacotes:
 
 ```bash
-  wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-8.15.1-amd64.deb
-  sudo dpkg -i filebeat-8.15.1-amd64.deb
+mkdir -p /tmp/aula06-beats
+cd /tmp/aula06-beats
+
+for beat in filebeat metricbeat; do
+  pacote="${beat}-9.5.3-amd64.deb"
+  base="https://artifacts.elastic.co/downloads/beats/${beat}"
+  curl -fSLO "${base}/${pacote}" &&
+  curl -fSLO "${base}/${pacote}.sha512" &&
+  sha512sum -c "${pacote}.sha512" || exit 1
+done
+
+dpkg -i filebeat-9.5.3-amd64.deb metricbeat-9.5.3-amd64.deb
+systemctl stop filebeat metricbeat
 ```
 
-2. **Instale o Metricbeat:**
-
-   ```bash
-   curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb
-   sudo dpkg -i metricbeat-8.15.1-amd64.deb
-   ```
-
- ```bash
-   wget https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-8.15.1-amd64.deb
-   sudo dpkg -i metricbeat-8.15.1-amd64.deb
-   ```
-
-## 6.2.3 Configuração dos Beats
-
-1. **Crie e configure o Keystore para o Filebeat:**
-
-   ```bash
-   sudo filebeat keystore create
-   sudo filebeat keystore add ES_PASSWORD
-   ```
-
-2. **Crie e configure o Keystore para o Metricbeat:**
-
-   ```bash
-   sudo metricbeat keystore create
-   sudo metricbeat keystore add ES_PASSWORD
-   ```
-
-3. **Configure o Filebeat para coletar logs do sistema e logs do Tomcat:**
-
-   - Habilite o módulo system:
+Os pacotes DEB criam os serviços dos Beats. Elasticsearch e Kibana continuam executando a partir das instalações `.tar.gz` dos capítulos anteriores.
+
+### 6.2.3 Preparando certificados e credenciais
+
+Copie **somente os certificados públicos das CAs** para os diretórios dos coletores:
+
+```bash
+for beat in filebeat metricbeat; do
+  install -d -m 0755 "/etc/${beat}/certs"
+  install -m 0644 /opt/elastic/elastic-instancia1/config/certs/http_ca.crt \
+    "/etc/${beat}/certs/elasticsearch-ca.crt"
+  install -m 0644 /opt/elastic/kibana/config/ca/ca.crt \
+    "/etc/${beat}/certs/kibana-ca.crt"
+done
+```
 
-     ```bash
-     sudo filebeat modules enable system
-     ```
-   - Habilite a coleta do módulo conforme exemplo aaixo: 
-     ```yaml
-     vi /etc/filebeat/modules.d/system.yml
-     - module: system
-     # Syslog
-       syslog:
-         enabled: true
-       auth:
-         enabled: true
-     ```
+Crie os keystores e adicione a senha do usuário `elastic` do Elasticsearch em cada um:
 
-   - Baixe um arquivo de log do Tomcat para teste:
+```bash
+filebeat keystore create
+filebeat keystore add ES_PASSWORD
+
+metricbeat keystore create
+metricbeat keystore add ES_PASSWORD
+```
 
-     ```bash
-     wget https://raw.githubusercontent.com/tornis/esstackenterprise/master/cap04-ingestao/tomcat.log
-     ```
+Se o keystore já existir, preserve-o e use apenas `keystore add ES_PASSWORD` para incluir ou atualizar a entrada. Execute esses comandos como `root`, o mesmo usuário dos serviços instalados pelos pacotes.
 
-   - Configure o Filebeat para ler o log do Tomcat com suporte a multiline:
+Usaremos `${ES_PASSWORD}` nos arquivos YAML. Esse nome é uma referência ao segredo armazenado, não um texto a substituir pela senha.
+
+> O usuário `elastic` será usado para simplificar o laboratório. Em produção, separe as permissões de preparação dos recursos das permissões de publicação e utilize credenciais restritas.
 
-     Edite `/etc/filebeat/filebeat.yml`:
+### 6.2.4 Configurando o Filebeat
 
-     ```yaml
-     filebeat.inputs:
-     - type: filestream
-       paths:
-         - /tmp/tomcat.log
-       multiline.pattern: '^[[:space:]]+(at|\.{3})[[:space:]]+\b|^Caused by:'
-       multiline.negate: false
-       multiline.match: after
+Habilite o módulo de sistema:
 
-     setup.kibana:
-       host: "https://localhost:5601"
-       ssl.verification_mode: "none"
-     
-     output.elasticsearch:
-       hosts: ["localhost:9200","localhost:9201","localhost:9202"]
-       preset: balanced
-       protocol: "https"
-       username: "elastic"
-       password: "${ES_PASSWORD}"
-       ssl.verification_mode: "none"
-     ```
+```bash
+filebeat modules enable system
+```
 
-4. **Configure o Metricbeat para coletar métricas do sistema:**
+Edite `/etc/filebeat/modules.d/system.yml`:
+
+```yaml
+- module: system
+  syslog:
+    enabled: true
+    var.use_journald: true
+  auth:
+    enabled: true
+    var.use_journald: true
+```
+
+Neste Ubuntu, utilizaremos o journal do systemd. Verifique sua leitura com `journalctl -n 10 --no-pager`. Isso evita depender da existência de `/var/log/syslog` e `/var/log/auth.log`. [Módulo System do Filebeat](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-module-system).
+
+Prepare o arquivo de exemplo do Tomcat:
+
+```bash
+install -d -m 0755 /opt/elastic/datasets
+curl -fSL \
+  https://raw.githubusercontent.com/tornis/esstackenterprise/master/cap04-ingestao/tomcat.log \
+  -o /opt/elastic/datasets/tomcat.log
+chmod 0644 /opt/elastic/datasets/tomcat.log
+head -n 8 /opt/elastic/datasets/tomcat.log
+```
+
+Não é necessário instalar Tomcat: vamos ler um arquivo de log já existente.
+
+Faça um backup e edite a configuração principal:
+
+```bash
+cp -n /etc/filebeat/filebeat.yml /etc/filebeat/filebeat.yml.aula06.bak
+vi /etc/filebeat/filebeat.yml
+```
+
+Utilize o conteúdo abaixo. Substitua a configuração principal, evitando dois blocos `output.elasticsearch` no mesmo arquivo:
+
+```yaml
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+filebeat.inputs:
+  - type: filestream
+    id: aula06-tomcat
+    enabled: true
+    paths:
+      - /opt/elastic/datasets/tomcat.log
+    tags: ["aula06", "tomcat"]
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4} '
+          negate: true
+          match: after
+
+processors:
+  - add_host_metadata: ~
+
+setup.kibana:
+  host: "https://localhost:5601"
+  username: "elastic"
+  password: "${ES_PASSWORD}"
+  ssl.certificate_authorities: ["/etc/filebeat/certs/kibana-ca.crt"]
+
+output.elasticsearch:
+  hosts: ["https://localhost:9200", "https://localhost:9201", "https://localhost:9203"]
+  username: "elastic"
+  password: "${ES_PASSWORD}"
+  ssl.certificate_authorities: ["/etc/filebeat/certs/elasticsearch-ca.crt"]
+```
+
+O parser `multiline` reconhece o início de cada registro pela data e agrega as linhas seguintes, incluindo stack traces. Essa expressão foi escolhida para o formato do arquivo do laboratório; outros logs exigem outro padrão.
 
-   - Habilite o módulo system:
+O `id` identifica a entrada. Preserve-o durante o exercício, assim como o estado do Filebeat em `/var/lib/filebeat`, para evitar releituras involuntárias. O arquivo de exemplo tem mais de 1 KB, atendendo também ao tamanho padrão de fingerprint do `filestream`. [Entrada filestream](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-filestream).
 
-     ```bash
-     sudo metricbeat modules enable system
-     ```
+### 6.2.5 Configurando o Metricbeat
 
-   - Atualize a configuração em `/etc/metricbeat/metricbeat.yml`:
+```bash
+metricbeat modules enable system
+cp -n /etc/metricbeat/metricbeat.yml /etc/metricbeat/metricbeat.yml.aula06.bak
+vi /etc/metricbeat/metricbeat.yml
+```
+
+Utilize:
 
-     ```yaml
-     setup.kibana:
-       host: "https://localhost:5601"
-       ssl.verification_mode: "none"
+```yaml
+metricbeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
 
-     output.elasticsearch:
-       hosts: ["localhost:9200","localhost:9201","localhost:9202"]
-       preset: balanced
-       protocol: "https"
-       username: "elastic"
-       password: "${ES_PASSWORD}"
-       ssl.verification_mode: "none"
-     ```
+processors:
+  - add_host_metadata: ~
 
-## 6.2.3 Testando e Executando
+setup.kibana:
+  host: "https://localhost:5601"
+  username: "elastic"
+  password: "${ES_PASSWORD}"
+  ssl.certificate_authorities: ["/etc/metricbeat/certs/kibana-ca.crt"]
 
-1. **Teste as configurações e a conectividade:**
+output.elasticsearch:
+  hosts: ["https://localhost:9200", "https://localhost:9201", "https://localhost:9203"]
+  username: "elastic"
+  password: "${ES_PASSWORD}"
+  ssl.certificate_authorities: ["/etc/metricbeat/certs/elasticsearch-ca.crt"]
+```
 
-   - Filebeat:
+Edite `/etc/metricbeat/modules.d/system.yml` com:
 
-     ```bash
-     sudo filebeat test config
-     sudo filebeat test output
-     ```
+```yaml
+- module: system
+  period: 10s
+  metricsets:
+    - cpu
+    - load
+    - memory
+    - network
+    - process_summary
+    - filesystem
+    - fsstat
+    - uptime
+```
 
-   - Metricbeat:
+Cada `metricset` seleciona uma família de métricas. O intervalo de 10 segundos permite acompanhar alterações durante a aula.
 
-     ```bash
-     sudo metricbeat test config
-     sudo metricbeat test modules
-     sudo metricbeat test output
-     ```
+### 6.2.6 Validando e iniciando a coleta
 
-2. **Execute o setup inicial para carregar dashboards Kibana, index templates e ingest pipelines:**
+Teste sintaxe e conexão antes de iniciar os serviços:
 
-   - Filebeat:
+```bash
+filebeat test config -e
+filebeat test output -e
+metricbeat test config -e
+metricbeat test output -e
+metricbeat test modules system
+```
 
-     ```bash
-     sudo filebeat setup
-     ```
+Prossiga quando os testes passarem. Prepare os templates, dashboards e pipelines:
 
-   - Metricbeat:
+```bash
+filebeat setup -e
+filebeat setup --pipelines --modules system --force-enable-module-filesets -e
+metricbeat setup -e
 
-     ```bash
-     sudo metricbeat setup
-     ```
+systemctl enable --now filebeat metricbeat
+systemctl status filebeat metricbeat --no-pager
+logger -t aula06 "Teste de ingestao do treinamento Elastic Stack"
+```
 
-3. **Inicie os serviços:**
+O `setup` prepara recursos; a coleta contínua ocorre quando os serviços estão em execução. A carga explícita dos pipelines do módulo permite verificar essa etapa separadamente. [Carga de pipelines do Filebeat](https://www.elastic.co/docs/reference/beats/filebeat/load-ingest-pipelines).
 
-   ```bash
-   sudo systemctl start filebeat
-   sudo systemctl start metricbeat
-   ```
+Para acompanhar falhas:
 
-Após completar esses passos, você terá o Filebeat configurado para coletar logs do sistema e do Tomcat, utilizando o recurso de multiline para logs do Tomcat, e o Metricbeat configurado para coletar métricas do sistema. Ambos os serviços estão seguramente configurados para comunicar com o Elasticsearch, usando senhas armazenadas no Keystore.
+```bash
+journalctl -u filebeat -u metricbeat -n 80 --no-pager
+```
 
+### 6.2.7 Conferindo no Kibana
 
-## 6.3 - Laboratório 2 - Instalando e Configurando o Elastic Agent e o Fleet Server
+Abra **Discover** e selecione os data views `filebeat-*` e `metricbeat-*`. Se necessário, crie-os em **Data Views**, usando `@timestamp` como campo de tempo.
 
-Neste laboratório, você aprenderá a instalar e configurar o Elastic Agent e o Fleet Server no Linux Ubuntu. O Elastic Agent é uma ferramenta unificada para coleta de dados que pode ser gerenciada centralmente pelo Kibana usando o Fleet. Vamos configurar o Elastic Agent para coletar logs e métricas do sistema. Para isso siga os passos abaixo: 
+| Verificação | Como conferir |
+|---|---|
+| Log de teste do Linux | Pesquise `message : "Teste de ingestao"` em `filebeat-*` |
+| Registros do Tomcat | Pesquise `tags : "tomcat"` e expanda `message` |
+| Métricas do sistema | Pesquise `event.module : "system"` em `metricbeat-*` |
+| Dados estruturados | Compare os campos do módulo System com o `message` bruto do Tomcat |
+| Visualização pronta | Abra um dashboard de sistema carregado pelo Metricbeat |
 
-1. **Configurando o Fleet Server**
+Comece com **Last 15 minutes** e atualize a busca. No input do Tomcat, ainda não interpretamos a data dentro de `message`: `@timestamp` representa o momento da coleta. Juntar linhas com `multiline` não equivale a extrair campos nem a interpretar a data do log.
 
-Inicialmente acesse o menu e vá para o Menu>Stack Management>Fleet.
+**Exercício:** localize um stack trace do Tomcat e confirme que ele está dentro de um único documento. Depois, identifique uma métrica de memória e seu valor.
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/1.png" alt="drawing" width="200"/>
+## 6.3 - Laboratório 2: Elastic Agent e Fleet Server
 
-Agora clique em no botão **Add Fleet Server** 
+Vamos administrar a coleta pela interface do Kibana. Nesta prática, instalaremos **um Elastic Agent na mesma VM**, com Fleet Server e a integração System na mesma política.
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/2.png" alt="drawing" width="600"/>
+```mermaid
+flowchart LR
+    K["Kibana / Fleet"] -->|"Gerencia políticas"| E["Elasticsearch"]
+    F["Fleet Server :8220"] <-->|"Políticas e estado"| E
+    A["Elastic Agent"] <-->|"Gerenciamento"| F
+    A -->|"Logs e métricas"| E
+```
 
-Preencha os campos conforme modelo abaixo. Não esqueça que o endereço ip deve estar acessível pelos agentes e com o https no endereço ok? 
+Fleet Server gerencia os agentes; os eventos coletados seguem para o output configurado. Neste laboratório, o output é o Elasticsearch.
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/3.png" alt="drawing" width="600"/>
+### 6.3.1 Preparando a transição
 
-Após definido o endereço ip, o Fleet irá instalar a Policy conforme figura abaixo: 
+Pare os Beats antes de habilitar a integração System no Agent, para não coletar os mesmos dados duas vezes:
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/4.png" alt="drawing" width="600"/>
+```bash
+systemctl disable --now filebeat metricbeat
+```
 
-Agora ele fornece um passo a passo de como instar o Elastic Agent para que o o Fleet Server fique disponível. Siga os passo abaixo: 
+Os dados já indexados continuam disponíveis. A parada afeta apenas a coleta por esses serviços.
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/5.png" alt="drawing" width="600"/>
+Confira também:
 
-Durante a instalação o Elastic Agent irá perguntar se ele será um serviço do Linux e nesse caso digite "Y" para conforme que Sim: 
+| Pré-requisito | Aplicação no laboratório |
+|---|---|
+| Elasticsearch e Kibana funcionando | Mesma versão `9.5.3` |
+| Saída HTTPS para a internet | Kibana acessa `epr.elastic.co`; o host acessa `artifacts.elastic.co` |
+| Porta 8220 disponível | Será utilizada pelo Fleet Server |
+| Memória livre | A VM já executa três nós Elasticsearch e Kibana |
+| Uma instalação do Agent por host | O próprio Agent hospedará Fleet Server e coletará System |
 
-Após instalação o Elastic Agent irá estabelecer a conexão com o Elasticsearch e validar as configurações. A tela abaixo deverá ser apresentada confirmado que o Elatic Agent e o Fleet Server está configurado e funcional: 
+No `kibana.yml`, verifique se existem chaves persistentes de criptografia. Para gerar valores, execute como `root`:
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/6.png" alt="drawing" width="600"/>
+```bash
+sudo -u elastic /opt/elastic/kibana/bin/kibana-encryption-keys generate
+```
 
-Após feito a confirmação podemos voltar a tela do Fleet no qual podemos constatar que o Elastic Agent está ativo e configurado com a policy Fleet Server. 
+Se ainda não estiverem configuradas, adicione ao `/opt/elastic/kibana/config/kibana.yml` as linhas geradas para `xpack.encryptedSavedObjects.encryptionKey`, `xpack.security.encryptionKey` e `xpack.reporting.encryptionKey`. Preserve os valores já existentes e não duplique as entradas.
 
-<img src="https://github.com/tornis/elasticstacktotal/blob/images/7.png" alt="drawing" width="800"/>
+A chave de encrypted saved objects é necessária para os recursos que armazenam segredos criptografados; as demais mantêm estáveis a criptografia das sessões e dos relatórios. Se alterar o arquivo, reinicie o Kibana pelo procedimento do capítulo 2 e aguarde seu retorno antes de abrir Fleet.
 
+### 6.3.2 Preparando TLS para o Fleet Server
 
-## 6.4 - Logstash - Indexando Banco de Dados
+Este exercício usa `https://localhost:8220`: o Agent e o Fleet Server estão na mesma VM. Vamos emitir um certificado específico para esse serviço, assinado pela CA criada no laboratório do Kibana.
 
-Neste tópico, vamos explorar como indexar dados de um banco de dados SQLite no Elasticsearch usando o Logstash. Vamos seguir um passo a passo para preparar o ambiente, configurar o Logstash e finalmente indexar os dados.
+Como `root`:
 
-## 6.4.1 Preparação do Ambiente
+```bash
+install -d -m 0700 /opt/elastic/fleet/certs
 
-1. **Instalação do Logstash e SQLite:**
+/opt/elastic/elastic-instancia1/bin/elasticsearch-certutil cert \
+  --ca-cert /opt/elastic/kibana/config/ca/ca.crt \
+  --ca-key /opt/elastic/kibana/config/ca/ca.key \
+  --name fleet-server \
+  --dns localhost \
+  --ip 127.0.0.1 \
+  --days 365 \
+  --pem \
+  --out /opt/elastic/fleet/certs/fleet-server.zip
 
-   Como root, instale o SQLite no Ubuntu:
+unzip /opt/elastic/fleet/certs/fleet-server.zip -d /opt/elastic/fleet/certs
 
-   ```bash
-   sudo apt-get update
-   sudo apt-get install sqlite3
-   ```
-   Como usuário elastic no Ubuntu: 
-   ```bash
-   su - elastic
-   bash
-   cd /opt/elastic
-   wget https://artifacts.elastic.co/downloads/logstash/logstash-8.15.1-linux-x86_64.tar.gz 
-   tar zxfv logstash-8.15.1-linux-x86_64.tar.gz 
-   cd logstash-8.15.1
-   ```
+install -m 0644 /opt/elastic/kibana/config/ca/ca.crt \
+  /opt/elastic/fleet/certs/fleet-ca.crt
+install -m 0644 /opt/elastic/elastic-instancia1/config/certs/http_ca.crt \
+  /opt/elastic/fleet/certs/elasticsearch-ca.crt
+chmod 0600 /opt/elastic/fleet/certs/fleet-server/fleet-server.key
+```
 
-2. **Criação da Pasta Datasets:**
+Se o instrutor guarda a chave privada da CA fora da VM, solicite a emissão do certificado com esses nomes. A chave da CA não deve ser distribuída aos agentes.
 
-   Mude para o usuário `elastic` e crie a pasta `datasets` em `/opt/elastic`:
+**Para agentes em outras máquinas:** utilize um DNS ou IP alcançável por eles na URL do Fleet Server e inclua esse endereço no SAN do certificado. Os endereços do output Elasticsearch também precisam ser alcançáveis e corresponder aos certificados. `localhost` em outro servidor aponta para aquele servidor, não para a VM do treinamento.
 
-   ```bash
-   sudo -u elastic mkdir -p /opt/elastic/datasets
-   ```
+### 6.3.3 Configurando o Fleet no Kibana
 
-3. **Download do Banco de Dados de Exemplo:**
+1. Localize **Fleet** pela busca global do Kibana.
+2. Em **Settings → Outputs**, edite o output Elasticsearch utilizado pela política. Para esta VM, configure os hosts `https://localhost:9200`, `https://localhost:9201` e `https://localhost:9203`.
+3. Na configuração YAML avançada desse output, informe a CA:
 
-   Baixe o banco de dados SQLite de exemplo para a pasta `/opt/elastic/datasets`:
+```yaml
+ssl.certificate_authorities: ["/opt/elastic/fleet/certs/elasticsearch-ca.crt"]
+```
 
-   ```bash
-   sudo -u elastic wget -P /opt/elastic/datasets https://raw.githubusercontent.com/tornis/esstackenterprise/master/datasets/chinook.db
-   ```
+O caminho precisa existir no host do Agent. Se posteriormente utilizar agentes remotos, distribua apenas o certificado público da CA ou informe seu conteúdo PEM no output. [TLS para Fleet Server e outputs](https://www.elastic.co/docs/reference/fleet/secure-connections).
 
-4. **Download do Driver JDBC do SQLite:**
+4. Em **Add Fleet Server**, crie ou selecione uma política com a integração **Fleet Server**.
+5. Configure a URL `https://localhost:8220` para este laboratório e selecione a opção de configuração com certificados próprios.
+6. Gere um **service token** para o Fleet Server e anote o **ID da política** apresentado no comando de instalação.
 
-   Baixe o driver JDBC do SQLite para a pasta `/opt/elastic/datasets`:
+O service token autoriza Fleet Server a se conectar ao Elasticsearch. Ele é diferente do enrollment token usado para cadastrar outros Elastic Agents.
 
-   ```bash
-   sudo -u elastic wget -P /opt/elastic/datasets https://github.com/tornis/esstackenterprise/raw/master/datasets/sqlite-jdbc-3.7.2.jar
-   ```
+### 6.3.4 Instalando o Agent com Fleet Server
 
-5. **Download e Descompactação do Logstash:**
+Como `root`, baixe e confira o pacote:
 
-   Baixe e descompacte o Logstash:
+```bash
+mkdir -p /tmp/aula06-agent
+cd /tmp/aula06-agent
+curl -fSLO https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-9.5.3-linux-x86_64.tar.gz
+curl -fSLO https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-9.5.3-linux-x86_64.tar.gz.sha512
+sha512sum -c elastic-agent-9.5.3-linux-x86_64.tar.gz.sha512
+```
 
-   ```bash
-   sudo -u elastic wget -P /opt/elastic https://artifacts.elastic.co/downloads/logstash/logstash-8.12.1-linux-x86_64.tar.gz
-   cd /opt/elastic
-   sudo -u elastic tar -xzf logstash-8.12.1-linux-x86_64.tar.gz
-   cd logstash-8.12.1 
-   ```
+Após o checksum indicar `OK`:
 
-## 6.4.2 Configuração do Logstash
+```bash
+tar -xzf elastic-agent-9.5.3-linux-x86_64.tar.gz
+cd elastic-agent-9.5.3-linux-x86_64
 
-Após preparar o ambiente, vamos configurar o pipeline do Logstash para indexar os dados no Elasticsearch.
+read -r -p "ID da politica Fleet Server: " FLEET_POLICY_ID
+read -r -s -p "Service token do Fleet Server: " FLEET_SERVICE_TOKEN
+printf '\n'
 
-1. **Criação do Arquivo de Configuração:**
+./elastic-agent install --install-servers \
+  --url=https://localhost:8220 \
+  --fleet-server-es=https://localhost:9200 \
+  --fleet-server-service-token="${FLEET_SERVICE_TOKEN}" \
+  --fleet-server-policy="${FLEET_POLICY_ID}" \
+  --fleet-server-es-ca=/opt/elastic/fleet/certs/elasticsearch-ca.crt \
+  --certificate-authorities=/opt/elastic/fleet/certs/fleet-ca.crt \
+  --fleet-server-cert=/opt/elastic/fleet/certs/fleet-server/fleet-server.crt \
+  --fleet-server-cert-key=/opt/elastic/fleet/certs/fleet-server/fleet-server.key \
+  --fleet-server-port=8220
 
-   Crie o arquivo `config/database.conf` no diretório do Logstash com o seguinte conteúdo:
+unset FLEET_SERVICE_TOKEN FLEET_POLICY_ID
+```
 
-   ```bash
-   sudo -u elastic vi config/database.conf
-   ```
+Confirme a instalação como serviço quando solicitado. O parâmetro `--install-servers` seleciona a distribuição de componentes que inclui Fleet Server no Elastic Agent 9.x. [Opções de instalação do Elastic Agent](https://www.elastic.co/docs/reference/fleet/install-elastic-agents).
 
-   ```conf
-   input {
-           jdbc {
-                   jdbc_driver_library => "/opt/elastic/datasets/sqlite-jdbc-3.7.2.jar"
-                   jdbc_driver_class => "org.sqlite.JDBC"
-                   jdbc_connection_string => "jdbc:sqlite:/opt/elastic/datasets/chinook.db"
-                   jdbc_user => ""
-                   schedule => "* * * * *"
-                   tracking_column => "invoicedate"
-                   tracking_column_type => "timestamp"
-                   use_column_value => true
-                   statement => "SELECT * from Customer c JOIN Invoice i on i.CustomerId = c.CustomerId WHERE i.InvoiceDate > :sql_last_value ORDER BY i.InvoiceDate ASC limit 5"
-           }
-   }
+Confira:
 
-   filter {
-           date {
-                   match => [ "invoicedate", "yyyy-MM-dd HH:mm:ss" ]
-           }
-   }
+```bash
+elastic-agent status
+systemctl status elastic-agent --no-pager
+curl --cacert /opt/elastic/fleet/certs/fleet-ca.crt \
+  https://localhost:8220/api/status
+```
 
-   output {
-           elasticsearch {
-                   hosts => ["https://localhost:9200","localhost:9201","https://localhost:9202"]
-                   ssl_enabled => true
-                   ssl_verification_mode => "none"
-                   index => "chinook-%{+YYYY.MM.dd}"
-                   user => "elastic"
-                   password => "123456"
-           }
-   }
-   ```
+Em **Fleet → Agents**, aguarde o estado **Healthy**. Se houver falha, consulte:
 
-   **Explicação:**
+```bash
+journalctl -u elastic-agent -n 80 --no-pager
+```
 
-   - **input/jdbc**: Define a configuração para coletar dados do banco SQLite usando JDBC.
-     - `jdbc_driver_library`: Caminho para o driver JDBC do SQLite.
-     - `jdbc_driver_class`: Classe do driver JDBC.
-     - `jdbc_connection_string`: String de conexão com o banco de dados.
-     - `jdbc_user`: Nome do usuário para conexão (vazio para SQLite).
-     - `schedule`: Cronograma para executar a consulta.
-     - `tracking_column`: Coluna usada para rastrear as últimas alterações.
-     - `statement`: Consulta SQL para coletar dados.
-   
-   - **filter/date**: Configura o filtro para analisar o campo de data.
+### 6.3.5 Adicionando a integração System
 
-   - **output/elasticsearch**: Define como os dados serão enviados para o Elasticsearch.
-     - `hosts`: Endereços dos nós do Elasticsearch.
-     - `ssl_enabled` e `ssl_verification_mode`: Configurações para o uso de SSL.
-     - `index`: Padrão de nomeação do índice no Elasticsearch.
-     - `user` e `password`: Credenciais para o Elasticsearch.
+1. Abra **Integrations**, procure **System** e selecione **Add System**.
+2. Habilite as métricas do sistema e a coleta de logs desejada. No Ubuntu do laboratório, selecione a leitura via journald para syslog e autenticação, conforme as opções da integração.
+3. Use o namespace `aula06` e adicione a integração à **mesma política** do Agent que executa Fleet Server.
+4. Salve e aguarde o Agent aplicar a revisão da política.
+5. Gere um evento com `logger -t aula06 "Teste de coleta pelo Elastic Agent"`.
+6. Abra Discover e confira os data streams de logs e métricas. Utilize os data views `logs-*` e `metrics-*`, criando-os com `@timestamp` se necessário.
 
-Para ajustar o Logstash para carregar a configuração específica do arquivo `database.conf`, precisamos editar o arquivo `pipelines.yml`, que gerencia múltiplos pipelines dentro do Logstash. Veja como proceder:
+Uma consulta KQL útil é:
 
-## 6.4.3 Ajuste do Arquivo `pipelines.yml`
+```text
+data_stream.namespace : "aula06"
+```
 
-1. **Editar o Arquivo `pipelines.yml`:**
+Os nomes seguem a estrutura `<tipo>-<dataset>-<namespace>`, como `logs-system.syslog-aula06` e `metrics-system.cpu-aula06`. O namespace diferencia este conjunto de dados; ele não é um controle de acesso por si só.
 
-   No diretório de instalação do Logstash, edite ou crie o arquivo `pipelines.yml`. Especifique o caminho do arquivo de configuração `database.conf`:
+**Exercício:** altere o intervalo de coleta de métricas na integração. Acompanhe a nova revisão da política em Fleet e observe o intervalo entre documentos no Discover.
 
-   ```bash
-   cd /opt/elastic/logstash-8.12.1
-   sudo -u elastic vi config/pipelines.yml
-   ```
+## 6.4 - Laboratório 3: Logstash — indexando um banco com JDBC
 
-   ```yaml
-   - pipeline.id: chinook_pipeline
-     path.config: "/opt/elastic/logstash-8.12.1/config/database.conf"
-   ```
+Vamos consultar o banco SQLite **Chinook**, relacionar clientes e faturas e enviar cada fatura como um documento. A conexão JDBC será executada pelo Logstash; o SQLite não precisa de um serviço de banco em execução.
 
-   Aqui, `pipeline.id` é um identificador único para o pipeline, e `path.config` aponta para o arquivo de configuração que acabamos de criar.
+```mermaid
+flowchart LR
+    C["Chinook<br/>Customer + Invoice"] -->|"SELECT por JDBC"| L["Logstash<br/>Converte data e valores"]
+    L -->|"_id = invoice_id"| E["aula06-chinook"]
+    L -.-> S["Cursor persistente<br/>Último InvoiceId lido"]
+```
 
-## 6.4.4 Iniciando o Logstash
+### 6.4.1 Preparando Logstash e o dataset
 
-Após configurar o arquivo `pipelines.yml`, podemos iniciar o Logstash para processar os dados conforme definido.
+Como `root`:
 
-1. **Iniciar o Logstash:**
+```bash
+apt-get update
+apt-get install -y sqlite3
+install -d -o elastic -g elastic -m 0755 /opt/elastic/datasets
+```
 
-   Navegue até o diretório do Logstash e execute o seguinte comando para iniciar o processo de ingestão:
+Se a VM estiver com pouca memória livre, pause o Agent durante a prática de JDBC:
 
-   ```bash
-   sudo -u elastic /opt/elastic/logstash-8.12.1/bin/logstash
-   ```
+```bash
+systemctl stop elastic-agent
+```
 
-   Esse comando inicia o Logstash e carrega a configuração especificada, iniciando a coleta de dados do banco de dados SQLite e indexando-os no Elasticsearch.
+Passe para o usuário Linux `elastic` e mantenha-o até o fim desta seção:
 
-Ao executar esses passos, o Logstash irá periodicamente consultar o banco de dados SQLite conforme definido na consulta SQL em `database.conf`, e indexar os resultados no Elasticsearch. Você pode verificar o sucesso da operação observando os logs do Logstash e também verificando se os dados aparecem no índice especificado no Elasticsearch.
+```bash
+su - elastic
+cd /opt/elastic
 
-## 6.5 - Utilizando o Ingest Pipelines
+curl -fSLO https://artifacts.elastic.co/downloads/logstash/logstash-9.5.3-linux-x86_64.tar.gz
+curl -fSLO https://artifacts.elastic.co/downloads/logstash/logstash-9.5.3-linux-x86_64.tar.gz.sha512
+sha512sum -c logstash-9.5.3-linux-x86_64.tar.gz.sha512
+```
 
-Nesta seção, exploraremos uma outra abordagem de ingestão e tratamento de dados: os Ingest Pipelines. Uma distinção importante dos Ingest Pipelines em relação ao Logstash e aos Beats é que eles não buscam ativamente os dados para tratamento; em vez disso, os Ingest Pipelines recebem e processam as informações diretamente.
+Após o checksum indicar `OK`:
 
-Esta técnica oferece uma maneira eficiente de realizar transformações e preparações nos dados antes de serem indexados no Elasticsearch. Ao compreender e utilizar os Ingest Pipelines, podemos otimizar o fluxo de dados e garantir que estejam prontos para serem consultados e analisados de forma eficaz.
+```bash
+tar -xzf logstash-9.5.3-linux-x86_64.tar.gz
+cd /opt/elastic/datasets
 
-## 6.5.1 Criando e gerindo pipelines
+curl -fSL https://raw.githubusercontent.com/tornis/esstackenterprise/master/datasets/chinook.db \
+  -o chinook.db
 
-No Kibana, abra o menu principal e clique em Stack Management > Ingest Pipelines. Para criar um pipeline, clique em Create Pipeline > New Pipeline. Também é possível usar as APIs de ingestão no Dev Tools para criar e gerenciar pipelines. Sempre importante lembrar que os processors definidos são executados sequencialmente na ordem especificada.
+curl -fSL https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.50.3.0/sqlite-jdbc-3.50.3.0.jar \
+  -o sqlite-jdbc-3.50.3.0.jar
 
-![image](https://github.com/tornis/elasticstacktotal/assets/92164533/fdf63d6a-febd-4d3f-9c7c-490f4556c2f1)
+sqlite3 chinook.db '.tables'
+sqlite3 chinook.db 'SELECT COUNT(*), MIN(InvoiceDate), MAX(InvoiceDate) FROM Invoice;'
+```
 
-Antes de usar um pipeline em produção, é recomendado que você teste ele utilizando documentos de amostra. Ao criar ou editar um pipeline no Kibana, clique em "Add documents". Na aba Documents, forneça documentos de amostra e clique em "Run the pipeline".
-Da mesma forma, o Dev Tools também permite testar pipelines usando a API de simulação de pipeline. Você pode especificar um pipeline configurado no caminho da solicitação.
+O dataset original contém **412 faturas**, entre **2009 e 2013**. O driver JDBC possui versionamento próprio: não precisa ter a mesma versão do Elastic Stack. Utilizaremos o [SQLite JDBC 3.50.3.0](https://github.com/xerial/sqlite-jdbc/releases/tag/3.50.3.0).
 
-## 6.6 - Laboratório 3 - Criando um Ingest Pipeline
+O pacote do Logstash inclui um JDK. Não é necessário instalar outro Java para esta prática.
 
+### 6.4.2 Preparando mapping, CA e keystore
 
-```json
-PUT _ingest/pipeline/meu_pipeline
-{
-    "processors": [
-      {
-        "set": {
-          "field": "idade",
-          "value": "40"
-        }
-      },
-      {
-        "dissect": {
-          "field": "classificacao",
-          "pattern": "%{fornecedor_status} %{fornecedor_negativado} %{fornecedor_ativo_receita}"
-        }
-      },
-      {
-        "html_strip": {
-          "field": "descricao_fornecedor"
-        }
-      }
-    ]
-}
+No Console do Kibana, crie uma vez o índice do laboratório:
 
-   ```
-## 6.6.1 Utilizando o pipeline para ingestão
-
-- **Para cada documento**:
-
-```json
-POST fornecedor/_doc/3?pipeline=meu_pipeline
-{
-    "codigo": 124,
-    "nome_fornecedor": "GOL Linhas Aereas",
-    "cnpj": "12222334000102",
-    "endereco": "Rua tal e etc",
-    "bairro": "Fulano",
-    "cidade": "Caxias",
-    "uf": "RJ",
-    "classificacao": "sim não ativo",
-    "descricao_fornecedor": "<br>teste de remoçao html</br>"
-    
-}
-   ```
-- **Para o índice**:
-
-```json
-PUT fornecedor_teste
+```http
+PUT /aula06-chinook
 {
   "settings": {
-    "default_pipeline": "meu_pipeline"
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "properties": {
+      "@timestamp": { "type": "date" },
+      "invoice_id": { "type": "long" },
+      "customer_id": { "type": "long" },
+      "customer_name": { "type": "text" },
+      "billing_country": { "type": "keyword" },
+      "total": { "type": "scaled_float", "scaling_factor": 100 }
+    }
   }
 }
-   ```
+```
 
-```json
-POST fornecedor_teste/_doc/1
-{
-    "codigo": 124,
-    "nome_fornecedor": "GOL Linhas Aereas",
-    "cnpj": "12222334000102",
-    "endereco": "Rua tal e etc",
-    "bairro": "Fulano",
-    "cidade": "Caxias",
-    "uf": "RJ",
-    "classificacao": "sim não ativo",
-    "descricao_fornecedor": "<br>teste de remoçao html</br>"
-    
+No terminal, como `elastic`:
+
+```bash
+cd /opt/elastic/logstash-9.5.3
+mkdir -p config/certs data/jdbc
+cp /opt/elastic/elastic-instancia1/config/certs/http_ca.crt config/certs/elasticsearch-ca.crt
+
+./bin/logstash-keystore --path.settings /opt/elastic/logstash-9.5.3/config create
+./bin/logstash-keystore --path.settings /opt/elastic/logstash-9.5.3/config add ES_PASSWORD
+```
+
+Informe a senha do usuário `elastic` do Elasticsearch. Se o keystore já existir, preserve-o e adicione apenas a entrada necessária.
+
+Confira a presença do plugin JDBC:
+
+```bash
+./bin/logstash-plugin list --verbose logstash-integration-jdbc
+```
+
+### 6.4.3 Criando o pipeline JDBC
+
+Edite `/opt/elastic/logstash-9.5.3/config/database.conf`:
+
+```conf
+input {
+  jdbc {
+    jdbc_driver_library => "/opt/elastic/datasets/sqlite-jdbc-3.50.3.0.jar"
+    jdbc_driver_class => "org.sqlite.JDBC"
+    jdbc_connection_string => "jdbc:sqlite:/opt/elastic/datasets/chinook.db"
+    jdbc_user => ""
+    schedule => "* * * * *"
+    use_column_value => true
+    tracking_column => "invoice_id"
+    tracking_column_type => "numeric"
+    last_run_metadata_path => "/opt/elastic/logstash-9.5.3/data/jdbc/chinook.yml"
+    clean_run => false
+    statement => "SELECT i.InvoiceId AS invoice_id,
+                         i.CustomerId AS customer_id,
+                         c.FirstName || ' ' || c.LastName AS customer_name,
+                         CAST(i.InvoiceDate AS TEXT) AS invoice_date,
+                         i.BillingCountry AS billing_country,
+                         i.Total AS total
+                  FROM Invoice i
+                  JOIN Customer c ON c.CustomerId = i.CustomerId
+                  WHERE i.InvoiceId > :sql_last_value
+                  ORDER BY i.InvoiceId ASC"
+  }
 }
-   ```
+
+filter {
+  date {
+    match => ["invoice_date", "yyyy-MM-dd HH:mm:ss"]
+    timezone => "UTC"
+    target => "@timestamp"
+    remove_field => ["invoice_date"]
+  }
+  mutate {
+    convert => { "total" => "float" }
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["https://localhost:9200", "https://localhost:9201", "https://localhost:9203"]
+    user => "elastic"
+    password => "${ES_PASSWORD}"
+    ssl_enabled => true
+    ssl_certificate_authorities => ["/opt/elastic/logstash-9.5.3/config/certs/elasticsearch-ca.crt"]
+    ssl_verification_mode => "full"
+    index => "aula06-chinook"
+    document_id => "%{invoice_id}"
+    data_stream => false
+    ilm_enabled => false
+    manage_template => false
+  }
+}
+```
+
+| Configuração | Papel no laboratório |
+|---|---|
+| `schedule` | Consulta o banco a cada minuto |
+| `sql_last_value` | Valor persistido da consulta anterior; começa em zero para este cursor numérico sem estado prévio |
+| `tracking_column` | Usa `invoice_id` como posição de leitura |
+| `last_run_metadata_path` | Mantém o cursor entre reinicializações |
+| `document_id` | Usa o identificador da fatura como `_id`, evitando criar outro documento para o mesmo ID em uma releitura |
+| `date` | Interpreta a data da fatura; neste exercício, assumimos UTC para o dado sem fuso |
+| `manage_template: false` | Preserva a preparação explícita do mapping feita no Console |
+| `ilm_enabled: false` e `data_stream: false` | Direcionam esta prática para um índice comum, com nome fixo |
+
+Usamos aliases explícitos no SQL para evitar campos ambíguos no `JOIN`. O cursor por ID distingue faturas emitidas na mesma data. Cada input JDBC deve ter seu próprio arquivo de estado. [Plugin JDBC](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-jdbc).
+
+**Limite do modelo incremental:** a consulta encontra novas faturas com ID maior que o último lido. Ela não captura alterações ou exclusões em registros antigos. Para isso, é necessário desenhar outra estratégia, como uma coluna de atualização ou CDC.
+
+A saída valida o certificado e o nome do servidor. As opções TLS utilizadas são as do plugin atual. [Output Elasticsearch do Logstash](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch).
+
+### 6.4.4 Registrando e iniciando o pipeline
+
+No `/opt/elastic/logstash-9.5.3/config/pipelines.yml`, utilize:
+
+```yaml
+- pipeline.id: chinook_pipeline
+  path.config: "/opt/elastic/logstash-9.5.3/config/database.conf"
+  pipeline.workers: 1
+```
+
+Valide a configuração:
+
+```bash
+cd /opt/elastic/logstash-9.5.3
+./bin/logstash --path.settings /opt/elastic/logstash-9.5.3/config --config.test_and_exit
+```
+
+O teste verifica a configuração; a conexão JDBC e a publicação precisam ser confirmadas durante a execução. Se a validação passar, inicie em primeiro plano:
+
+```bash
+LS_JAVA_OPTS="-Xms1g -Xmx1g" ./bin/logstash \
+  --path.settings /opt/elastic/logstash-9.5.3/config
+```
+
+O Logstash lerá o `pipelines.yml`. Aguarde a próxima execução agendada. Mantenha esse terminal aberto e use o Kibana ou outro terminal para as verificações.
+
+### 6.4.5 Validando a ingestão e o cursor
+
+No Console:
+
+```http
+GET /aula06-chinook/_count
+
+GET /aula06-chinook/_doc/1
+
+GET /aula06-chinook/_search
+{
+  "size": 5,
+  "sort": [{ "invoice_id": "asc" }]
+}
+```
+
+Na primeira ingestão completa do dataset original, espere **412 documentos**. Confira `invoice_id`, `customer_name`, `total` e `@timestamp`.
+
+Crie o data view `aula06-chinook` com `@timestamp`. No Discover, selecione um intervalo absoluto que cubra **2009-01-01 a 2014-01-01**. Com o filtro padrão dos últimos 15 minutos, essas faturas não aparecerão.
+
+Em outro terminal, como `elastic`, leia o estado:
+
+```bash
+cat /opt/elastic/logstash-9.5.3/data/jdbc/chinook.yml
+```
+
+Após a leitura completa, o cursor deve corresponder ao maior `InvoiceId`, que é `412` no dataset original. Aguarde outro ciclo e confira se a contagem permanece estável.
+
+**Exercício:** pare o Logstash com `Ctrl+C`, inicie-o novamente e observe a consulta e a contagem. Explique por que preservar o cursor e usar um `_id` estável resolvem problemas diferentes.
+
+Se houver falha de publicação, confira os erros antes de interpretar o cursor como confirmação de entrega: o estado da leitura JDBC não é uma transação com o Elasticsearch. Uma releitura controlada pode exigir restaurar o estado; não apague o arquivo durante a execução.
+
+Ao encerrar a prática, pare o Logstash com `Ctrl+C`. Se tiver pausado o Agent, volte ao terminal `root` e execute `systemctl start elastic-agent`.
+
+## 6.5 - Utilizando Ingest Pipelines
+
+Um pipeline recebe um documento e executa os processors na ordem declarada. Cada processor vê o resultado dos anteriores.
+
+```mermaid
+flowchart LR
+    D["Documento recebido"] --> S["set<br/>Define um campo"]
+    S --> X["dissect<br/>Extrai valores"]
+    X --> H["html_strip<br/>Remove tags"]
+    H --> M["Validação pelo mapping"]
+    M --> I["Documento indexado"]
+```
+
+| Processor | Uso típico |
+|---|---|
+| `set` | Definir um campo fixo ou baseado em outro valor |
+| `rename` / `remove` | Padronizar nomes ou retirar campos |
+| `convert` | Converter valores para outro tipo |
+| `date` | Interpretar datas e preencher um campo de destino |
+| `dissect` | Extrair partes de um texto com delimitadores previsíveis |
+| `grok` | Extrair partes usando padrões de expressão regular |
+| `html_strip` | Remover tags HTML de um texto |
+| `script` | Executar uma transformação com Painless |
+
+No Kibana, localize **Ingest Pipelines** pela busca global. A interface permite criar processors, editar o pipeline e testar documentos. Usaremos o Console para acompanhar a definição completa.
+
+O `_simulate` mostra o processamento sem gravar documentos e sem comprovar que o resultado será aceito pelo mapping do índice. Após a simulação, valide também uma indexação real. [Ingest Pipelines](https://www.elastic.co/docs/manage-data/ingest/transform-enrich/ingest-pipelines).
+
+## 6.6 - Laboratório 4: transformando documentos com Ingest Pipeline
+
+Vamos trabalhar com fornecedores em um índice próprio deste capítulo, preservando os dados dos exercícios de mapping.
+
+### 6.6.1 Criando o pipeline
+
+```http
+PUT /_ingest/pipeline/aula06-fornecedor
+{
+  "description": "Prepara classificacao e descricao de fornecedores",
+  "processors": [
+    {
+      "set": {
+        "field": "origem",
+        "value": "cadastro_fornecedores",
+        "override": false
+      }
+    },
+    {
+      "dissect": {
+        "field": "classificacao",
+        "pattern": "%{fornecedor_status} %{fornecedor_negativado} %{fornecedor_ativo_receita}"
+      }
+    },
+    {
+      "html_strip": {
+        "field": "descricao_fornecedor"
+      }
+    },
+    {
+      "trim": {
+        "field": "descricao_fornecedor"
+      }
+    }
+  ]
+}
+```
+
+O `set` preenche uma origem padrão sem sobrescrever uma origem existente. O `dissect` espera três valores separados por espaço. O `html_strip` retira as tags e o `trim` remove espaços e quebras de linha nas extremidades.
+
+### 6.6.2 Simulando antes de indexar
+
+```http
+POST /_ingest/pipeline/aula06-fornecedor/_simulate
+{
+  "docs": [
+    {
+      "_source": {
+        "codigo": 124,
+        "nome_fornecedor": "GOL Linhas Aereas",
+        "classificacao": "sim nao ativo",
+        "descricao_fornecedor": "<p>Fornecedor de transporte aereo</p>"
+      }
+    }
+  ]
+}
+```
+
+Confira o `_source` da resposta:
+
+| Campo | Resultado esperado |
+|---|---|
+| `origem` | `cadastro_fornecedores` |
+| `fornecedor_status` | `sim` |
+| `fornecedor_negativado` | `nao` |
+| `fornecedor_ativo_receita` | `ativo` |
+| `descricao_fornecedor` | `Fornecedor de transporte aereo` |
+
+O campo original `classificacao` permanece no documento. Os valores extraídos são strings; se o modelo exigir booleanos, será necessário definir a conversão de `sim` e `nao` explicitamente.
+
+Para inspecionar o resultado após cada processor, execute a mesma simulação acrescentando `?verbose=true` à URL.
+
+### 6.6.3 Usando o pipeline em uma requisição
+
+Crie o índice uma vez:
+
+```http
+PUT /aula06-fornecedores
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "properties": {
+      "codigo": { "type": "long" },
+      "nome_fornecedor": { "type": "text" },
+      "cnpj": { "type": "keyword" },
+      "uf": { "type": "keyword" },
+      "classificacao": { "type": "keyword" },
+      "fornecedor_status": { "type": "keyword" },
+      "fornecedor_negativado": { "type": "keyword" },
+      "fornecedor_ativo_receita": { "type": "keyword" },
+      "descricao_fornecedor": { "type": "text" },
+      "origem": { "type": "keyword" }
+    }
+  }
+}
+
+PUT /aula06-fornecedores/_doc/1?pipeline=aula06-fornecedor
+{
+  "codigo": 124,
+  "nome_fornecedor": "GOL Linhas Aereas",
+  "cnpj": "12222334000102",
+  "uf": "RJ",
+  "classificacao": "sim nao ativo",
+  "descricao_fornecedor": "<p>Fornecedor de transporte aereo</p>"
+}
+
+GET /aula06-fornecedores/_doc/1
+```
+
+Confirme que os campos calculados foram persistidos e que o `_source` já contém a descrição transformada. O Ingest Pipeline modifica o documento antes de armazená-lo; isso é diferente do analyzer estudado no capítulo 5, que produz termos para a busca sem substituir o texto original no `_source`.
+
+### 6.6.4 Definindo o pipeline padrão do índice
+
+Configure o mesmo índice para utilizar o pipeline quando a requisição não especificar outro:
+
+```http
+PUT /aula06-fornecedores/_settings
+{
+  "index.default_pipeline": "aula06-fornecedor"
+}
+
+PUT /aula06-fornecedores/_doc/2
+{
+  "codigo": 125,
+  "nome_fornecedor": "Fornecedor Exemplo",
+  "cnpj": "00111222000133",
+  "uf": "SP",
+  "origem": "portal",
+  "classificacao": "sim nao ativo",
+  "descricao_fornecedor": "<p>Cadastro recebido pelo portal</p>"
+}
+
+GET /aula06-fornecedores/_doc/2
+```
+
+Observe que os campos foram extraídos mesmo sem `?pipeline=` na requisição. A origem continua sendo `portal`, pois configuramos `override: false`.
+
+| Forma de aplicação | Comportamento |
+|---|---|
+| Parâmetro `pipeline` na requisição | Seleciona explicitamente um pipeline |
+| `index.default_pipeline` | É usado quando a requisição não escolhe outro pipeline; `pipeline=_none` pode ignorá-lo |
+| `index.final_pipeline` | Quando configurado, executa depois do pipeline da requisição ou do padrão e não é desativado por `pipeline=_none` |
+
+Definir um pipeline padrão não transforma retroativamente os documentos existentes.
+
+### 6.6.5 Observando uma falha de processamento
+
+Simule uma classificação fora do formato esperado:
+
+```http
+POST /_ingest/pipeline/aula06-fornecedor/_simulate
+{
+  "docs": [
+    {
+      "_source": {
+        "classificacao": "incompleto",
+        "descricao_fornecedor": "<p>Documento de teste</p>"
+      }
+    }
+  ]
+}
+```
+
+A resposta deve apresentar falha no `dissect`. O processor precisa dos delimitadores definidos no padrão. Sem tratamento de falhas, uma indexação desse documento com o pipeline será rejeitada.
+
+Podemos usar `on_failure` para registrar o motivo e encaminhar documentos para um fluxo de tratamento. Simplesmente ignorar erros pode ocultar problemas de qualidade dos dados: primeiro identifique qual formato a aplicação realmente envia.
+
+**Desafio:** repita a simulação com a classificação válida e com a descrição ausente. Identifique o processor que falha e discuta se a descrição deveria ser obrigatória ou se esse processor deveria usar `ignore_missing: true`.
+
+### 6.6.6 Aplicando uma transformação a documentos existentes
+
+Vamos acrescentar uma versão de processamento aos documentos já indexados. Crie um pipeline separado, para não repetir desnecessariamente os processors de classificação e HTML:
+
+```http
+PUT /_ingest/pipeline/aula06-marca-versao
+{
+  "processors": [
+    {
+      "set": {
+        "field": "versao_processamento",
+        "value": 1
+      }
+    }
+  ]
+}
+
+PUT /aula06-fornecedores/_mapping
+{
+  "properties": {
+    "versao_processamento": { "type": "integer" }
+  }
+}
+
+POST /aula06-fornecedores/_update_by_query?pipeline=aula06-marca-versao&refresh=true
+{
+  "query": {
+    "bool": {
+      "must_not": [
+        { "exists": { "field": "versao_processamento" } }
+      ]
+    }
+  }
+}
+
+GET /aula06-fornecedores/_search
+{
+  "_source": ["codigo", "nome_fornecedor", "versao_processamento"],
+  "query": { "match_all": {} }
+}
+```
+
+Na primeira execução, espere dois documentos atualizados, sem falhas. Ao repetir, a consulta não deve encontrar documentos sem o campo. O pipeline explícito da requisição substitui o pipeline padrão nessa operação.
+
+O `_update_by_query` reindexa internamente os documentos selecionados no mesmo índice. Confira `updated`, `version_conflicts` e `failures`: a operação não é uma transação com rollback de tudo que já foi atualizado. [API Update by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update-by-query).
+
+## 6.7 - Verificação dos laboratórios
+
+| Sintoma | Primeiro ponto a verificar |
+|---|---|
+| `certificate signed by unknown authority` | CA correta para o serviço e caminho acessível ao processo |
+| Erro de nome/IP no certificado | Endereço da conexão incluído no SAN do certificado |
+| `wrong version number` | Uso de HTTPS contra uma porta que está respondendo HTTP |
+| Resposta `401` | Credencial ou token utilizado |
+| Resposta `403` | Permissões da credencial para a ação |
+| Beat inicia, mas não coleta | Módulo/fileset habilitado, origem existente e logs do serviço |
+| Agent não fica Healthy | Estado dos componentes, política, output e conectividade com Fleet Server |
+| Logstash não relê as faturas | Cursor JDBC persistido e condição `InvoiceId > :sql_last_value` |
+| Documentos existem, mas Discover está vazio | Data view, campo de tempo e intervalo selecionado |
+| Ingest Pipeline rejeita o documento | Resultado do `_simulate` e formato exigido pelo processor |
+
+Ao concluir, você deve conseguir localizar um log, uma métrica e uma fatura, explicar por qual caminho cada um chegou ao Elasticsearch e demonstrar uma transformação de documento antes da indexação.
