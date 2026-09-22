@@ -1,5 +1,3 @@
-Execute as requisições no Console do Kibana. Os exemplos introdutórios usam índices separados dos laboratórios, para que possam ser feitos em sequência. Crie-os uma vez; se já existirem de outra tentativa, confira o mapping antes de continuar.
-
 ## 5.1 - Mapping
 
 O mapping descreve os campos e como são tratados. Podemos defini-lo explicitamente, permitir inferência dinâmica e utilizar runtime fields; essas opções podem coexistir no mesmo índice.
@@ -115,7 +113,35 @@ Analisando o mapeamento do campo criado, observa-se que o dynamic template recon
 
 **Field Data Types:**
 
-Os tipos de dados de campo incluem `text`, `keyword`, `date`, `integer`, `float`, `boolean` e muitos outros.
+Dynamic e explicit mapping descrevem **como o mapeamento é definido**. Já os tipos abaixo definem **como cada campo será tratado**. Escolha o tipo pensando nas buscas, filtros e cálculos que serão feitos.
+
+| Tipo | O que representa e quando usar | Exemplo |
+|---|---|---|
+| `text` | Texto analisado para busca por palavras. Útil para nomes, descrições e mensagens. | `"Entrega realizada com sucesso"` |
+| `keyword` | Valor tratado como um termo, adequado para filtros exatos, ordenação e agregações. | UF `"SP"`, status `"ativo"`, código `"00125"` |
+| `byte` | Inteiro de 8 bits, de −128 a 127. Para pequenas faixas de valores. | Prioridade `3` |
+| `short` | Inteiro de 16 bits, de −32.768 a 32.767. | Quantidade `1500` |
+| `integer` | Inteiro de 32 bits, de −2.147.483.648 a 2.147.483.647. | Idade `35`, porta de rede `65535` |
+| `long` | Inteiro de 64 bits. Para contadores e quantidades que podem ultrapassar a faixa de `integer`. | Total de bytes `5000000000` |
+| `float` | Ponto flutuante de 32 bits, com precisão limitada. | Temperatura `23.5` |
+| `double` | Ponto flutuante de 64 bits, com mais precisão que `float`, mas sem exatidão decimal garantida. | Taxa `0.123456789` |
+| `scaled_float` | Número convertido em inteiro por um fator de escala, com arredondamento. | Preço `19.99` com `scaling_factor: 100` |
+| `date` | Datas e horários; permite intervalos e agregações por calendário. | `"2026-09-22T14:30:00Z"` |
+| `boolean` | Valor lógico para condições de sim/não. | `true`, `false` |
+| `ip` | Endereço IPv4 ou IPv6; permite consultas por rede CIDR. | `"192.0.2.10"` |
+| `geo_point` | Localização geográfica para consultas por distância e mapas. | `{"lat": -23.5505, "lon": -46.6333}` |
+| `object` | Objeto JSON com subcampos. Adequado para uma estrutura como endereço. | `{"cidade": "Recife", "uf": "PE"}` |
+| `nested` | Objetos que precisam manter a associação entre seus campos em uma lista. Exige consultas `nested`. | Itens de pedido, cada um com produto e quantidade |
+| `flattened` | Objeto com muitas chaves variáveis, sem criar um mapping por chave. Valores são pesquisados como keywords. | Rótulos `{"ambiente": "aula", "equipe": "dados"}` |
+
+Referências: [tipos de campo](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/field-data-types), [tipos numéricos](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/number) e [flattened](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/flattened).
+
+**Cuidados na escolha:**
+
+- **Identificador não é necessariamente número:** CEP, CPF e CNPJ normalmente usam `keyword`, preservando zeros à esquerda. Use tipos numéricos quando o valor representar uma quantidade ou exigir consultas numéricas.
+- **Precisão:** escolha a faixa numérica necessária. `double` não garante cálculos financeiros exatos; defina a unidade e o arredondamento. `scaled_float` permite uma escala explícita, mas não elimina essas decisões.
+- **Listas:** não existe um tipo `array` separado. Um campo pode receber vários valores compatíveis com seu tipo, como `"uf": ["SP", "RJ"]`.
+- **`object` ou `nested`:** em uma lista de objetos, `object` perde a associação entre os campos de cada item na indexação. Use `nested` quando condições como produto e quantidade precisarem corresponder ao **mesmo item**, considerando seu custo adicional. [Nested](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/nested).
 
 **Exemplo de Multi-Field:**
 
@@ -722,3 +748,269 @@ GET fornecedores_sp/_search
 ## 5.6.5  Conclusão
 
 Aliases fornecem um nome de acesso estável e podem reunir índices ou filtrar buscas. Trocar os índices associados não renomeia nem copia dados. Para controle de acesso, use os recursos de segurança apropriados; o filtro do alias não é uma barreira de autorização. [Aliases](https://www.elastic.co/docs/manage-data/data-store/aliases).
+
+## 5.7 - Laboratório 4: Escolhendo os Tipos de Campo para um Catálogo
+
+Vamos modelar um catálogo e observar como o mapping atende a necessidades diferentes: buscar pelo nome, localizar um código exato, filtrar preços e agrupar categorias.
+
+### 5.7.1 Planejando o mapping
+
+Antes de executar, escolha o tipo de cada campo e compare com a proposta:
+
+| Necessidade | Campo | Escolha |
+|---|---|---|
+| Preservar zeros à esquerda no código | `sku` | `keyword` |
+| Buscar palavras e ordenar pelo nome completo | `nome` | `text` com subcampo `keyword` |
+| Filtrar e agrupar categorias | `categoria` | `keyword` |
+| Representar preços com escala de centavos | `preco` | `scaled_float`, fator 100 |
+| Consultar a quantidade disponível | `estoque` | `integer` |
+| Identificar produtos ativos | `ativo` | `boolean` |
+| Filtrar por data de cadastro | `cadastrado_em` | `date` |
+| Associar vários rótulos ao produto | `tags` | `keyword` com múltiplos valores |
+
+### 5.7.2 Criando o índice e inserindo os produtos
+
+```http
+PUT /aula05_produtos
+{
+  "mappings": {
+    "properties": {
+      "sku": { "type": "keyword" },
+      "nome": {
+        "type": "text",
+        "fields": {
+          "keyword": { "type": "keyword" }
+        }
+      },
+      "categoria": { "type": "keyword" },
+      "preco": { "type": "scaled_float", "scaling_factor": 100 },
+      "estoque": { "type": "integer" },
+      "ativo": { "type": "boolean" },
+      "cadastrado_em": { "type": "date" },
+      "tags": { "type": "keyword" }
+    }
+  }
+}
+
+PUT /aula05_produtos/_doc/1?refresh=wait_for
+{
+  "sku": "0001",
+  "nome": "Notebook Profissional",
+  "categoria": "informatica",
+  "preco": 2499.90,
+  "estoque": 5,
+  "ativo": true,
+  "cadastrado_em": "2026-09-20T10:00:00Z",
+  "tags": ["trabalho", "portatil"]
+}
+
+PUT /aula05_produtos/_doc/2?refresh=wait_for
+{
+  "sku": "0002",
+  "nome": "Mouse sem fio",
+  "categoria": "acessorios",
+  "preco": 89.90,
+  "estoque": 30,
+  "ativo": true,
+  "cadastrado_em": "2026-09-21T15:30:00Z",
+  "tags": ["trabalho", "sem-fio"]
+}
+
+GET /aula05_produtos/_mapping
+```
+
+Observe que `tags` não tem um tipo `array` e que `nome.keyword` não foi enviado nos documentos. O multi-field é produzido pela indexação do campo `nome`.
+
+### 5.7.3 Comparando busca textual e busca exata
+
+Execute separadamente:
+
+```http
+GET /aula05_produtos/_search
+{
+  "query": {
+    "match": { "nome": "notebook" }
+  }
+}
+
+GET /aula05_produtos/_search
+{
+  "query": {
+    "term": { "nome.keyword": "notebook" }
+  }
+}
+
+GET /aula05_produtos/_search
+{
+  "query": {
+    "term": { "nome.keyword": "Notebook Profissional" }
+  }
+}
+```
+
+| Consulta | Resultado esperado | Motivo |
+|---|---|---|
+| `match` em `nome` | Produto 1 | A análise permite encontrar a palavra `notebook`. |
+| `term` com `notebook` em `nome.keyword` | Nenhum documento | O campo contém o nome completo como um termo. |
+| `term` com o nome completo em `nome.keyword` | Produto 1 | O valor corresponde exatamente; não configuramos normalizer. |
+
+Use `GET /aula05_produtos/_doc/1` para observar o `_source`: ele contém `nome`, mas não um objeto adicional chamado `nome.keyword`. [Multi-fields](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields).
+
+### 5.7.4 Filtrando e agregando com os tipos escolhidos
+
+Busque produtos ativos, com estoque e preço de até 100:
+
+```http
+GET /aula05_produtos/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "ativo": true } },
+        { "range": { "estoque": { "gt": 0 } } },
+        { "range": { "preco": { "lte": 100 } } }
+      ]
+    }
+  },
+  "sort": [
+    { "preco": "asc" }
+  ]
+}
+```
+
+**Resultado esperado:** somente o mouse, produto 2. Agora agrupe todos os produtos por categoria:
+
+```http
+GET /aula05_produtos/_search
+{
+  "size": 0,
+  "aggs": {
+    "por_categoria": {
+      "terms": { "field": "categoria" },
+      "aggs": {
+        "preco_medio": {
+          "avg": { "field": "preco" }
+        }
+      }
+    }
+  }
+}
+```
+
+São esperados dois buckets, cada um com um documento: `acessorios`, com média 89,90, e `informatica`, com média 2.499,90. A resposta JSON utiliza ponto como separador decimal.
+
+**Pratique antes de continuar:**
+
+1. Localize o SKU `0001` com uma consulta exata. Explique por que `1` representa outro valor.
+2. Busque produtos cadastrados a partir de `2026-09-21T00:00:00Z`. Qual produto deve aparecer?
+3. Filtre a tag `trabalho` e ordene por `nome.keyword`. Explique por que um campo com vários valores corresponde ao filtro.
+4. Insira um terceiro produto com preço 50,00 na categoria `acessorios`. Antes de repetir a agregação, calcule a nova média esperada.
+
+## 5.8 - Laboratório 5: Comparando Object e Nested
+
+Um pedido pode conter vários itens. Queremos encontrar pedidos que tenham **o produto A com quantidade de pelo menos 10 no mesmo item**.
+
+### 5.8.1 Criando as duas representações
+
+Para comparar os comportamentos no mesmo documento, este exercício armazena a lista duas vezes: `itens_object` como `object` e `itens_nested` como `nested`. Essa duplicação serve apenas à comparação didática.
+
+```http
+PUT /aula05_pedidos
+{
+  "mappings": {
+    "properties": {
+      "itens_object": {
+        "type": "object",
+        "properties": {
+          "sku": { "type": "keyword" },
+          "quantidade": { "type": "integer" }
+        }
+      },
+      "itens_nested": {
+        "type": "nested",
+        "properties": {
+          "sku": { "type": "keyword" },
+          "quantidade": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
+
+PUT /aula05_pedidos/_doc/1?refresh=wait_for
+{
+  "itens_object": [
+    { "sku": "A", "quantidade": 1 },
+    { "sku": "B", "quantidade": 10 }
+  ],
+  "itens_nested": [
+    { "sku": "A", "quantidade": 1 },
+    { "sku": "B", "quantidade": 10 }
+  ]
+}
+
+PUT /aula05_pedidos/_doc/2?refresh=wait_for
+{
+  "itens_object": [
+    { "sku": "A", "quantidade": 10 },
+    { "sku": "B", "quantidade": 1 }
+  ],
+  "itens_nested": [
+    { "sku": "A", "quantidade": 10 },
+    { "sku": "B", "quantidade": 1 }
+  ]
+}
+```
+
+### 5.8.2 Consultando a lista com Object
+
+```http
+GET /aula05_pedidos/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "itens_object.sku": "A" } },
+        { "range": { "itens_object.quantidade": { "gte": 10 } } }
+      ]
+    }
+  }
+}
+```
+
+**Resultado esperado:** pedidos 1 e 2. No primeiro pedido, as condições correspondem a itens diferentes: existe SKU A e existe quantidade 10. A representação `object` não mantém essa associação na indexação.
+
+### 5.8.3 Consultando a lista com Nested
+
+```http
+GET /aula05_pedidos/_search
+{
+  "query": {
+    "nested": {
+      "path": "itens_nested",
+      "score_mode": "none",
+      "query": {
+        "bool": {
+          "filter": [
+            { "term": { "itens_nested.sku": "A" } },
+            { "range": { "itens_nested.quantidade": { "gte": 10 } } }
+          ]
+        }
+      },
+      "inner_hits": {}
+    }
+  }
+}
+```
+
+**Resultado esperado:** apenas o pedido 2. As duas condições precisam corresponder ao mesmo objeto. Em `inner_hits`, confira o item que satisfez a consulta. [Consulta nested](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-nested-query).
+
+### 5.8.4 Interpretando a escolha
+
+| Pergunta | Object | Nested |
+|---|---|---|
+| Pode representar uma lista no `_source`? | Sim | Sim |
+| A consulta preserva a relação entre campos de cada item? | Não | Sim, com consulta `nested` |
+| Quando usar? | Objeto simples ou consultas sem dependência entre itens | Condições que precisam corresponder ao mesmo item da lista |
+
+**Desafio:** altere as consultas para buscar o produto B com quantidade de pelo menos 10. Preveja os resultados antes de executar e explique a diferença entre as duas respostas.
