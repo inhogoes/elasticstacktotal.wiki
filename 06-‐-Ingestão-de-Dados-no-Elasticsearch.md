@@ -106,6 +106,8 @@ Para instalar pacotes e administrar serviços, entre como `root`. Mantenha esse 
 su - root
 ```
 
+Use `whoami` se precisar conferir o usuário do terminal. Aqui, `root` e `elastic` são contas do Linux; a senha solicitada pelos coletores é a do usuário `elastic` do Elasticsearch.
+
 Baixe e confira os pacotes:
 
 ```bash
@@ -247,7 +249,7 @@ cp -n /etc/metricbeat/metricbeat.yml /etc/metricbeat/metricbeat.yml.aula06.bak
 vi /etc/metricbeat/metricbeat.yml
 ```
 
-Utilize:
+Substitua o conteúdo da configuração principal pelo exemplo abaixo, sem duplicar os blocos de módulos ou de saída:
 
 ```yaml
 metricbeat.config.modules:
@@ -300,6 +302,8 @@ metricbeat test output -e
 metricbeat test modules system
 ```
 
+`test config` deve indicar `Config OK`. Em `test output`, confira se a conexão foi estabelecida sem erros de TLS ou autenticação. Já `test modules system` deve apresentar eventos de métricas: ele testa a coleta, mas não comprova a publicação desses eventos no Elasticsearch.
+
 Prossiga quando os testes passarem. Prepare os templates, dashboards e pipelines:
 
 ```bash
@@ -323,6 +327,8 @@ journalctl -u filebeat -u metricbeat -n 80 --no-pager
 ### 6.2.7 Conferindo no Kibana
 
 Abra **Discover** e selecione os data views `filebeat-*` e `metricbeat-*`. Se necessário, crie-os em **Data Views**, usando `@timestamp` como campo de tempo.
+
+Um data view define quais dados o Kibana consulta; criá-lo não coleta nem indexa documentos. Para as buscas abaixo, use o modo **KQL** da barra de pesquisa.
 
 | Verificação | Como conferir |
 |---|---|
@@ -502,12 +508,14 @@ journalctl -u elastic-agent -n 80 --no-pager
 
 ### 6.3.5 Adicionando a integração System
 
-1. Abra **Integrations**, procure **System** e selecione **Add System**.
+1. Em **Fleet → Agent policies**, abra a política do Fleet Server e confira se **System** já está presente. Se estiver, edite essa integração. Caso contrário, abra **Integrations → System → Add System**. Mantenha apenas uma configuração System para esta coleta, evitando eventos duplicados.
 2. Habilite as métricas do sistema e a coleta de logs desejada. No Ubuntu do laboratório, selecione a leitura via journald para syslog e autenticação, conforme as opções da integração.
-3. Use o namespace `aula06` e adicione a integração à **mesma política** do Agent que executa Fleet Server.
+3. Na configuração da integração, utilize o namespace `aula06` e selecione a **mesma política** do Agent que executa Fleet Server. Se o namespace estiver herdado da política, ajuste o namespace padrão em **Agent policies → sua política → Settings** e confira o valor aplicado à integração.
 4. Salve e aguarde o Agent aplicar a revisão da política.
 5. Gere um evento com `logger -t aula06 "Teste de coleta pelo Elastic Agent"`.
-6. Abra Discover e confira os data streams de logs e métricas. Utilize os data views `logs-*` e `metrics-*`, criando-os com `@timestamp` se necessário.
+6. Abra Discover e confira os data streams de logs e métricas. Utilize os data views `logs-*` e `metrics-*`, criando-os com `@timestamp` se necessário. Selecione **Last 15 minutes**, atualize a busca e use KQL.
+
+A política pode incluir System desde sua criação. Editar a integração existente mantém a coleta em uma única configuração. [Políticas do Elastic Agent](https://www.elastic.co/docs/reference/fleet/agent-policy).
 
 Uma consulta KQL útil é:
 
@@ -538,6 +546,8 @@ Se a VM estiver com pouca memória livre, pause o Agent durante a prática de JD
 ```bash
 systemctl stop elastic-agent
 ```
+
+Como Fleet Server está nesse mesmo Agent, ele também ficará indisponível durante a pausa. Elasticsearch e Kibana devem continuar executando.
 
 Passe para o usuário Linux `elastic` e mantenha-o até o fim desta seção:
 
@@ -613,6 +623,8 @@ Confira a presença do plugin JDBC:
 ./bin/logstash-plugin list --verbose logstash-integration-jdbc
 ```
 
+O resultado deve listar `logstash-integration-jdbc` e sua versão. Se não listar, instale-o com `./bin/logstash-plugin install logstash-integration-jdbc` antes de continuar.
+
 ### 6.4.3 Criando o pipeline JDBC
 
 Edite `/opt/elastic/logstash-9.5.3/config/database.conf`:
@@ -680,12 +692,14 @@ output {
 | `last_run_metadata_path` | Mantém o cursor entre reinicializações |
 | `document_id` | Usa o identificador da fatura como `_id`, evitando criar outro documento para o mesmo ID em uma releitura |
 | `date` | Interpreta a data da fatura; neste exercício, assumimos UTC para o dado sem fuso |
-| `manage_template: false` | Preserva a preparação explícita do mapping feita no Console |
-| `ilm_enabled: false` e `data_stream: false` | Direcionam esta prática para um índice comum, com nome fixo |
+| `manage_template => false` | Deixa a preparação de templates a cargo do administrador; neste exercício, o índice já foi criado com mapping explícito |
+| `ilm_enabled => false` e `data_stream => false` | Direcionam esta prática para um índice comum, com nome fixo |
 
 Usamos aliases explícitos no SQL para evitar campos ambíguos no `JOIN`. O cursor por ID distingue faturas emitidas na mesma data. Cada input JDBC deve ter seu próprio arquivo de estado. [Plugin JDBC](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-jdbc).
 
 **Limite do modelo incremental:** a consulta encontra novas faturas com ID maior que o último lido. Ela não captura alterações ou exclusões em registros antigos. Para isso, é necessário desenhar outra estratégia, como uma coluna de atualização ou CDC.
+
+CDC (*Change Data Capture*) é a captura de alterações na origem. A consulta agendada deste laboratório é uma leitura incremental por ID, não uma implementação de CDC.
 
 A saída valida o certificado e o nome do servidor. As opções TLS utilizadas são as do plugin atual. [Output Elasticsearch do Logstash](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch).
 
@@ -731,7 +745,7 @@ GET /aula06-chinook/_search
 }
 ```
 
-Na primeira ingestão completa do dataset original, espere **412 documentos**. Confira `invoice_id`, `customer_name`, `total` e `@timestamp`.
+Na primeira ingestão completa do dataset original, espere **412 documentos**. A consulta JDBC é agendada a cada minuto; aguarde a primeira execução e alguns segundos para a busca refletir os documentos. Confira `invoice_id`, `customer_name`, `total` e `@timestamp`. A fatura de ID `1` deve ter data `2009-01-01T00:00:00.000Z`; se encontrar a data atual ou a tag `_dateparsefailure`, verifique o filtro `date` antes de prosseguir.
 
 Crie o data view `aula06-chinook` com `@timestamp`. No Discover, selecione um intervalo absoluto que cubra **2009-01-01 a 2014-01-01**. Com o filtro padrão dos últimos 15 minutos, essas faturas não aparecerão.
 
@@ -747,7 +761,7 @@ Após a leitura completa, o cursor deve corresponder ao maior `InvoiceId`, que �
 
 Se houver falha de publicação, confira os erros antes de interpretar o cursor como confirmação de entrega: o estado da leitura JDBC não é uma transação com o Elasticsearch. Uma releitura controlada pode exigir restaurar o estado; não apague o arquivo durante a execução.
 
-Ao encerrar a prática, pare o Logstash com `Ctrl+C`. Se tiver pausado o Agent, volte ao terminal `root` e execute `systemctl start elastic-agent`.
+Ao encerrar a prática, pare o Logstash com `Ctrl+C`. Se tiver pausado o Agent, execute `exit` para sair do shell `elastic` aberto com `su - elastic`, confirme `root` com `whoami` e execute `systemctl start elastic-agent`. As próximas práticas serão feitas no Console do Kibana.
 
 ## 6.5 - Utilizando Ingest Pipelines
 
@@ -940,7 +954,7 @@ A resposta deve apresentar falha no `dissect`. O processor precisa dos delimitad
 
 Podemos usar `on_failure` para registrar o motivo e encaminhar documentos para um fluxo de tratamento. Simplesmente ignorar erros pode ocultar problemas de qualidade dos dados: primeiro identifique qual formato a aplicação realmente envia.
 
-**Desafio:** repita a simulação com a classificação válida e com a descrição ausente. Identifique o processor que falha e discuta se a descrição deveria ser obrigatória ou se esse processor deveria usar `ignore_missing: true`.
+**Desafio:** repita a simulação com a classificação válida e com a descrição ausente. Identifique o processor que falha e discuta se a descrição deveria ser obrigatória. Se decidir aceitá-la como opcional, avalie `ignore_missing: true` tanto no `html_strip` quanto no `trim`, pois ambos acessam esse campo.
 
 ### 6.6.6 Aplicando uma transformação a documentos existentes
 
@@ -966,6 +980,8 @@ PUT /aula06-fornecedores/_mapping
   }
 }
 
+POST /aula06-fornecedores/_refresh
+
 POST /aula06-fornecedores/_update_by_query?pipeline=aula06-marca-versao&refresh=true
 {
   "query": {
@@ -984,7 +1000,9 @@ GET /aula06-fornecedores/_search
 }
 ```
 
-Na primeira execução, espere dois documentos atualizados, sem falhas. Ao repetir, a consulta não deve encontrar documentos sem o campo. O pipeline explícito da requisição substitui o pipeline padrão nessa operação.
+O `_refresh` antes da atualização torna os documentos recém-inseridos visíveis à consulta. O `refresh=true` da atualização torna seu resultado visível à busca seguinte. Essa chamada explícita ajuda a executar o exercício em sequência; não é necessária após cada escrita de uma aplicação.
+
+Na primeira execução, espere dois documentos atualizados, sem falhas. Ao repetir apenas o `_update_by_query`, a consulta não deve encontrar documentos sem o campo. O pipeline explícito da requisição substitui o pipeline padrão nessa operação.
 
 O `_update_by_query` reindexa internamente os documentos selecionados no mesmo índice. Confira `updated`, `version_conflicts` e `failures`: a operação não é uma transação com rollback de tudo que já foi atualizado. [API Update by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update-by-query).
 
