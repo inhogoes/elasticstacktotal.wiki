@@ -4,11 +4,15 @@ Ingestão é o processo de coletar dados, prepará-los e enviá-los para indexa�
 
 ### 6.1.1 Ingest Pipelines
 
+<img src="https://cdn.vidyard.com/thumbnails/owVvu8_KQD1sOy2Z-D2KLw/b3192101fc5b4e186425f3.jpg" alt="Visão geral de Ingest Pipelines" width="800"/>
+
 Um Ingest Pipeline executa uma sequência de **processors** dentro do Elasticsearch, antes da indexação. Podemos extrair campos, converter valores, interpretar datas, remover HTML e enriquecer documentos.
 
 O cluster precisa ter pelo menos um nó com o papel `ingest`. O pipeline consome recursos desses nós e recebe documentos enviados por clientes: ele não consulta bancos nem acompanha arquivos por conta própria.
 
 ### 6.1.2 Beats
+
+<img src="https://www.elastic.co/guide/en/beats/libbeat/current/images/beats-platform.png" alt="Beats e suas fontes de dados" width="600"/>
 
 Beats são coletores especializados. Cada um possui configuração e ciclo de execução próprios.
 
@@ -25,6 +29,8 @@ Filebeat e Metricbeat podem enviar dados diretamente ao Elasticsearch ou utiliza
 
 ### 6.1.3 Elastic Agent
 
+<img src="https://miro.medium.com/v2/resize:fit:2000/1*jlpgBjXK8Yr3pu44J6u2eQ.png" alt="Arquitetura de coleta com Elastic Agent" width="600"/>
+
 O Elastic Agent reúne diferentes funções de coleta em uma instalação. Com **Fleet**, administramos políticas, integrações e agentes pelo Kibana. Também existe o modo standalone, com configuração local.
 
 Uma **integration** define a coleta de uma fonte e pode incluir pipelines, templates e dashboards. Uma **agent policy** agrupa as configurações atribuídas a um ou mais agentes.
@@ -33,13 +39,9 @@ Ao planejar uma implantação, confira se as integrações atendem à fonte e à
 
 ### 6.1.4 Logstash
 
-Logstash executa pipelines com três estágios:
+<img src="https://www.elastic.co/guide/en/logstash/current/static/images/basic_logstash_pipeline.png" alt="Estágios input, filter e output do Logstash" width="600"/>
 
-```mermaid
-flowchart LR
-    A["Input<br/>Arquivo, JDBC, Beats"] --> B["Filter<br/>Parsing, conversão, enriquecimento"]
-    B --> C["Output<br/>Elasticsearch ou outro destino"]
-```
+Logstash executa pipelines com três estágios: **input**, **filter** e **output**.
 
 É útil para consultas periódicas a bancos, transformações e fluxos que precisam combinar plugins de entrada, processamento e saída. O consumo depende dos plugins, do volume, do tamanho dos eventos e da configuração do pipeline.
 
@@ -55,15 +57,9 @@ flowchart LR
 
 As ferramentas podem trabalhar juntas:
 
-```mermaid
-flowchart LR
-    A["Logs e métricas"] --> B["Beats ou Elastic Agent"]
-    B --> E["Elasticsearch<br/>Ingest Pipeline → Indexação"]
-    B --> L["Logstash"]
-    D["Banco de dados"] -->|JDBC| L
-    L --> E
-    E --> K["Kibana<br/>Consulta e visualização"]
-```
+<img src="https://www.elastic.co/guide/en/logstash/current/static/images/deploy1.png" alt="Arquitetura de ingestão com Logstash" width="600"/>
+
+<img src="https://www.golinuxcloud.com/wp-content/uploads/2020/01/ELK_Stack_component.jpg" alt="Componentes de uma arquitetura Elastic Stack" width="600"/>
 
 **Pipeline do Logstash e Ingest Pipeline são recursos diferentes.** O primeiro roda no processo Logstash; o segundo, nos nós ingest do Elasticsearch. Um mesmo fluxo pode utilizar ambos.
 
@@ -344,14 +340,6 @@ Comece com **Last 15 minutes** e atualize a busca. No input do Tomcat, ainda nã
 
 Vamos administrar a coleta pela interface do Kibana. Nesta prática, instalaremos **um Elastic Agent na mesma VM**, com Fleet Server e a integração System na mesma política.
 
-```mermaid
-flowchart LR
-    K["Kibana / Fleet"] -->|"Gerencia políticas"| E["Elasticsearch"]
-    F["Fleet Server :8220"] <-->|"Políticas e estado"| E
-    A["Elastic Agent"] <-->|"Gerenciamento"| F
-    A -->|"Logs e métricas"| E
-```
-
 Fleet Server gerencia os agentes; os eventos coletados seguem para o output configurado. Neste laboratório, o output é o Elasticsearch.
 
 ### 6.3.1 Preparando a transição
@@ -418,7 +406,12 @@ Se o instrutor guarda a chave privada da CA fora da VM, solicite a emissão do c
 
 ### 6.3.3 Configurando o Fleet no Kibana
 
+As capturas ilustram o fluxo no Kibana. A posição dos menus e os rótulos podem variar conforme a versão; utilize os endereços, certificados e comandos definidos neste laboratório.
+
 1. Localize **Fleet** pela busca global do Kibana.
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/1.png" alt="Localização do Fleet no menu do Kibana" width="240"/>
+
 2. Em **Settings → Outputs**, edite o output Elasticsearch utilizado pela política. Para esta VM, configure os hosts `https://localhost:9200`, `https://localhost:9201` e `https://localhost:9203`.
 3. Na configuração YAML avançada desse output, informe a CA:
 
@@ -429,12 +422,24 @@ ssl.certificate_authorities: ["/opt/elastic/fleet/certs/elasticsearch-ca.crt"]
 O caminho precisa existir no host do Agent. Se posteriormente utilizar agentes remotos, distribua apenas o certificado público da CA ou informe seu conteúdo PEM no output. [TLS para Fleet Server e outputs](https://www.elastic.co/docs/reference/fleet/secure-connections).
 
 4. Em **Add Fleet Server**, crie ou selecione uma política com a integração **Fleet Server**.
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/2.png" alt="Botão Add Fleet Server" width="800"/>
+
 5. Configure a URL `https://localhost:8220` para este laboratório e selecione a opção de configuração com certificados próprios.
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/3.png" alt="Configuração do endereço do Fleet Server" width="800"/>
+
 6. Gere um **service token** para o Fleet Server e anote o **ID da política** apresentado no comando de instalação.
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/4.png" alt="Preparação da política do Fleet Server" width="800"/>
 
 O service token autoriza Fleet Server a se conectar ao Elasticsearch. Ele é diferente do enrollment token usado para cadastrar outros Elastic Agents.
 
 ### 6.3.4 Instalando o Agent com Fleet Server
+
+O assistente apresenta as instruções de instalação. Use os valores gerados no seu ambiente e os comandos para a versão `9.5.3` abaixo, em vez de copiar versões ou tokens da captura.
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/5.png" alt="Assistente com instruções de instalação do Elastic Agent" width="800"/>
 
 Como `root`, baixe e confira o pacote:
 
@@ -481,7 +486,15 @@ curl --cacert /opt/elastic/fleet/certs/fleet-ca.crt \
   https://localhost:8220/api/status
 ```
 
-Em **Fleet → Agents**, aguarde o estado **Healthy**. Se houver falha, consulte:
+Após a conexão, o assistente confirma a configuração do Fleet Server:
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/6.png" alt="Confirmação da configuração do Fleet Server" width="800"/>
+
+Em **Fleet → Agents**, aguarde o estado **Healthy**:
+
+<img src="https://raw.githubusercontent.com/tornis/elasticstacktotal/images/7.png" alt="Lista de agentes e política Fleet Server" width="800"/>
+
+Se houver falha, consulte:
 
 ```bash
 journalctl -u elastic-agent -n 80 --no-pager
@@ -509,13 +522,6 @@ Os nomes seguem a estrutura `<tipo>-<dataset>-<namespace>`, como `logs-system.sy
 ## 6.4 - Laboratório 3: Logstash — indexando um banco com JDBC
 
 Vamos consultar o banco SQLite **Chinook**, relacionar clientes e faturas e enviar cada fatura como um documento. A conexão JDBC será executada pelo Logstash; o SQLite não precisa de um serviço de banco em execução.
-
-```mermaid
-flowchart LR
-    C["Chinook<br/>Customer + Invoice"] -->|"SELECT por JDBC"| L["Logstash<br/>Converte data e valores"]
-    L -->|"_id = invoice_id"| E["aula06-chinook"]
-    L -.-> S["Cursor persistente<br/>Último InvoiceId lido"]
-```
 
 ### 6.4.1 Preparando Logstash e o dataset
 
@@ -747,15 +753,6 @@ Ao encerrar a prática, pare o Logstash com `Ctrl+C`. Se tiver pausado o Agent, 
 
 Um pipeline recebe um documento e executa os processors na ordem declarada. Cada processor vê o resultado dos anteriores.
 
-```mermaid
-flowchart LR
-    D["Documento recebido"] --> S["set<br/>Define um campo"]
-    S --> X["dissect<br/>Extrai valores"]
-    X --> H["html_strip<br/>Remove tags"]
-    H --> M["Validação pelo mapping"]
-    M --> I["Documento indexado"]
-```
-
 | Processor | Uso típico |
 |---|---|
 | `set` | Definir um campo fixo ou baseado em outro valor |
@@ -768,6 +765,8 @@ flowchart LR
 | `script` | Executar uma transformação com Painless |
 
 No Kibana, localize **Ingest Pipelines** pela busca global. A interface permite criar processors, editar o pipeline e testar documentos. Usaremos o Console para acompanhar a definição completa.
+
+<img src="https://github.com/tornis/elasticstacktotal/assets/92164533/fdf63d6a-febd-4d3f-9c7c-490f4556c2f1" alt="Interface do Kibana para criar e testar Ingest Pipelines" width="800"/>
 
 O `_simulate` mostra o processamento sem gravar documentos e sem comprovar que o resultado será aceito pelo mapping do índice. Após a simulação, valide também uma indexação real. [Ingest Pipelines](https://www.elastic.co/docs/manage-data/ingest/transform-enrich/ingest-pipelines).
 
