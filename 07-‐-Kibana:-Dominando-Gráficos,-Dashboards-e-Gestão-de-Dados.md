@@ -8,7 +8,6 @@ Vamos transformar dados em visualizações e organizar o acesso a essas análise
 | Importação | Definir mapping e processamento dos CSVs | Dois índices preparados para análise |
 | Discover | Explorar documentos e configurar data views | Campos, filtros e formatos compreendidos |
 | Lens, Maps e Dashboard | Construir e combinar visualizações | Painel de eventos no Brasil |
-| Canvas | Conhecer workpads e sua disponibilidade | Comparação com a apresentação em Dashboard |
 | Graph | Explorar coocorrências | Relações entre categorias e localidades |
 | Segurança | Configurar Space, role e usuário | Acesso de leitura com escopo definido |
 
@@ -35,9 +34,16 @@ Confira a versão `9.5.3`, a disponibilidade das primárias e o tipo/status da l
 | Upload de CSV, Discover, Lens, Maps e Dashboards | Permissões de criação e acesso aos dados |
 | Spaces, usuários e roles | Recursos de segurança disponíveis na licença Basic |
 | Graph e restrições por documento/campo | Licença que inclua esses recursos ou trial ativo |
-| Canvas | Aplicação disponível em ambientes atualizados que já possuam workpads; não é uma etapa obrigatória da instalação nova |
 
 As capturas ilustram as ferramentas e preservam exemplos do treinamento. Algumas são de interfaces anteriores: os nomes de índices, campos e opções a executar são os descritos neste roteiro. A posição dos menus também depende da solução e do Space selecionados. Use a **busca global do Kibana** para localizar os aplicativos.
+
+### 7.1.2 Configurando o fuso do laboratório
+
+No Space em que fará os exercícios, abra **Advanced Settings**, procure `dateFormat:tz`, selecione **UTC** e salve. Faça isso antes de definir os intervalos absolutos.
+
+Os CSVs não informam horários de eventos ou de preços. Os pipelines representarão cada dia à meia-noite UTC. Usar outro fuso na exibição pode deslocar essa data para o dia anterior e excluir registros no início do intervalo.
+
+Nos seletores de período deste capítulo, preencha o horário **00:00:00** para as duas datas indicadas. Ao mudar para outro Space, confira novamente o fuso.
 
 ## 7.2 - Boas-vindas ao Kibana
 
@@ -79,11 +85,13 @@ Duas colunas numéricas chamadas `LATITUDE` e `LONGITUDE` não se tornam automat
 
 O mapa-base padrão utiliza o Elastic Maps Service. Se o fundo do mapa não carregar, confira o acesso da rede a esse serviço antes de concluir que os documentos estão incorretos.
 
-## 7.5 - Canvas
+## 7.5 - Discover e filtros
 
-Canvas trabalha com **workpads**, compostos por páginas, textos, imagens e elementos ligados aos dados. Ele possui linguagem de expressões e fontes como Elasticsearch SQL.
+O Discover permite conferir documentos individuais antes de montar as visualizações. Usaremos os data views para selecionar os índices, KQL para filtrar os registros e a tabela para examinar os campos.
 
-**Na instalação nova deste treinamento, o Canvas pode não aparecer.** A documentação atual limita sua disponibilidade a instalações atualizadas com workpads existentes. Na seção 7.11, a turma fará a composição visual em Dashboard; o roteiro de Canvas fica disponível para quem já possui esse recurso. Ativar o trial não resolve essa condição. [Disponibilidade do Canvas](https://www.elastic.co/docs/explore-analyze/visualize/canvas).
+Neste capítulo, escolha o modo **KQL** no Discover. Os exemplos da barra de pesquisa não são consultas ES|QL nem requisições do Console.
+
+Três elementos definem o recorte: a consulta, os filtros aplicados e o intervalo de tempo. Antes de comparar um indicador com o resultado esperado, confira os três. Um filtro fixado pode acompanhar a navegação para outros aplicativos.
 
 ## 7.6 - Dashboards e preparação dos dados
 
@@ -150,14 +158,6 @@ Podemos comparar preços por marca, combustível, câmbio e ano do modelo. Para 
 ### 7.7.1 Abrindo o upload de arquivos
 
 Na busca global, abra **Integrations**, procure **Upload a file** e abra a ferramenta. Esse é o caminho utilizado para a importação; não é necessário criar um job de Machine Learning.
-
-![Tela do Kibana — exemplo visual 4](https://github.com/user-attachments/assets/ad832ebe-6153-49e2-a543-210516bd3ca0)
-
-As capturas mostram também o acesso pelo Data Visualizer, presente em versões e navegações anteriores:
-
-![Tela do Kibana — exemplo visual 5](https://github.com/user-attachments/assets/f949f3ba-f363-4760-afb1-5e51ec1a3df9)
-
-![Tela do Kibana — exemplo visual 6](https://github.com/user-attachments/assets/95b388f5-efdf-4d8a-87e4-79d71a1aa316)
 
 Na tela de upload da 9.5.3:
 
@@ -278,9 +278,11 @@ Clique em **Import**, mantenha a página aberta e aguarde a conclusão. Confira 
 
 ![Tela do Kibana — exemplo visual 13](https://github.com/user-attachments/assets/f4d5923f-14c1-4fe6-85dc-6eb87f1d2463)
 
-No Console, verifique o resultado completo, independentemente da amostra da interface:
+No Console, execute um refresh pontual para disponibilizar a carga à pesquisa e verifique o resultado completo, independentemente da amostra da interface:
 
 ```http
+POST /fipe-2022/_refresh
+
 GET /fipe-2022/_count
 
 GET /fipe-2022/_mapping
@@ -298,15 +300,9 @@ GET /fipe-2022/_search
 
 Não reenvie o arquivo ao mesmo índice para tentar corrigir uma divergência de contagem: uma nova carga pode duplicar as observações. Leia os erros da importação e confira se selecionou o CSV correto antes de refazer a carga em um índice vazio.
 
-### 7.7.5 Index Management e configuração de coleta
+### 7.7.5 Conferindo o índice no Index Management
 
 Em **Index Management**, localize `fipe-2022` e confira saúde, mapping e settings. O gerenciamento de índices trata dos dados armazenados; o gerenciamento de data views trata de como esses dados são acessados no Kibana.
-
-Algumas telas do Data Visualizer oferecem uma configuração de Filebeat como referência para uma coleta contínua:
-
-![Tela do Kibana — exemplo visual 14](https://github.com/user-attachments/assets/526c6e40-e537-48c6-b3da-3ff206d70d43)
-
-Essa configuração não é necessária nesta importação. Os documentos já foram enviados pelo navegador; não reinicie os Beats nem refaça o capítulo 6 para concluir este exercício.
 
 ### 7.7.6 Criando o data view
 
@@ -449,12 +445,6 @@ O arquivo não contém uma coluna de estado nem um identificador único de event
 
 Abra novamente **Integrations → Upload a file**. Escolha **New index**, informe `brasil-conflito` e selecione o CSV extraído.
 
-![Tela do Kibana — exemplo visual 29](https://github.com/user-attachments/assets/dcb1fdbd-aece-4f22-9d47-c4f53f98174e)
-
-![Tela do Kibana — exemplo visual 30](https://github.com/user-attachments/assets/8c890846-307d-4a66-8b39-e5b6e9650a8b)
-
-![Tela do Kibana — exemplo visual 31](https://github.com/user-attachments/assets/ff20e36a-8ce8-4236-adfe-23db1f15f367)
-
 Confira os 12 campos, separador vírgula e cabeçalho. O campo `NOTES` pode conter vírgulas dentro de aspas; ele deve continuar sendo uma única coluna.
 
 ![Tela do Kibana — exemplo visual 32](https://github.com/user-attachments/assets/670cf3d1-93aa-42f0-86a6-b9ecfe35c90a)
@@ -563,7 +553,7 @@ Em **Data Views → Create data view**, configure:
 
 ![Tela do Kibana — exemplo visual 40](https://github.com/user-attachments/assets/7e3f250a-df1b-4940-889b-1efcb6d52a4b)
 
-Abra Discover com esse data view e selecione **2018-01-01 a 2023-01-21**. Para trabalhar com as datas exatamente como normalizadas no exercício, em **Advanced Settings** do Space defina `dateFormat:tz` como `UTC`. Isso afeta a exibição nesse Space, sem alterar as datas armazenadas.
+Abra Discover com esse data view e selecione **2018-01-01 a 2023-01-21**. Mantenha o fuso `UTC` configurado na preparação e os horários `00:00:00` nas duas extremidades do intervalo.
 
 ![Tela do Kibana — exemplo visual 41](https://github.com/user-attachments/assets/b327dc3e-5348-48ea-818c-f0337d158dc1)
 
@@ -576,6 +566,8 @@ Em **Index Management**, confira `brasil-conflito`:
 No Console:
 
 ```http
+POST /brasil-conflito/_refresh
+
 GET /brasil-conflito/_count
 
 GET /brasil-conflito/_field_caps?fields=DATA_EVENTO,geo_location,EVENT_TYPE,LOCATION,FATALITIES
@@ -675,11 +667,7 @@ Duplique o painel pelo seu menu ou crie outra visualização Metric. Se estiver 
 
 ![Tela do Kibana — exemplo visual 54](https://github.com/user-attachments/assets/50f9a3a0-3b37-4b43-b62e-9b750bf22178)
 
-![Tela do Kibana — exemplo visual 55](https://github.com/user-attachments/assets/0e472100-99ca-4d73-9fcd-4e375feb2785)
-
-As capturas podem mostrar **Legacy Metric**. Neste roteiro, utilize **Metric no Lens**. Não é necessário mudar para um editor legado.
-
-![Tela do Kibana — exemplo visual 56](https://github.com/user-attachments/assets/22454c52-dc57-425e-a04b-396cd1a78bb5)
+Utilize **Metric no Lens** e mantenha o data view `Brasil - Conflitos`.
 
 Edite a dimensão principal e escolha **Sum** sobre `FATALITIES`. Se preferir, remova a dimensão anterior e adicione essa configuração:
 
@@ -701,11 +689,7 @@ Use cores e tamanhos que facilitem a leitura. A cor de uma métrica não deve se
 
 Crie uma terceira Metric com **Average** de `FATALITIES`, duas casas decimais e o rótulo **Fatalidades por evento**. O resultado completo é aproximadamente **0,46**.
 
-A dimensão secundária, quando disponível na configuração da Metric, permite exibir outra medida no mesmo painel. Para a prática principal, o painel separado deixa explícito o cálculo e evita confundir subtítulo estático com valor calculado.
-
-![Tela do Kibana — exemplo visual 62](https://github.com/user-attachments/assets/1d8c84bf-3e1f-493e-8e12-0ed9372d59f7)
-
-![Tela do Kibana — exemplo visual 63](https://github.com/user-attachments/assets/fc5856e8-df28-4fc5-8cf5-4023374ace3a)
+O painel separado permite comparar a média com a contagem de registros e a soma de fatalidades.
 
 **Exercício:** aplique `FATALITIES > 0` na barra KQL. Observe quais indicadores mudam e explique por que a média deixa de representar todos os eventos. Remova o filtro ao terminar.
 
@@ -800,128 +784,51 @@ Salve as alterações e reabra o Dashboard para conferir o período armazenado e
 
 ![Tela do Kibana — exemplo visual 67](https://github.com/user-attachments/assets/f16210c4-aeb9-4c55-b4c4-6de2e41e7828)
 
-## 7.11 - Canvas e apresentação visual
+## 7.11 - Organização e apresentação do Dashboard
 
-### 7.11.1 Atividade no ambiente novo: apresentação em Dashboard
+### 7.11.1 Contextualizando a análise
 
-Na instalação nova da 9.5.3, use o Dashboard construído para organizar uma apresentação:
+No Dashboard em edição, abra a ação de adicionar um painel e selecione **Text / Markdown Text**. Insira este conteúdo e aplique a alteração:
 
-1. Adicione um painel de texto com o título **Eventos no Brasil — 2018 a janeiro de 2023**.
-2. Inclua uma breve descrição da fonte, do recorte e do significado das métricas.
-3. Posicione os indicadores no topo, o gráfico temporal e a distribuição por tipo na linha seguinte, e o mapa junto da tabela de detalhes.
-4. Utilize os controles para demonstrar uma pergunta específica e depois limpe-os.
-5. Salve o Dashboard com o período histórico e entre no modo de visualização/apresentação disponível na interface.
+```markdown
+### Eventos no Brasil — 2018 a janeiro de 2023
 
-Essa atividade pratica composição, narrativa e interação com os dados sem depender do Canvas.
+Fonte: Brazil Political Violence and Protests Dataset, cópia disponibilizada no treinamento.
 
-### 7.11.2 Workpads em ambientes que já possuem Canvas
+- Ocorrências: quantidade de registros no recorte selecionado.
+- Fatalidades: soma do campo FATALITIES nesses registros.
+- Fatalidades por evento: média de FATALITIES, incluindo registros com valor zero.
 
-O roteiro a seguir se aplica quando Canvas já está disponível no ambiente atualizado. Se o aplicativo não aparecer na busca global, continue na seção 7.12; isso não indica falha na instalação do laboratório.
-
-<details>
-<summary>Abrir a prática de Canvas e suas referências visuais</summary>
-
-#### Workpads e templates
-
-Um workpad possui páginas e elementos posicionados livremente. Os templates oferecem exemplos de composição, mas seus dados demonstrativos precisam ser substituídos pelos dados da análise.
-
-![Tela do Kibana — exemplo visual 68](https://github.com/user-attachments/assets/63d6f33b-e5f8-494a-af9c-4c91232358c2)
-
-![Tela do Kibana — exemplo visual 69](https://github.com/user-attachments/assets/01679013-a44e-4079-a9f1-cd9d856abbf9)
-
-#### Criando a página e o texto
-
-Em Canvas, selecione **Create workpad**, defina o nome **Eventos no Brasil** e ajuste as dimensões da página.
-
-![Tela do Kibana — exemplo visual 70](https://github.com/user-attachments/assets/6545d793-a3ef-4f39-817c-c0bd3bc4286c)
-
-![Tela do Kibana — exemplo visual 71](https://github.com/user-attachments/assets/9cec3df1-c9d4-47dc-89f1-4f1b67953e84)
-
-Adicione um elemento Markdown e edite seu conteúdo com título, período e objetivo da apresentação.
-
-![Tela do Kibana — exemplo visual 72](https://github.com/user-attachments/assets/02961aba-8bf9-4f05-9d21-0b36561e20a3)
-
-![Tela do Kibana — exemplo visual 73](https://github.com/user-attachments/assets/59179be2-a53c-46b0-ba9e-9a93cbe1fe34)
-
-Confira o resultado na página:
-
-![Tela do Kibana — exemplo visual 74](https://github.com/user-attachments/assets/06dbd2ab-88cd-4193-8aec-a3f0fb69f950)
-
-![Tela do Kibana — exemplo visual 75](https://github.com/user-attachments/assets/de918972-5049-4d63-aad5-90b9b9f2b501)
-
-#### Conectando um gráfico ao Elasticsearch SQL
-
-Adicione um gráfico de linha. Em sua fonte de dados, substitua **Demo data** por **Elasticsearch SQL**.
-
-![Tela do Kibana — exemplo visual 76](https://github.com/user-attachments/assets/7fb95953-e854-47cb-81cf-1080258eb89e)
-
-![Tela do Kibana — exemplo visual 77](https://github.com/user-attachments/assets/55b6bdbb-723d-47ce-abe5-aa0885346dbc)
-
-![Tela do Kibana — exemplo visual 78](https://github.com/user-attachments/assets/9fb6a893-75df-4fc8-8437-e68f75698e70)
-
-Use esta consulta no editor SQL do elemento:
-
-```sql
-SELECT HISTOGRAM(DATA_EVENTO, INTERVAL 1 MONTH) AS MES,
-       COUNT(*) AS TOTAL
-FROM "brasil-conflito"
-GROUP BY MES
-ORDER BY MES
+Use os filtros de tipo de evento e localidade para explorar os dados.
+Janeiro de 2023 contém registros somente até o dia 20.
 ```
 
-Na configuração de dimensões, associe `MES` ao eixo X e `TOTAL` ao eixo Y. São cerca de 61 grupos mensais, evitando consultar centenas de milhares de linhas para desenhar uma série agregada.
+Esse painel fornece contexto estático: seus textos não são recalculados quando os filtros mudam. Os valores dinâmicos ficam nos painéis Metric. [Painéis de texto](https://www.elastic.co/docs/explore-analyze/visualize/text-panels).
 
-![Tela do Kibana — exemplo visual 79](https://github.com/user-attachments/assets/4c15a665-577b-4781-a9bd-d160d99bb5f9)
+### 7.11.2 Organizando a leitura
 
-![Tela do Kibana — exemplo visual 80](https://github.com/user-attachments/assets/cf5a19d9-77b8-4511-a978-176d379dbbdb)
+Organize os painéis para que a leitura siga do resumo para o detalhe:
 
-Não confunda **Elasticsearch SQL** com **ES|QL**. A fonte `essql` do Canvas utiliza SQL, com `SELECT ... FROM ...`.
+| Posição | Conteúdo | Objetivo |
+|---|---|---|
+| Topo | Texto de contexto e controles | Explicar a fonte e selecionar o recorte |
+| Primeira linha | Três indicadores | Resumir ocorrências, fatalidades e média |
+| Segunda linha | Série mensal e distribuição por tipo | Comparar períodos e categorias |
+| Parte inferior | Mapa, ranking e tabela do Discover | Localizar e examinar registros |
 
-#### Estilo do gráfico e dos elementos
+Ajuste a largura para evitar títulos cortados e mantenha casas decimais coerentes com cada medida. Use cores consistentes para uma mesma categoria.
 
-| Grupo de opções | O que ajustar |
-|---|---|
-| X-Axis e Y-Axis | Visibilidade, rótulos e apresentação dos eixos |
-| Chart Style | Linhas, áreas, pontos e cores suportadas pelo elemento |
-| Text Settings | Apresentação de textos |
-| Default Style | Padrões oferecidos pelo editor |
-| Element Style | Apresentação do elemento selecionado |
+Salve o painel, saia do modo de edição e confira se os títulos, legendas e controles continuam legíveis.
 
-As opções variam com o tipo de elemento; uma configuração disponível em texto pode não existir no gráfico.
+### 7.11.3 Exercício de interpretação
 
-![Tela do Kibana — exemplo visual 81](https://github.com/user-attachments/assets/c65b6dc5-cdf5-4382-a443-1f8790c0b2c1)
+1. Selecione uma localidade no controle e observe os três indicadores.
+2. Adicione um tipo de evento e identifique o efeito da combinação dos filtros.
+3. Confira um registro no painel do Discover para relacionar o detalhe aos totais.
+4. Limpe os controles, a consulta e os filtros; retorne ao período completo.
+5. Verifique novamente **62.861 ocorrências** e **28.736 fatalidades**.
 
-![Tela do Kibana — exemplo visual 82](https://github.com/user-attachments/assets/e292a7f3-a779-4fd9-9502-b5f51d227d54)
-
-![Tela do Kibana — exemplo visual 83](https://github.com/user-attachments/assets/01df3ce7-8a38-4e3e-84ba-e77f0905017e)
-
-![Tela do Kibana — exemplo visual 84](https://github.com/user-attachments/assets/eded2972-c2a0-4193-ae39-89f8e561df12)
-
-![Tela do Kibana — exemplo visual 85](https://github.com/user-attachments/assets/8e5f86a9-9508-4189-8ab4-fc226d135cc8)
-
-#### Gráfico de pizza e Expression Editor
-
-Para representar as cinco localidades com mais registros, utilize:
-
-```sql
-SELECT LOCATION, COUNT(*) AS TOTAL
-FROM "brasil-conflito"
-GROUP BY LOCATION
-ORDER BY TOTAL DESC
-LIMIT 5
-```
-
-Associe `LOCATION` à categoria e `TOTAL` ao tamanho da fatia. Esse gráfico representa apenas as cinco localidades selecionadas, não a distribuição de todos os registros por localidade.
-
-![Tela do Kibana — exemplo visual 86](https://github.com/user-attachments/assets/1fc5a960-b1f5-433c-8a45-1f9f7e4766ac)
-
-No **Expression Editor**, observe a sequência que obtém os dados, configura as dimensões e renderiza o elemento. Um filtro de tempo do Dashboard não é automaticamente o filtro do workpad; confira os controles e o contexto de cada apresentação.
-
-![Tela do Kibana — exemplo visual 87](https://github.com/user-attachments/assets/de674660-6fda-4e35-b6c1-ab2b3a469d41)
-
-Salve o workpad e confira se todos os elementos usam a fonte real, em vez dos dados de demonstração.
-
-</details>
+Explique o resultado usando o recorte selecionado. A quantidade de registros e a soma de fatalidades respondem a perguntas diferentes; um ranking não substitui o outro.
 
 ## 7.12 - Graph e licença
 
@@ -1028,7 +935,7 @@ Como administrador, abra **Spaces → Create a space**:
 | Identificador | `grupo-go` |
 | Description | `Laboratório de leitura e controle de acesso` |
 
-Se houver seleção de solução, escolha uma visualização que mantenha disponíveis os recursos analíticos do laboratório. Salve o Space antes de criar a role, para poder selecioná-lo explicitamente.
+Em **Solution view**, escolha **Classic** e mantenha Dashboard, Discover e Maps visíveis. Salve o Space antes de criar a role, para poder selecioná-lo explicitamente.
 
 ![Tela do Kibana — exemplo visual 104](https://github.com/user-attachments/assets/4d3dda1d-966b-4f01-bc93-f9481910e8bd)
 
@@ -1085,7 +992,7 @@ Abra uma janela privativa e entre com `user-go`, mantendo a sessão administrado
 
 Confira se o usuário consegue visualizar o Dashboard e usar os filtros, mas não editar o painel nem administrar a Stack. Ele não deve acessar os índices de FIPE ou dos capítulos anteriores.
 
-Com apenas a role Basic acima, o usuário lê **todos os documentos de `brasil-conflito`**. A restrição por cidade será aplicada somente na próxima etapa, se houver licença.
+Com apenas a role de leitura acima, o usuário lê **todos os documentos de `brasil-conflito`**. A restrição por cidade será aplicada somente na próxima etapa, se houver licença.
 
 ### 7.15.5 Extensão com DLS e FLS
 
@@ -1132,7 +1039,6 @@ Se o usuário enxergar mais dados que o previsto, revise **todas** as roles atri
 | Mapa sem dados | Mapping `geo_point`, coordenadas, período e limites da camada |
 | Mapa sem fundo | Acesso ao Elastic Maps Service |
 | Contagem maior que a esperada | CSV selecionado e possível importação repetida |
-| Canvas ausente | Condição de disponibilidade em instalações sem workpads existentes |
 | Graph indisponível | Licença, permissões e visibilidade no Space |
 | Usuário vê dados além do esperado | União de roles e concessões sobre o mesmo índice |
 | Painel copiado com erro | Objetos relacionados e data view presentes no Space de destino |
