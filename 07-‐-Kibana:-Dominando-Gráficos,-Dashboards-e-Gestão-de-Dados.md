@@ -155,6 +155,61 @@ Podemos comparar preços por marca, combustível, câmbio e ano do modelo. Para 
 
 ## 7.7 - Importação, data views e Discover
 
+#### Antes do upload: ajustar os timeouts e reiniciar o Kibana
+
+Antes de importar os CSVs deste capítulo, configure os tempos de espera do laboratório. No terminal da VM, como usuário Linux `elastic`, edite:
+
+```bash
+vi /opt/elastic/kibana/config/kibana.yml
+```
+
+Adicione ou atualize estas duas opções no nível principal do YAML, sem indentação e sem duplicar chaves existentes:
+
+```yaml
+server.payloadTimeout: 300000
+elasticsearch.requestTimeout: 300000
+```
+
+Os valores estão em milissegundos: **300000 corresponde a 5 minutos**. `server.payloadTimeout` limita o tempo para receber o corpo da requisição enviada pelo cliente; `elasticsearch.requestTimeout` define a espera pelas respostas do backend/Elasticsearch. [Referência das configurações do Kibana](https://www.elastic.co/docs/reference/kibana/configuration-reference/general-settings).
+
+Salve o arquivo. As alterações exigem reiniciar o Kibana. Para a instalação com `nohup` utilizada no capítulo 2, identifique o processo:
+
+```bash
+cd /opt/elastic/kibana
+KIBANA_PID=$(cat kibana.pid)
+ps -p "$KIBANA_PID" -o pid,args
+```
+
+Confira que o PID corresponde ao Kibana deste laboratório e então encerre-o:
+
+```bash
+kill -TERM "$KIBANA_PID"
+```
+
+Aguarde o encerramento. Verifique que o processo saiu e a porta 5601 foi liberada antes de iniciar outra instância:
+
+```bash
+ps -p "$KIBANA_PID" -o pid,args
+ss -ltnp 'sport = :5601'
+```
+
+Com o processo encerrado e sem um listener na porta, inicie novamente:
+
+```bash
+cd /opt/elastic/kibana
+nohup ./bin/kibana > /opt/elastic/kibana/logs/console.log 2>&1 &
+echo $! > /opt/elastic/kibana/kibana.pid
+tail -f /opt/elastic/kibana/logs/console.log
+```
+
+Aguarde a inicialização sem erros. Use `Ctrl+C` para sair apenas do acompanhamento do log; o Kibana continua em execução. Confira o acesso HTTPS:
+
+```bash
+curl --cacert /opt/elastic/kibana/config/ca/ca.crt -I https://localhost:5601
+```
+
+Uma resposta `302` com redirecionamento para `/login` é esperada quando não há sessão autenticada. Recarregue o Kibana no navegador e siga a importação. Esse ajuste é feito uma vez e vale para os dois arquivos do capítulo.
+
 ### 7.7.1 Abrindo o upload de arquivos
 
 Na busca global, abra **Integrations**, procure **Upload a file** e abra a ferramenta. Esse é o caminho utilizado para a importação; não é necessário criar um job de Machine Learning.
