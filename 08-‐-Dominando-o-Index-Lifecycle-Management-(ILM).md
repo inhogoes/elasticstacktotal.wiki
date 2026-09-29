@@ -1,387 +1,192 @@
-## 8.1 Introdução ao ILM
+## 8.1 - Introdução ao ILM
 
-O **Index Lifecycle Management (ILM)** no Elasticsearch é uma funcionalidade que automatiza o gerenciamento de índices ao longo de seu ciclo de vida. Ele é projetado para lidar com grandes volumes de dados, distribuindo os índices por fases, como **hot**, **warm**, **cold**, e **delete**, de acordo com a sua relevância e frequência de uso. Essa automação otimiza o armazenamento e o desempenho ao mover os dados entre camadas ou fases com base em políticas configuradas. O ILM facilita a rotação, arquivamento e exclusão automática de índices, liberando espaço de armazenamento e garantindo a eficiência de performance.
+O **Index Lifecycle Management (ILM)** automatiza ações sobre índices: criar uma nova geração de escrita, ajustar características de armazenamento e excluir índices ao final da retenção. Neste capítulo, acompanharemos esse ciclo primeiro com um alias e depois com um data stream.
 
-As principais fases do ILM incluem:
-- **Hot**: Dados de ingestão e acesso frequente.
-- **Warm**: Dados acessados com menos frequência, mas que ainda precisam ser armazenados.
-- **Cold**: Dados raramente acessados, porém ainda disponíveis.
-- **Delete**: Dados que chegaram ao fim de seu ciclo de vida e podem ser excluídos.
+Os exercícios utilizam documentos fictícios e nomes exclusivos com prefixo `aula08-`. Não aplique estas políticas aos índices FIPE, conflitos, Beats ou Fleet dos capítulos anteriores. A fase de exclusão removerá os dados do laboratório automaticamente.
 
-![image](https://github.com/user-attachments/assets/bc473fd1-d355-46ea-bf35-d98922a6ec53)
+![Referência visual do Kibana — ILM 1](https://github.com/user-attachments/assets/bc473fd1-d355-46ea-bf35-d98922a6ec53)
 
-## 8.1.1 Funcionalidades do ILM
-O ILM permite definir políticas que especificam quando um índice deve ser **rotacionado** (rollover), movido entre fases ou excluído. Isso pode ser feito com base em critérios como:
-- **Número de documentos**.
-- **Tamanho do índice**.
-- **Idade do índice**.
+### 8.1.1 Fases e ações
 
-Com essas políticas, o ILM automatiza a manutenção de índices, mantendo dados críticos disponíveis e controlando o custo de armazenamento com a exclusão de dados antigos ou irrelevantes.
+| Fase | Finalidade | Exemplos de ações |
+|---|---|---|
+| Hot | Receber gravações e atender consultas frequentes | Rollover e prioridade de recuperação |
+| Warm | Manter dados com menor frequência de acesso | Read-only, shrink e force merge |
+| Cold | Manter dados consultados com menor frequência | Migração para a camada cold e searchable snapshots, quando disponíveis |
+| Frozen | Consultar dados por searchable snapshots parcialmente montados | Searchable snapshot, com infraestrutura e licença apropriadas |
+| Delete | Encerrar a retenção | Excluir o índice e seus documentos |
 
-Antes de darmos início ao nosso laboratório vamos dar uma olhada no que significa Rollover
+Não é obrigatório usar todas as fases. Uma fase é uma etapa da política; um **data tier** é uma camada de nós com funções apropriadas. Declarar uma fase não cria nós, discos nem repositórios de snapshots.
 
-Rollover no Elasticsearch é uma funcionalidade usada para gerenciar a criação de novos índices automaticamente quando determinados critérios são atendidos. Ele é especialmente útil para lidar com dados que crescem rapidamente, como logs ou métricas, garantindo que os índices não fiquem grandes demais ou ineficientes para consultas.
+No ambiente da turma, utilizaremos apenas **hot → delete**. Assim, a execução não depende de configurar tiers warm/cold/frozen. ILM não é um mecanismo de backup: snapshots e sua retenção são administrados separadamente. [Fases e ações do ILM](https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/index-lifecycle).
 
-## 8.1.1.1 Como Funciona o Rollover
+### 8.1.2 O que o rollover faz
 
-Rollover Alias:
+O rollover cria um novo índice de escrita. Os documentos já gravados permanecem no índice anterior; não são copiados para a nova geração.
 
-Um alias (um nome lógico) é atribuído ao índice. Esse alias é usado para rotear gravações e leituras para o índice atual.
-O Rollover mantém o alias sempre apontando para o índice mais recente.
+| Antes | Depois |
+|---|---|
+| `aula08-matriz-000001` recebe as escritas | `aula08-matriz-000002` recebe as novas escritas |
+| Alias `aula08-matriz` referencia a primeira geração | O mesmo alias referencia as gerações mantidas, com apenas uma marcada para escrita |
+| Consultas pelo alias retornam os dados existentes | Consultas pelo alias continuam abrangendo o histórico ainda retido |
 
-Critérios para o Rollover:
+No rollover por alias, o índice inicial precisa terminar em número, como `-000001`, ter `index.lifecycle.rollover_alias` configurado e estar associado ao alias com `is_write_index: true`. O sufixo de seis dígitos facilita acompanhar a sequência; não representa uma mudança no formato dos documentos.
 
-Você define condições que, quando atendidas, disparam a criação de um novo índice.
+O rollover não torna o índice anterior automaticamente imutável. A aplicação deve escrever pelo alias; uma escrita diretamente no índice antigo ainda pode ser possível se suas permissões e configurações permitirem.
 
-Os critérios comuns incluem:
+### 8.1.3 Condições e tempo de execução
 
-- Tamanho Máximo do Índice: Por exemplo, 50GB.
-- Número Máximo de Documentos: Por exemplo, 100 milhões de documentos.
-- Idade Máxima do Índice: Por exemplo, 30 dias.
+| Configuração | O que mede |
+|---|---|
+| `max_primary_shard_size` | Tamanho da maior shard primária; não inclui réplicas |
+| `max_docs` | Documentos nas shards primárias, sem contar réplicas; depende do refresh |
+| `max_age` | Tempo desde a criação do índice, não desde o timestamp dos documentos |
+| `min_age` de uma fase | Idade mínima para entrar na fase, respeitando a conclusão das ações anteriores |
 
-Novo Índice:
+Com várias condições, basta atingir uma `max_*`, mas todas as condições `min_*` configuradas precisam estar satisfeitas. Por padrão, índices vazios não fazem rollover apenas por idade.
 
-Quando as condições são atendidas, o Elasticsearch cria automaticamente um novo índice com base em um padrão de nomenclatura especificado.
-O alias é atualizado para apontar para o novo índice, e o índice antigo permanece disponível para leitura (mas não para gravação, dependendo da configuração).
+**ILM é periódico, não é um gatilho síncrono por documento.** O quinto documento pode tornar o índice elegível, mas não garante que o sexto já entre em outra geração. Por isso, faremos uma carga de cinco documentos, confirmaremos a troca do índice de escrita e só então enviaremos mais dois.
 
-## 8.2 Passo a passo para configurar um ciclo de vida com ILM para índices
+Após um rollover, o `min_age` das fases seguintes é calculado a partir do rollover. Uma exclusão com `min_age: 5m` torna o índice elegível após cinco minutos; não promete exclusão naquele segundo. O timestamp dos documentos não define esse prazo. [Condições de rollover](https://www.elastic.co/docs/reference/elasticsearch/index-lifecycle-actions/ilm-rollover).
 
-Pequena explicação sobre o Ciclo de vida do índice
+## 8.2 - Preparando o laboratório e conhecendo o Kibana
 
-![image](https://github.com/user-attachments/assets/39727fce-a7c2-4d7e-9d21-6586db6cfc54)
+Todos os blocos `http` são executados em **Dev Tools → Console**, com a conta administradora do laboratório. Execute cada etapa e confira a resposta antes de avançar.
 
+### 8.2.1 Conferindo o ambiente
 
-## 8.2.1 Criação do Index Template
+```http
+GET /
 
-![image](https://github.com/user-attachments/assets/eb81ab01-295e-4610-bbc0-a432cfbff1af)
+GET /_cluster/health
 
-Para a criação do nosso Template estaremos realizando 2 ( duas ) configurações são elas: 
+GET /_ilm/status
 
-- Name: 
+GET /_cluster/settings?include_defaults=true&flat_settings=true
+```
 
-## 8.2.1.1 Identificando o Template
+Confira a versão `9.5.3`, primárias disponíveis e `operation_mode: RUNNING`. Se ILM estiver parado no cluster da turma, inicie-o antes de continuar:
 
-- Index patterns
+```http
+POST /_ilm/start
+```
 
-matriz-* - Todo índice que inicializar com matriz-* o template será aplicado. 
+O comando inicia o serviço ILM do cluster inteiro, incluindo outras políticas existentes. Não é necessário parar o serviço para criar ou editar uma política.
 
-Não estaremos utilizando associação de componente
+### 8.2.2 Intervalo de avaliação durante a aula
 
-![image](https://github.com/user-attachments/assets/63923813-e54d-4b07-862b-7aa42fe1ea98)
+O padrão de `indices.lifecycle.poll_interval` é **10 minutos** e uma ação pode exigir mais de uma avaliação. Para acompanhar estes exercícios com menos espera, o instrutor pode ajustar temporariamente o intervalo no cluster do laboratório.
 
-## 8.2.1.1 Configurando settings
+Na resposta de `_cluster/settings`, anote o valor anterior de `indices.lifecycle.poll_interval` em `persistent` e `transient`. Se existir um valor em `transient`, ele prevalece sobre `persistent`: mantenha a configuração existente e conduza a prática nesse intervalo, em vez de executar a alteração abaixo.
 
-No index settings utilizar 0 para "number_of_replicas"
+Se não houver override em `transient`, execute:
 
-```bash
+```http
+PUT /_cluster/settings
 {
- "number_of_replicas": 0
-}
-
-````
-
-![image](https://github.com/user-attachments/assets/575b40fb-bceb-4c39-bbc2-13e61852cfb0)
-
-- Criando nosso mapeamento: 
-
-![image](https://github.com/user-attachments/assets/d65f89a6-8889-4c7a-8a9e-469d62610f94)
-
-
-## 8.2.1.4 Aliases
-
- Não estaremos trabalhando com Álias
-
-
-## 8.2.1.5 Revisando nosso Template
-
-![image](https://github.com/user-attachments/assets/c5c0b9b0-542b-4e1b-9f7c-f80917490d9e)
-
-- Finalização da criação do Template
-
-![image](https://github.com/user-attachments/assets/a33a38b5-7a02-435e-80fb-c45f19a289e6)
-
-## 8.2.1.6 Identificando nosso template
-
-![image](https://github.com/user-attachments/assets/fb2b0f3e-3d48-4bdc-b4a7-b4d3eb0c404f)
-
-
-## 8.2.3 Rotacionamento de Índice
-
-O rotacionamento de índices (ou index rotation) é uma prática comum em sistemas de armazenamento e consulta de dados, como o Elasticsearch, para gerenciar o crescimento contínuo de índices e melhorar a performance e a manutenção do cluster.
-
-## 8.2.3.1 Objetivos do Rotacionamento
-
-Gerenciar Crescimento do Índice:
-Conforme os dados aumentam, os índices podem crescer muito, tornando operações de consulta e gravação mais lentas.
-
-Manutenção e Arquivamento:
-
-Rotacionar facilita o arquivamento de índices antigos ou a exclusão de dados que já não são necessários.
-
-Otimizar Recursos:
-
-- Reduz a carga nos nós do cluster, melhorando o uso de memória, CPU e armazenamento.
-
-## 8.2.3.2 Estratégias de Rotacionamento
-
-O rotacionamento pode ser baseado em diferentes critérios:
-
-## Tempo:
-
-Rotacionar os índices por dia, semana ou mês. Exemplo: criar um novo índice para logs diários (logs-2024-12-24).
-Tamanho:
-
-Criar um novo índice quando o atual atinge um limite de tamanho especificado, como 50 GB.
-
-## 8.2.3.3 Número de Documentos:
-
-- Dividir o índice quando um número máximo de documentos for atingido.
-- Técnicas para Implementar o Rotacionamento
-- Índices com Sufixos:
-
-Cada novo índice recebe um sufixo para diferenciá-lo. Exemplo: meu-indice-1, meu-indice-2.
-
-## 8.2.3.4 Aliases (Apelidos):
-
-Utiliza um alias para apontar para o índice ativo. Quando há um novo índice, o alias é atualizado, garantindo que as aplicações continuem funcionando sem alterações.
-
-Exemplo: O alias logs pode apontar para logs-2024-12-24.
-Uso de ILM (Index Lifecycle Management):
-
-
-## 8.2.3.5 Políticas automáticas do ciclo de vida
-
-No Elasticsearch, você pode usar o ILM para definir políticas automáticas de rotação e gerenciamento de ciclo de vida. Isso inclui:
-
-- Rolar índices para novos automaticamente.
-- Mover índices antigos para camadas de armazenamento mais baratas.
-- Excluir índices antigos após certo tempo.
-- Benefícios do Rotacionamento
-
-## 8.2.3.6 Performance Melhorada:
-
-- Índices menores são mais rápidos para consultar e gerenciar.
-- Facilidade de Gerenciamento:
-- Dados antigos podem ser facilmente arquivados ou excluídos.
-
-## 8.2.3.7 Escalabilidade:
-
-Garante que o sistema continue eficiente mesmo com o aumento dos dados.
-
-## 8.2.3.8  Breve explicação da Curator da Elasticsearch
-
-A Elasticsearch iniciou um processo de mudança de rotacioamento de índice. A Elasticsearch utilizava o elastic/curator: Tending your ELasticsearch índices 
-
-## 8.2.3.8 Referência: 
-
-https://github.com/elastic/curator
-
-O curator era um projeto idêntico ao logstash. Naquele período a Elasticsearch não tinha  um projeto de rotacionamento de índice. Esse recurso foi utilizado até a versão 7.0 da Elasticsearch.  A Elasticsearch tomo a decisão, após a comprar os direitos da curator, de inicializar o processo de transição do modelo lógico, ou seja, passou a utilizar o conceito de ILM. 
-
-Para garantir que o IML fizesse o rotacionamento do índice, garantindo que o próximo índice que fosse criado, recebesse o direito da escrita, foi implementado um sequencial de 6 ( seis ) dígitos. Ajustando o aliases, para quem estivesse fazendo a indexação, inicializasse a indexação no próximo índice que tivesse o atributo de aliases de escrita. 
-
-
-## 8.2.3.9 Criação do índice de bootstrap
-
-Questão de ordem: Porque tenho que criar o índice de bootstrap
-
-O Template e o ILM Policy, não executa nenhuma ação quando tiver uma ação de criação de índice. Nesse contexto será necessário criar o primeiro índice para que ele comece a inicializar o processo de rotacionamento. 
-
-```bash
-PUT matriz-000001
-{
-   "aliases": {
-       "matriz": {
-         "is_write_index": true
-    }
+  "persistent": {
+    "indices.lifecycle.poll_interval": "15s"
   }
 }
 ```
-## 8.2.3.10  Método HTTP: PUT
 
-O método PUT no Elasticsearch é usado para criar ou substituir um índice, documento ou configuração. Neste caso, está criando o índice matriz-000001.
+Isso afeta **todas as políticas ILM do cluster**, não apenas este exercício. O valor é didático; restaure a configuração anterior na seção 8.5. Mesmo com 15 segundos, aguarde a resposta das APIs, não um cronômetro exato. [Configurações do ILM](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/index-lifecycle-management-settings).
 
-- Nome do Índice: matriz-000001
-O nome matriz-000001 segue um padrão comum para rotacionamento de índices, onde:
+### 8.2.3 Política, template e índice inicial
 
-- matriz é o nome base.
+![Referência visual do Kibana — ILM 2](https://github.com/user-attachments/assets/39727fce-a7c2-4d7e-9d21-6586db6cfc54)
 
-000001 indica que este é o primeiro índice da série, sugerindo que pode haver outros índices com nomes incrementados, como matriz-000002.
+| Objeto | Responsabilidade | Ordem de criação |
+|---|---|---|
+| Policy | Define fases, condições e ações | 1 |
+| Index template | Aplica mapping, settings e vínculo com a policy aos novos índices | 2 |
+| Índice de bootstrap | Primeira geração, associada ao alias de escrita | 3 |
+| Documentos | Alimentam o índice por meio do alias | 4 |
 
-## Corpo da Requisição (JSON)
-##. "aliases": { ... }
+Um template não cria índices nem modifica retroativamente os que já existem. Criar a política também não inicia uma ingestão. Por isso, a ordem acima faz parte do exercício.
 
-O bloco aliases cria um alias chamado matriz para o índice recém-criado (matriz-000001). Um alias é como um "nome amigável" que pode ser usado para referenciar o índice.
+### 8.2.4 Localizando os recursos no Kibana
 
-## "matriz": { "is_write_index": true }
+Use a busca global para abrir **Index Lifecycle Policies** e **Index Management**. Em Index Management, examine **Index Templates**. As APIs da seção 8.3 criarão os mesmos objetos para que a turma trabalhe com valores explícitos.
 
-matriz: Nome do alias.
+![Referência visual do Kibana — ILM 3](https://github.com/user-attachments/assets/eb81ab01-295e-4610-bbc0-a432cfbff1af)
 
-"is_write_index": true:
-Indica que o índice matriz-000001 é o índice designado para receber gravações quando o alias matriz for usado.
-Isso é útil em cenários de rotacionamento de índices, onde você pode ter vários índices com o mesmo alias, mas apenas um deles será usado para gravação.
+![Referência visual do Kibana — ILM 4](https://github.com/user-attachments/assets/63923813-e54d-4b07-862b-7aa42fe1ea98)
 
-## 8.2.3.11 Cenário de Uso
- 
-## Rotacionamento de Índices:
+No formulário do template, observe nome, index patterns e prioridade. Nosso padrão será `aula08-matriz-*`; a prioridade será `250`. Não serão necessários component templates.
 
-Ao usar índices rotacionados (matriz-000001, matriz-000002, etc.), você pode associar todos a um único alias, como matriz.
-A gravação sempre ocorrerá no índice configurado com "is_write_index": true.
+![Referência visual do Kibana — ILM 5](https://github.com/user-attachments/assets/575b40fb-bceb-4c39-bbc2-13e61852cfb0)
 
-- Consultas em Conjunto:
+Nos settings, usaremos uma primária e uma réplica, aproveitando os nós de dados do laboratório. Se a réplica não alocar, examine a saúde do cluster; não remova a réplica apenas para ocultar um problema de alocação.
 
-Um alias permite consultar dados em todos os índices associados ao mesmo alias, facilitando o acesso aos dados históricos.
-Resultado
+![Referência visual do Kibana — ILM 6](https://github.com/user-attachments/assets/d65f89a6-8889-4c7a-8a9e-469d62610f94)
 
-Após executar este código:
+No mapping, `nome` e `endereco` serão `text`, e `codigo` será `keyword`. O alias de escrita será criado somente no bootstrap, sem repetir `is_write_index: true` no template.
 
-O índice matriz-000001 será criado.
-O alias matriz será associado ao índice.
-O índice matriz-000001 será o único índice que receberá novas gravações ao usar o alias matriz.
+![Referência visual do Kibana — ILM 7](https://github.com/user-attachments/assets/c5c0b9b0-542b-4e1b-9f7c-f80917490d9e)
 
-## 8.3 Criando Policy
+![Referência visual do Kibana — ILM 8](https://github.com/user-attachments/assets/a33a38b5-7a02-435e-80fb-c45f19a289e6)
 
-![image](https://github.com/user-attachments/assets/01a3de7b-0965-44dc-9320-379254a413ab)
+![Referência visual do Kibana — ILM 9](https://github.com/user-attachments/assets/fb2b0f3e-3d48-4bdc-b4a7-b4d3eb0c404f)
 
+As capturas ilustram os formulários e podem mostrar os nomes antigos `matriz` e `matriz-alias`. Nos comandos e verificações deste capítulo, utilize os nomes `aula08-` definidos nas tabelas e exemplos. Não crie uma segunda versão dos objetos seguindo os valores das capturas.
 
-Nosso objetivo é criar uma Policy considerando a perspectiva de que este dado tenha um ciclo de vida, ou seja, até um determinado período. Considerando este contexto será necessário configurar o ciclo de manutenção do dado de infinito para que o mesmo seja excluído. 
+## 8.3 - Laboratório: rollover com alias
 
-![image](https://github.com/user-attachments/assets/7beb4477-518c-4f66-a9ea-e56ba2e848c0)
+### 8.3.1 Criando a política
 
-Estaremos configurando nossa Policy direto para Deleção conforme já explicado. 
+Em **Index Lifecycle Policies**, localize a criação e edição de políticas:
 
-![image](https://github.com/user-attachments/assets/dddcd810-1240-4dd2-94df-2748e2d7db4b)
+![Referência visual do Kibana — ILM 10](https://github.com/user-attachments/assets/01a3de7b-0965-44dc-9320-379254a413ab)
 
-Abaixo temos algumas orientações a respeito do Avanced Settings 
+![Referência visual do Kibana — ILM 11](https://github.com/user-attachments/assets/7beb4477-518c-4f66-a9ea-e56ba2e848c0)
 
-![image](https://github.com/user-attachments/assets/00b9541d-1df6-42d8-b066-459d567959d8)
+![Referência visual do Kibana — ILM 12](https://github.com/user-attachments/assets/dddcd810-1240-4dd2-94df-2748e2d7db4b)
 
-## 8.3.1  Promovendo o índice para que o mesmo possa ser deletado
+![Referência visual do Kibana — ILM 13](https://github.com/user-attachments/assets/00b9541d-1df6-42d8-b066-459d567959d8)
 
-Devemos estar atentos a linha temporal de aptidão do índice estar passível de deleção, nesse contexto a partir de quanto tempo ? Podendo ser deletado a partir do seu primeiro Rollover. 
+Crie a política abaixo pelo Console. Os limites são pequenos para observar o ciclo durante a aula: rollover com cinco documentos e exclusão cinco minutos após o rollover.
 
-- Evento do Rollover; 
-- índice apto para ser movido para a fase de deleção;
--  Após o 5 ( cinco ) minutos; 
-- Deleção do índice. 
-
-## 8.3.2 Adicionando policy "matriz" to index template
-
-Assim que nossa Policy for salva, ela será criada mas não estará associada a nenhum index template. É necessário que seja feita essa associação para que no momento em que o índice for criado, o template passa a escrever juntamente com a apólice que será aplicada no índice.
-
-![image](https://github.com/user-attachments/assets/9fb2110d-286b-434f-8ab9-65d65ab0446f)
-
-Gerando o índice de Bootsratp 
-
-## 8.3.3 Associando Index template a minha Policy
-
-Tudo ocorre em função do rotacionamento, que será instruído a criar um aliases a partir de um próximo índice. Para nosso exemplo nosso "aliases: matriz".  Assim que ocorrer o Rollover, será criado um índice 2, será criado um aliases chamado "matriz", que terá a função de montar o true para o novo índice. 
-
-![image](https://github.com/user-attachments/assets/6de7110e-4d70-413c-afb6-4baeae3ac97f)
-
-## 8.3.4 Criação do índice de Bootstrap
-
-```bash
-PUT matriz-000001
-{
-  "aliases": {
-    "matriz": {
-      "is_write_index": true
-    }
-  }
-  
-}
-```
-Resultado esperado:
-
-![image](https://github.com/user-attachments/assets/ea60ffc1-dab7-4ebc-9724-95c9b075a662)
-
-Observando a estrutura do índice:
-
-![image](https://github.com/user-attachments/assets/24e848fc-4dd6-4a24-9542-429a74a79118)
-
-Visão da entrada para o Template e Política de ILM ao template e não diretamente ao índice
-
-![image](https://github.com/user-attachments/assets/b7f5c572-1d44-4885-930c-223c67083de9)
-
-## 8.3.5 Forçando um Rollover
-
-Neste contexto estamos propondo que o índice seja depreciado e o IML crie o segundo Índice
-
-```bash
-POST matriz/_rollover
-
-```
-
-Resultado esperado: 
-
-{
-  "acknowledged": true,
-  "shards_acknowledged": true,
-  "old_index": "matriz-000001",
-  "new_index": "matriz-000002",
-  "rolled_over": true,
-  "dry_run": false,
-  "lazy": false,
-  "conditions": {}
-}
-
-![image](https://github.com/user-attachments/assets/ef99463b-b988-4400-ba18-807494f719d8)
-
-## 8.3.6 Inspecionando o IML - Estatística
-
-Esta é uma previsão do que irá acontecer com o índice a partir do motor do ILM
-
-```bash
-GET matriz-000001/_iml/explain
-
-```
-
-![image](https://github.com/user-attachments/assets/fcbfb1c4-0c9f-4bfd-9328-00db1e59fb7a)
-
-## 8.4 Projeto utilizado 
-
-## 8.4.1 Criar a política de ILM chamada `matriz-ilm`
-
-Neste exemplo, criaremos uma política chamada `matriz-ilm`, que rotaciona o índice (rollover) após atingir **5 documentos** na camada hot e, em seguida, deleta o índice após **5 minutos**.
-
-Execute o seguinte comando:
-
-```bash
-PUT _ilm/policy/matriz-ilm
+```http
+PUT /_ilm/policy/aula08-matriz-ilm
 {
   "policy": {
     "phases": {
       "hot": {
         "actions": {
-          "rollover": {
-            "max_docs": 5
-          }
+          "rollover": { "max_docs": 5 }
         }
       },
       "delete": {
-        "min_age": "1m",
-        "actions": {
-          "delete": {}
-        }
+        "min_age": "5m",
+        "actions": { "delete": {} }
       }
     }
   }
 }
+
+GET /_ilm/policy/aula08-matriz-ilm
 ```
 
-## 8.4.2 Criar o template de índice `matriz-template`
+Confira `acknowledged: true` e os valores salvos. Reabra a política no Kibana para relacionar o JSON aos campos Hot/Rollover e Delete. Não acrescente condições sugeridas pelo formulário ao exercício.
 
-Agora, criaremos o template de índice para o padrão de índices `matriz-*`. Ele define três campos principais: `nome`, `codigo` e `endereco`. Esse template associa o índice à política de ILM `matriz-ilm` criada anteriormente.
+### 8.3.2 Associando a política ao template
 
-```bash
-PUT _index_template/matriz-template
+![Referência visual do Kibana — ILM 14](https://github.com/user-attachments/assets/9fb2110d-286b-434f-8ab9-65d65ab0446f)
+
+![Referência visual do Kibana — ILM 15](https://github.com/user-attachments/assets/6de7110e-4d70-413c-afb6-4baeae3ac97f)
+
+```http
+PUT /_index_template/aula08-matriz-template
 {
-  "index_patterns": ["matriz-*"],
+  "index_patterns": ["aula08-matriz-*"],
+  "priority": 250,
   "template": {
     "settings": {
-      "index.lifecycle.name": "matriz-ilm",
-      "index.lifecycle.rollover_alias": "matriz-alias"
+      "number_of_shards": 1,
+      "number_of_replicas": 1,
+      "index.lifecycle.name": "aula08-matriz-ilm",
+      "index.lifecycle.rollover_alias": "aula08-matriz"
     },
     "mappings": {
       "properties": {
@@ -392,174 +197,179 @@ PUT _index_template/matriz-template
     }
   }
 }
+
+POST /_index_template/_simulate_index/aula08-matriz-000001
 ```
 
-## 8.4.3 Criar o índice de bootstrap
+Na simulação, confira o mapping e os dois settings `index.lifecycle.*`. Se outro template prevalecer, resolva a sobreposição antes do bootstrap. Templates com padrões sobrepostos não têm todos os seus conteúdos somados: a prioridade determina o composable template selecionado.
 
-Agora vamos criar o **índice de bootstrap**, que será o primeiro índice a ser gerado antes do ILM aplicar o rollover.
+![Referência visual do Kibana — ILM 18](https://github.com/user-attachments/assets/b7f5c572-1d44-4885-930c-223c67083de9)
 
-```bash
-PUT matriz-alias-000001
+### 8.3.3 Criando o bootstrap
+
+```http
+PUT /aula08-matriz-000001
 {
   "aliases": {
-    "matriz-alias": {
-      "is_write_index": true
-    }
+    "aula08-matriz": { "is_write_index": true }
   }
 }
+
+GET /_alias/aula08-matriz
+
+GET /aula08-matriz-000001/_settings?flat_settings=true
+
+GET /aula08-matriz-000001/_ilm/explain
 ```
 
-- **`matriz-alias-000001`**: Esse é o primeiro índice criado.
-- **`matriz-alias`**: Alias que será usado para escrever dados e que será rotacionado automaticamente pelo ILM.
+Espere o alias associado à primeira geração, `is_write_index: true`, `managed: true` e a política `aula08-matriz-ilm`. A ação e o passo podem mudar entre consultas.
 
-## 8.4.4 Inserir documentos no índice de bootstrap
+![Referência visual do Kibana — ILM 16](https://github.com/user-attachments/assets/ea60ffc1-dab7-4ebc-9724-95c9b075a662)
 
-Agora vamos inserir **7 documentos** no índice de bootstrap. Após o quinto documento, o rollover ocorrerá automaticamente, criando o próximo índice (`matriz-alias-000002`).
+![Referência visual do Kibana — ILM 17](https://github.com/user-attachments/assets/24e848fc-4dd6-4a24-9542-429a74a79118)
 
-```bash
-POST matriz-alias/_doc
-{
-  "nome": "João Silva",
-  "codigo": "001",
-  "endereco": "Rua A, 123"
-}
+Se o índice já existir, não repita a carga sem conferir seu conteúdo e sua fase. Estes resultados esperados pressupõem uma execução nova, sem documentos anteriores nesses nomes.
 
-POST matriz-alias/_doc
-{
-  "nome": "Maria Souza",
-  "codigo": "002",
-  "endereco": "Rua B, 456"
-}
+### 8.3.4 Inserindo os cinco primeiros documentos
 
-POST matriz-alias/_doc
-{
-  "nome": "Carlos Alberto",
-  "codigo": "003",
-  "endereco": "Rua C, 789"
-}
+Execute o bloco Bulk completo, incluindo a última quebra de linha. `require_alias=true` impede que um erro no nome crie um índice comum no lugar do alias.
 
-POST matriz-alias/_doc
-{
-  "nome": "Ana Paula",
-  "codigo": "004",
-  "endereco": "Rua D, 101"
-}
+```http
+POST /aula08-matriz/_bulk?refresh=true&require_alias=true
+{"index":{"_id":"001"}}
+{"nome":"João Silva","codigo":"001","endereco":"Rua A, 123"}
+{"index":{"_id":"002"}}
+{"nome":"Maria Souza","codigo":"002","endereco":"Rua B, 456"}
+{"index":{"_id":"003"}}
+{"nome":"Carlos Alberto","codigo":"003","endereco":"Rua C, 789"}
+{"index":{"_id":"004"}}
+{"nome":"Ana Paula","codigo":"004","endereco":"Rua D, 101"}
+{"index":{"_id":"005"}}
+{"nome":"José Pereira","codigo":"005","endereco":"Rua E, 202"}
 
-POST matriz-alias/_doc
-{
-  "nome": "José Pereira",
-  "codigo": "005",
-  "endereco": "Rua E, 202"
-}
-
-POST matriz-alias/_doc
-{
-  "nome": "Pedro Santos",
-  "codigo": "006",
-  "endereco": "Rua F, 303"
-}
-
-POST matriz-alias/_doc
-{
-  "nome": "Roberta Lima",
-  "codigo": "007",
-  "endereco": "Rua G, 404"
-}
 ```
 
-Os cinco primeiros documentos serão inseridos no índice `matriz-alias-000001`, enquanto os dois últimos documentos serão inseridos automaticamente no novo índice `matriz-alias-000002`, após o rollover.
+Confira `errors: false` e `_index: aula08-matriz-000001` nos itens. O refresh permite que os cinco documentos entrem na contagem usada pela condição de rollover.
 
-## 8.4.5 Monitorar o estágio do índice com ILM
+### 8.3.5 Acompanhando a troca do índice de escrita
 
-Para monitorar o estágio atual do ciclo de vida do índice, você pode utilizar a seguinte API:
+```http
+GET /_alias/aula08-matriz
 
-```bash
-GET matriz-alias-000001/_ilm/explain
+GET /aula08-matriz-*/_ilm/explain
+
+GET /_cat/indices/aula08-matriz-*?v&h=index,health,docs.count,pri,rep&s=index
 ```
 
-Isso mostrará o status atual do ciclo de vida do índice. Um exemplo de resposta seria:
+Aguarde até aparecer `aula08-matriz-000002` com `is_write_index: true`. A primeira geração continua no alias, mas deixa de receber escritas por ele. Não envie a segunda carga antes dessa confirmação.
 
-```json
+O estado `hot / rollover / check-rollover-ready` pode ser normal enquanto o ILM aguarda uma condição ou sua próxima avaliação. `_ilm/explain` mostra o estado atual, não uma previsão com horário exato de execução.
+
+![Referência visual do Kibana — ILM 20](https://github.com/user-attachments/assets/fcbfb1c4-0c9f-4bfd-9328-00db1e59fb7a)
+
+#### Alternativa didática: rollover pela API
+
+Se o instrutor optar por demonstrar a API enquanto a primeira geração ainda é a de escrita, faça primeiro uma simulação:
+
+```http
+POST /aula08-matriz/_rollover?dry_run=true
 {
-  "indices": {
-    "matriz-alias-000001": {
-      "index": "matriz-alias-000001",
-      "managed": true,
-      "policy": "matriz-ilm",
-      "lifecycle_date_millis": 1696412374627,
-      "age": "10m",
-      "phase": "hot",
-      "phase_time_millis": 1696412374728,
-      "action": "rollover",
-      "action_time_millis": 1696412384730,
-      "step": "check-rollover-ready",
-      "step_time_millis": 1696412384730,
-      "phase_execution": {
-        "policy": "matriz-ilm",
-        "version": 1,
-        "modified_date_in_millis": 1696412374728
-      }
-    }
-  }
+  "conditions": { "max_docs": 5 }
 }
 ```
 
-Nesse exemplo, o índice está na **fase hot** e o sistema está verificando se o índice está pronto para o rollover.
+`dry_run: true` não cria uma nova geração. Observe a condição e o `old_index`. Para executar uma avaliação imediata com a mesma condição:
 
-Você também pode verificar o status geral dos índices e suas políticas ILM:
-
-```bash
-GET _ilm/explain
+```http
+POST /aula08-matriz/_rollover
+{
+  "conditions": { "max_docs": 5 }
+}
 ```
 
-Isso fornecerá uma visão abrangente dos índices e suas fases, ações e passos em curso no ciclo de vida.
+Uma resposta `rolled_over: true` informa que a API realizou a troca. Se o ILM já tiver rotacionado, a API avaliará o novo índice vazio e a condição não será atendida. Essa chamada manual não comprova uma execução automática pelo ILM; ele continuará administrando as fases posteriores.
 
-## 8.4.6 Configurando um ciclo de vida de datastream com ILM
+![Referência visual do Kibana — ILM 19](https://github.com/user-attachments/assets/ef99463b-b988-4400-ba18-807494f719d8)
 
-Agora, além de gerenciar um ciclo de vida de índice, vamos configurar o **Index Lifecycle Management (ILM)** para um **datastream**. Datastreams são utilizados para armazenar grandes volumes de dados de forma eficiente, especialmente para dados de séries temporais.
+Uma chamada de rollover **sem condições** força a criação da próxima geração. Não a utilize neste roteiro, pois repetí-la criaria gerações adicionais e mudaria os resultados esperados.
 
-## 8.4.7 Criar a política de ILM para o datastream
+### 8.3.6 Gravando na segunda geração
 
-O processo de criação da política ILM para um datastream é o mesmo utilizado para um índice. Vamos reutilizar a política `matriz-ds-ilm` criada anteriormente:
+Assim que a segunda geração estiver marcada para escrita, execute:
 
-```bash
-PUT _ilm/policy/matriz-ds-ilm
+```http
+POST /aula08-matriz/_bulk?refresh=true&require_alias=true
+{"index":{"_id":"006"}}
+{"nome":"Pedro Santos","codigo":"006","endereco":"Rua F, 303"}
+{"index":{"_id":"007"}}
+{"nome":"Roberta Lima","codigo":"007","endereco":"Rua G, 404"}
+
+GET /aula08-matriz/_search
+{
+  "size": 10,
+  "sort": [{ "codigo": "asc" }],
+  "aggs": { "por_indice": { "terms": { "field": "_index" } } }
+}
+```
+
+Antes da exclusão da primeira geração, espere sete documentos: cinco em `000001` e dois em `000002`. O campo `_index` identifica onde cada documento está armazenado. IDs são únicos por índice; reenviar um ID pelo alias depois de um rollover pode criar outro documento em outra geração.
+
+### 8.3.7 Observando a retenção
+
+```http
+GET /aula08-matriz-*/_ilm/explain
+
+GET /_alias/aula08-matriz
+
+GET /aula08-matriz/_count
+```
+
+Após cinco minutos desde o rollover, mais o tempo das avaliações necessárias, a primeira geração poderá ser excluída. Quando isso ocorrer, a consulta pelo alias retornará apenas os dois documentos da segunda geração.
+
+Um `404` ao consultar diretamente `aula08-matriz-000001` depois de sua exclusão é esperado. A política exclui **o índice inteiro**, não documentos selecionados por data. Com apenas dois documentos, `000002` permanece aguardando atingir cinco; esta política não possui rollover por idade.
+
+## 8.4 - Laboratório: ILM com data stream
+
+### 8.4.1 Entendendo a diferença
+
+Um data stream oferece um nome lógico para dados de eventos, com backing indices administrados pelo Elasticsearch. Cada documento exige **`@timestamp`**, mapeado como `date` ou `date_nanos`.
+
+| Índices com alias | Data stream |
+|---|---|
+| Bootstrap e alias de escrita explícitos | Primeiro backing index criado ao criar o data stream |
+| Requer `index.lifecycle.rollover_alias` | Não configure rollover alias |
+| Template comum | Template com `data_stream: {}` |
+| Aplicação escreve no alias | Aplicação escreve no nome do data stream |
+
+Utilizaremos um data stream comum, sem configurar TSDS, e ILM para seus backing indices. **Data Stream Lifecycle** é outro mecanismo de ciclo de vida; não configure os dois mecanismos neste exercício. [ILM com data streams](https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-time-series-with-data-streams).
+
+### 8.4.2 Criando a política e o template
+
+```http
+PUT /_ilm/policy/aula08-eventos-ilm
 {
   "policy": {
     "phases": {
-      "hot": {
-        "actions": {
-          "rollover": {
-            "max_docs": 5
-          }
-        }
-      },
-      "delete": {
-        "min_age": "1m",
-        "actions": {
-          "delete": {}
-        }
-      }
+      "hot": { "actions": { "rollover": { "max_docs": 5 } } },
+      "delete": { "min_age": "5m", "actions": { "delete": {} } }
     }
   }
 }
-```
 
-## 8.4.8 Criar o template de datastream `matriz-template`
-
-O template para um datastream também define os campos do índice e associa o datastream à política de ILM `matriz-ds-ilm`.
-
-```bash
-PUT _index_template/matriz-ds-template
+PUT /_index_template/aula08-eventos-template
 {
-  "index_patterns": ["matriz-ds-*"],
+  "index_patterns": ["aula08-eventos-*"],
+  "priority": 250,
   "data_stream": {},
   "template": {
     "settings": {
-      "index.lifecycle.name": "matriz-ds-ilm"
+      "number_of_shards": 1,
+      "number_of_replicas": 1,
+      "index.lifecycle.name": "aula08-eventos-ilm"
     },
     "mappings": {
       "properties": {
+        "@timestamp": { "type": "date" },
         "nome": { "type": "text" },
         "codigo": { "type": "keyword" },
         "endereco": { "type": "text" }
@@ -567,87 +377,145 @@ PUT _index_template/matriz-ds-template
     }
   }
 }
+
+POST /_index_template/_simulate_index/aula08-eventos-teste
 ```
 
-## 8.4.9 Criar o datastream
+O padrão não se sobrepõe a `aula08-matriz-*`. Confira o mapping de `@timestamp` e a política antes de criar o data stream.
 
-Agora, vamos criar o **datastream** que usará o template e a política ILM configurada:
+### 8.4.3 Criando o data stream
 
-```bash
-PUT /_data_stream/matriz-ds-teste
+```http
+PUT /_data_stream/aula08-eventos-teste
+
+GET /_data_stream/aula08-eventos-teste
+
+GET /aula08-eventos-teste/_ilm/explain
 ```
 
-## 8.4.10 Inserir documentos no datastream
+Confira o primeiro backing index na lista `indices`, a geração inicial e `managed: true` no explain. Não monte manualmente seu nome `.ds-...`: copie-o da resposta quando precisar consultar um backing index específico.
 
-Agora, podemos inserir documentos no datastream da mesma forma que fizemos com os índices. A inserção de documentos causará o rollover automaticamente após o quinto documento:
+### 8.4.4 Inserindo os eventos
 
-```bash
-POST /matriz-ds-teste/_doc/
+Em um data stream, Bulk deve utilizar **`create`**, não `index`. As datas abaixo são fixas para tornar o exercício reproduzível; não são o relógio da retenção do ILM.
+
+```http
+POST /aula08-eventos-teste/_bulk?refresh=true
+{"create":{}}
+{"@timestamp":"2026-09-01T12:00:00Z","nome":"João Silva","codigo":"001","endereco":"Rua A, 123"}
+{"create":{}}
+{"@timestamp":"2026-09-01T12:01:00Z","nome":"Maria Souza","codigo":"002","endereco":"Rua B, 456"}
+{"create":{}}
+{"@timestamp":"2026-09-01T12:02:00Z","nome":"Carlos Alberto","codigo":"003","endereco":"Rua C, 789"}
+{"create":{}}
+{"@timestamp":"2026-09-01T12:03:00Z","nome":"Ana Paula","codigo":"004","endereco":"Rua D, 101"}
+{"create":{}}
+{"@timestamp":"2026-09-01T12:04:00Z","nome":"José Pereira","codigo":"005","endereco":"Rua E, 202"}
+
+```
+
+Confira `errors: false`. Execute essa carga uma vez: os IDs são gerados automaticamente, portanto repeti-la acrescenta documentos.
+
+### 8.4.5 Confirmando o rollover e escrevendo novamente
+
+```http
+GET /_data_stream/aula08-eventos-teste
+
+GET /aula08-eventos-teste/_ilm/explain
+```
+
+Aguarde a nova geração aparecer. O último item da lista de backing indices é o índice de escrita. Somente depois da troca, envie:
+
+```http
+POST /aula08-eventos-teste/_bulk?refresh=true
+{"create":{}}
+{"@timestamp":"2026-09-01T12:05:00Z","nome":"Pedro Santos","codigo":"006","endereco":"Rua F, 303"}
+{"create":{}}
+{"@timestamp":"2026-09-01T12:06:00Z","nome":"Roberta Lima","codigo":"007","endereco":"Rua G, 404"}
+
+GET /aula08-eventos-teste/_search
 {
-  "nome": "João Silva",
-  "codigo": "001",
-  "endereco": "Rua A, 123"
-}
-
-POST /matriz-ds-teste/_doc/
-{
-  "nome": "Maria Souza",
-  "codigo": "002",
-  "endereco": "Rua B, 456"
-}
-
-POST /matriz-ds-teste/_doc/
-{
-  "nome": "Carlos Alberto",
-  "codigo": "003",
-  "endereco": "Rua C, 789"
-}
-
-POST /matriz-ds-teste/_doc/
-{
-  "nome": "Ana Paula",
-  "codigo": "004",
-  "endereco": "Rua D, 101"
-}
-
-POST /matriz-ds-teste/_doc/
-{
-  "nome": "José Pereira",
-  "codigo": "005",
-  "endereco": "Rua E, 202"
-}
-
-POST /matriz-ds-teste/_doc/
-{
-  "nome": "Pedro Santos",
-  "codigo": "006",
-  "endereco": "Rua F, 303"
-}
-
-POST /matriz-ds-teste/_doc/
-{
-  "nome": "Roberta Lima",
-  "codigo": "007",
-  "endereco": "Rua G, 404"
+  "size": 10,
+  "sort": [{ "codigo": "asc" }],
+  "aggs": { "por_indice": { "terms": { "field": "_index" } } }
 }
 ```
 
-Assim como no índice, após o quinto documento o datastream será rotacionado.
+Antes da exclusão, espere cinco documentos no primeiro backing index e dois no segundo. Após o prazo e a execução da fase delete, restarão os dois mais recentes. O data stream continua existindo; a exclusão do backing index antigo não equivale à exclusão do data stream.
 
-```bash
-GET matriz-ds-teste/_ilm/explain
+### 8.4.6 Acompanhando pelo Kibana
+
+Em **Index Management → Data Streams**, abra `aula08-eventos-teste` e examine seus backing indices. A página **Streams** também oferece a gestão de streams na versão utilizada; para esta prática, mantenha a política ILM já configurada pelas APIs.
+
+Para consultar os documentos no Discover, crie um data view com index pattern `aula08-eventos-teste` e campo de tempo `@timestamp`. Use o intervalo absoluto de **2026-09-01 00:00:00 a 2026-09-02 00:00:00**, em UTC, e adicione `codigo`, `nome` e `_index` às colunas.
+
+Se demorar até depois da exclusão, o Discover mostrará apenas os documentos ainda retidos. Um filtro temporal não recupera índices excluídos.
+
+## 8.5 - Diagnóstico e encerramento
+
+### 8.5.1 Interpretando o explain
+
+```http
+GET /aula08-matriz-*/_ilm/explain
+
+GET /aula08-eventos-teste/_ilm/explain
 ```
 
-## 8.4.11 Monitorar o estágio do datastream com ILM
+| Campo | Leitura |
+|---|---|
+| `managed` | Indica se o índice é administrado pelo ILM |
+| `policy` | Política associada ao índice |
+| `phase`, `action`, `step` | Etapa atual da execução |
+| `lifecycle_date_millis` e `age` | Referência temporal do ciclo de vida |
+| `failed_step` e `step_info` | Detalhes úteis quando há erro |
+| `phase_execution` | Definição de fase que o índice está executando |
 
-Para monitorar o ciclo de vida do datastream, você pode utilizar o mesmo comando utilizado para os índices:
+O ILM pode manter uma definição de fase em cache. Editar a política não implica substituir imediatamente toda a fase que um índice já está executando. Confira a política salva e `phase_execution` antes de interpretar o resultado.
 
-```bash
-GET /_ilm/explain
+### 8.5.2 Problemas comuns
+
+| Sintoma | Verificação e correção |
+|---|---|
+| `managed: false` | Confira o vínculo com a política nos settings e o template selecionado na criação |
+| Alias não aponta para o índice | Confira `GET /_alias/aula08-matriz` e `index.lifecycle.rollover_alias` |
+| Mais de um write index | Corrija o alias; apenas uma geração deve ter `is_write_index: true` |
+| Rollover ainda não ocorreu | Confira contagem após refresh, condição, intervalo de avaliação e `_ilm/status` |
+| Delete não ocorreu no instante esperado | Confira data do rollover, fase anterior e periodicidade; `5m` é idade mínima |
+| Índice yellow ou alocação pendente | Examine a disponibilidade dos nós e shards antes de avançar |
+| Data stream rejeita documento | Confira `@timestamp`, formato de data e ação Bulk `create` |
+| Template incorreto | Simule o nome e resolva padrões/prioridades antes de criar o recurso |
+
+Depois de corrigir a causa de um índice em estado `ERROR`, solicite nova tentativa **somente para esse índice**. Exemplo, se a primeira geração ainda existir e estiver em erro:
+
+```http
+POST /aula08-matriz-000001/_ilm/retry
 ```
 
-Esse comando fornecerá o status do ciclo de vida do datastream, informando se ele foi rotacionado ou está aguardando a exclusão.
+`retry` não força uma condição de rollover ainda não atendida. Não use `_ilm/move` nem pare o ILM do cluster inteiro para acelerar a aula. [Diagnóstico de erros do ILM](https://www.elastic.co/docs/troubleshoot/elasticsearch/index-lifecycle-management-errors).
 
-## 8.5 Conclusão
+### 8.5.3 Restaurando o intervalo de avaliação
 
-O **Index Lifecycle Management (ILM)** é uma funcionalidade poderosa para automatizar o gerenciamento de dados, seja em índices ou datastreams. Através de políticas bem definidas, como as criadas neste exemplo, é possível garantir a rotação automática dos índices e a exclusão de dados desnecessários, mantendo um armazenamento eficiente. Além disso, ao aplicar ILM em **datastreams**, você gerencia séries temporais com facilidade e otimiza recursos de armazenamento no Elasticsearch.
+Se você alterou `indices.lifecycle.poll_interval` na seção 8.2, restaure o valor anterior. Se **não existia valor persistent antes do exercício**, remova somente o override criado:
+
+```http
+PUT /_cluster/settings
+{
+  "persistent": {
+    "indices.lifecycle.poll_interval": null
+  }
+}
+
+GET /_cluster/settings?include_defaults=true&flat_settings=true
+```
+
+Se já havia valor personalizado em `persistent`, use esse valor no lugar de `null`. Não modifique os demais settings do cluster. Os índices do laboratório continuam seguindo suas políticas após essa restauração.
+
+### 8.5.4 O que deve ficar claro
+
+- Política, template e bootstrap têm responsabilidades diferentes.
+- Rollover altera o destino das próximas escritas e preserva o histórico ainda retido.
+- A execução é periódica; a divisão em cinco e dois documentos depende de confirmar a troca entre as cargas.
+- A retenção do ILM atua sobre índices, não sobre o timestamp individual de cada documento.
+- Data streams exigem `@timestamp` e dispensam o rollover alias manual.
+
+Os limites de cinco documentos e cinco minutos servem apenas à demonstração. Em um ambiente real, tamanho de shard, volume, frequência de rollover e prazo de retenção devem ser dimensionados juntos; criar muitos índices pequenos aumenta o custo de gerenciamento.
