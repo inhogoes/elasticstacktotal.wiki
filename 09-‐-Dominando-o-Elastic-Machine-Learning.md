@@ -1,339 +1,518 @@
-## 9.1 Introdução
-O **Elastic Machine Learning** é uma poderosa ferramenta integrada ao Elasticsearch que permite analisar e detectar padrões em grandes volumes de dados de maneira automatizada. Ele utiliza modelos estatísticos e técnicas de machine learning para oferecer funcionalidades como **Anomaly Detection**, **Data Frame Analytics** e a **importação de modelos de NLP** (Natural Language Processing). 
+**Versão do laboratório: Elasticsearch e Kibana 9.5.3, em instalação autogerenciada.**
 
-## 9.2 Visão Geral da Anomaly Detection
+## 9.1 - Introdução e preparação
 
-| Aspecto                | Anomaly Detection                                    | Data Frame Analytics                             |
-|------------------------|-----------------------------------------------------|------------------------------------------------|
-| **Definição**          | Identificação de padrões que desviam do comportamento normal. | Análise e manipulação de dados tabulares para insights. |
-| **Objetivo**           | Detectar eventos raros ou comportamentos anormais. | Explorar, transformar e modelar dados estruturados. |
-| **Técnicas Comuns**    | Estatísticas, Machine Learning (K-Means, Isolation Forest), séries temporais. | Resumo estatístico, transformações, visualização, aprendizado de máquina. |
-| **Exemplo de Uso**     | Identificar transações fraudulentas em um banco.     | Aplicar regressão linear em um conjunto de dados tabulares. |
-| **Ferramentas Comuns** | TensorFlow, Scikit-learn, Elastic Stack, PyOD.       | Pandas, PySpark, Elastic Data Frame Analytics.  |
-| **Áreas de Aplicação** | Cibersegurança, manutenção preditiva, saúde.         | Análise de grandes volumes de dados, pipelines de ML. |
-| **Foco**              | Detecção de padrões irregulares.                     | Processamento e análise eficiente de tabelas de dados. |
+Neste capítulo, utilizaremos Machine Learning para analisar o volume diário de eventos já importados e executar um modelo de embeddings dentro do Elasticsearch. Primeiro vamos distinguir as tarefas; depois acompanharemos os resultados no Kibana e nas APIs.
 
+| Etapa | Dados e recursos | Resultado |
+|---|---|---|
+| Detecção de anomalias | Índice `brasil-conflito`, do capítulo 7 | Job que analisa a quantidade de registros por dia |
+| NLP e embeddings | Modelo pré-treinado importado com Eland | Vetor gerado a partir de um texto |
+| Busca semântica | Três documentos de exemplo | Recuperação por similaridade vetorial |
 
-## 9.3 Visão Geral sobre Natural Language Processin - NLP
+Os blocos `http` são executados em **Dev Tools → Console**. Os blocos `bash` são executados na VM, com o usuário indicado. Utilize a conta administradora do laboratório; o usuário de leitura criado no capítulo 7 não possui as permissões necessárias.
 
-| **Aspecto**               | **Descrição**                                                                                 |
-|---------------------------|-----------------------------------------------------------------------------------------------|
-| **Definição**             | Campo da IA que capacita máquinas a entender, interpretar, processar e gerar linguagem humana.|
-| **Objetivo**              | Facilitar a interação entre humanos e computadores usando linguagem natural.                  |
-| **Tarefas Principais**    | - **Análise de Sentimentos:** Identificar emoções e opiniões em textos.                       |
-|                           | - **Reconhecimento de Entidades Nomeadas (NER):** Extrair nomes, lugares e organizações.     |
-|                           | - **Tradução Automática:** Converter texto entre diferentes idiomas.                         |
-|                           | - **Resumo Automático:** Gerar resumos concisos de textos longos.                            |
-|                           | - **Classificação de Texto:** Categorizar texto (e.g., spam/não spam).                       |
-|                           | - **Geração de Texto:** Criar conteúdo original ou assistido.                                |
-|                           | - **Análise Sintática e Semântica:** Entender estrutura gramatical e significado.             |
-|                           | - **Reconhecimento de Fala:** Converter áudio em texto.                                      |
-| **Ferramentas Comuns**    | - **NLTK:** Biblioteca para tarefas básicas de NLP.                                          |
-|                           | - **spaCy:** Processamento eficiente de linguagem natural.                                   |
-|                           | - **Hugging Face Transformers:** Modelos avançados como BERT e GPT.                          |
-|                           | - **Google Cloud Natural Language API:** Serviço para análise e extração de texto.           |
-|                           | - **OpenAI GPT:** Modelos avançados para geração e compreensão de linguagem.                 |
-| **Aplicações**            | - **Assistentes Virtuais:** Alexa, Siri, Google Assistant.                                   |
-|                           | - **Chatbots:** Atendimento automatizado em sites e aplicativos.                            |
-|                           | - **Análise de Redes Sociais:** Monitorar opiniões e tendências.                             |
-|                           | - **Motores de Busca:** Sistemas de recomendação e recuperação de informações.               |
-|                           | - **Educação:** Correção automática e tradução assistida.                                    |
-| **Desafios**              | - **Ambiguidade Linguística:** Interpretação errada devido à natureza ambígua do idioma.     |
-|                           | - **Dados de Treinamento:** Necessidade de grandes volumes de dados rotulados.               |
-|                           | - **Contexto e Semântica:** Difícil captar significados em textos complexos.                 |
-|                           | - **Linguagens Menos Representadas:** Falta de modelos para idiomas de menor uso.            |
+### 9.1.1 Licença, nós e memória
 
-## 9.4 Conceitos importantes para o aprendizado de Machine Learning
+```http
+GET /
 
-Uma série temporal é uma sequência de observações ou dados coletados e registrados em intervalos de tempo regulares. A característica essencial de uma série temporal é que os dados são dependentes do tempo, e o objetivo é analisar, modelar e prever os padrões e comportamentos futuros com base em dados históricos.
+GET /_license
 
-| **Categoria**                       | **Exemplos ou Descrição**                                                                                  |
-|-------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| **Exemplos de Séries Temporais**    |                                                                                                           |
-| Financeiras                         | Preços de ações, taxas de câmbio.                                                                         |
-| Econômicas                          | PIB trimestral, taxas de desemprego.                                                                      |
-| Climáticas                          | Temperatura diária, níveis de chuva.                                                                      |
-| Demográficas                        | População ao longo de anos.                                                                               |
-| Operacionais                        | Vendas diárias, tráfego de internet.                                                                      |
-| **Tarefas Comuns em Séries Temporais** |                                                                                                           |
-| Análise                             | Identificar padrões e componentes (tendência, sazonalidade).                                              |
-| Modelagem                           | Ajustar modelos para explicar o comportamento dos dados.                                                  |
-| Previsão (Forecasting)              | Estimar valores futuros com base no histórico.                                                            |
-| Detecção de Anomalias               | Identificar pontos fora do padrão esperado.                                                               |
-| **Métodos de Análise de Séries Temporais** |                                                                                                           |
-| Modelos Estatísticos                |                                                                                                           |
-| ARIMA                               | Combina autoregressão e médias móveis para modelar séries estacionárias.                                  |
-| ETS                                 | Suavização exponencial para modelar tendência e sazonalidade.                                             |
-| Modelos de Machine Learning         |                                                                                                           |
-| LSTM                                | Rede neural recorrente para capturar dependências de longo prazo.                                         |
-| Prophet                             | Modelo para previsão de séries temporais desenvolvido pelo Facebook.                                      |
-| Visualizações                       | Gráficos de linha, decomposição da série temporal para separar os componentes.                            |
+GET /_nodes?filter_path=nodes.*.name,nodes.*.roles
 
-## 9.5 Busca Semântica
-
-A busca semântica é um processo de recuperação de informações que utiliza o significado e o contexto das palavras para entender a intenção do usuário, em vez de apenas combinar palavras-chave literalmente. Esse tipo de busca é mais inteligente e sofisticado, pois tenta capturar o significado por trás de uma consulta, mesmo quando as palavras exatas não estão presentes nos dados
-
-## 9.6 Visão Geral da Busca Semântica
-
-| **Etapa**                     | **Descrição**                                                                                             |
-|-------------------------------|---------------------------------------------------------------------------------------------------------|
-| **Compreensão da Consulta**   | Usa Processamento de Linguagem Natural (NLP) para interpretar a consulta e analisar o contexto e significado. |
-| **Desambiguação**             | Resolve múltiplos significados para palavras ambíguas com base no contexto.                            |
-| **Representação Vetorial**    | Converte palavras e documentos em representações matemáticas (vetores) usando modelos como Word2Vec ou BERT. |
-| **Indexação Semântica**       | Armazena os dados em índices preparados para correspondência semântica.                                 |
-| **Correspondência de Consulta** | Combina a consulta com documentos relevantes no espaço vetorial baseado na similaridade semântica.        |
-| **Rankeamento dos Resultados** | Ordena os resultados com base na relevância usando medidas como similaridade vetorial.                   |
-
----
-
-| **Vantagens da Busca Semântica** | **Descrição**                                                                                         |
-|----------------------------------|-------------------------------------------------------------------------------------------------------|
-| **Entendimento do Contexto**     | Reconhece sinônimos e palavras relacionadas, melhorando a precisão mesmo sem palavras exatas.         |
-| **Consultas Naturais**           | Aceita linguagem natural, tornando a interação mais intuitiva para os usuários.                      |
-| **Personalização**               | Ajusta os resultados com base no histórico e preferências do usuário.                                |
-| **Resultados Precisos**          | Reduz a exibição de informações irrelevantes, fornecendo resultados mais alinhados ao objetivo.      |
-
----
-
-| **Tecnologias Usadas**           | **Descrição**                                                                                         |
-|----------------------------------|-------------------------------------------------------------------------------------------------------|
-| **Modelos de Linguagem**         | Word2Vec, GloVe, BERT, GPT para compreender o significado semântico e contextual das palavras.         |
-| **Motores de Busca**             | ElasticSearch, Solr, e soluções personalizadas com redes neurais.                                    |
-| **Bases de Conhecimento**        | Knowledge Graphs para capturar relações complexas entre conceitos.                                   |
-| **Infraestrutura Avançada**      | GPUs e sistemas distribuídos para gerenciar grandes volumes de dados e cálculos vetoriais.           |
-
-## 9.7 Embedding
-
-Embeddings de palavras são representações vetoriais de palavras em um espaço de múltiplas dimensões. Eles permitem que computadores entendam o significado das palavras com base em seus contextos e relações, capturando semelhanças e diferenças semânticas de maneira matemática.
-
-São utilizadas técnicas de busca de texto através do uso de algoritmos de tokenização e identificação de palavras, o resultado é convertido em vetores/matriz, ou seja, em número em várias dimensões, o elasticsearch trabalha com aproximadamente 512 dimensões. Os dados são armazenados servindo de referência para consultas específicas. 
-
-Vamos dar um  exemplo: Partindo do princípio de que faço um questionamento e/ou uma pergunta, essa por sua vez é vetorizada e também transformada em matriz, neste momento o elasticsearch realiza a comparação dos vetores através de cálculo da distância entre os vetores, retornando é claro o grou de proximidade entre dados armazenados e a minha pergunta. 
-
-![image](https://github.com/user-attachments/assets/4848e84a-62de-453c-96c4-8a3e5fc7beed)
-
-- Componentes do Fluxo
-
-## 9.7.1 Transform into Embedding
-
-Descrição:
-Este componente representa o processo de conversão dos dados originais (como textos ou palavras) em embeddings, que são representações vetoriais densas em um espaço de alta dimensionalidade.
-
-Objetivo:
-Capturar o significado semântico dos dados para que relações entre elementos possam ser medidas de forma matemática.
-
-Exemplo:
-Converter a frase "gato preto" em um vetor como [0.15, 0.89, 0.43, ...].
-
-## 9.7.2 Query Transform into Embedding
-
-Descrição:
-Similar ao processo anterior, mas aplicado à consulta do usuário. A consulta é transformada em um vetor de embedding usando o mesmo modelo ou método aplicado aos dados armazenados.
-
-Objetivo:
-Garantir que a representação da consulta seja compatível com os dados já embutidos.
-
-Exemplo:
-Para a consulta "animal de quatro patas", gera-se um vetor que captura o significado semântico da frase.
-
-## 9.7.3 Vector Representation
-
-Descrição:
-Espaço onde os embeddings são armazenados. Cada ponto no espaço vetorial representa um elemento (como palavras, documentos ou consultas).
-
-Objetivo:
-Permitir comparação direta entre os elementos com base em proximidade vetorial.
-
-Exemplo:
-No espaço vetorial, "gato" e "cachorro" estão mais próximos entre si do que "gato" e "carro".
-
-## 9.7.4 Nearest Neighbor
-
-Descrição:
-O processo de localizar o vetor mais próximo da consulta no espaço vetorial. Isso é feito com métricas de similaridade, como distância euclidiana ou similaridade do cosseno.
-
-Objetivo:
-Encontrar o elemento mais relevante com base na similaridade semântica.
-
-Exemplo:
-Se a consulta for "felino", o sistema pode retornar "gato" como o elemento mais próximo.
-
-## 9.7.5 Result
-
-Descrição:
-O resultado final da busca semântica, apresentado ao usuário. Pode incluir um único elemento ou uma lista de elementos ordenados por relevância.
-
-Objetivo:
-Fornecer informações que atendam à intenção do usuário.
-
-Exemplo:
-Para a consulta "animal de estimação", os resultados podem incluir "gato" e "cachorro" como os mais relevantes.
-
-Referência: 
-https://www.elastic.co/pt/what-is/word-embedding
-
-## 9.8 Criação do JOB Anomaly Detection
-
-- Visão Geral
-
-![image](https://github.com/user-attachments/assets/c32bc099-d294-4b44-ac98-401ae9982859)
-
-## 9.8.1 Detalhamento das opções de Create Job com base no Data View,
-
-| **Tópico**           | **Definição**                                                                                     | **Objetivo**                                                                              | **Exemplo Prático**                                                                      | **Exemplo Adicional**                                                                   |
-|-----------------------|---------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| **Single Metric**     | Análise ou monitoramento de uma única métrica ao longo do tempo.                                  | Identificar padrões, tendências e anomalias de uma métrica específica.                   | Monitorar vendas diárias de um produto específico em uma loja.                          | Monitorar a temperatura média diária de uma cidade ao longo de um mês.                  |
-| **Multi-Metric**      | Análise simultânea de múltiplas métricas para entender interações ou correlações.                 | Identificar relações entre métricas e detectar tendências ou discrepâncias.              | Monitorar vendas, tráfego no site e avaliações de clientes simultaneamente.             | Comparar a produção de energia solar e eólica em diferentes regiões.                    |
-| **Population**        | Conjunto completo de itens ou elementos analisados, como pessoas, produtos ou dispositivos.       | Obter insights gerais ou específicos sobre o comportamento ou desempenho do conjunto.    | Analisar o comportamento de todos os clientes de uma empresa em termos de compras.      | Avaliar os dispositivos conectados em uma rede corporativa para identificar padrões.    |
-| **Advanced**          | Técnicas sofisticadas para análises complexas ou personalizações avançadas.                       | Resolver problemas desafiadores como previsões ou padrões complexos.                     | Usar algoritmos de clustering para segmentar clientes com base em padrões de compra.    | Aplicar redes neurais para prever a demanda energética em horários de pico.             |
-| **Categorization**    | Agrupamento ou classificação de dados em categorias com base em atributos comuns.                 | Organizar dados em grupos significativos para simplificar a análise.                     | Categorizar produtos em eletrônicos, roupas e livros para análise separada.             | Dividir clientes por faixa etária para entender padrões de consumo.                     |
-| **Rare**              | Identificação de eventos ou padrões incomuns ou raros.                                           | Detectar anomalias ou exceções que podem indicar problemas ou oportunidades.              | Detectar transações financeiras fraudulentas devido à sua baixa frequência.             | Identificar falhas raras em equipamentos industriais com base em sinais de sensores.    |
-| **Geo**               | Análise de dados com dimensão geográfica, representando informações por localização.              | Identificar padrões e tendências regionais ou locais.                                    | Analisar o volume de vendas em diferentes estados ou cidades usando mapas interativos.  | Monitorar a distribuição de doenças em diferentes regiões geográficas.                  |
-| **Data Visualizer**   | Ferramentas para transformar dados brutos em representações visuais como gráficos e mapas.        | Facilitar a compreensão, interpretação e comunicação de insights.                        | Criar gráficos de barras ou mapas de calor para visualizar desempenho por região.       | Criar dashboards interativos para comparar KPIs em tempo real.                          |
-
-
-## 9.8.2 Criando nosso Time Range
-
-![image](https://github.com/user-attachments/assets/7341d000-8f5a-4597-8000-b9788033e48e)
-
-## 9.8.3 Inserindo campo de análise de métrica
-
-Neste primeiro momento estaremos analisando o Event Count. Quantidade de evento em um determinado período. 
-
-- Bucket span
-
-Uma informação de grande relevância, são as configurações de Backet Span. Para o algoritmo o intervalo de tempo deve ser considerado em função das alterações de comportamento na linha do tempo. 
-
-
-
-
-![image](https://github.com/user-attachments/assets/238020a4-11ed-4795-b7e3-5c5d065e7b63)
-
-
-
-
-
-
-## 9.X Funcionalidades do Elastic Machine Learning
-As principais funcionalidades do Elastic Machine Learning incluem:
-
-- **Detecção de Anomalias (Anomaly Detection)**: Ferramenta poderosa para monitorar e identificar padrões incomuns ou inesperados em seus dados, essencial para alertar sobre possíveis problemas em tempo real.
-  
-- **Data Frame Analytics**: Permite criar modelos de machine learning em dados tabulares, como regressão, classificação, e agrupamento de dados, ajudando a extrair insights mais profundos e fazer previsões.
-
-- **Importação de Modelos NLP**: Com o uso da biblioteca **Eland**, é possível importar modelos pré-treinados, como os da Hugging Face, para análise de texto diretamente no Elasticsearch, facilitando tarefas como geração de embeddings, classificação de textos e muito mais.
-
-#### 9.1.1 Anomaly Detection
-A **Detecção de Anomalias** no Elastic Machine Learning é projetada para detectar automaticamente comportamentos incomuns ou fora do padrão dentro de grandes volumes de dados. Isso é extremamente útil para casos de monitoramento de segurança, detecção de fraudes, ou problemas operacionais em tempo real. A detecção de anomalias funciona treinando um modelo que aprende o comportamento normal dos seus dados e, posteriormente, identifica quando ocorre uma divergência significativa.
-
-Principais características:
-- **Unsupervised learning (Aprendizado não supervisionado)**: Não precisa de dados rotulados para treinar o modelo.
-- **Real-time Anomaly Detection**: Processamento contínuo de fluxos de dados.
-- **Multi-metric support**: Pode analisar múltiplas métricas simultaneamente, o que aumenta a precisão da detecção.
-
-#### 9.1.2 Data Frame Analytics
-O **Data Frame Analytics** é a solução do Elastic Machine Learning para análise de dados estruturados, permitindo a criação de modelos supervisionados como regressão e classificação, além de modelos não supervisionados, como agrupamento (clustering). Ele possibilita realizar análises em dados tabulares, identificar padrões e gerar previsões. Algumas das principais capacidades incluem:
-
-- **Regressão**: Criação de modelos para prever valores contínuos, como o preço de um imóvel.
-- **Classificação**: Previsão de categorias ou rótulos, como spam ou não-spam.
-- **Outlier Detection**: Identificação de pontos fora do padrão em grandes conjuntos de dados.
-- **Clustering**: Agrupamento de dados com base em características semelhantes.
-
-#### 9.1.3 Importação de Modelos para NLP
-A capacidade de **importar modelos pré-treinados de NLP** para o Elasticsearch é uma funcionalidade avançada oferecida através do **Eland**. Isso permite trabalhar com tarefas como análise de sentimentos, classificação de textos, geração de embeddings, entre outras. Modelos populares como **BERT**, **DistilBERT** e **Sentence Transformers** podem ser integrados diretamente ao Elasticsearch para melhorar a busca semântica e a compreensão de linguagem natural nos seus dados.
-
-### 9.2 Passo a Passo para Importar o Modelo "sentence-transformers/msmarco-MiniLM-L-12-v3" Usando o Eland
-
-#### 9.2.1 Atualizar o sistema
-Certifique-se de que o sistema esteja atualizado antes de instalar qualquer dependência:
-
-```bash
-sudo apt update && sudo apt upgrade -y
+GET /_ml/info
 ```
 
-#### 9.2.2 Instalar as dependências necessárias
-Instale o Python3, `pip`, e o `virtualenv` para configurar o ambiente virtual.
+Confira a versão, uma licença que inclua os recursos de ML e pelo menos um nó com a role `ml`. Se o trial já foi ativado no capítulo 7, confira sua validade em **License Management**. Uma instalação com licença Basic não habilita automaticamente todos os laboratórios abaixo.
+
+Machine Learning vem habilitado por padrão. Se `node.roles` foi definido explicitamente, ele precisa incluir `ml` em um nó apropriado, preservando as outras funções necessárias. Não substitua as roles existentes por `[ml]`: isso mudaria a função do nó e poderia afetar os dados do laboratório. Alterações de roles exigem reinício planejado.
+
+Os processos nativos de ML usam memória além do heap Java. As três instâncias Elasticsearch desta VM compartilham a mesma RAM física; não representam três máquinas com memória independente. Execute os laboratórios em sequência, concluindo o job de anomalias antes de implantar o modelo NLP. A role `ml` sozinha não garante capacidade livre para a execução.
+
+Em x86_64, a CPU precisa suportar SSE4.2. No terminal, confira os recursos:
 
 ```bash
-sudo apt install python3 python3-pip python3-venv -y
+lscpu | grep -i sse4_2
+free -h
+df -h /opt/elastic
 ```
 
-#### 9.2.3 Criar a estrutura de diretórios
-Crie a pasta `/opt/elastic/ml` e configure o ambiente virtual dentro dessa pasta:
+Se uma tarefa permanecer aguardando alocação, examine a mensagem de atribuição e a memória disponível antes de aumentar limites. [Requisitos de Machine Learning](https://www.elastic.co/docs/explore-analyze/machine-learning/setting-up-machine-learning).
 
-```bash
-sudo mkdir -p /opt/elastic/ml
-sudo chown $USER:$USER /opt/elastic/ml
+### 9.1.2 Conferindo os dados do capítulo 7
+
+```http
+GET /brasil-conflito/_count
+
+GET /brasil-conflito/_field_caps?fields=DATA_EVENTO,EVENT_TYPE,LOCATION,FATALITIES
+
+GET /brasil-conflito/_search
+{
+  "size": 0,
+  "aggs": {
+    "inicio": { "min": { "field": "DATA_EVENTO" } },
+    "fim": { "max": { "field": "DATA_EVENTO" } }
+  }
+}
 ```
 
-#### 9.2.4 Criar e ativar o virtualenv
-Dentro da pasta `/opt/elastic/ml`, crie o ambiente virtual `venv`.
+Espere **62.861 documentos**, `DATA_EVENTO` do tipo `date` e datas entre **2018-01-01** e **2023-01-20**. O data view `Brasil - Conflitos` deve apontar para `brasil-conflito` e usar `DATA_EVENTO` como campo temporal.
+
+Se a carga estiver incompleta ou duplicada, corrija-a antes de treinar. A política de exclusão do capítulo 8 foi criada apenas para os índices `aula08-*`; ela não deve ser aplicada a esta base.
+
+## 9.2 - Anomaly Detection e Data Frame Analytics
+
+São recursos diferentes, com perguntas e resultados próprios:
+
+| Recurso | Pergunta típica | Como trabalha | Resultado |
+|---|---|---|---|
+| Anomaly Detection | O comportamento mudou de forma incomum ao longo do tempo? | Modela métricas e ocorrências em intervalos temporais | Registros de anomalias e pontuações |
+| Outlier Detection | Quais linhas diferem das demais em suas características? | Analisa exemplos tabulares sem alvo rotulado | Índice de destino com outlier scores |
+| Regression | Qual valor numérico pode ser estimado? | Aprende com um campo numérico alvo conhecido | Previsões, avaliação e modelo treinado |
+| Classification | A qual classe um exemplo pertence? | Aprende com categorias alvo conhecidas | Classe prevista, avaliação e modelo treinado |
+
+Outlier detection, regression e classification são os tipos de **Data Frame Analytics**. Não existe uma opção genérica de clustering nesse conjunto de análises. Transformações e agregações de dados também não devem ser confundidas com treinamento de um modelo. [Data Frame Analytics](https://www.elastic.co/docs/explore-analyze/machine-learning/data-frame-analytics/ml-dfa-overview).
+
+O assistente de Anomaly Detection não permite selecionar livremente redes LSTM, K-Means ou Isolation Forest. Nele configuramos funções detectoras, campos, divisões e parâmetros do job.
+
+Para uma futura regressão com FIPE, seria necessário definir o preço como alvo, selecionar características úteis e separar treino/teste sem vazar observações do mesmo veículo entre meses. Uma divisão aleatória mal planejada pode produzir uma avaliação otimista. Neste capítulo, a prática principal será temporal, usando os eventos.
+
+## 9.3 - NLP: tarefas e limites
+
+Natural Language Processing trata do processamento de linguagem. No Elasticsearch, modelos compatíveis podem executar tarefas de inferência sobre textos.
+
+| Tarefa | Exemplo | Saída |
+|---|---|---|
+| Text embedding | Representar uma pergunta ou um documento | Vetor numérico |
+| Text classification | Classificar sentimento com modelo apropriado | Rótulo e pontuação |
+| Named entity recognition | Identificar entidades em um texto | Entidades e categorias |
+| Text similarity | Comparar textos com modelo apropriado | Pontuação de similaridade |
+
+Importar um modelo de embeddings não habilita tradução, resumo ou geração de respostas. A tarefa, a arquitetura, o idioma e o formato do modelo precisam ser compatíveis com a integração. Nem todo modelo disponível no Hugging Face pode ser importado pelo Eland.
+
+## 9.4 - Séries temporais e bucket span
+
+Uma série temporal relaciona observações ao tempo. Eventos individuais podem chegar em intervalos irregulares; o job os organiza em buckets para analisar uma medida.
+
+| Conceito | Aplicação no laboratório |
+|---|---|
+| Campo temporal | `DATA_EVENTO` |
+| Medida | Quantidade de documentos |
+| Bucket span | `1d`, um dia |
+| Histórico | Janeiro de 2018 até janeiro de 2023 |
+| Sazonalidade | Padrões que podem se repetir, como diferenças por dia da semana |
+| Anomalia | Desvio estatístico em relação ao comportamento aprendido |
+
+Os eventos desta base foram normalizados à meia-noite UTC porque a fonte informa somente o dia. Um bucket de minutos criaria muitos intervalos vazios e não representaria uma resolução temporal que a fonte realmente possui.
+
+Buckets muito curtos podem produzir ruído; buckets muito longos podem esconder variações. `1d` é uma escolha didática coerente com esses dados. Não é uma configuração universal para logs ou métricas.
+
+Detecção de anomalias e previsão são tarefas diferentes. Um job não faz forecast apenas por apresentar um gráfico temporal. Também não interpreta uma anomalia como prova de fraude, causalidade ou erro na fonte.
+
+## 9.5 - Busca semântica
+
+Busca lexical compara termos e seus tratamentos pelo analisador. Busca semântica usa representações aprendidas para recuperar textos relacionados, inclusive quando não compartilham exatamente as mesmas palavras.
+
+| Abordagem | Ponto forte | Limitação a considerar |
+|---|---|---|
+| Lexical | Termos exatos, códigos, nomes e vocabulário do domínio | Pode não aproximar paráfrases |
+| Semântica | Similaridade entre perguntas e textos relacionados | Pode aproximar documentos inadequados ao contexto |
+| Híbrida | Combinação de sinais lexicais e semânticos | Exige avaliação da combinação e do ranking |
+
+Nenhuma dessas opções garante relevância perfeita. Busca semântica também não personaliza resultados automaticamente: isso exige dados e lógica adicionais.
+
+## 9.6 - Fluxo da busca semântica
+
+1. Escolher um modelo compatível com a tarefa e o idioma.
+2. Gerar embeddings dos documentos.
+3. Armazenar os vetores em um campo compatível.
+4. Gerar o embedding da consulta com o mesmo modelo.
+5. Recuperar vizinhos próximos e avaliar os resultados.
+
+Neste laboratório utilizaremos `dense_vector` e um pipeline de inferência para tornar cada etapa visível. O Elastic também oferece `semantic_text` e inference endpoints para outros fluxos; eles não são necessários para concluir esta prática.
+
+## 9.7 - Embeddings e dimensões
+
+Um embedding é uma representação numérica aprendida. A quantidade de dimensões depende do **modelo**, não é um valor fixo do Elasticsearch. O modelo da prática produzirá **384 dimensões**.
+
+![Referência visual — Machine Learning 1](https://github.com/user-attachments/assets/4848e84a-62de-453c-96c4-8a3e5fc7beed)
+
+| Componente da figura | O que acontece |
+|---|---|
+| Transform into embedding | O modelo transforma o documento em um vetor |
+| Query transform into embedding | O mesmo modelo transforma a consulta |
+| Vector representation | Vetores compatíveis são armazenados e comparados |
+| Nearest neighbor | A busca seleciona vetores próximos pela métrica configurada |
+| Result | Documentos são retornados com pontuações de relevância |
+
+Ter o mesmo número de dimensões não torna embeddings de modelos diferentes compatíveis. Se trocar o modelo, planeje gerar novamente os vetores. Proximidade numérica é um sinal de relevância, não uma comprovação de que o texto está correto.
+
+## 9.8 - Laboratório de Anomaly Detection
+
+### 9.8.1 Conhecendo as opções de criação
+
+Abra **Machine Learning → Anomaly Detection → Create job** e selecione `Brasil - Conflitos`.
+
+![Referência visual — Machine Learning 2](https://github.com/user-attachments/assets/c32bc099-d294-4b44-ac98-401ae9982859)
+
+| Opção | Uso no Elastic |
+|---|---|
+| Single metric | Uma função detectora para uma série |
+| Multi-metric | Vários detectores e/ou divisões em séries; não significa cálculo automático de correlação |
+| Population | Comparação de entidades com uma população de referência |
+| Categorization | Categorias aprendidas de mensagens de texto, frequentemente logs |
+| Rare | Análise de valores ou ocorrências raras |
+| Geo | Análise de localização com campos e funções apropriados |
+| Advanced | Configuração detalhada de detectores e parâmetros, não seleção livre de algoritmos |
+
+Data Visualizer ajuda a explorar os dados; não é um tipo de detector.
+
+### 9.8.2 Definindo o intervalo
+
+Escolha **Single metric** e selecione o histórico completo: **2018-01-01 00:00:00 UTC a 2023-01-21 00:00:00 UTC**. A data final inclui todos os registros do dia 20.
+
+![Referência visual — Machine Learning 3](https://github.com/user-attachments/assets/7341d000-8f5a-4597-8000-b9788033e48e)
+
+Não utilize os últimos 15 minutos. Este é um processamento histórico com término definido, não uma coleta em tempo real.
+
+### 9.8.3 Configurando a métrica e criando o job
+
+![Referência visual — Machine Learning 4](https://github.com/user-attachments/assets/238020a4-11ed-4795-b7e3-5c5d065e7b63)
+
+Configure:
+
+| Campo | Valor |
+|---|---|
+| Job ID | `aula09-eventos-diarios` |
+| Function | `count`, exibido como Count / Event rate |
+| Campo numérico | Nenhum: contaremos documentos |
+| Bucket span | `1d` |
+| Divisão por entidade | Nenhuma neste primeiro job |
+| Campo de tempo | `DATA_EVENTO`, proveniente do data view |
+| Query do datafeed | Todos os documentos, sem filtros adicionais |
+
+Na validação, confira o resumo e as estimativas de memória. Salve e inicie o processamento do período histórico. Não escolha soma de `FATALITIES`: isso responderia a uma pergunta diferente.
+
+`count` pode identificar volumes anormalmente altos ou baixos. `high_count` restringiria a análise a volumes altos. [Funções de contagem](https://www.elastic.co/docs/reference/machine-learning/ml-count-functions).
+
+### 9.8.4 Alternativa pelo Console
+
+Use esta alternativa **somente se não criou o job pela interface**. Ela explicita a configuração e fixa o nome do datafeed. Não execute os dois caminhos para criar o mesmo job.
+
+```http
+PUT /_ml/anomaly_detectors/aula09-eventos-diarios
+{
+  "description": "Contagem diaria dos eventos do capitulo 7",
+  "analysis_config": {
+    "bucket_span": "1d",
+    "detectors": [{ "function": "count", "detector_description": "Eventos por dia" }]
+  },
+  "data_description": { "time_field": "DATA_EVENTO" },
+  "analysis_limits": { "model_memory_limit": "64mb" }
+}
+
+PUT /_ml/datafeeds/datafeed-aula09-eventos-diarios
+{
+  "job_id": "aula09-eventos-diarios",
+  "indices": ["brasil-conflito"],
+  "query": { "match_all": {} }
+}
+
+POST /_ml/anomaly_detectors/aula09-eventos-diarios/_open
+
+POST /_ml/datafeeds/datafeed-aula09-eventos-diarios/_start
+{
+  "start": "2018-01-01T00:00:00Z",
+  "end": "2023-01-21T00:00:00Z"
+}
+```
+
+O job define a análise. O datafeed busca os documentos no Elasticsearch e os entrega ao job. O datafeed só pode iniciar depois que o job estiver aberto. Os 64 MB são o limite do modelo deste job simples, não a memória total consumida pelo processo de ML.
+
+### 9.8.5 Conferindo o processamento
+
+```http
+GET /_ml/anomaly_detectors/aula09-eventos-diarios/_stats
+
+GET /_ml/datafeeds/_all
+```
+
+No segundo resultado, encontre o datafeed cujo `job_id` é `aula09-eventos-diarios`. Se foi criado pelo Console acima, seu nome é `datafeed-aula09-eventos-diarios`; no caminho pela interface, utilize o ID efetivamente exibido nos detalhes do job.
+
+Em `_stats`, confira `data_counts.processed_record_count`, `input_record_count`, contadores de datas inválidas e `model_size_stats.memory_status`. Com a base completa e sem filtros, espere **62.861 registros processados** e nenhuma data inválida.
+
+Ao atingir o final do processamento histórico, o datafeed para e o job é fechado automaticamente. Isso não é falha: os resultados continuam disponíveis. Se houver falha de alocação ou processamento, confira as mensagens do job; não interprete apenas o estado `closed` como prova de sucesso. [Execução de jobs](https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection/ml-ad-run-jobs).
+
+### 9.8.6 Interpretando os resultados no Kibana
+
+Na lista de jobs, abra **Single Metric Viewer** e selecione todo o período analisado. Examine a contagem observada, o comportamento esperado e os intervalos destacados. Depois abra **Anomaly Explorer** para localizar períodos de maior pontuação e acessar seus detalhes.
+
+| Informação | Como interpretar |
+|---|---|
+| Actual | Valor observado no bucket |
+| Typical | Referência estimada pelo modelo |
+| Anomaly score | Pontuação normalizada de anomalia, de 0 a 100 |
+| Bucket span | Resolução temporal da análise |
+| Interim | Resultado ainda provisório enquanto o bucket não está finalizado |
+
+Um score de 90 não significa 90% de chance de crime ou erro. As pontuações podem ser renormalizadas conforme o modelo recebe dados. Não há uma quantidade fixa de anomalias que todos os alunos devam obter.
+
+Para examinar os registros pelo Console:
+
+```http
+GET /_ml/anomaly_detectors/aula09-eventos-diarios/results/records
+{
+  "sort": "record_score",
+  "desc": true,
+  "exclude_interim": true,
+  "page": { "from": 0, "size": 10 }
+}
+```
+
+Selecione uma data destacada, volte ao Discover e filtre aquele dia em UTC. Examine `EVENT_TYPE`, `LOCATION` e os documentos para investigar o que sustenta o pico ou a queda. Mudanças de cobertura da fonte também podem mudar a contagem; o job não distingue sozinho uma mudança real de uma mudança na coleta.
+
+### 9.8.7 Encerrando antes do próximo laboratório
+
+Se o processamento histórico já terminou, confirme os contadores e o estado fechado. Se iniciou uma execução contínua por engano, use **Stop datafeed** e depois **Close job** no Kibana. Preserve o job e seus resultados para consulta. Não apague o índice de origem.
+
+## 9.9 - Importando e executando um modelo de embeddings
+
+Utilizaremos **`sentence-transformers/msmarco-MiniLM-L12-v3`**, modelo de recuperação de textos em inglês, com saída de 384 dimensões. O identificador no Elasticsearch será **`aula09-minilm`**. Os exemplos de inferência e busca serão em inglês para corresponder ao modelo. [Modelo e configuração](https://huggingface.co/sentence-transformers/msmarco-MiniLM-L12-v3).
+
+Importar armazena o modelo no cluster. Implantar aloca recursos para executar inferência. São etapas distintas; primeiro verificaremos a importação e depois iniciaremos uma única alocação.
+
+### 9.9.1 Preparando o Python
+
+Na VM Ubuntu do laboratório, como `root`, instale apenas os pacotes necessários:
 
 ```bash
-cd /opt/elastic/ml
+apt-get update
+apt-get install -y python3 python3-venv
+```
+
+Passe para o usuário Linux `elastic`:
+
+```bash
+su - elastic
+mkdir -p /opt/elastic/ml/aula09
+cd /opt/elastic/ml/aula09
+python3 --version
 python3 -m venv venv
-```
-
-Ative o ambiente virtual:
-
-```bash
 source venv/bin/activate
+python -m pip install --upgrade pip
 ```
 
-#### 9.2.5 Instalar a biblioteca Eland com a dependência `torch`
-Com o ambiente virtual ativado, instale a biblioteca `eland` com a dependência `torch` e a biblioteca `transformers`:
+No Ubuntu 24.04, o Python padrão é 3.12. Para esta instalação, utilize Python entre 3.10 e 3.13, intervalo aceito pelo Eland selecionado.
+
+### 9.9.2 Instalando o Eland e as dependências
+
+O Eland possui versionamento próprio; não é necessário existir um pacote `eland==9.5.3`. Utilizaremos **Eland 9.2.0**, da série 9.x, com suas dependências PyTorch. Primeiro instale o PyTorch para CPU, evitando bibliotecas CUDA desnecessárias nesta VM:
 
 ```bash
-pip install "eland[pytorch]" transformers
+python -m pip install "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install "eland[pytorch]==9.2.0"
+python -m pip check
+eland_import_hub_model --help
+python -m pip freeze > requirements-aula09.txt
 ```
 
-#### 9.2.6 Importar o modelo do Hugging Face para o Elasticsearch com autenticação
-Utilize o comando `eland_import_hub_model` para importar o modelo de embeddings `sentence-transformers/msmarco-MiniLM-L-12-v3` com autenticação e ignorando a checagem de certificado:
+A instalação e o download do modelo exigem acesso à internet e espaço em disco. Aguarde a conclusão sem erros antes de importar. O arquivo de requisitos registra as versões efetivamente instaladas. Não instale `transformers` separadamente ignorando as restrições do Eland. [Eland e importação de modelos](https://www.elastic.co/guide/en/elasticsearch/client/eland/current/machine-learning.html).
+
+### 9.9.3 Importando com autenticação e validação TLS
+
+Ainda no terminal, com o virtualenv ativo:
 
 ```bash
+export ES_USERNAME=elastic
+read -r -s -p 'Senha do Elasticsearch: ' ES_PASSWORD
+printf '\n'
+export ES_PASSWORD
+
 eland_import_hub_model \
   --url https://localhost:9200 \
-  --hub-model-id sentence-transformers/msmarco-MiniLM-L-12-v3 \
-  --task-type text_embedding \
-  -u elastic \
-  -p 123456 \
-  --insecure \
-  --start 
+  --ca-certs /opt/elastic/elastic-instancia1/config/certs/http_ca.crt \
+  --hub-model-id sentence-transformers/msmarco-MiniLM-L12-v3 \
+  --es-model-id aula09-minilm \
+  --task-type text_embedding
+
+unset ES_PASSWORD ES_USERNAME
 ```
 
-#### 9.2.7 Sincronizar o modelo importado no Elasticsearch com autenticação
-Verifique se o modelo foi corretamente sincronizado no Elasticsearch:
+O Eland lê essas variáveis para autenticação, sem gravar a senha no comando da importação. A CA é a do Elasticsearch, não a do HTTPS do Kibana. Não utilize `--insecure`.
 
-```bash
-curl -X GET "https://localhost:9200/_ml/trained_models" \
-  -u elastic:123456 -k
+Espere a confirmação de importação. Caso o modelo já exista, confira seu estado antes de repetir; não use opções de limpeza para substituir um modelo sem necessidade.
+
+### 9.9.4 Conferindo e implantando o modelo
+
+No Console:
+
+```http
+GET /_ml/trained_models/aula09-minilm
+
+POST /_ml/trained_models/aula09-minilm/deployment/_start?wait_for=started&timeout=2m
+{
+  "number_of_allocations": 1,
+  "threads_per_allocation": 1
+}
+
+GET /_ml/trained_models/aula09-minilm/_stats
 ```
 
-Esse comando listará os modelos treinados disponíveis no Elasticsearch, e o modelo `msmarco-MiniLM-L-12-v3` deverá estar na lista.
+Confira o tipo de tarefa, o campo de entrada `text_field` e `deployment_stats.state: started`. A presença na lista de modelos não comprova que a implantação está pronta.
 
-#### 9.2.8 Testar o modelo importado para realizar embeddings com autenticação
-Para testar a geração de embeddings de um texto, use o seguinte comando:
+Se a chamada de início atingir timeout, consulte `_stats` antes de iniciar novamente: o deployment pode continuar em preparação. Examine `reason`, alocações e disponibilidade de memória. No Kibana, acompanhe o mesmo modelo em **Machine Learning → Trained Models**.
 
-```bash
-curl -X POST "https://localhost:9200/msmarco_embeddings/_infer" \
-  -u elastic:123456 --insecure \
-  -H 'Content-Type: application/json' \
-  -d '{
-        "docs": [
-          {
-            "text_field": "ElasticSearch is a distributed search engine built on Apache Lucene."
+### 9.9.5 Testando a inferência
+
+```http
+POST /_ml/trained_models/aula09-minilm/_infer
+{
+  "docs": [
+    { "text_field": "Elasticsearch is a distributed search engine." }
+  ]
+}
+```
+
+A resposta deve conter `inference_results` e um `predicted_value` com **384 números**, sem erro de inferência. Essa é uma representação do texto; não é uma resposta em linguagem natural.
+
+## 9.10 - Da inferência à busca semântica
+
+### 9.10.1 Criando o índice e o pipeline
+
+Crie um índice exclusivo para os textos da prática:
+
+```http
+PUT /aula09-textos
+{
+  "settings": { "number_of_shards": 1, "number_of_replicas": 1 },
+  "mappings": {
+    "properties": {
+      "texto": { "type": "text" },
+      "ml": {
+        "properties": {
+          "predicted_value": {
+            "type": "dense_vector",
+            "dims": 384,
+            "index": true,
+            "similarity": "cosine"
           }
-        ]
-      }'
+        }
+      }
+    }
+  }
+}
+
+PUT /_ingest/pipeline/aula09-embeddings
+{
+  "processors": [
+    {
+      "inference": {
+        "model_id": "aula09-minilm",
+        "target_field": "ml",
+        "field_map": { "texto": "text_field" },
+        "inference_config": { "text_embedding": {} }
+      }
+    }
+  ]
+}
+
+POST /_ingest/pipeline/aula09-embeddings/_simulate
+{
+  "docs": [
+    { "_source": { "texto": "Backups help recover accidentally deleted files." } }
+  ]
+}
 ```
 
-Se o modelo estiver funcionando corretamente, você verá uma resposta contendo os embeddings gerados.
+Na simulação, confira `ml.predicted_value`. Ela executa a inferência, mas não grava o documento. A dimensão do mapping precisa corresponder à saída do modelo. [Processor de inferência](https://www.elastic.co/docs/reference/ingest-processor/inference-processor).
 
-#### 9.2.9 Desativar o ambiente virtual
-Para encerrar a sessão, desative o ambiente virtual com o comando:
+### 9.10.2 Indexando os exemplos
+
+```http
+POST /aula09-textos/_bulk?pipeline=aula09-embeddings&refresh=true
+{"index":{"_id":"1"}}
+{"texto":"Snapshots provide backups that can restore data after accidental deletion."}
+{"index":{"_id":"2"}}
+{"texto":"Kibana dashboards display charts, maps and metrics for data analysis."}
+{"index":{"_id":"3"}}
+{"texto":"Index lifecycle management automates rollover and retention of indices."}
+
+GET /aula09-textos/_count
+```
+
+Confira `errors: false` em todos os itens e uma contagem de **3**. Os IDs fixos permitem repetir esta carga substituindo os mesmos documentos. Não avance se algum item falhar, mesmo que o HTTP do Bulk retorne sucesso.
+
+### 9.10.3 Consultando por similaridade
+
+```http
+POST /aula09-textos/_search
+{
+  "size": 3,
+  "_source": ["texto"],
+  "knn": {
+    "field": "ml.predicted_value",
+    "k": 3,
+    "num_candidates": 10,
+    "query_vector_builder": {
+      "text_embedding": {
+        "model_id": "aula09-minilm",
+        "model_text": "How can I recover information that was removed by mistake?"
+      }
+    }
+  }
+}
+```
+
+Compare a ordem e os textos retornados. O documento sobre snapshots é o candidato semanticamente relacionado à pergunta; avalie o resultado observado, sem esperar um `_score` fixo ou interpretá-lo como probabilidade.
+
+Repita com `Where can I visualize my data using charts?` e examine a mudança no ranking. Para comparar com busca lexical:
+
+```http
+POST /aula09-textos/_search
+{
+  "_source": ["texto"],
+  "query": {
+    "match": { "texto": "How can I recover information that was removed by mistake?" }
+  }
+}
+```
+
+A busca kNN pode retornar vizinhos mesmo quando nenhum documento responde bem à pergunta. Use uma pergunta fora do tema para observar esse limite. Três documentos demonstram o mecanismo; não medem a qualidade do modelo em um acervo real.
+
+## 9.11 - Encerramento e diagnóstico
+
+### 9.11.1 Liberando recursos
+
+Após concluir a busca, pare somente o deployment deste laboratório. Como ele está referenciado pelo pipeline, `force=true` permite parar mesmo mantendo essa referência:
+
+```http
+POST /_ml/trained_models/aula09-minilm/deployment/_stop?force=true
+```
+
+O modelo e os documentos permanecem armazenados. Novas inferências, ingestões por esse pipeline e consultas com `query_vector_builder` dependerão de iniciar o deployment novamente pela seção 9.9.4. A consulta lexical permanece disponível.
+
+No terminal:
 
 ```bash
 deactivate
-``` 
+```
 
-Esse procedimento completo configura o ambiente, importa o modelo de NLP, e testa sua funcionalidade para gerar embeddings no Elasticsearch.
+Desativar o virtualenv não para processos no Elasticsearch; é o comando de stop que libera os recursos do deployment.
+
+### 9.11.2 Problemas comuns
+
+| Sintoma | O que conferir |
+|---|---|
+| ML não aparece ou a operação é recusada | Licença, privilégios e visibilidade no Space |
+| Job/deployment sem nó atribuído | Role `ml`, memória física disponível e mensagem de alocação |
+| Job processa zero documentos | Índice, query, campo temporal e período histórico |
+| Quantidade processada diferente da base | Filtros, datas inválidas, duplicação e conclusão do datafeed |
+| Job histórico aparece fechado | Confira se alcançou o final e processou todos os registros |
+| Eland falha no certificado | CA do Elasticsearch, hostname e cadeia de confiança |
+| Importação falha ao baixar o modelo | Identificador, conectividade e dependências do virtualenv |
+| Modelo existe, mas `_infer` falha | Deployment iniciado e entrada `text_field` correta |
+| Erro de dimensão na indexação | Mesmo modelo para documentos/consultas e mapping de 384 dimensões |
+| Busca semântica falha após o encerramento | Reinicie o deployment antes de gerar o vetor da consulta |
+
+Ao concluir, você deve conseguir diferenciar anomalia temporal, outlier e previsão supervisionada; acompanhar um job histórico; e explicar a sequência entre importação, deployment, inferência e busca vetorial.
