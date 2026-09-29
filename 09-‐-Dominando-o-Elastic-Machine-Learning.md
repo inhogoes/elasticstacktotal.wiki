@@ -1,5 +1,3 @@
-**Versão do laboratório: Elasticsearch e Kibana 9.5.3, em instalação autogerenciada.**
-
 ## 9.1 - Introdução e preparação
 
 Neste capítulo, utilizaremos Machine Learning para analisar o volume diário de eventos já importados e executar um modelo de embeddings dentro do Elasticsearch. Primeiro vamos distinguir as tarefas; depois acompanharemos os resultados no Kibana e nas APIs.
