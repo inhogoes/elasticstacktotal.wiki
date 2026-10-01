@@ -1,330 +1,505 @@
-## 10.1 Introdução 
+# 10 — Migração e atualização de versão do Elastic Stack
 
+## 10.1 Introdução
 
-| **Alterações Principais**                                                      | **Versão 8.12**                                                                                      | **Versão 8.15**                                                                                      |
-|--------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| **Atualizações de Core**                                                       | Integração com Apache Lucene 9.9 para maior desempenho.                                              | Implementação de vetores de bits, aceleração SIMD e quantização int4 para busca vetorial.            |
-| **Novos Recursos**                                                             | Melhorias no ES|QL, incluindo funcionalidades para consulta e edição direta no Dashboard.                       | Introdução do tipo de campo `semantic_text` para buscas semânticas e geração de embeddings.          |
-| **Correções de Bugs**                                                          | Solução de problemas em agregações, autenticação, autorização e estabilidade geral.                  | Resolução de falhas relacionadas a agregações, ES|QL e outros componentes.                            |
+Neste laboratório vamos atualizar o Elasticsearch e o Kibana de **9.5.3 para 9.5.4**, preservando os dados, certificados e configurações utilizados nas aulas. A 9.5.4 é a versão mais recente confirmada em **1º de outubro de 2026** no [anúncio oficial da Elastic](https://www.elastic.co/blog/elastic-stack-9-5-4-released).
 
-## 10.2 Previsão das alterações 8.16
+Uma atualização envolve mais do que trocar arquivos: precisamos preparar a recuperação, manter o cluster disponível durante a troca dos nós e validar o funcionamento das aplicações ao final.
 
-| **Melhorias**                                | **Descrição**                                                                                                                      |
-|----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **Better Binary Quantization (BBQ)**         | Introdução de uma técnica avançada de quantização vetorial que oferece até 32 vezes mais compressão sem comprometer a precisão.     |
-| **Inference API**                            | Disponibilidade geral do Inference API, permitindo acesso robusto a modelos de IA para buscas semânticas e recursos de inteligência. |
-| **Reciprocal Rank Fusion (RRF)**             | Implementação para uso em produção, permitindo a combinação de métodos de busca para resultados mais precisos e relevantes.        |
-| **Melhorias no Kibana Discover**             | Adaptação dinâmica de tabelas de dados no Discover com base no tipo de informação analisada, facilitando a exploração de dados.    |
+| Tipo de atualização | Exemplo | O que observar |
+|---|---|---|
+| Patch | 9.5.3 → 9.5.4 | Correções; consultar notas da versão e problemas conhecidos. É a prática desta aula. |
+| Minor | 9.4 → 9.5 | Recursos e mudanças de comportamento; conferir compatibilidade e depreciações. |
+| Major | 8 → 9 | Seguir o caminho de versões suportado, usar o Upgrade Assistant e tratar índices incompatíveis. Este roteiro não substitui essa preparação. |
 
-## 10.3 Tabela de comparação da versão do Kibana
+Consulte as [notas do Elasticsearch](https://www.elastic.co/docs/release-notes/elasticsearch), as [notas do Kibana](https://www.elastic.co/docs/release-notes/kibana) e os problemas conhecidos antes da execução. Não substitua a versão deste roteiro por outra sem revisar a compatibilidade.
 
-| **Categoria**          | **Kibana 8.3.3**                                                                                          | **Kibana 8.12.1**                                                                                       |
-|-------------------------|----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| **Correções de Bugs**   | - Ajuste no z-index do cabeçalho do painel de dashboard para evitar sobreposição de elementos.            | - Correção de variáveis de contexto não sendo passadas para os parâmetros de ação em alertas.           |
-|                         | - Filtragem de visualizações experimentais quando as configurações de laboratório estão desativadas.     | - Resolução de problemas de cache que afetavam a atualização de informações no dashboard.               |
-| **Segurança**           | - Nenhuma alteração significativa reportada.                                                            | - Atualização de segurança para corrigir vulnerabilidades potenciais.                                   |
-| **Funcionalidades**     | - Melhorias no ES|QL, permitindo edição direta de consultas no Dashboard.                              | - Adição do parâmetro `defer_validation: true` em transformações para evitar erros no índice de destino.|
-| **Fleet**               | - Permissão para ações em massa de agentes sem restrições específicas de licença.                       | - Correção na exibição de rótulos de categoria na página de visão geral da Integração.                  |
-|                         |                                                                                                          | - Prevenção da exclusão de políticas de agentes com agentes inativos a partir da interface do usuário.  |
+## 10.2 Planejando a atualização
 
+A sequência será: **verificações → backup → Elasticsearch, um nó por vez → Kibana → validação**. Não reinstalaremos o ambiente do capítulo 2.
 
-## 10.4 Baixando o binário da instalação kibana
+| Componente | Diretório atual | Porta HTTPS |
+|---|---|---|
+| node1 | `/opt/elastic/elastic-instancia1` | 9200 |
+| node2 | `/opt/elastic/elastic-instancia2` | 9201 |
+| node3 | `/opt/elastic/elastic-instancia3` | 9203 |
+| Kibana | `/opt/elastic/kibana` | 5601 |
 
-![image](https://github.com/user-attachments/assets/f357d40b-46de-4f5b-aa19-54b609d6941a)
+Em produção, a ordem dos nós depende das funções: primeiro os nós de dados, respeitando as camadas frozen, cold, warm, hot e content; depois os demais nós sem função de master; por último os nós dedicados a master. Neste laboratório os três nós mantêm as funções padrão. Atualizaremos os dois que não são o master eleito e deixaremos o master eleito por último. Se a eleição mudar, confira novamente a ordem antes de parar o próximo nó.
 
-A Partir deste ponto é muito importante que fiquemos atentos quanto ao usuário que estará realizando todos os passos de configuração do elasticsearch. Estaremos utilizando o usuário < elastic >. Até aqui todos as configurações foram utilizadas com usuário < root > é só seguir os passos abaixo. 
+> Versões diferentes podem coexistir durante uma atualização suportada. Esse estado deve ser temporário: conclua a atualização dos três nós.
 
-| **Passo**    | **Sintaxe do Comando**                                                                      | **Resultado Esperado**                          |
-|--------------|---------------------------------------------------------------------------------------------|------------------------------------------------|
-| 01           | `su – elastic`                                                                             | Mudança para o usuário `elastic`.              |
-| 02           | `pwd`                                                                                      | Mostra o diretório atual.                      |
-| 03           | `wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz` | Download da versão 8.15.1 do Elasticsearch.    |
-| 04           | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.12.1-linux-x86_64.tar.gz`      | Download da versão 8.12 do Kibana.             |
-| 05           | `wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz`      | Download da versão 8.15 do Kibana.             |
+### 10.2.1 Conferindo o ambiente
 
-Nosso laboratório está sendo executado a partir da perspectiva de trabalho do diretório /opt/elastic. 
+No **Dev Tools → Console**, execute:
 
-![image](https://github.com/user-attachments/assets/8a163dab-b7d3-4432-b917-8a6077a1afae)
+```http
+GET /_cat/nodes?v&h=name,ip,http_address,version,node.role,master
+GET /_cluster/health
+GET /_cat/indices?v&h=health,index,docs.count,store.size&s=index
+GET /_nodes/settings?flat_settings=true&filter_path=nodes.*.name,nodes.*.settings.path.*,nodes.*.settings.node.roles
+GET /_cluster/settings?include_defaults=false&flat_settings=true
+```
 
-## 10.5 Preparando o laboratório
+Registre o nó marcado com `*` na coluna `master`, as contagens dos índices usados nas aulas e qualquer configuração de alocação já existente. O cluster deve ter **três nós, estado green e nenhum shard em recuperação** antes da prática. Se estiver yellow ou red, resolva a causa antes de atualizar.
 
-Antes de executarmos os passos da laboratório, vamos dar uma olhada na nossa infra estrutura. Demos ter em mente que o domínio da nossa infra estrutura é fundamental para o controle das atividades que estão sendo realizadas. Dessa forma teremos certeza de ao executarmos um comando, estamos cientes da sua aplicabilidade. 
+Confirme os caminhos de dados e logs. Os comandos a seguir pressupõem os caminhos padrão de cada instalação: `elastic-instanciaN/data` e `elastic-instanciaN/logs`. Se você definiu caminhos externos, mantenha esses mesmos caminhos na configuração nova. Não deixe a nova versão iniciar com uma pasta de dados vazia.
 
-## 10.5.1 Memória: 
+<details>
+<summary>Referência visual: consulta dos nós do cluster</summary>
 
-O Elasticsearch trabalha com os arquivos de configuração de onde são retiradas instruções que viabilizam a sua execução. Vamos dar uma olhada no contexto do arquivo elasticsearcy.yml 
+![Consulta dos nós no laboratório original](https://github.com/user-attachments/assets/488f21f3-5184-4c53-b622-609a596b5527)
 
-Diretório: /elastic-instancia1/config $ cat elasticsearch.yml
+A imagem ilustra a consulta; os nomes e versões a validar são os apresentados nos comandos desta aula.
 
-É muito importante que, para o processo de migração, sejam utilizadas as configurações de cada instância. Conforme já foi demonstrado, a estrutura de diretórios dos arquivos de "config" e "data" foi copiada para a nova versão, com o objetivo de manter a integridade das configurações iniciais.
+</details>
 
-Esse tema tem o propósito de esclarecer que durante o um período de tempo eu posso conviver com duas versões do elasticsearch ao mesmo tempo. Dessa forma existe a possibilidade de escalonamento do elasticsearch até que o processo de migração seja concluído. 
+### 10.2.2 Preparando o terminal
 
-
-![image](https://github.com/user-attachments/assets/bf938faf-e60d-476d-a714-cb3884d16d97)
-
-Já adquirimos o conhecimento necessário para fazermos as diversas verificações a respeito da saúde do nosso cluster.  Um fato muito importante é que no processo de migração, nós não conseguimos restaurar snapshot de sistemas de versões diferentes.  Vejamos o seguinte cenário.
-
-Importante: 
-
-A exemplo do filbeat, um snapshot que foi feito na versão 7.17 eu consigo restaurar na versão 7.15. Pois ele não representa um backup de sistema. 
-O shapshot do índice de sistema que envolve arquivos como .security, o .kibana, esses arquivos irão falhar. Eles existem que as versões sejam compatíveis. 
-
-Se fizermos um upgrade dos binários no mesmo cluster e subir, automaticamente são atualizados os índices. Nesse caso consigo realizar backup de sistema, os índices de negócio eu consigo restaurar em versões diferentes. Nesse contexto, no nosso laboratório vamos fazer uma atualização do nosso binário para vermos como funciona. 
-
-
-![image](https://github.com/user-attachments/assets/488f21f3-5184-4c53-b622-609a596b5527)
-
-Na seção 02 item  2.3.9 Verificando se todos os nodes estão ativos e funcionas, aprendemos como verificar se nossas instâncias estão no ar. 
-
-[Verificando se todos os nodes estão ativos e funcionais](https://github.com/tornis/elasticstacktotal/wiki/02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-do-Elastic-Stack#239-verificando-se-todos-os-nodes-est%C3%A3o-ativos-e-funcionas)
+Execute os comandos Linux como o usuário **elastic**. Se estiver como root, entre na conta com:
 
 ```bash
-cat elasticsearch.yml 
-``` 
-
-**Passo: 01**
-```bash
-su – elastic
-
-```
-**Passo: 02**
-```bash
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.15.1-linux-x86_64.tar.gz
-
+su - elastic
 ```
 
-**Passo: 03**
-```bash
-wget https://artifacts.elastic.co/downloads/elasticsearch/kibana-8.12.1-linux-x86_64.tar.gz
-```
-
-## 10.5.2 Tabela de resumo
-                                                          |
-| **Número do Passo** | **Comando**                                                                                          | **Explicação do Comando**                                                                                                                                          |
-|----------------------|-----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Passo 04**         | `tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz`                                                | Descompacta o arquivo `elasticsearch-8.15.1-linux-x86_64.tar.gz` no diretório `/opt/elastic`.                                                                     |
-| **Passo 05**         | `mv elasticsearch-8.15.1 elastic-instancia1.8.15`                                                  | Renomeia o diretório descompactado para `elastic-instancia1.8.15`.                                                                                                |
-| **Passo 06**         | `cd elastic-instancia1`                                                                            | Entra no diretório da instância `elastic-instancia1`, necessário para gerenciar a instância.                                                                       |
-| **Passo 07**         | `ps aux | grep instancia1`<br>`ss -nltp | grep 9200`                                              | Verifica se a instância está ativa, listando os processos relacionados e verificando se a porta `9200` está em uso.                                               |
-| **Passo 08**         | `ss -lntp | grep 9200`                                                                             | Confirma se a porta `9200` está em uso pela instância do Elasticsearch.                                                                                           |
-| **Passo 09**         | `ps aux | grep instancia1`                                                                         | Recupera o número do processo (PID) associado à instância `elastic-instancia1`.                                                                                   |
-| **Passo 10**         | `cp -ra data ../elastic-instancia1.8.15`                                                           | Faz uma cópia da pasta `data` para o novo diretório `elastic-instancia1.8.15`.                                                                                    |
-| **Passo 11**         | `cp -ra config ../elastic-instancia1.8.15`                                                         | Copia a pasta `config` para o diretório `elastic-instancia1.8.15`.                                                                                                |
-| **Passo 12**         | `cd /elastic-instancia1.8.15`                                                                      | Navega para o diretório `elastic-instancia1.8.15`, onde a instância será iniciada.                                                                                 |
-| **Passo 13**         | `./bin/elasticsearch -p pid -d`                                                                    | Inicia a instância do Elasticsearch no modo daemon (`-d`) e salva o PID em um arquivo.                                                                             |
-| **Passo 14**         | `curl -u elastic -K -X GET 'https://localhost:9200/_cat/nodes'`                                    | Verifica se a instância está ativa, retornando informações sobre os nós configurados no cluster.                                                                   |
-
-
-**Passo: 04**
-
-Descompactar o arquivo elasticsearch-8.15.1-linux-x86_64.tar.gz no diretório: /opt/elastic
+Mantenha a mesma sessão de terminal durante o laboratório:
 
 ```bash
-tar zxfv elasticsearch-8.15.1-linux-x86_64.tar.gz
+export VERSAO_ORIGEM=9.5.3
+export VERSAO_DESTINO=9.5.4
+export ES_URL=https://localhost:9200
+export ES_CA=/opt/elastic/elastic-instancia1/config/certs/http_ca.crt
 
+es() {
+  curl --fail-with-body --silent --show-error \
+    --cacert "$ES_CA" -u elastic \
+    -H 'Content-Type: application/json' "$@"
+}
+
+es "$ES_URL/"
+df -h /opt/elastic
 ```
 
-**Passo: 05**
-```bash
-mv elasticsearch-8.15.1 elastic-instancia1.8.15
-```
+A função `es` solicita a senha do usuário `elastic` a cada chamada. Ela permite continuar usando a API enquanto o Kibana estiver parado. Não use `-k` para ignorar a validação dos certificados.
 
-**Passo: 06**
-```bash
-cd elastic-instancia1
+Reserve espaço para os novos binários e para o snapshot. Pause os produtores de dados que estiverem ativos, como pipelines da aula 6, para facilitar a comparação das contagens antes e depois. Não interrompa processos indiscriminadamente.
 
-```
-Para que possamos parar a instancia1 vamos precisar que estejamos dentro do diretório da instancia1
+## 10.3 Backup e recuperação
 
-**Passo: 07**
-Também podemos verificar se a instancia1 está no ar
+O **snapshot é o backup suportado dos dados do Elasticsearch**. Copiar a pasta `data` não produz um backup consistente do cluster. O snapshot também não inclui os arquivos locais de configuração: precisamos guardar ambos.
 
-```bash
-ps aux | grep instancia1
-ss -nltp | grep 9200
-
-```
-Nota: Se houver informações a respeito da porta, temos que matar o processo com o número do pid
-
-```bash 
-pkill -9 pid < número do processo >
-
-```
-
--- Pare a instancia 1
+### 10.3.1 Salvando as configurações
 
 ```bash
-pkill -F pid
+umask 077
+export BACKUP=/opt/elastic/backups/aula10-$(date +%Y%m%d-%H%M%S)
+mkdir -p "$BACKUP"
 
-```
-**Passo: 08** 
-Verificando se a instância está no ar
+tar -czf "$BACKUP/configuracoes.tgz" -C /opt/elastic \
+  elastic-instancia1/config elastic-instancia2/config \
+  elastic-instancia3/config kibana/config
 
-```
-ss -lntp | grep 9200
-```
-
-**Passo: 09**
-Resgatando o número do pid da instancia1. 
-
-```
-ps aux | grep instancia1
+es "$ES_URL/_cat/nodes?v&h=name,version,master" > "$BACKUP/nodes-antes.txt"
+es "$ES_URL/_cat/indices?v&h=index,docs.count&s=index" > "$BACKUP/indices-antes.txt"
+es "$ES_URL/_cluster/settings?flat_settings=true" > "$BACKUP/cluster-settings-antes.json"
 ```
 
-**Passo:10**
+O arquivo contém configurações, certificados e keystores; mantenha acesso restrito. Preserve também scripts e configurações externas que você tenha criado. O backup deve ser copiado para armazenamento fora da VM para proteger contra perda da máquina.
 
-Nessa fase do processo estaremos gerando um cópia de duas pastas, são elas: data e config. Nossa proposta é mover todas as configurações de elastic-instancia1 para a elastic-instancia1.8.15 
+### 10.3.2 Preparando o repositório de snapshots
 
-![image](https://github.com/user-attachments/assets/445deedf-41b6-4728-ad18-fd1b21fb34b3)
+Se já houver um repositório válido, use-o e vá para a criação do snapshot. Confira:
 
 ```bash
-cp -ra data ../elastic-instancia1.8.15
-
+es "$ES_URL/_snapshot"
 ```
-**Passo: 11** 
--- Copiando a pasta config
+
+Para o laboratório em uma única VM, criaremos um repositório compartilhado pelos três processos:
 
 ```bash
-cp -ra config ../elastic-instancia1.8.15
-``` 
-
-**Passo: 12**
-
-```
-cd /elastic-instancia1.8.15
+mkdir -p /opt/elastic/snapshots/aula10
 ```
 
-**Passo:13**
-Levantando a Instância
+Edite o `config/elasticsearch.yml` de **cada uma das três instâncias atuais** e acrescente, sem duplicar uma definição existente:
+
+```yaml
+path.repo: ["/opt/elastic/snapshots"]
+```
+
+Essa configuração exige reinício. Reinicie **um nó por vez, ainda na 9.5.3**, conferindo que ele retornou e que o cluster ficou green antes de reiniciar outro. Use o PID da respectiva instância e confira sua identidade antes de enviar o sinal:
 
 ```bash
+cd /opt/elastic/elastic-instancia1
+PID=$(cat pid)
+ps -p "$PID" -o pid,user,args
+```
+
+Confirmado que o processo pertence à instância correta:
+
+```bash
+kill -TERM "$PID"
+while kill -0 "$PID" 2>/dev/null; do sleep 1; done
 ./bin/elasticsearch -p pid -d
 ```
 
-**Passo 14**
-Verificando se a instância está no ar
+Para os nós 2 e 3, altere o diretório para `elastic-instancia2` e `elastic-instancia3`. Enquanto o node1 estiver parado, use `ES_URL=https://localhost:9201`; depois de seu retorno, volte para `ES_URL=https://localhost:9200`.
 
 ```bash
-curl -u elastic -K -X GET 'https://localhost:9200/_cat/nodes'
+es "$ES_URL/_cluster/health?wait_for_status=green&wait_for_nodes=3&wait_for_no_relocating_shards=true&wait_for_no_initializing_shards=true&timeout=120s"
+es "$ES_URL/_cat/nodes?v&h=name,version,master"
 ```
 
-⚠️ ALERTA IMPORTANTE ⚠️
+Só prossiga quando `timed_out` for `false`, houver três nós e o estado for green. Se a parada demorar, investigue os logs; não force com `kill -9`.
 
-Todos os passos descritos neste documento deverão ser repetidos também para a Instância 2 e para a Instância 3, garantindo que ambas sejam atualizadas corretamente até a finalização do processo de atualização do Kibana.
+> Em máquinas separadas, esse repositório exige um sistema de arquivos realmente compartilhado e montado no mesmo caminho em todos os nós de dados e master. Três pastas locais com o mesmo nome não atendem a esse requisito.
 
-Certifique-se de substituir os nomes dos diretórios e configurações conforme necessário para cada instância, mantendo a integridade do ambiente Elasticsearch durante a execução das atualizações.
-
-Tabela de equivalência
-
-É muito importante que para o processo de migração, utilizamos as configurações de cada instancia. Conforme já foi demonstrados a estrutura de diretório dos arquivos de "config" e "data" foram copiados para a nova versão com o objetivo de manter a integridade das configurações iniciais. 
-
-![image](https://github.com/user-attachments/assets/c5e98f73-d89c-4531-9e6f-4acf78977aba)
-
-##10.6 Atualizando Kibana
-
-- Download do kibana
-
-**Passo 01 **
-```bash
-wget https://artifacts.elastic.co/downloads/kibana/kibana-8.15.1-linux-x86_64.tar.gz
-
-```
-
-**Passo 02**
-- Descompactando o kibana
+Registre e verifique o repositório:
 
 ```bash
-tar zxfv kibana-8.1.15
+es -X PUT "$ES_URL/_snapshot/aula10-repo" --data-binary @- <<'JSON'
+{
+  "type": "fs",
+  "settings": {
+    "location": "/opt/elastic/snapshots/aula10",
+    "compress": true
+  }
+}
+JSON
 
+es -X POST "$ES_URL/_snapshot/aula10-repo/_verify"
 ```
 
-**Passo 03**
-- Parando o kibana através do processo node
+A verificação deve retornar os três nós. Não prossiga se houver erro de acesso ou de configuração do repositório.
 
-Para identificar o processo do kibana basta utilizar o comando $ ps aux | grep node. A sintaxe do comando que identifica o node está disponível no diretório bin conforme descrição abaixo: 
+### 10.3.3 Criando o snapshot anterior à atualização
 
-./bin/ ..node/bin/node .bin/ ..src/cli/dist
-
-![image](https://github.com/user-attachments/assets/c6c8c2e7-8f7a-4012-a8be-4eaa2438d881)
+Finalize as alterações em dashboards e pare o Kibana para evitar novas gravações durante a preparação:
 
 ```bash
-ps aux | grep node 
+KIBANA_PID=$(cat /opt/elastic/kibana/kibana.pid)
+ps -p "$KIBANA_PID" -o pid,user,args
 ```
 
-**Passo 04**
-
-Ex: kill -9 << número >> do processo 
+Depois de confirmar que é o processo do Kibana:
 
 ```bash
-kil -9 4203
+kill -TERM "$KIBANA_PID"
+while kill -0 "$KIBANA_PID" 2>/dev/null; do sleep 1; done
 ```
 
-**Passo 05**
-Movendo o kibana para kibana-8.12
-
-```
-mv kibana kibana-8.12
-```
-
-**Passo 06** 
-Criando um link simbólico 
-Um link simbólico (ou symlink) é um tipo especial de arquivo que aponta para outro arquivo ou diretório. Ele funciona como um "atalho" que redireciona para o local original do recurso referenciado.
+Se o arquivo PID não existir, identifique o processo pelo caminho da instalação antes de pará-lo. Não use um `pkill node` genérico.
 
 ```bash
-ln -s kibana-8.15.1 kibana
+export SNAPSHOT=pre-upgrade-9-5-3-$(date +%Y%m%d-%H%M%S)
+es -X PUT "$ES_URL/_snapshot/aula10-repo/$SNAPSHOT?wait_for_completion=true" --data-binary @- <<'JSON'
+{
+  "include_global_state": true
+}
+JSON
 
-```
-## 10.6.1 Os benefícios de um link simbólico de forma reduzida são:
-
-- Flexibilidade: Facilita alternar entre arquivos ou configurações sem mover ou copiar dados.
-- Organização: Permite gerenciar diretórios e arquivos de forma modular.
-- Facilidade de Atualização: Simplifica mudanças em versões ou configurações, apontando para novos locais.
-- Eficiência: Evita duplicação de arquivos, economizando espaço.
-- Manutenção Simples: Torna alterações e rollback rápidos e seguros.
-
-**Passo 07**
-Copiando arquivos config
-
-```bash
-cp -ra ../kibana-8.12/config
-
+es "$ES_URL/_snapshot/aula10-repo/$SNAPSHOT"
 ```
 
-**Passo 08**
-Copiando diretório data
+Sem restringir índices ou feature states, esse snapshot inclui os índices disponíveis e os estados de funcionalidades, como segurança e Kibana. Confira **`state: SUCCESS`**, nenhum shard com falha e os feature states retornados. Não use um snapshot parcial como ponto de recuperação desta prática.
+
+Guarde o nome do snapshot junto do backup. A opção `include_global_state` inclui estado persistente do cluster; não inclui os arquivos YAML nem substitui o backup de configuração.
+
+## 10.4 Baixando e preparando os binários
+
+Baixe Elasticsearch e Kibana na **mesma versão** e confira os checksums antes de extrair:
 
 ```bash
-cp -ra ../kibana-8.12/data
+mkdir -p /opt/elastic/downloads
+cd /opt/elastic/downloads
 
+for PRODUTO in elasticsearch kibana; do
+  ARQUIVO="$PRODUTO-$VERSAO_DESTINO-linux-x86_64.tar.gz"
+  BASE="https://artifacts.elastic.co/downloads/$PRODUTO"
+  curl -fSLO "$BASE/$ARQUIVO"
+  curl -fSLO "$BASE/$ARQUIVO.sha512"
+  sha512sum -c "$ARQUIVO.sha512" || break
+done
 ```
 
-## 10.6.2 Tabela de inicialização para todas as instâncias: 
+Os dois arquivos devem retornar **OK**. Se o download ou a verificação falhar, pare e corrija antes de continuar.
 
-| **Instância**     | **Diretório**                             | **Comando de Inicialização**                          |
-|--------------------|-------------------------------------------|------------------------------------------------------|
-| Instância 1        | `/opt/elastic/elastic-instancia1.8.15/`   | `./bin/elasticsearch -p pid -d`                      |
-| Instância 2        | `/opt/elastic/elastic-instancia2.8.15/`   | `./bin/elasticsearch -p pid -d`                      |
-| Instância 3        | `/opt/elastic/elastic-instacia3.8.15/`    | `./bin/elasticsearch -p pid -d`                      |
-| Kibana             | `/opt/elastic/kibana/`                   | `./bin/kibana &`                                     |
+Extraia uma instalação nova para cada nó, sem sobrescrever os diretórios atuais:
 
-**Passo 09**
 ```bash
+for N in 1 2 3; do
+  NOVO="/opt/elastic/elastic-instancia$N-$VERSAO_DESTINO"
+  if [ -e "$NOVO" ]; then
+    printf 'Diretório já existe: %s\n' "$NOVO"
+    break
+  fi
+  mkdir -p "$NOVO"
+  tar -xzf "/opt/elastic/downloads/elasticsearch-$VERSAO_DESTINO-linux-x86_64.tar.gz" \
+    --strip-components=1 -C "$NOVO"
+done
+
+cd /opt/elastic
+if [ ! -e "kibana-$VERSAO_DESTINO" ]; then
+  tar -xzf "downloads/kibana-$VERSAO_DESTINO-linux-x86_64.tar.gz"
+else
+  printf 'O diretório do Kibana de destino já existe; confira antes de continuar.\n'
+fi
+```
+
+Se os diretórios de destino já existirem, não extraia sobre eles: confira o trabalho já realizado. O Kibana será extraído como `/opt/elastic/kibana-9.5.4`.
+
+<details>
+<summary>Referência visual: organização dos arquivos no terminal</summary>
+
+![Arquivos de instalação no laboratório original](https://github.com/user-attachments/assets/8a163dab-b7d3-4432-b917-8a6077a1afae)
+
+Use os arquivos 9.5.4 e os caminhos definidos acima; a imagem original exemplifica a organização dos binários.
+
+</details>
+
+### 10.4.1 Preservando a configuração de cada nó
+
+Para cada instância, mantenha sua própria configuração. Não copie a configuração do node1 sobre os outros nós:
+
+```bash
+for N in 1 2 3; do
+  ANTIGO="/opt/elastic/elastic-instancia$N"
+  NOVO="$ANTIGO-$VERSAO_DESTINO"
+  cp -a "$ANTIGO/config/elasticsearch.yml" "$NOVO/config/"
+  cp -a "$ANTIGO/config/elasticsearch.keystore" "$NOVO/config/"
+  cp -a "$ANTIGO/config/certs" "$NOVO/config/"
+  cp -a "$ANTIGO/config/jvm.options.d/." "$NOVO/config/jvm.options.d/"
+done
+```
+
+Os certificados e keystores preservam a configuração TLS. Mantenha os arquivos padrão `jvm.options` e `log4j2.properties` fornecidos pela versão nova; incorpore separadamente eventuais personalizações de logging. Se você criou outros arquivos referenciados pela configuração, preserve-os também.
+
+Edite o `elasticsearch.yml` de **cada instalação nova**, ajustando `N` à instância:
+
+```yaml
+path.data: /opt/elastic/elastic-instancia1/data
+path.logs: /opt/elastic/elastic-instancia1/logs
+```
+
+Nos nós 2 e 3, use respectivamente `elastic-instancia2` e `elastic-instancia3`. Modifique definições existentes em vez de duplicá-las. Esses caminhos reutilizam os dados no local original; **não copie nem mova a pasta `data`**. Se o ambiente usar caminhos externos, preserve-os.
+
+Mantenha `cluster.name`, `node.name`, portas, discovery e segurança. A configuração **`cluster.initial_master_nodes` não deve ser reintroduzida**: o cluster já foi formado.
+
+Confira plugins adicionais na instalação antiga:
+
+```bash
+/opt/elastic/elastic-instancia1/bin/elasticsearch-plugin list
+/opt/elastic/elastic-instancia2/bin/elasticsearch-plugin list
+/opt/elastic/elastic-instancia3/bin/elasticsearch-plugin list
+```
+
+Se houver plugins, instale as versões compatíveis com 9.5.4 nas respectivas instalações novas antes de iniciar. Não copie `plugins`, `modules` ou `bin` da instalação anterior. Os recursos nativos utilizados nas aulas não exigem esse tipo de cópia.
+
+## 10.5 Atualizando o Elasticsearch
+
+### 10.5.1 Preparação do cluster
+
+Ative o modo de atualização de Machine Learning, utilizado no capítulo 9:
+
+```bash
+es -X POST "$ES_URL/_ml/set_upgrade_mode?enabled=true"
+```
+
+Antes de parar **cada nó**, limite temporariamente a alocação a primários e faça flush:
+
+```bash
+es -X PUT "$ES_URL/_cluster/settings" --data-binary @- <<'JSON'
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": "primaries"
+  }
+}
+JSON
+
+es -X POST "$ES_URL/_flush"
+es "$ES_URL/_cat/nodes?v&h=name,version,master"
+```
+
+Este procedimento pressupõe que não existia uma restrição de alocação anterior, inclusive no nível `transient`. Se você registrou alguma em 10.2.1, avalie e preserve o valor original; uma configuração transient pode prevalecer sobre a persistent.
+
+### 10.5.2 Parando e substituindo um nó
+
+Escolha um nó que não seja o master eleito. O exemplo usa a **instância 2**; substitua `N` conforme a ordem identificada:
+
+```bash
+export N=2
+export ANTIGO="/opt/elastic/elastic-instancia$N"
+export NOVO="$ANTIGO-$VERSAO_DESTINO"
+PID=$(cat "$ANTIGO/pid")
+ps -p "$PID" -o pid,user,args
+```
+
+Confirme a instância antes de continuar:
+
+```bash
+kill -TERM "$PID"
+while kill -0 "$PID" 2>/dev/null; do sleep 1; done
+
+cd "$NOVO"
 ./bin/elasticsearch -p pid -d
 ```
 
-**Passo 10**
+Não execute o binário antigo e o novo simultaneamente usando os mesmos dados. O novo PID ficará em `$NOVO/pid`. Confira o retorno do nó pela API e acompanhe os logs no caminho definido em `path.logs`:
+
 ```bash
-./bin/elasticsearch -p pid -d
+es "$ES_URL/_cat/nodes?v&h=name,version,master"
+es "$ES_URL/_cat/recovery?v&active_only=true"
 ```
 
-**Passo 11**
+Ao atualizar o node1, use `ES_URL=https://localhost:9201` enquanto ele estiver indisponível. Volte à porta 9200 depois que ele retornar.
+
+### 10.5.3 Restaurando a alocação e aguardando a recuperação
+
+Se não existia valor personalizado antes do laboratório, remova a restrição:
+
 ```bash
-./bin/elasticsearch -p pid -d
+es -X PUT "$ES_URL/_cluster/settings" --data-binary @- <<'JSON'
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": null
+  }
+}
+JSON
+
+es "$ES_URL/_cluster/health?wait_for_status=green&wait_for_nodes=3&wait_for_no_relocating_shards=true&wait_for_no_initializing_shards=true&timeout=120s"
+es "$ES_URL/_cat/nodes?v&h=name,version,master"
 ```
 
-##10.6.3 Correção do Stack Monitoring
+Se havia um valor personalizado, restaure esse valor. Aguarde três nós, `timed_out: false` e conclusão da recuperação antes de repetir **10.5.1 a 10.5.3** no próximo nó. Mantenha o modo de atualização de ML habilitado até concluir os três.
 
-A correção do Stack Monitoring será abordada durante a execução do laboratório
+Durante versões mistas, algumas réplicas podem permanecer sem alocação por incompatibilidade entre o primário novo e um nó antigo. Nesse caso, confira a explicação antes de decidir prosseguir com os nós restantes; não reduza réplicas nem apague índices para obter green:
 
-![image](https://github.com/user-attachments/assets/8af5458f-a073-4a3e-823c-b9e0f5d64c95)
+```bash
+es -X POST "$ES_URL/_cluster/allocation/explain" --data-binary '{}'
+```
+
+Um erro de inicialização, nó ausente ou primário não alocado exige investigação antes da próxima parada. Não deixe dois nós indisponíveis simultaneamente.
+
+Ao final, os três nós devem estar em **9.5.4** e o cluster green:
+
+```bash
+es "$ES_URL/_cat/nodes?v&h=name,version,master"
+es "$ES_URL/_cluster/health"
+es -X POST "$ES_URL/_ml/set_upgrade_mode?enabled=false"
+```
+
+## 10.6 Atualizando o Kibana
+
+Atualize o Kibana somente depois de concluir o Elasticsearch. O processo antigo deve continuar parado. Não execute instâncias de versões diferentes de Kibana simultaneamente durante a migração.
+
+### 10.6.1 Preservando configurações e dados locais
+
+```bash
+export KIBANA_NOVO="/opt/elastic/kibana-$VERSAO_DESTINO"
+cp -a /opt/elastic/kibana/config/kibana.yml "$KIBANA_NOVO/config/"
+
+if [ -f /opt/elastic/kibana/config/kibana.keystore ]; then
+  cp -a /opt/elastic/kibana/config/kibana.keystore "$KIBANA_NOVO/config/"
+fi
+
+for PASTA in ca certs; do
+  if [ -d "/opt/elastic/kibana/config/$PASTA" ]; then
+    cp -a "/opt/elastic/kibana/config/$PASTA" "$KIBANA_NOVO/config/"
+  fi
+done
+
+mkdir -p "$KIBANA_NOVO/logs"
+```
+
+Preserve também qualquer certificado armazenado em outro caminho. No **novo** `config/kibana.yml`, mantenha a conexão com Elasticsearch, credenciais de serviço, TLS e chaves de criptografia. Acrescente ou ajuste:
+
+```yaml
+path.data: /opt/elastic/kibana/data
+server.payloadTimeout: 300000
+elasticsearch.requestTimeout: 300000
+```
+
+Se `path.data` já apontava para outro diretório, preserve o caminho real. A reutilização do diretório mantém os dados locais e a identidade da instância. Os dashboards, data views e demais objetos salvos ficam no Elasticsearch e serão migrados pelo Kibana; não estão guardados apenas nessa pasta.
+
+Mantenha as chaves `xpack.security.encryptionKey`, `xpack.encryptedSavedObjects.encryptionKey` e `xpack.reporting.encryptionKey` caso tenham sido configuradas. Não gere chaves novas durante a atualização. Confira plugins adicionais com `bin/kibana-plugin list` na instalação antiga e reinstale versões compatíveis na nova.
+
+### 10.6.2 Iniciando a nova versão
+
+```bash
+cd "$KIBANA_NOVO"
+nohup ./bin/kibana > "$KIBANA_NOVO/logs/console.log" 2>&1 &
+echo $! > "$KIBANA_NOVO/kibana.pid"
+tail -f "$KIBANA_NOVO/logs/console.log"
+```
+
+Use `Ctrl+C` para sair do acompanhamento; isso não para o Kibana iniciado por `nohup`. Aguarde a conclusão das migrações e a mensagem de disponibilidade.
+
+```bash
+curl --cacert /opt/elastic/kibana/config/ca/ca.crt -I https://localhost:5601
+```
+
+O **HTTP 302 para `/login` é esperado** quando não há sessão autenticada. Abra `https://IP_DA_VM:5601`, entre com seu usuário e confira a versão. Não use HTTP nessa porta configurada com TLS.
+
+Se houver erro de migração, confira os logs e a saúde do cluster. Não apague índices `.kibana*` ou `.security*` como tentativa de correção.
+
+### 10.6.3 Diretórios utilizados após a atualização
+
+| Instância | Binários e configuração ativos | Dados preservados |
+|---|---|---|
+| node1 | `/opt/elastic/elastic-instancia1-9.5.4` | `/opt/elastic/elastic-instancia1/data` |
+| node2 | `/opt/elastic/elastic-instancia2-9.5.4` | `/opt/elastic/elastic-instancia2/data` |
+| node3 | `/opt/elastic/elastic-instancia3-9.5.4` | `/opt/elastic/elastic-instancia3/data` |
+| Kibana | `/opt/elastic/kibana-9.5.4` | `/opt/elastic/kibana/data` |
+
+Nas próximas inicializações, use os **novos diretórios e seus arquivos PID**. Não inicie novamente os binários 9.5.3 sobre esses dados. Os diretórios anteriores continuam necessários porque contêm os dados e caminhos de certificados reutilizados; não os exclua.
+
+Um link simbólico pode simplificar caminhos operacionais, mas não reverte migrações de dados. Neste laboratório, os caminhos explícitos da tabela tornam visível qual versão está em execução.
+
+## 10.7 Validando o resultado
+
+No Dev Tools do Kibana atualizado:
+
+```http
+GET /
+GET /_cat/nodes?v&h=name,version,master
+GET /_cluster/health
+GET /_cat/indices?v&h=health,index,docs.count&s=index
+GET /_cluster/settings?include_defaults=false&flat_settings=true
+GET /_ml/info
+```
+
+| Verificação | Resultado esperado |
+|---|---|
+| Versões | Três nós Elasticsearch e Kibana em 9.5.4. |
+| Saúde | Green, três nós e nenhum primário não alocado. |
+| Dados | Índices e contagens coerentes com o registro inicial; considerar ingestão e exclusões por ILM. |
+| Kibana | Login, Discover, data views, visualizações e dashboards das aulas funcionando. |
+| Machine Learning | Modo de atualização desabilitado; conferir e retomar somente os jobs e datafeeds que precisam continuar ativos. |
+| Ingestão | Retomar produtores pausados e confirmar novos eventos sem erros TLS ou de autenticação. |
+
+Abra um dashboard criado no capítulo 7, confira a pesquisa no Discover e valide os exercícios de ILM e ML. Se usar Stack Monitoring, confira também a coleta de métricas e a versão exibida: dados antigos no Monitoring podem indicar atraso ou falha na coleta, e não falha na atualização.
+
+<details>
+<summary>Referência visual: Stack Monitoring</summary>
+
+![Exemplo de acompanhamento do ambiente no Stack Monitoring](https://github.com/user-attachments/assets/8af5458f-a073-4a3e-823c-b9e0f5d64c95)
+
+A aparência pode variar na versão atual. Confira os dados da sua instância e o horário da última coleta.
+
+</details>
+
+Logstash, Beats e Elastic Agent não são atualizados automaticamente pela troca dos binários de Elasticsearch e Kibana. Planeje suas atualizações e verifique a [compatibilidade dos produtos](https://www.elastic.co/support/matrix); no Fleet, a atualização dos agentes segue seu próprio procedimento. Não reutilize este roteiro de nós Elasticsearch para esses componentes.
+
+## 10.8 Se for necessário recuperar o ambiente
+
+**Downgrade do Elasticsearch não é suportado.** Trocar o binário ou o link simbólico de volta para 9.5.3 não constitui rollback seguro depois que a nova versão utilizou os dados.
+
+A recuperação exige um ambiente separado, na versão compatível com o snapshot anterior, restauração do snapshot e das configurações locais, seguindo a documentação. Para retornar ao cenário anterior desta prática, prepare um cluster 9.5.3 com armazenamento vazio e restaure o snapshot criado na 9.5.3, incluindo os feature states necessários. A restauração do estado de segurança exige atenção às credenciais de acesso, e a do Kibana aos seus objetos e chaves de criptografia.
+
+Não restaure sobre o laboratório ativo sem um plano de recuperação. Um snapshot criado em uma versão nova não pode ser restaurado em uma versão anterior, e a compatibilidade da versão de criação dos índices também precisa ser verificada.
+
+### Referências
+
+- [Atualização do Elasticsearch](https://www.elastic.co/docs/deploy-manage/upgrade/deployment-or-cluster/elasticsearch)
+- [Atualização do Kibana](https://www.elastic.co/docs/deploy-manage/upgrade/deployment-or-cluster/kibana)
+- [Repositório em sistema de arquivos compartilhado](https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/shared-file-system-repository)
+- [Snapshot e restauração](https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore)
