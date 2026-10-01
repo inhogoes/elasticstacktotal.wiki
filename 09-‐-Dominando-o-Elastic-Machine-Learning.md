@@ -1,6 +1,6 @@
 ## 9.1 - Introdução e preparação
 
-Neste capítulo, utilizaremos Machine Learning para analisar o volume diário de eventos já importados e executar um modelo de embeddings dentro do Elasticsearch. Primeiro vamos distinguir as tarefas; depois acompanharemos os resultados no Kibana e nas APIs.
+Neste capítulo, utilizaremos Machine Learning para analisar o volume diário de eventos já importados e executar um modelo de embeddings dentro do Elasticsearch. Primeiro vamos distinguir as tarefas; depois acompanharemos os resultados no Kibana e nas APIs. A aula tem dois exemplos principais: identificar dias com uma quantidade incomum de eventos e encontrar textos relacionados ao significado de uma pergunta.
 
 | Etapa | Dados e recursos | Resultado |
 |---|---|---|
@@ -61,6 +61,8 @@ Se a carga estiver incompleta ou duplicada, corrija-a antes de treinar. A polít
 
 ## 9.2 - Anomaly Detection e Data Frame Analytics
 
+Para começar, diferencie duas formas de analisar os dados: observar o comportamento **ao longo do tempo** e comparar as **características dos registros**. Anomaly Detection segue o primeiro caminho; Data Frame Analytics reúne análises do segundo.
+
 São recursos diferentes, com perguntas e resultados próprios:
 
 | Recurso | Pergunta típica | Como trabalha | Resultado |
@@ -70,6 +72,8 @@ São recursos diferentes, com perguntas e resultados próprios:
 | Regression | Qual valor numérico pode ser estimado? | Aprende com um campo numérico alvo conhecido | Previsões, avaliação e modelo treinado |
 | Classification | A qual classe um exemplo pertence? | Aprende com categorias alvo conhecidas | Classe prevista, avaliação e modelo treinado |
 
+Uma contagem diária muito diferente do padrão é um exemplo de anomalia temporal. Um veículo com características muito diferentes dos demais pode ser um outlier. Estimar seu preço é regressão; prever uma categoria é classificação. Nas duas últimas tarefas, o treinamento utiliza exemplos com um campo alvo conhecido.
+
 Outlier detection, regression e classification são os tipos de **Data Frame Analytics**. Não existe uma opção genérica de clustering nesse conjunto de análises. Transformações e agregações de dados também não devem ser confundidas com treinamento de um modelo. [Data Frame Analytics](https://www.elastic.co/docs/explore-analyze/machine-learning/data-frame-analytics/ml-dfa-overview).
 
 O assistente de Anomaly Detection não permite selecionar livremente redes LSTM, K-Means ou Isolation Forest. Nele configuramos funções detectoras, campos, divisões e parâmetros do job.
@@ -78,7 +82,7 @@ Para uma futura regressão com FIPE, seria necessário definir o preço como alv
 
 ## 9.3 - NLP: tarefas e limites
 
-Natural Language Processing trata do processamento de linguagem. No Elasticsearch, modelos compatíveis podem executar tarefas de inferência sobre textos.
+Além de analisar números e registros tabulares, podemos aplicar modelos a textos. **Natural Language Processing (NLP)** trata do processamento de linguagem. No Elasticsearch, modelos compatíveis podem executar tarefas de inferência sobre textos.
 
 | Tarefa | Exemplo | Saída |
 |---|---|---|
@@ -87,11 +91,13 @@ Natural Language Processing trata do processamento de linguagem. No Elasticsearc
 | Named entity recognition | Identificar entidades em um texto | Entidades e categorias |
 | Text similarity | Comparar textos com modelo apropriado | Pontuação de similaridade |
 
+Na nossa prática de NLP, usaremos somente **text embedding**: enviaremos um texto e receberemos um vetor. Essa etapa prepara a busca semântica apresentada nas próximas seções.
+
 Importar um modelo de embeddings não habilita tradução, resumo ou geração de respostas. A tarefa, a arquitetura, o idioma e o formato do modelo precisam ser compatíveis com a integração. Nem todo modelo disponível no Hugging Face pode ser importado pelo Eland.
 
 ## 9.4 - Séries temporais e bucket span
 
-Uma série temporal relaciona observações ao tempo. Eventos individuais podem chegar em intervalos irregulares; o job os organiza em buckets para analisar uma medida.
+Voltando à primeira prática, precisamos entender como os eventos serão organizados antes de procurar anomalias. Uma série temporal relaciona observações ao tempo. Eventos individuais podem chegar em intervalos irregulares; o job os organiza em buckets para analisar uma medida.
 
 | Conceito | Aplicação no laboratório |
 |---|---|
@@ -104,11 +110,17 @@ Uma série temporal relaciona observações ao tempo. Eventos individuais podem 
 
 Os eventos desta base foram normalizados à meia-noite UTC porque a fonte informa somente o dia. Um bucket de minutos criaria muitos intervalos vazios e não representaria uma resolução temporal que a fonte realmente possui.
 
+Por exemplo, `count` com `bucket_span: 1d` responde a “quantos eventos ocorreram em cada dia?”. Somar `FATALITIES` responderia a outra pergunta: “quantas fatalidades foram registradas em cada dia?”. A medida escolhida determina o que o modelo analisará.
+
 Buckets muito curtos podem produzir ruído; buckets muito longos podem esconder variações. `1d` é uma escolha didática coerente com esses dados. Não é uma configuração universal para logs ou métricas.
+
+Uma contagem alta pode ser normal em um período habitualmente movimentado; uma queda pode ser incomum em um período em que o volume costuma ser alto. O modelo compara a observação com o comportamento aprendido, em vez de usar apenas um limite fixo escolhido por nós.
 
 Detecção de anomalias e previsão são tarefas diferentes. Um job não faz forecast apenas por apresentar um gráfico temporal. Também não interpreta uma anomalia como prova de fraude, causalidade ou erro na fonte.
 
 ## 9.5 - Busca semântica
+
+Agora retomamos a análise de textos. Imagine alguém perguntando como recuperar informações apagadas: um documento sobre restauração por snapshots pode ser útil, mesmo sem repetir todas as palavras da pergunta.
 
 Busca lexical compara termos e seus tratamentos pelo analisador. Busca semântica usa representações aprendidas para recuperar textos relacionados, inclusive quando não compartilham exatamente as mesmas palavras.
 
@@ -121,6 +133,8 @@ Busca lexical compara termos e seus tratamentos pelo analisador. Busca semântic
 Nenhuma dessas opções garante relevância perfeita. Busca semântica também não personaliza resultados automaticamente: isso exige dados e lógica adicionais.
 
 ## 9.6 - Fluxo da busca semântica
+
+O fluxo tem dois momentos: na **indexação**, geramos e armazenamos os vetores dos documentos; na **consulta**, geramos o vetor da pergunta e o comparamos com os vetores armazenados.
 
 1. Escolher um modelo compatível com a tarefa e o idioma.
 2. Gerar embeddings dos documentos.
@@ -144,11 +158,17 @@ Um embedding é uma representação numérica aprendida. A quantidade de dimens�
 | Nearest neighbor | A busca seleciona vetores próximos pela métrica configurada |
 | Result | Documentos são retornados com pontuações de relevância |
 
+Não precisamos interpretar cada número do vetor isoladamente. Nesta prática, os 384 valores formam uma representação usada para comparar textos; a dimensão do campo no índice deve corresponder à saída do modelo.
+
 Ter o mesmo número de dimensões não torna embeddings de modelos diferentes compatíveis. Se trocar o modelo, planeje gerar novamente os vetores. Proximidade numérica é um sinal de relevância, não uma comprovação de que o texto está correto.
 
 ## 9.8 - Laboratório de Anomaly Detection
 
+Antes de abrir o assistente, fixe a pergunta desta análise: **“Em quais dias a quantidade de eventos se afastou do comportamento aprendido?”** Usaremos uma única série, com todos os eventos da base, sem divisão por local ou tipo.
+
 ### 9.8.1 Conhecendo as opções de criação
+
+O **job** reúne a configuração e os resultados; o **detector** define o que analisar; o **datafeed** consulta o índice e entrega os registros ao job. No assistente, configuraremos esses componentes para contar eventos por dia.
 
 Abra **Machine Learning → Anomaly Detection → Create job** e selecione `Brasil - Conflitos`.
 
@@ -164,7 +184,7 @@ Abra **Machine Learning → Anomaly Detection → Create job** e selecione `Bras
 | Geo | Análise de localização com campos e funções apropriados |
 | Advanced | Configuração detalhada de detectores e parâmetros, não seleção livre de algoritmos |
 
-Data Visualizer ajuda a explorar os dados; não é um tipo de detector.
+Para acompanhar o exercício, concentre-se em **Single metric**. As demais opções são referências para análises futuras, não etapas adicionais desta prática. Data Visualizer ajuda a explorar os dados; não é um tipo de detector.
 
 ### 9.8.2 Definindo o intervalo
 
@@ -244,6 +264,8 @@ Ao atingir o final do processamento histórico, o datafeed para e o job é fecha
 
 ### 9.8.6 Interpretando os resultados no Kibana
 
+Leia os resultados em três passos: veja o valor observado, compare-o com o comportamento esperado e investigue os documentos do período destacado.
+
 Na lista de jobs, abra **Single Metric Viewer** e selecione todo o período analisado. Examine a contagem observada, o comportamento esperado e os intervalos destacados. Depois abra **Anomaly Explorer** para localizar períodos de maior pontuação e acessar seus detalhes.
 
 | Informação | Como interpretar |
@@ -275,6 +297,8 @@ Selecione uma data destacada, volte ao Discover e filtre aquele dia em UTC. Exam
 Se o processamento histórico já terminou, confirme os contadores e o estado fechado. Se iniciou uma execução contínua por engano, use **Stop datafeed** e depois **Close job** no Kibana. Preserve o job e seus resultados para consulta. Não apague o índice de origem.
 
 ## 9.9 - Importando e executando um modelo de embeddings
+
+Concluímos a análise temporal. Agora aplicaremos o fluxo de textos das seções 9.5 a 9.7: primeiro testar o modelo, depois gerar vetores dos documentos e, por fim, consultar por similaridade. A base de conflitos não será convertida em embeddings.
 
 Utilizaremos **`sentence-transformers/msmarco-MiniLM-L12-v3`**, modelo de recuperação de textos em inglês, com saída de 384 dimensões. O identificador no Elasticsearch será **`aula09-minilm`**. Os exemplos de inferência e busca serão em inglês para corresponder ao modelo. [Modelo e configuração](https://huggingface.co/sentence-transformers/msmarco-MiniLM-L12-v3).
 
@@ -375,6 +399,8 @@ POST /_ml/trained_models/aula09-minilm/_infer
 A resposta deve conter `inference_results` e um `predicted_value` com **384 números**, sem erro de inferência. Essa é uma representação do texto; não é uma resposta em linguagem natural.
 
 ## 9.10 - Da inferência à busca semântica
+
+O modelo já deve estar implantado e a inferência de teste funcionando. Agora vamos conectar a saída do modelo ao índice: o pipeline recebe `texto`, gera o embedding e o grava em `ml.predicted_value`.
 
 ### 9.10.1 Criando o índice e o pipeline
 
