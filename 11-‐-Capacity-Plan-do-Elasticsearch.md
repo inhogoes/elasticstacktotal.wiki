@@ -1,346 +1,321 @@
-## 11.1 Capacity Plan no ELasticsearch
+## 11.1 Capacity Plan no Elasticsearch
 
-O Capacity Plan no Elasticsearch refere-se ao planejamento e gerenciamento da capacidade do cluster para garantir que ele atenda às necessidades de desempenho, armazenamento e escalabilidade da aplicação, mesmo com o aumento de dados e consultas ao longo do tempo. Ele é essencial para evitar gargalos e interrupções no serviço.
+Capacity planning é o planejamento de recursos para atender ao crescimento dos dados, às consultas e às metas de disponibilidade. O objetivo é responder: **quanto armazenaremos, qual carga precisamos atender e como o ambiente funcionará durante uma falha?**
 
-Principais aspectos do Capacity Plan:
-Previsão de Crescimento de Dados:
+Neste capítulo, começaremos pela arquitetura, calcularemos uma estimativa de armazenamento e compararemos cenários de memória. Ao final, usaremos métricas dos índices já criados para entender como substituir premissas por medições.
 
-Estimar o volume de dados que será indexado no Elasticsearch ao longo do tempo.
-Considerar o tamanho dos documentos e os índices a serem criados.
-Armazenamento:
+| Aspecto | Pergunta que precisamos responder |
+|---|---|
+| Crescimento | Quantos dados chegam por dia e quais são os picos? |
+| Retenção | Por quanto tempo cada conjunto ficará disponível? |
+| Armazenamento | Quanto os dados indexados, réplicas e operações internas ocupam? |
+| Performance | Qual taxa de ingestão e de consultas deve ser atendida, com qual latência? |
+| Arquitetura | Quais funções e camadas de dados precisam de recursos? |
+| Disponibilidade | O cluster deve continuar operando com a perda de um nó ou de uma zona? |
+| Custo | Quanto custam os recursos ativos, o repositório de snapshots e a operação? |
 
-Calcular o espaço necessário para armazenar os índices, levando em conta a replicação (número de réplicas) e os overheads do Elasticsearch.
-Planejar o armazenamento físico disponível nos nós do cluster.
-Requisitos de Performance:
-
-Determinar o volume de leituras (consultas) e escritas (indexações) esperadas.
-Avaliar latência e throughput necessários para atender às demandas.
-Dimensionamento do Cluster:
-
-Decidir o número de nós e seus tipos (master, data, ingest, etc.).
-Configurar adequadamente a quantidade de CPUs, memória RAM e armazenamento por nó.
-Balancear a quantidade de shards para otimizar a performance.
-Redundância e Alta Disponibilidade:
-
-Configurar réplicas para garantir resiliência em caso de falhas.
-Garantir que o cluster esteja distribuído em diferentes zonas de falha, se necessário.
-Monitoramento e Ajustes Contínuos:
-
-Implementar ferramentas de monitoramento (como Elastic Stack Monitoring, Metricbeat) para acompanhar o desempenho do cluster.
-Revisar e ajustar o plano de capacidade conforme o uso e os padrões de crescimento.
-Considerações de Custo:
-
-Avaliar os custos de infraestrutura (servidores, cloud, armazenamento) com base nos requisitos de capacidade.
-Otimizar o uso do cluster para reduzir custos sem comprometer a performance.
-O planejamento da capacidade deve ser revisado periodicamente e ajustado com base em métricas reais do uso do cluster, garantindo a melhor experiência para os usuários e a integridade dos dados.
+Uma conta de disco é um ponto de partida. Ela **não comprova capacidade de CPU, RAM ou atendimento das consultas**. O dimensionamento precisa ser validado com dados, consultas e hardware representativos e revisado conforme o uso cresce.
 
 ## 11.2 Tabela de recursos
 
-| **Recurso**                | **Descrição**                                                                                                        | **Importância**                    |
-|----------------------------|--------------------------------------------------------------------------------------------------------------------|-------------------------------------|
-| **Armazenamento**          | Capacidade de disco necessária para armazenar índices e réplicas, considerando o crescimento dos dados.             | Evita falta de espaço no cluster.  |
-| **Shards e Réplicas**      | Planejamento do número de shards por índice e o fator de replicação para redundância e distribuição.                | Garante performance e resiliência. |
-| **Nó Master**              | Responsável pela coordenação do cluster, gerenciando mudanças na topologia e distribuindo tarefas.                  | Essencial para estabilidade.       |
-| **Nó Data**                | Armazena dados e processa consultas. O dimensionamento depende da quantidade de dados e da carga de trabalho.       | Crucial para armazenamento e busca.|
-| **Memória RAM**            | Deve ser suficiente para armazenar segmentos frequentemente acessados, melhorando a performance.                   | Reduz latência nas operações.      |
-| **CPU**                    | Poder de processamento para indexações e consultas, escalável com o aumento da carga.                              | Impacta diretamente a performance. |
-| **Redundância**            | Réplicas e distribuição em diferentes zonas de falha para alta disponibilidade.                                    | Minimiza risco de perda de dados.  |
-| **Latência e Throughput**  | Requisitos de desempenho para consultas e indexações (número de operações por segundo e tempo de resposta).        | Garante uma boa experiência.       |
-| **Monitoramento**          | Ferramentas como Elastic Stack Monitoring e Metricbeat para acompanhar a saúde e a performance do cluster.         | Permite ajustes e diagnósticos.    |
-| **Escalabilidade**         | Capacidade de adicionar mais nós para atender ao aumento de dados ou carga de trabalho.                            | Evita gargalos no crescimento.     |
-| **Custo**                  | Planejamento do custo de hardware, cloud e manutenção para balancear orçamento e necessidades.                     | Garante viabilidade econômica.     |
+| Recurso | O que dimensionar | O que observar |
+|---|---|---|
+| Armazenamento | Capacidade útil e velocidade do disco | Espaço livre, latência de I/O, merges e recuperação |
+| Shards e réplicas | Quantidade, tamanho e distribuição | Shards pequenos em excesso, shards grandes e tempo de recuperação |
+| Master | Recursos para gerir o estado do cluster | Quantidade de índices, shards, campos e mudanças de metadados |
+| Data | Recursos para armazenar, indexar e pesquisar | Disco, CPU, heap e cache do sistema operacional |
+| Ingest | Processamento antes da indexação | Custo de parsing, enriquecimento e inferência |
+| RAM | Heap, memória nativa e cache de arquivos | Pressão de memória e garbage collection |
+| CPU | Trabalho de ingestão e consulta | Utilização, filas e operações rejeitadas |
+| Rede | Tráfego entre nós e clientes | Replicação, movimentação de shards e recuperação |
+| Disponibilidade | Distribuição entre domínios de falha | Capacidade restante após perder um nó ou uma zona |
+| Monitoramento | Histórico de utilização e comportamento | Crescimento, latência p95/p99 e picos simultâneos |
+| Custo | Infraestrutura e serviços externos | Recursos, snapshots, tráfego e manutenção |
+
+**Latência** é o tempo de resposta; **throughput** é a quantidade de trabalho atendida por unidade de tempo. A média pode esconder picos: registre também percentis, como p95, e concorrência.
 
 ## 11.3 Arquitetura
 
-Raiz: Elasticsearch
-O núcleo do sistema, representado na raiz da árvore, é o Elasticsearch, que fornece a base para todas as funcionalidades de ingestão, armazenamento, consulta e análise de dados.
+O consumo de recursos acompanha o caminho dos dados: **coleta → processamento → indexação → consulta**. Kibana, Logstash, agentes e modelos também consomem recursos e devem entrar no planejamento.
 
-Primeira Divisão: Ingestão de Dados e Utilização de Dados
+### 11.3.1 Ingestão de dados
 
-## 11.3.1 Ingestão de Dados:
+Avalie a taxa média e a de pico, o tamanho dos documentos e o custo do processamento. Uma ingestão com enriquecimentos ou inferência, como o pipeline do capítulo 9, tem um custo diferente de apenas gravar documentos prontos.
 
-Esse ramo representa como os dados entram no sistema.
+### 11.3.2 Conexões iniciais
 
-## 11.3.2 Conexões iniciais se dividem em:
+| Entrada | Papel | Impacto no planejamento |
+|---|---|---|
+| Logstash | Recebe, transforma e encaminha eventos | CPU, heap, filas, plugins e capacidade de saída |
+| Elastic Agent / Beats | Coletam e enviam dados | Volume de fontes, buffers e tráfego |
+| APIs, incluindo Bulk | Aplicações enviam documentos | Concorrência, tamanho dos lotes e tratamento de rejeições |
+| Ingest pipelines | Processam documentos no Elasticsearch | Trabalho adicional nos nós ingest e nos modelos usados |
 
-- Logstash:
+Considere parsing, normalização, enriquecimento e indexação separadamente. Um gargalo no coletor não será necessariamente resolvido adicionando um nó de dados.
 
-Ferramenta de ETL (Extração, Transformação e Carregamento) que processa e transforma dados antes de enviá-los ao Elasticsearch.
-Beats: Agentes leves usados para coletar e enviar dados de log, métricas ou outros tipos diretamente para o Elasticsearch ou via Logstash.
+### 11.3.3 Busca (Search)
 
-- APIs: 
-Permitem que os desenvolvedores enviem dados diretamente por meio de chamadas REST, com controle detalhado sobre o formato e as configurações.
+Busca textual, filtros e busca vetorial têm custos diferentes. Registre consultas representativas, quantidade de usuários simultâneos, tamanho das respostas e metas de latência. Vetores, como os da aula 9, acrescentam estruturas de armazenamento e necessidades próprias de memória.
 
-Utilização de Dados:
+### 11.3.4 Análise (Analytics) e monitoramento
 
-Este ramo abrange como os dados processados são acessados e utilizados.
+Agregações e dashboards podem enviar várias consultas para muitos shards. Avalie filtros temporais, quantidade de painéis, frequência de atualização e cardinalidade dos campos usados nas agregações.
 
-**Conexões principais incluem:**
+Em Stack Monitoring, quando a coleta estiver configurada, acompanhe os nós e seu histórico. As APIs apresentadas adiante permitem conferir o estado atual mesmo sem essa coleta.
 
-- Busca (Search): Funcionalidade principal de pesquisa.
-- Análise (Analytics): Processamento de agregações e métricas.
-- Monitoramento (Monitoring): Ferramentas para monitorar a saúde e o desempenho do cluster.
-- Subdivisões do Ramo de Ingestão de Dados
-- Cada método de ingestão (Logstash, Beats, APIs) se ramifica em:
+> No nosso laboratório, três processos Elasticsearch compartilham uma VM, seu disco e sua RAM. Isso permite estudar o funcionamento do cluster, mas não representa três servidores independentes nem protege contra a perda da VM.
 
-- Parsing de Dados:
-Identificação e segmentação das informações importantes dentro dos dados brutos.
+## 11.4 Conceitos: Capacity Plan Elasticsearch
 
-- Transformação:
-Ajuste dos dados para um formato uniforme, aplicação de filtros ou enriquecimento com metadados.
+### 11.4.1 Entendendo a fórmula
 
-- Indexação:
-Gravação final no Elasticsearch em índices bem estruturados.
-Subdivisões do Ramo de Utilização de Dados
-Cada funcionalidade de utilização se detalha ainda mais:
+Antes de calcular, separe três fatores que não significam a mesma coisa:
 
-## 11.3.3 Busca (Search):
+| Fator | Significado | Exemplo |
+|---|---|---|
+| Fator de indexação `F` | Tamanho dos shards primários dividido pelo volume bruto equivalente | `1,2`: 100 GB brutos resultam em 120 GB de primários |
+| Fator de cópias `R` | Primário mais réplicas: `1 + number_of_replicas` | Uma réplica significa `R = 2` |
+| Relação disco/RAM `Q` | GB de dados locais por GB de RAM | `Q = 32`: 32 GB de dados por 1 GB de RAM, como hipótese de teste |
 
-- Busca Full-Text:
-Pesquisa em textos completos, essencial para grandes volumes de dados não estruturados, como artigos ou logs.
+`F` deve ser medido com uma amostra representativa: mappings, compressão, campos indexados e vetores podem aumentar ou reduzir o tamanho em relação à fonte. Não há um overhead universal de 10% ou 20% válido para toda base.
 
-- Busca Estruturada:
+### 11.4.2 Fórmula básica
 
-Consultas em dados bem definidos, como números ou categorias.
+Para um conjunto com ingestão diária aproximadamente constante:
 
-## 11.3.4 Análise (Analytics):
+```text
+Volume dos primários = D × T × F
+Volume das cópias    = D × T × F × R
+Capacidade útil/nó  = S × U
+Nós por disco       = arredondar para cima(Volume das cópias ÷ Capacidade útil/nó)
+```
 
-- Agregações:
+| Símbolo | Definição |
+|---|---|
+| `D` | Volume bruto diário |
+| `T` | Dias de retenção |
+| `F` | Fator de indexação medido |
+| `R` | Número total de cópias, incluindo o primário |
+| `S` | Disco por nó destinado ao Elasticsearch, descontados outros usos |
+| `U` | Fração desse disco planejada para uso regular, por exemplo `0,70` |
 
-Agrupamento e análise dos dados em diferentes dimensões, como somatórios, médias ou contagens.
-Visualização com Kibana: Ferramenta de visualização para criar dashboards e relatórios dinâmicos.
-Monitoramento (Monitoring):
+Use a mesma unidade em todos os volumes; não misture GB e GiB ou TB e TiB. `U` reserva folga para crescimento, merges e movimentação de shards. O valor de 70% é uma **premissa do exercício**, não uma configuração obrigatória do produto.
 
-- Saúde do Cluster:
+Esta fórmula estima armazenamento local com cópias completas. Snapshots têm orçamento separado. Camadas com searchable snapshots exigem um cálculo próprio para repositório remoto e cache local.
 
-Verifica o status dos nós, shards e réplicas.
-Métricas de Desempenho: Analisa o tempo de resposta, throughput e uso de recursos.
-Sequência Lógica
+### 11.4.3 Passos para aplicar a fórmula
 
-Os dados são enviados ao Elasticsearch por meio de um dos métodos de Ingestão (Logstash, Beats ou APIs).
-Após o processamento, os dados são indexados no cluster, onde estão organizados em shards e réplicas.
-Os dados podem ser acessados para diferentes propósitos:
+Vamos considerar **500 GB/dia**, **10 dias de retenção**, fator de indexação **1,2**, **uma réplica**, **2.000 GB por nó** e utilização planejada de **70%**.
 
-- Consultas (Full-Text ou Estruturadas).
-- Análises Avançadas, como agregações.
-- Visualizações em dashboards.
-- Monitoramento do desempenho do cluster.
+| Etapa | Cálculo | Resultado |
+|---|---|---|
+| Primários por dia | 500 × 1,2 | 600 GB |
+| Primários retidos | 600 × 10 | 6.000 GB |
+| Primários e réplicas | 6.000 × 2 | 12.000 GB |
+| Capacidade útil por nó | 2.000 × 0,70 | 1.400 GB |
+| Nós por armazenamento | Arredondar para cima(12.000 ÷ 1.400) | **9 nós de dados** |
 
-11.4 Conceitos: Capacity Plan Elasticsearch
+São nove nós **pelo critério de disco**. Ainda precisamos validar performance e o cenário de falha; esse número não inclui automaticamente nós dedicados a master ou outros componentes.
 
-11.4.1 Entendendo a fórmula: 
+### 11.4.4 Calcular a capacidade de armazenamento por nó
 
-A fórmula básica para planejar a capacidade (Capacity Plan) de um nó no Elasticsearch, considerando a demanda de carga de ingestão diária, deve levar em conta os seguintes fatores:
+O espaço nominal do disco não é todo utilizável pelos índices. Considere sistema operacional, logs, outros serviços, translog, operações temporárias e a margem necessária para recuperação.
 
-## 11.4.2 Fórmula Básica:
+O Elasticsearch utiliza **disk watermarks** para controlar a alocação e, em situação crítica, proteger o cluster com bloqueios de escrita. Eles são proteções operacionais, não metas de ocupação. Confira os valores efetivos, inclusive os limites de espaço livre definidos por `max_headroom`, antes de planejar grandes discos. [Configurações de alocação e disco](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings).
 
-![image](https://github.com/user-attachments/assets/66542472-301b-4625-bf55-adece571ae13)
+Para manter a utilização planejada após a perda de um nó homogêneo:
 
-Onde:
+```text
+(N − 1) × S × U ≥ Volume das cópias
+```
 
-C = Número estimado de nós necessários.
-D = Tamanho diário dos dados ingeridos (em GB ou TB).
-O = Overhead adicional (gerado por réplicas, metadados e overhead de armazenamento, geralmente de 10% a 20%).
-S = Capacidade de armazenamento efetiva por nó (em GB ou TB, considerando o espaço usado para shards primários e réplicas).
-R = Fator de replicação (quantidade de réplicas configuradas no cluster, por exemplo, 1 para uma réplica, 2 para duas réplicas).
+No exemplo, nove nós deixam oito após a falha: `8 × 1.400 = 11.200 GB`, abaixo dos 12.000 GB planejados. **Dez nós** atenderiam a esse critério simplificado. Perder uma zona inteira exige calcular a capacidade de todos os nós restantes, além de verificar distribuição e alocação.
 
-## 11.4.3 Passos para Aplicar a Fórmula:
+### 11.4.5 Definir o fator de replicação
 
-Determinar o Volume Diário de Dados (D):
+| `number_of_replicas` | Cópias por shard `R` | Volume local aproximado |
+|---|---|---|
+| 0 | 1 | Volume dos primários |
+| 1 | 2 | Duas vezes o volume dos primários |
+| 2 | 3 | Três vezes o volume dos primários |
 
-Estime a quantidade de dados ingeridos no Elasticsearch diariamente, incluindo índices e logs.
-Exemplo: 500 GB/dia.
-Incluir o Overhead (O):
+Uma réplica não é `R = 1`: temos um primário e uma réplica, totalizando duas cópias. As cópias do mesmo shard precisam de nós elegíveis diferentes. Três cópias exigem pelo menos três nós elegíveis, mas isso não garante capacidade nem tolerância à perda de uma zona.
 
-Considere os metadados, o overhead do Elasticsearch, e o espaço reservado para operações internas.
-Exemplo: 20% → 𝑂 = 0.2 
+Réplicas podem ajudar a distribuir consultas e permitir continuidade após falhas. Também aumentam armazenamento e trabalho de indexação. **Não substituem snapshots**: uma exclusão de documentos é replicada.
 
-## 11.4.4 Calcular a Capacidade de Armazenamento por Nó (S):
+## 11.5 Considerações adicionais
 
-Estime o espaço disponível em cada nó, descontando o sistema operacional e os limites de utilização.
-Exemplo: 2 TB disponíveis por nó.
+### 11.5.1 Capacidade de CPU e memória
 
-## 11.4.5 Definir o Fator de Replicação (R):
+O Elasticsearch pode dimensionar o heap automaticamente. Se houver ajuste manual, `Xms` e `Xmx` devem ser iguais, e o heap deve ficar no máximo em 50% da memória disponível ao processo, considerando os demais processos da máquina. O restante atende memória nativa e cache de arquivos; alocar mais heap não garante melhor desempenho. [Configuração de memória JVM](https://www.elastic.co/docs/reference/elasticsearch/jvm-settings).
 
-Inclua o número de réplicas para redundância e disponibilidade.
-Exemplo: Uma réplica →  𝑅 = 2
-R=2 (shard primário + 1 réplica).
+Na VM da turma, não atribua metade da RAM física a **cada** instância: as três compartilham a memória com Kibana, Logstash, sistema operacional e ML.
 
-Aplicar a Fórmula:
+| Sinal | O que investigar |
+|---|---|
+| CPU alta durante picos | Consultas, pipelines, concorrência e ingestão |
+| GC frequente e heap pressionado | Agregações, mappings, shards e carga |
+| Disco lento com recuperação demorada | I/O, merges e tamanho dos shards |
+| Filas e rejeições crescentes | Saturação e comportamento dos clientes |
+| Memória nativa pressionada | ML, modelos implantados e outros processos |
 
-Substitua os valores na fórmula para estimar 
-𝐶 C, o número de nós necessários.
+Planeje também shards. Shards muito pequenos aumentam o trabalho de gerenciamento; muito grandes podem dificultar a recuperação. Faça benchmarks antes de adotar uma quantidade ou tamanho como padrão. [Dimensionamento de shards](https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/size-shards).
 
-Exemplo
+### 11.5.2 Cenário
 
-![image](https://github.com/user-attachments/assets/55722b1e-1cc3-4d91-923c-5768e3319a64)
+Para comparar a relação disco/RAM, utilizaremos:
 
-Nesse caso, a ingestão diária pode ser atendida com um nó, mas seria necessário planejar para picos de carga e crescimento futuro.
+| Premissa | Valor |
+|---|---|
+| Ingestão bruta | 100 GB/dia |
+| Retenção | 10 dias |
+| Fator de indexação | 1,0, apenas para simplificar o exercício |
+| Réplicas | Uma, portanto duas cópias |
+| Primários retidos | 1.000 GB |
+| Total local de primários e réplicas | 2.000 GB |
 
-## 11.5 Considerações Adicionais
+Agora manteremos o mesmo volume de 2.000 GB e variaremos somente `Q`, a relação entre dados locais e RAM. Não estamos alterando o número de réplicas.
 
-## 11.5.1 Capacidade de CPU e Memória:
+### 11.5.3 Impacto do ratio na escalabilidade
 
-Além do armazenamento, avalie a carga de processamento (consultas por segundo, agregações) e o uso de memória por nó.
-Configure 50% da RAM para a JVM heap e o restante para operações do sistema.
-Escalabilidade Horizontal:
+Neste exercício, **ratio significa disco/RAM**, não um multiplicador de volume:
 
-Caso a carga aumente, escale horizontalmente adicionando mais nós ao cluster.
-Monitoramento Contínuo:
+```text
+RAM total estimada = Volume local de dados ÷ Q
+```
 
-Use ferramentas como Elastic Stack Monitoring para ajustar o Capacity Plan com base no uso real.
-Essa abordagem garante que o Elasticsearch atenda às demandas de ingestão diária, mantendo desempenho e resiliência.
+Um `Q` maior representa mais dados por GB de RAM. Isso reduz a RAM estimada pela conta, mas precisa ser validado frente à carga. Não torna as consultas automaticamente mais rápidas ou mais lentas, nem determina a camada de dados.
 
-## 11.5.2 Cenário: 
+| Ao aumentar… | O que muda |
+|---|---|
+| Retenção | Mais dados permanecem armazenados |
+| Número de réplicas | Mais cópias completas ficam no cluster |
+| Fator de indexação | Cada GB bruto ocupa mais espaço em primários |
+| Relação disco/RAM `Q` | A conta estima menos RAM para o mesmo volume |
+| Concorrência de consultas | Pode exigir mais CPU, RAM ou nós sem aumentar os dados |
 
-Para que tenhamos o cálculo do Capacity Plan precisamos identificar os pré-requisitos da base de cálculo 
+### 11.5.4 Para garantir uma escalabilidade eficaz
 
-- Volume diário de dados ingeridos (D) - Quantidade de dados (em GB ou TB) que serão ingeridos no Elasticsearch por dia.
-- Overhead adicional (O) - Percentual de overhead (como 10%, 20%) causado por réplicas, metadados e shards.
-- Capacidade de armazenamento por nó (S) - Espaço utilizável em cada nó (em GB ou TB).
-- Fator de replicação (R) - Número de réplicas para alta disponibilidade.
-- Requisitos de performance (opcional) - Consultas por segundo ou operações esperadas por dia.
+Escolha a capacidade com base nas exigências de ingestão, consulta, retenção e falha. Adicionar nós pode aliviar recursos, mas também envolve movimentação de shards e não corrige automaticamente mappings ou consultas inadequadas.
 
-O ratio no contexto de planejamento de capacidade do Elasticsearch refere-se ao fator de multiplicação que determina o impacto da replicação de dados, alocação de shards e requisitos de recursos (como RAM e armazenamento). Compreender como o ratio afeta a escalabilidade é crucial para equilibrar desempenho, armazenamento e custos do sistema.
+Associe cada premissa a uma medição ou a um teste pendente. Não aumente a relação disco/RAM apenas para reduzir o custo apresentado na conta.
 
-## 11.5.3 Impacto do Ratio na Escalabilidade
+### 11.5.5 Caso de uso
 
-Volume de Dados e Requisitos de Armazenamento:
+Aplicando as cinco relações ao volume local de **2.000 GB**, incluindo uma réplica:
 
-| **Aspecto**                          | **Ratios Altos**                                                                 | **Ratios Baixos**                                                              | **Impacto na Escalabilidade**                                                        |
-|--------------------------------------|----------------------------------------------------------------------------------|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| **Tamanho Total de Dados**           | Aumentam significativamente o tamanho total dos dados.                          | Reduzem o tamanho total de dados a ser gerenciado.                            | Demandam mais espaço em disco e nós adicionais para escalar horizontalmente.        |
-| **Capacidade de Armazenamento**      | Exigem maior capacidade para réplicas e índices derivados.                      | Menor necessidade de armazenamento, mas menos tolerância a falhas.            | Necessitam de infraestrutura mais robusta para suportar réplicas.                  |
-| **Utilização de Memória (RAM)**      | Necessitam de mais RAM devido ao conjunto maior de dados.                       | RAM reduzida, pois o volume de dados é menor.                                 | Mais nós ou maior RAM para manter desempenho durante ingestão e consultas.         |
-| **Desempenho e Throughput de Consultas** | Podem impactar latência e throughput devido ao volume maior.                    | Menor tempo de processamento devido ao menor volume.                          | Requerem mais recursos computacionais para lidar com cargas maiores.               |
-| **Redundância e Tolerância a Falhas** | Maior número de réplicas, garantindo alta disponibilidade.                      | Redundância limitada, maior risco de perda de dados.                          | Aumentam a resiliência, mas impactam os custos de escalabilidade.                  |
-| **Implicações de Custo**             | Demandam mais nós, armazenamento e memória, resultando em custos altos.         | Reduzem custos, mas podem comprometer desempenho e disponibilidade.           | Devem ser equilibrados com necessidades de desempenho e custo.                     |
+| Relação disco/RAM `Q` | Cálculo | RAM total estimada |
+|---|---|---|
+| 16 | 2.000 ÷ 16 | 125 GB |
+| 32 | 2.000 ÷ 32 | 62,5 GB |
+| 64 | 2.000 ÷ 64 | 31,25 GB |
+| 128 | 2.000 ÷ 128 | 15,625 GB |
+| 256 | 2.000 ÷ 256 | 7,8125 GB |
 
+Essas relações são **hipóteses de comparação**, não recomendações universais da Elastic nem uma promessa de que essa quantidade de RAM seja suficiente. A tabela estima RAM total dos nós de dados considerados, não heap Java, memória por nó ou memória de todo o Elastic Stack.
 
-## 14.5.4 Para garantir uma escalabilidade eficaz:
+### 11.5.6 Interpretação dos dados
 
-Utilize ratios altos em sistemas que exigem alta tolerância a falhas, disponibilidade e cargas intensivas de consultas.
-Utilize ratios baixos em cenários sensíveis a custos, onde armazenamento e memória são as principais preocupações.
-Monitore regularmente métricas do sistema (como uso de armazenamento e latências de consulta) para ajustar os ratios à medida que o volume de dados e a carga de trabalho evoluem.
+Observe que o volume permanece igual nas cinco linhas. O que muda é a RAM calculada, que **diminui** quando `Q` aumenta. Multiplicar 1.000 GB por 16, 32 ou 64 trataria a relação disco/RAM como fator de cópias e responderia a outra pergunta.
 
-Em última análise, a escolha do ratio impacta não apenas a escalabilidade, mas também o equilíbrio geral entre desempenho, disponibilidade e custo em clusters Elasticsearch.
+As camadas **hot, warm, cold e frozen** são escolhidas pelo padrão de acesso, retenção, hardware e mecanismos de armazenamento. Não existe uma regra em que “ratio 32 significa warm” ou “ratio 128 significa frozen”. Relacione essa decisão às políticas de ILM estudadas no capítulo 8. [Camadas de dados](https://www.elastic.co/docs/manage-data/lifecycle/data-tiers).
 
-Para que tenhamos o conceito bem consolidado, vamos dar mais uma olhada nos parâmetros: 
+<details>
+<summary>Exercício de leitura crítica das representações de capacidade</summary>
 
-## 14.5.5 Caso de uso: 
+Ao avaliar tabelas ou imagens de dimensionamento, confira sempre o significado do ratio. Use as referências abaixo para identificar três perguntas: o volume foi multiplicado por cópias ou por uma relação disco/RAM? A conta inclui retenção? A camada foi escolhida por requisitos ou apenas por um número?
 
-Vamos considerar que tenhamos uma quantidade de dados em GBs de ingestão diária x dias de retenção, para  100GB/dia * retenção igual a 10 dias, o Ratio pode ser de 16,32,64,128 e 256 apresente os dados em bloco para os 5 tipos de ratio, considerando que para cada 1GB RAM são gerenciados 16GB de dados - HOT
+![Representação de relações para comparar com as premissas do exercício](https://github.com/user-attachments/assets/554dd949-0791-40ee-956e-41c23d7688de)
 
-![image](https://github.com/user-attachments/assets/554dd949-0791-40ee-956e-41c23d7688de)
+![Representação de volume e memória para análise crítica](https://github.com/user-attachments/assets/fa6cee1e-9ec2-4fb6-98d6-152d85bd3ec0)
 
-Entendimento dos Parâmetros
+Para o cálculo desta aula, use as definições e a tabela de 11.5.5. Uma representação que aumenta o volume ao multiplicar pelo ratio disco/RAM não corresponde a esse cálculo.
 
-ngestão diária: 
+</details>
 
-**Passo 01:**
+## 11.6 Planilha de cálculo baseada em volumetria e retenção
 
-100 GB de dados ingeridos por dia. Representa o volume bruto de dados armazenado e gerenciado diariamente
+Uma planilha deve separar **entradas**, **fórmulas** e **premissas a validar**. Isso permite entender por que o resultado mudou.
 
-**Passo 02:**
+| Entrada ou resultado | Fórmula ou preenchimento |
+|---|---|
+| Ingestão diária `D` | Medição da fonte |
+| Retenção `T` | Requisito de negócio |
+| Fator de indexação `F` | Medição de uma carga representativa |
+| Réplicas `r` | Configuração do índice |
+| Cópias `R` | `1 + r` |
+| Primários retidos | `D × T × F` |
+| Total de cópias | `D × T × F × R` |
+| Disco útil por nó | `S × U` |
+| Nós por disco | Arredondar para cima(total de cópias ÷ disco útil) |
+| RAM por relação disco/RAM | Total de cópias ÷ `Q`, como hipótese |
+| Capacidade após falha | Recalcular com os nós ou zonas restantes |
 
-Dias de retenção: 10 dias 
+A [planilha de apoio do treinamento](https://docs.google.com/spreadsheets/d/1wbGfkkABkfpdU2rcKkNY3BwiJtq1FPEzPEcrM-YV5Yo/edit?gid=0) pode ser usada como base para exercícios. Antes de usar seus resultados, confira se as fórmulas seguem as definições acima. Multiplicar o volume pelo ratio disco/RAM ou classificar camadas automaticamente por esse ratio não é um dimensionamento validado.
 
-Total de dados armazenados: 100 GB x 10 dias = 1000GB. 
+Para políticas com várias camadas, calcule o volume e a retenção de **cada camada** separadamente. Considere também rollover, tempo de exclusão efetivo e índices existentes. A relação disco/RAM para dados locais com cópias completas não deve ser aplicada diretamente ao cache de searchable snapshots.
 
-**Passo 03: Ratio: 16,32,64,128,256**
+### 11.6.1 Medindo os índices da turma
 
-Fato que multiplica o volume de dados considerando réplicas e overhead
+No **Dev Tools → Console**, execute consultas somente de leitura:
 
-**Passo 04:**
+```http
+GET /
 
-Memória RAM: 1 GB Gerencia 16 GB de ados. Necessita de RAM calcula com base no volume ajustado e capacidade de gerenciamento
+GET /_cat/indices/fipe-2022,brasil-conflito?v&bytes=b&h=index,pri,rep,docs.count,pri.store.size,store.size
 
-- Cálculo para cada Ratio
+GET /brasil-conflito/_stats/store,docs
 
-**Passo 05:**
+GET /_cat/allocation?v&bytes=gb
 
-Volume Ajustado ( GB ) 
-- Multiplica o total de dados ( 1000 GB ) pelo ratio. 
-- EXEMPLO (Ratio 16): 1000 X 016 = 16000 GB
+GET /_cat/shards/brasil-conflito?v&bytes=mb&h=index,shard,prirep,state,store,node
 
-**Passo 06:** 
+GET /_cat/nodes?v&h=name,heap.percent,heap.max,ram.percent,cpu,load_1m
 
-## 14.5.6 **Interpretação dos dados: **
+GET /_nodes/stats/jvm,fs,thread_pool
+```
 
-**Memória necessária (GB):**
+| Campo | Como interpretar |
+|---|---|
+| `pri.store.size` | Espaço dos shards primários; ponto de partida para medir indexação |
+| `store.size` | Espaço reportado para primários e réplicas alocadas |
+| `docs.count` | Contagem reportada; modelos com documentos nested exigem cuidado na comparação |
+| `_stats._primaries.store.size_in_bytes` | Armazenamento dos primários em bytes |
+| `disk.avail` e `disk.percent` | Espaço e ocupação do sistema de arquivos visto pelo nó |
+| `heap.percent` e GC | Pressão sobre heap; observe ao longo do tempo |
+| `thread_pool` | Filas e contadores de rejeições por tipo de operação |
 
-- Divide o volume ajustado pelo fator de Gerenciamento de RAM (16 GB/ dado por 1 GB de RAM)
-- Exemplo ( Ratio 16): 16000 / 16 = 1000 GB. 
+Na VM compartilhada, o mesmo sistema de arquivos pode aparecer em vários nós: **não some sua capacidade como se fossem discos independentes**. O armazenamento dos índices também não inclui todo o uso da máquina, como binários, logs e o repositório de snapshots.
 
-**Volume Ajustado:**
+Para medir `F`, compare o armazenamento dos primários com o volume bruto **equivalente aos documentos realmente importados**, usando a mesma unidade. Não compare um índice com o tamanho de um ZIP que contém outras bases. FIPE e conflitos são cargas estáticas: não representam, sozinhas, uma taxa diária contínua de produção.
 
-Conforme o ratio aumenta, o volume total de dados gerenciados cresce, o que reflete em mais espaço para réplicas, índices derivados ou dados de backup.
-Memória Necessária:
+### 11.6.2 Atividade
 
-A quantidade de RAM necessária cresce proporcionalmente ao ratio e ao volume ajustado. Essa memória é essencial para manter o desempenho do cluster no tier HOT.
+1. Registre primários, réplicas e espaço usado por `brasil-conflito`.
+2. Confira onde suas cópias estão alocadas e se o índice está saudável.
+3. Recalcule o cenário de 100 GB/dia com retenção de 30 dias, mantendo `F = 1` e uma réplica.
+4. Compare com 10 dias e explique o efeito da retenção.
+5. Liste o que ainda falta medir para recomendar hardware: ingestão de pico, consultas, concorrência, recuperação e uso de memória.
 
-**Implicação na Infraestrutura:**
+Com 30 dias, os primários somam **3.000 GB**, e as duas cópias somam **6.000 GB**. A retenção triplicou o volume; a quantidade de réplicas permaneceu igual. Não altere a retenção nem as réplicas dos índices reais para resolver esta atividade.
 
-Ratios mais altos indicam maior necessidade de armazenamento e RAM, impactando diretamente os custos e a escalabilidade.
-A escolha do ratio deve considerar as demandas de desempenho, redundância, e tolerância a falhas.
+## 11.7 Visão gráfica da tabela
 
-![image](https://github.com/user-attachments/assets/fa6cee1e-9ec2-4fb6-98d6-152d85bd3ec0)
+Uma representação gráfica ajuda a comparar cenários, mas precisa manter as grandezas separadas. Para a tabela de 11.5.5:
 
-## 14.6 Planilha de Cálculo baseado em Volumetria baseado em retenção
+- Eixo horizontal: relação disco/RAM `Q`.
+- Eixo vertical: RAM total estimada em GB.
+- Volume local fixo: 2.000 GB.
 
-Para que tenhamos uma experiência com a base de cálculo de cenário de arquitetura Hot/Warm/Cold estaremos disponibilizado a base de cálculo para que você tenha uma experiência real 
+A curva de RAM é decrescente: `RAM = 2.000 ÷ Q`. Um gráfico que cresce por multiplicar o volume por `Q` representa uma premissa diferente e não deve orientar esse cálculo.
 
-https://docs.google.com/spreadsheets/d/1wbGfkkABkfpdU2rcKkNY3BwiJtq1FPEzPEcrM-YV5Yo/edit?pli=1&gid=0#gid=0
+<details>
+<summary>Referência visual para conferir a interpretação dos eixos</summary>
 
-Dados de simulação: 
+![Representação gráfica para comparação com a relação disco/RAM](https://github.com/user-attachments/assets/2f057275-694f-4cea-ac08-ace711d0f9d7)
 
-| **Bloco**           | **Descrição**                                                                                                                                                              |
-|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Bloco 1: Objetivo** | A planilha foi desenvolvida para auxiliar no planejamento de capacidade do Elasticsearch, fornecendo:                                                                   |
-|                      | - **Cálculos detalhados** do volume ajustado de dados em função do ratio.                                                                                                |
-|                      | - **Memória necessária** para gerenciar o volume ajustado.                                                                                                               |
-|                      | - **Classificação das camadas de armazenamento** (HOT, WARM, FROZEN) com base no volume de dados gerenciado.                                                              |
-| **Bloco 2: Estrutura**| Estrutura da planilha:                                                                                                                                                   |
-|                      | - **Ratio**: Representa o multiplicador aplicado ao volume base de dados (valores comuns: 16, 32, 64, 128, 256).                                                         |
-|                      | - **Volume Ajustado (GB)**: Calcula o volume total de dados multiplicando o volume diário pelo número de dias de retenção e pelo ratio.                                   |
-|                      | - **Memória Necessária (GB)**: Indica a RAM necessária para gerenciar o volume ajustado no tier HOT, com regra de 1 GB RAM para 16 GB de dados.                          |
-|                      | - **Camada Aplicável**: Classifica os dados como HOT, WARM ou FROZEN.                                                                                                     |
-| **Bloco 3: Uso**     | Passo a passo para utilização:                                                                                                                                           |
-|                      | 1. Informe os dados de **ingestão diária**, **dias de retenção** e **ratios** a serem analisados.                                                                         |
-|                      | 2. A planilha calcula automaticamente o volume ajustado, memória necessária e a camada aplicável.                                                                        |
-|                      | 3. Use os resultados para dimensionar infraestrutura e planejar a escalabilidade.                                                                                        |
-| **Bloco 4: Exemplos**| **Cenário 1:**                                                                                                                                                            |
-|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 16.                                                                                                              |
-|                      | - Volume Ajustado: 100 × 10 × 16 = 16,000 GB.                                                                                                                            |
-|                      | - Memória Necessária: 16,000 ÷ 16 = 1,000 GB.                                                                                                                            |
-|                      | - Camada Aplicável: **HOT**.                                                                                                                                            |
-|                      | **Cenário 2:**                                                                                                                                                            |
-|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 32.                                                                                                              |
-|                      | - Volume Ajustado: 100 × 10 × 32 = 32,000 GB.                                                                                                                            |
-|                      | - Memória Necessária: 32,000 ÷ 16 = 2,000 GB.                                                                                                                            |
-|                      | - Camada Aplicável: **WARM**.                                                                                                                                            |
-|                      | **Cenário 3:**                                                                                                                                                            |
-|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 64.                                                                                                              |
-|                      | - Volume Ajustado: 100 × 10 × 64 = 64,000 GB.                                                                                                                            |
-|                      | - Memória Necessária: 64,000 ÷ 16 = 4,000 GB.                                                                                                                            |
-|                      | - Camada Aplicável: **WARM**.                                                                                                                                            |
-|                      | **Cenário 4:**                                                                                                                                                            |
-|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 128.                                                                                                             |
-|                      | - Volume Ajustado: 100 × 10 × 128 = 128,000 GB.                                                                                                                          |
-|                      | - Memória Necessária: 128,000 ÷ 16 = 8,000 GB.                                                                                                                           |
-|                      | - Camada Aplicável: **FROZEN**.                                                                                                                                          |
-|                      | **Cenário 5:**                                                                                                                                                            |
-|                      | - Ingestão diária: 100 GB; Dias de retenção: 10; Ratio: 256.                                                                                                             |
-|                      | - Volume Ajustado: 100 × 10 × 256 = 256,000 GB.                                                                                                                          |
-|                      | - Memória Necessária: 256,000 ÷ 16 = 16,000 GB.                                                                                                                          |
-|                      | - Camada Aplicável: **FROZEN**.                                                                                                                                          |
-| **Bloco 5: Benefícios**| 1. **Precisão nos cálculos**: Resultados detalhados para o planejamento.                                                                                                |
-|                      | 2. **Facilidade de uso**: Automatiza cálculos e classificação.                                                                                                           |
-|                      | 3. **Otimização de recursos**: Melhora a alocação de infraestrutura.                                                                                                     |
-|                      | 4. **Planejamento escalável**: Base para decisões estratégicas.                                                                                                          |
-| **Bloco 6: Considerações Finais** | A planilha **calculaCamada** é essencial para o gerenciamento de dados no Elasticsearch, otimizando custos e garantindo eficiência na operação do cluster.      |
+Identifique a fórmula que gerou cada série antes de interpretar o gráfico. Compare-a com o volume fixo e a RAM estimada na tabela da aula; não associe uma curva a hot, warm ou frozen sem requisitos de acesso e armazenamento.
 
-## 14.7 Visão Gráfica da tabela
+</details>
 
-![image](https://github.com/user-attachments/assets/2f057275-694f-4cea-ac08-ace711d0f9d7)
-
+Ao apresentar um plano de capacidade, entregue o volume previsto, a arquitetura, as premissas de falha e os resultados dos testes. **O resultado das contas deve ser explicado, não apenas convertido em uma quantidade de máquinas.**
