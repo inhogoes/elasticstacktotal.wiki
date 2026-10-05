@@ -797,24 +797,8 @@ Em dupla, respondam:
 
 Retire os filtros temporários ao terminar, para deixar uma visão geral salva.
 
-## 13.7 Desafio final: da visualização à evidência
 
-Escolha **um evento ERROR ou uma chamada entre as cinco mais lentas**. A investigação deve apresentar:
-
-| Evidência | O que registrar |
-|---|---|
-| Momento | Timestamp do evento |
-| Classificação | Nível e duração, se houver |
-| Contexto | Transação associada ou indicação de que não há ID |
-| Mensagem | Explicação do que o evento registra |
-| Consulta | KQL ou Query DSL utilizada |
-| Limite da conclusão | O que ainda falta para confirmar a causa ou o impacto |
-
-Se houver ID, busque os outros eventos da transação. Se não houver, investigue uma janela de aproximadamente um minuto antes e depois, sem presumir que todos os eventos próximos sejam da mesma operação.
-
-Ao apresentar o resultado, diferencie **o que o log mostra**, **a hipótese levantada** e **o que seria necessário verificar na aplicação**.
-
-## 13.8 Salvando os resultados
+## 13.7 Salvando os resultados
 
 - Confirme que o índice principal possui os campos e as contagens esperadas.
 - Salve o dashboard e a investigação do Discover.
