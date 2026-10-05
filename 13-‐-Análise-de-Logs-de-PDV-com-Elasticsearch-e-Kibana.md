@@ -1,4 +1,4 @@
-# 13 — Laboratório integrado: investigando logs de uma aplicação de PDV
+# 13 — Análise de Logs de PDV com Elasticsearch e Kibana
 
 Nesta aula vamos transformar um arquivo de logs em uma fonte de investigação no Elasticsearch e no Kibana. O cenário é uma aplicação Java de ponto de venda (PDV), com mensagens operacionais, transações, chamadas de serviço e alguns payloads JSON dentro do texto.
 
@@ -106,18 +106,7 @@ PUT aula13-pdv
 }
 ```
 
-| Escolha | Motivo |
-|---|---|
-| IDs como `keyword` | Identificam registros; não são números para calcular médias |
-| `message` como `text` | Permite pesquisar palavras no conteúdo |
-| Nível como `keyword` | Permite filtros exatos e agregações |
-| Duração como `long` | Permite médias, percentis e filtros numéricos |
-| Valor como `scaled_float` | Representa valores monetários com duas casas decimais |
-| `dynamic: false` | Campos não previstos ficam no `_source`, mas não ganham mapping automaticamente |
-| Um shard primário | Suficiente para o pequeno volume deste laboratório |
-| Uma réplica | Aproveita o cluster com mais de um nó de dados |
-
-`dynamic: false` não é um mecanismo de anonimização. O evento completo permanece em `message`; a seleção de campos estruturados apenas evita criar mappings para cada detalhe do payload.
+Os IDs e níveis usam `keyword` para filtros e agregações; a mensagem usa `text` para pesquisa; duração e valor usam tipos numéricos. Com `dynamic: false`, campos não previstos no mapping permanecem no `_source`, mas não são indexados para pesquisa.
 
 ## 13.3 Ingestão com Logstash
 
@@ -133,23 +122,7 @@ ss -ltn | grep ':9601' || true
 
 Se aparecer uma linha de escuta, escolha outra porta livre nos comandos seguintes. A API do Logstash não precisa ser exposta na internet.
 
-### 13.3.2 Entendendo as etapas do pipeline
-
-| Etapa | Responsabilidade |
-|---|---|
-| `file` | Ler o arquivo existente do início, na primeira execução |
-| `multiline` | Agrupar continuações até encontrar o próximo cabeçalho |
-| `grok` | Extrair nível, transação e timestamp |
-| `date` | Usar a data do evento, em vez da hora da ingestão |
-| `json` | Interpretar o objeto nas linhas `Body:` |
-| `mutate` | Renomear os campos extraídos e converter os tipos |
-| `elasticsearch` | Publicar os documentos via HTTPS |
-
-A expressão de início aceita espaços antes do nível. Usar apenas “linha começa com espaço” para detectar continuações quebraria este arquivo, porque os próprios cabeçalhos são indentados.
-
-Os campos de cliente não são copiados para campos próprios do índice. O JSON temporário fica em `@metadata`, que não é enviado ao Elasticsearch. A mensagem completa continua preservada para investigação.
-
-### 13.3.3 Criando o pipeline
+### 13.3.2 Criando o pipeline
 
 Prepare os diretórios de trabalho, caso ainda não existam:
 
@@ -160,7 +133,7 @@ mkdir -p /opt/elastic/aula13/{config,state,logs}
 Abra o arquivo:
 
 ```bash
-nano /opt/elastic/aula13/config/pdv.conf
+vi /opt/elastic/aula13/config/pdv.conf
 ```
 
 Cole a configuração completa:
@@ -288,29 +261,36 @@ output {
 }
 ```
 
-### Como o pipeline processa cada evento
+### 13.3.3 Entendendo o processamento dos eventos
+
+O bloco completo da seção anterior é a configuração que deve ficar em `pdv.conf`. Os trechos a seguir destacam partes desse mesmo arquivo para explicar seu funcionamento.
 
 A configuração está organizada em três blocos: **`input` lê**, **`filter` transforma** e **`output` envia**. O campo `message` guarda o texto completo do evento ao longo dessas etapas.
 
-#### Entrada: leitura do arquivo
+#### Leitura do arquivo
 
-Dentro de `input`, o plugin `file` aponta para o arquivo já disponível na máquina:
-
-```conf
-path => ["/opt/elastic/aula13/data/dados-pdv-ficticio.log"]
-mode => "read"
-sincedb_path => "/opt/elastic/aula13/state/pdv.sincedb"
-```
-
-- **`path`** informa qual arquivo será lido.
-- **`mode => "read"`** trata o arquivo como uma carga fechada, com início e fim. É adequado para esta cópia de logs; uma coleta contínua teria outra configuração.
-- **`sincedb_path`** guarda a posição de leitura. Na primeira execução, o arquivo é lido desde o início. Nas seguintes, o Logstash utiliza esse registro para não reler automaticamente o conteúdo já processado.
-- **`file_completed_action => "log"`** registra o caminho do arquivo ao terminar a leitura, preservando o arquivo original. Esse registro não confirma, sozinho, que a saída para o Elasticsearch terminou.
-- **`ecs_compatibility => "v8"`** organiza os metadados de origem conforme o ECS, como `log.file.path`. O nome `v8` identifica o modo de compatibilidade do esquema e também é utilizado no Logstash 9.
+O `file` lê a cópia disponível na VM em modo `read`, adequado a um arquivo fechado. O `sincedb` registra a posição de leitura para evitar uma nova carga ao reiniciar normalmente. Ao concluir a leitura, `file_completed_action => "log"` registra o caminho sem excluir o arquivo.
 
 #### Multiline: agrupamento das continuações
 
-O codec `multiline` atua antes dos filtros. Sua expressão `pattern` reconhece uma linha que começa com nível, colchetes de transação e timestamp.
+Para definir o início de um evento, observamos a parte que se repete nos cabeçalhos: nível, colchetes da transação e data com milissegundos. Mensagens de erro, linhas `at` e payloads não repetem esse cabeçalho. Por isso, usamos essa estrutura como limite entre os eventos.
+
+O codec `multiline` atua antes dos filtros. Seu `pattern` reconhece essa estrutura:
+
+```text
+^\s*(TRACE|DEBUG|INFO|WARN|ERROR|FATAL)\s+\[\s*[0-9]*\s*\]\s+[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2},[0-9]{3}
+```
+
+| Parte da expressão | O que reconhece |
+|---|---|
+| `^\s*` | Início da linha, aceitando os espaços antes do nível |
+| `(TRACE|DEBUG|INFO|WARN|ERROR|FATAL)` | Um dos níveis possíveis |
+| `\s+` | Um ou mais espaços entre as partes do cabeçalho |
+| `\[\s*[0-9]*\s*\]` | Colchetes com um ID numérico ou sem ID |
+| `[0-9]{4}-[0-9]{2}-[0-9]{2}` | Data no formato ano-mês-dia |
+| `[0-9]{2}:[0-9]{2}:[0-9]{2},[0-9]{3}` | Hora com milissegundos separados por vírgula |
+
+Aqui, a expressão apenas identifica o início; ainda não cria os campos do documento.
 
 ```conf
 negate => true
@@ -326,7 +306,11 @@ Por exemplo, um cabeçalho `ERROR` seguido de uma exceção e de cinco linhas `a
 
 #### Grok: extração do cabeçalho
 
-O primeiro `grok` procura o cabeçalho no início de `message` e separa quatro valores:
+Depois que o multiline formou o evento, o filtro `grok` utiliza a mesma estrutura de cabeçalho para extrair seus valores. A diferença é que acrescentamos capturas com nome: `(?<level>...)`, `(?<transaction>...)`, `(?<logdate>...)` e `(?<body>...)`.
+
+Usamos `\A` para exigir o início do evento completo. Isso evita extrair por engano um cabeçalho parecido no meio de uma continuação. Ao final, `[ \t]*` consome apenas espaços e tabulações após a data, e `[^\r\n]*` captura a mensagem até a primeira quebra de linha.
+
+O primeiro `grok` separa quatro valores:
 
 | Captura temporária | Conteúdo | Destino após o `mutate` |
 |---|---|---|
@@ -339,61 +323,59 @@ Na expressão, `\A` indica o início do evento e `(?<nome>...)` atribui um nome 
 
 Se o cabeçalho não for reconhecido, `tag_on_failure` adiciona a tag `_pdv_header_failure`. O evento fica identificado para seguir pela saída de rejeitados.
 
-#### Mutate: organização dos campos
+#### Conferindo a expressão no Grok Debugger
 
-O primeiro `mutate` renomeia as capturas para os campos definidos no mapping. A notação `[pos][transaction_id]` representa o campo `transaction_id` dentro do objeto `pos`; no Kibana, ele aparece como `pos.transaction_id`.
+No Kibana, abra **Dev Tools → Grok Debugger**. Também é possível encontrá-lo pela busca global. O usuário precisa da permissão `manage_pipeline`; o usuário `elastic` utilizado no laboratório possui essa permissão.
 
-Também acrescentamos `event.dataset: pdv.application`, identificando a origem lógica desses eventos. Quando os colchetes da transação estão vazios, removemos o campo de ID. Isso permite diferenciar ausência de transação de uma transação efetivamente identificada.
+Em **Sample Data**, cole esta linha fictícia:
 
-O bloco `if "_pdv_header_failure" not in [tags]` permite que somente eventos com cabeçalho reconhecido avancem para a interpretação da data e dos campos operacionais.
+```text
+ WARN  [100123] 2000-01-01 12:00:02,300 Call completed in 250 ms
+```
 
-#### Date: uso da hora registrada pela aplicação
+Em **Grok Pattern**, cole a expressão abaixo. Ela é exatamente a expressão do primeiro `grok` do pipeline, sem as aspas e sem a estrutura de configuração do Logstash:
 
-```conf
-date {
-  match => ["[@metadata][logdate]", "yyyy-MM-dd HH:mm:ss,SSS"]
-  timezone => "UTC"
-  tag_on_failure => ["_pdv_date_failure"]
+```text
+\A\s*(?<level>TRACE|DEBUG|INFO|WARN|ERROR|FATAL)\s+\[\s*(?<transaction>[0-9]*)\s*\]\s+(?<logdate>[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2},[0-9]{3})[ \t]*(?<body>[^\r\n]*)
+```
+
+Clique em **Simulate**. O resultado esperado contém estas quatro capturas; a ordem das chaves pode variar:
+
+```json
+{
+  "level": "WARN",
+  "transaction": "100123",
+  "logdate": "2000-01-01 12:00:02,300",
+  "body": "Call completed in 250 ms"
 }
 ```
 
-O filtro `date` interpreta o texto extraído do cabeçalho e atualiza `@timestamp`. Assim, os gráficos utilizam a hora do evento, em vez da hora em que o arquivo foi importado.
+Esses são os valores capturados pelo primeiro `grok` do Logstash. No documento final, o `mutate` renomeia os campos e o `date` converte a data para `@timestamp`. O Debugger testa a extração, sem executar essas etapas posteriores.
 
-`SSS` representa os milissegundos, separados por vírgula neste formato. `timezone` informa como interpretar uma data que não traz fuso explícito. Neste conjunto fictício adotamos UTC; em uma fonte real, essa escolha deve acompanhar o fuso da aplicação.
+Elasticsearch e Logstash compartilham a implementação do Grok. Ao utilizar a mesma expressão e a mesma entrada, as capturas deste teste correspondem às do filtro do pipeline. [Grok Debugger](https://www.elastic.co/docs/explore-analyze/query-filter/tools/grok-debugger).
 
-Se a conversão falhar, o evento recebe `_pdv_date_failure` e vai para o índice de rejeitados, evitando misturar datas de ingestão com datas da aplicação no índice principal.
+Para explorar a expressão, faça duas alterações na entrada, uma de cada vez:
 
-#### Body: extração do JSON de integração
+1. Troque `WARN` por `ERROR`: a captura `level` deve acompanhar a mudança.
+2. Substitua a linha inteira por `    at exemplo.Cliente.consultar(Cliente.java:42)`: a expressão não deve corresponder, pois essa é uma continuação, sem cabeçalho.
 
-O teste `if [message] =~ /Body:/` seleciona as mensagens que podem conter um payload. Nessas mensagens, outro `grok` captura o objeto JSON da linha `Body:` e o coloca temporariamente em `pdv_json`.
+O Debugger recebe uma amostra de texto já formada. Ele não executa o codec multiline, não lê arquivos e não testa a indexação. Para validar o agrupamento, precisamos da execução do Logstash e da conferência das mensagens e contagens no índice.
 
-```conf
-json {
-  source => "pdv_json"
-  target => "[@metadata][payload]"
-  tag_on_failure => ["_pdv_json_failure"]
-}
-```
+#### Organização dos campos e data
 
-O plugin `json` transforma o texto em campos que podem ser acessados pelo pipeline. O destino `@metadata` funciona como uma área de trabalho: seus campos podem ser usados nos filtros, mas não são enviados ao Elasticsearch por esta saída.
+O `mutate` renomeia as capturas para os campos do mapping. A notação `[pos][transaction_id]` aparece no Kibana como `pos.transaction_id`. Quando não há ID no cabeçalho, esse campo é removido.
 
-Depois da conversão, removemos `pdv_json`, pois o evento completo já está preservado em `message`. Um JSON interpretado recebe a tag `pdv_payload`.
+O `date` interpreta `logdate` no formato `yyyy-MM-dd HH:mm:ss,SSS` e preenche `@timestamp`. Assim, as consultas e os gráficos utilizam a hora registrada no log. Neste conjunto fictício, adotamos UTC. Falhas no cabeçalho ou na data são encaminhadas ao índice de rejeitados.
 
-Quando o payload possui `transaction-gross-amount`, copiamos os campos operacionais para o objeto `pos` usando `rename`:
+#### Campos do payload JSON
 
-| Campo do JSON | Campo indexado |
-|---|---|
-| `store-code` | `pos.store_code` |
-| `store-terminal` | `pos.terminal` |
-| `transaction-gross-amount` | `pos.gross_amount` |
-| `asset-type` | `pos.asset_type` |
-| `transaction-id` | `pos.payload_transaction_id` |
+Nas mensagens com `Body:`, o `grok` captura o objeto e o filtro `json` o interpreta em `@metadata.payload`. Essa área serve ao processamento e não é enviada ao Elasticsearch.
 
-Esse evento recebe também a tag `pdv_integracao`. O critério identifica os payloads utilizados neste exercício; não comprova o sucesso da integração.
+Quando o objeto possui `transaction-gross-amount`, extraímos loja, terminal, valor, tipo de benefício e ID da transação para o objeto `pos`. O valor é convertido para número, e os identificadores são mantidos como texto. A tag `pdv_integracao` permite localizar esses eventos.
 
-Um segundo `mutate` converte o valor bruto para número e os identificadores para texto. Os blocos de renomeação e conversão estão separados para que a conversão utilize os nomes de destino já definidos.
+O campo `pos.payload_transaction_id` vem do JSON; `pos.transaction_id` vem do cabeçalho. Podemos comparar os dois durante a investigação. Dados de cliente não ganham campos próprios, embora a mensagem tratada permaneça em `message`.
 
-Se houver falha na extração ou na interpretação do JSON, o evento recebe uma tag de falha, mas sua mensagem permanece no índice principal, desde que cabeçalho e data sejam válidos. Dados de cliente não são extraídos para campos próprios, embora o texto do arquivo tratado continue em `message`.
+Falhas de extração recebem tags, sem descartar a mensagem. O critério deste pipeline identifica o payload operacional, mas não confirma o sucesso da integração.
 
 #### Duração: conversão de texto em medida numérica
 
@@ -403,30 +385,11 @@ Os dois filtros `mutate` convertem essa captura para inteiro e a renomeiam para 
 
 Eventos sem essa informação ficam sem o campo de duração. Não atribuímos zero a eles, porque ausência de uma medida não significa uma chamada de zero milissegundos.
 
-#### Remoção do texto duplicado
+#### Publicação no Elasticsearch
 
-O codec em modo ECS pode acrescentar `event.original`. O último `mutate` remove esse campo para não armazenar uma segunda cópia do texto. O evento completo continua disponível em `message`.
+Eventos com cabeçalho e data válidos vão para `aula13-pdv`. Os demais vão para `aula13-pdv-rejeitados`, incluindo o preâmbulo do arquivo. As saídas usam a senha do keystore e a CA já configuradas.
 
-#### Saída: publicação no Elasticsearch
-
-O bloco `output` escolhe o índice de destino:
-
-| Condição | Índice |
-|---|---|
-| Falha no cabeçalho ou na data | `aula13-pdv-rejeitados` |
-| Cabeçalho e data válidos | `aula13-pdv` |
-
-As duas saídas utilizam os mesmos nós, credenciais e certificado. `hosts` fornece os endereços HTTP do cluster para o cliente distribuir as requisições; não cria uma cópia do documento em cada endereço. As réplicas são responsabilidade do Elasticsearch.
-
-`password => "${ES_PASSWORD}"` referencia a senha já armazenada no keystore. `ssl_enabled` e `ssl_certificate_authorities` configuram a conexão HTTPS com validação do certificado.
-
-As opções finais mantêm o destino alinhado ao índice criado neste exercício:
-
-- **`data_stream => false`** utiliza índices comuns.
-- **`ilm_enabled => false`** não configura automaticamente um destino gerenciado por ILM nesta saída.
-- **`manage_template => false`** não instala o template padrão do plugin, pois já definimos o mapping do laboratório.
-
-**Para conferir o fluxo:** arquivo → agrupamento das linhas → extração do cabeçalho → interpretação da data → extração dos campos opcionais → escolha do índice de destino.
+Utilizamos um índice comum, com o mapping criado nesta página, sem configurar ILM ou instalar o template padrão pela saída Logstash. O campo `event.original` é removido para evitar duplicar o texto que já está em `message`.
 
 O pipeline considera as linhas `Body:` com objeto JSON completo em uma única linha, como ocorre neste conjunto. JSON distribuído em várias linhas ou vários payloads no mesmo evento exigiriam outra regra de extração.
 
@@ -434,7 +397,7 @@ O limite de 1.000 linhas comporta os eventos longos deste arquivo, cujo maior bl
 
 A conversão UTC é uma convenção deste conjunto fictício. Em logs reais, confirme o fuso da aplicação antes de definir `timezone`. A duração extraída fica em `pdv.duration_ms`, mantendo a unidade utilizada na mensagem.
 
-Os blocos sem cabeçalho reconhecido ou com data inválida vão para `aula13-pdv-rejeitados`. Falhas no JSON ficam sinalizadas no evento, sem descartar sua mensagem.
+O preâmbulo do arquivo não possui um cabeçalho de evento e será tratado separadamente. Os blocos sem cabeçalho reconhecido ou com data inválida vão para `aula13-pdv-rejeitados`. Falhas no JSON ficam sinalizadas no evento, sem descartar sua mensagem.
 
 ### 13.3.4 Validando antes de executar
 
@@ -452,7 +415,7 @@ LS_JAVA_OPTS="-Xms512m -Xmx512m" ./bin/logstash \
   --config.test_and_exit
 ```
 
-Espere a confirmação de configuração válida. Essa validação verifica a configuração; ainda precisamos testar a leitura e a indexação.
+Espere a mensagem **`Configuration OK`** e o encerramento do processo antes de iniciar a carga. Esse teste verifica a configuração, mas não confirma que os padrões de extração correspondem aos dados nem que a indexação funcionará; as contagens da próxima seção verificam o resultado da execução.
 
 O aviso de que `pipelines.yml` foi ignorado é esperado nesta execução, pois estamos selecionando explicitamente o arquivo com `-f`.
 
@@ -471,11 +434,13 @@ LS_JAVA_OPTS="-Xms512m -Xmx512m" ./bin/logstash \
   2>&1 | tee /opt/elastic/aula13/logs/execucao.log
 ```
 
-Deixe esse terminal aberto. Em outro terminal, acompanhe:
+Deixe esse terminal aberto enquanto o Logstash processa o arquivo. Em outro terminal conectado à mesma VM, acompanhe:
 
 ```bash
-curl -s http://127.0.0.1:9601/_node/stats/pipelines/aula13_pdv?pretty
+curl -s "http://127.0.0.1:9601/_node/stats/pipelines/aula13_pdv?pretty"
 ```
+
+Na resposta da API, observe `events.in` e `events.out` dentro do pipeline. Essas métricas ajudam a acompanhar o processamento; a confirmação de documentos gravados será feita com `_count` no Elasticsearch.
 
 A conclusão da leitura também é registrada em:
 
@@ -491,7 +456,7 @@ O arquivo de entrada é preservado. O pipeline usa `file_completed_action: log`,
 
 ## 13.4 Conferindo a qualidade da ingestão
 
-No Console:
+Com a carga concluída e sem erros de publicação no terminal, execute no Console:
 
 ```http
 POST aula13-pdv/_refresh
@@ -555,6 +520,8 @@ GET aula13-pdv/_search
 }
 ```
 
+Na agregação `verificacoes`, o `doc_count` de cada grupo mostra quantos eventos atenderam ao respectivo filtro. O grupo `falhas_extracao` deve retornar zero.
+
 A referência deste conjunto é **32 payloads JSON**, dos quais **26 têm valor bruto de transação**, e **110 eventos com duração de chamada**. A ausência desses campos nas demais mensagens é normal.
 
 Para verificar o preâmbulo e eventuais falhas de cabeçalho:
@@ -565,17 +532,7 @@ GET aula13-pdv-rejeitados/_count
 
 Um bloco inicial sem cabeçalho pode aparecer nesse índice. Se ele não existir, o Elasticsearch retornará `404`; isso significa que nenhum documento foi publicado nessa saída. Investigue qualquer rejeição de evento que deveria ter um cabeçalho válido.
 
-| Situação | O que conferir |
-|---|---|
-| Índice vazio | Caminho, permissão do arquivo, estado do `sincedb` e erros de saída |
-| Contagem ainda aumentando | Aguarde a carga terminar |
-| Contagem acima da referência | Possível reimportação com IDs automáticos |
-| Data próxima da hora atual | Falha na extração/conversão da data ou consulta ao índice de rejeitados |
-| Erro de autenticação | Entrada `ES_PASSWORD` e usuário do Elasticsearch |
-| Erro de certificado | CA correta e hostname presente no certificado; mantenha validação TLS |
-| Falhas de JSON | Formato da linha `Body:` e presença de JSON completo |
-
-Não avance para os gráficos se as contagens ou a data do índice principal estiverem incoerentes.
+Se as contagens divergirem, confira a conclusão da carga e os erros no terminal antes de avançar para o Kibana. Uma carga repetida após remover o `sincedb` pode gerar documentos duplicados.
 
 ## 13.5 Investigando com Query DSL
 
@@ -708,7 +665,7 @@ GET aula13-pdv/_search
 | P95 | Aproximadamente 95% das durações estão abaixo desse valor |
 | Máximo | Maior duração observada na amostra |
 
-Os percentis são estimativas. Essas medidas representam as chamadas encontradas no log, não todas as operações executadas pela aplicação.
+As medidas representam apenas as chamadas com duração registrada no log. Os percentis são estimativas.
 
 **Atividade:** compare média e P95. Depois procure os eventos mais lentos:
 
@@ -732,7 +689,7 @@ GET aula13-pdv/_search
 4. Selecione **`@timestamp`** como campo de tempo.
 5. Abra **Discover** e selecione a Data View criada.
 
-No seletor de tempo, utilize um intervalo **absoluto** que cubra os eventos históricos. Para trabalhar com as horas deste roteiro, configure **Advanced Settings → `dateFormat:tz` → `UTC`** no espaço do laboratório e selecione:
+No seletor de tempo, utilize um intervalo **absoluto** que cubra os eventos históricos. Para trabalhar com as horas indicadas abaixo, configure **Advanced Settings → `dateFormat:tz` → `UTC`** no espaço do laboratório e selecione:
 
 | Limite | Valor em UTC |
 |---|---|
@@ -856,33 +813,6 @@ Escolha **um evento ERROR ou uma chamada entre as cinco mais lentas**. A investi
 Se houver ID, busque os outros eventos da transação. Se não houver, investigue uma janela de aproximadamente um minuto antes e depois, sem presumir que todos os eventos próximos sejam da mesma operação.
 
 Ao apresentar o resultado, diferencie **o que o log mostra**, **a hipótese levantada** e **o que seria necessário verificar na aplicação**.
-
-### 13.7.1 Relacionando com os capítulos anteriores
-
-| Conceito | Aplicação neste laboratório |
-|---|---|
-| Query DSL | Busca exata, existência de campo, ordenação e agregações |
-| Shards e réplicas | Um shard para uma amostra pequena; réplica no cluster |
-| Mapping | Tipos definidos antes de indexar |
-| Logstash | Multiline, parsing, conversão e saída HTTPS |
-| Kibana | Discover, KQL, Lens e dashboard |
-| ILM | Discussão sobre retenção dos logs quando a ingestão se tornar contínua |
-| Machine Learning | Avaliar se há histórico suficiente antes de propor detecção de anomalias |
-| Capacity Plan | Considerar volume diário, retenção, réplicas e tamanho indexado |
-
-Para observar o tamanho efetivamente indexado:
-
-```http
-GET _cat/indices/aula13-pdv?v&h=index,health,docs.count,pri.store.size,store.size
-
-GET aula13-pdv/_settings?filter_path=*.settings.index.number_of_shards,*.settings.index.number_of_replicas,*.settings.index.lifecycle
-```
-
-`pri.store.size` mostra o armazenamento dos shards primários; `store.size` inclui as cópias disponíveis. Compare com o arquivo de entrada, mas não projete capacidade de produção a partir desta pequena amostra sem considerar a representatividade dos dados.
-
-**Discussão final:** para receber esses logs diariamente, quais mudanças seriam necessárias? Considere envio contínuo, rotação, identificadores, permissões, retenção e tratamento de falhas. Não aplique a política ILM de exclusão rápida dos exercícios anteriores a este índice.
-
-A amostra cobre pouco mais de uma hora. Ela serve para investigação e visualização; não oferece, por si só, uma base confiável para aprender sazonalidade diária com Machine Learning.
 
 ## 13.8 Salvando os resultados
 
